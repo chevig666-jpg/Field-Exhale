@@ -1,0 +1,45 @@
+{
+  "source_file": "cmb_bg_stage1_planck.npz",
+  "table_file": "cmb_bg_stage1_planck_table.csv",
+  "purpose": "CAMB background and recombination/visibility input table for the stage-1 Planck calculation.",
+  "grid_rows": 6000,
+  "grid_order": "Sorted by increasing scale factor a (therefore generally decreasing redshift z).",
+  "input_cosmology_used_by_generator": {
+    "h": 0.689,
+    "ombh2": 0.02237,
+    "omch2": 0.12,
+    "tau_reio": 0.054,
+    "mnu_eV": 0.0,
+    "num_massive_neutrinos": 0
+  },
+  "scalar_values_from_npz": {
+    "Om": 0.29990246902917717,
+    "Ob": 0.04712241506063562,
+    "Og": 5.20916496215672e-05,
+    "Onu": 3.603422151411039e-05,
+    "Oc": 0.25278005396854153,
+    "zstar": 1089.9016825420797,
+    "rstar": 144.4499361490087,
+    "rdrag": 147.10979452661067,
+    "tau_reio": 0.054
+  },
+  "array_columns": {
+    "row_index": "Zero-based row in the exported table.",
+    "z": "Redshift.",
+    "a": "Scale factor, a=1/(1+z).",
+    "H_conf": "Conformal Hubble parameter aH in H0 units.",
+    "H_phys": "Physical Hubble parameter in H0 units.",
+    "eta": "Conformal time in H0^-1.",
+    "tau": "Optical depth as stored by the generator.",
+    "g": "Visibility function in H0 units.",
+    "opacity": "Opacity in H0 units.",
+    "rho_c": "Cold-dark-matter density variable, 3*Omega_c*a^-3 (H0=1 convention).",
+    "rho_b": "Baryon density variable, 3*Omega_b*a^-3 (H0=1 convention).",
+    "rho_g": "Photon density variable, 3*Omega_gamma*a^-4 (H0=1 convention).",
+    "rho_nu": "Massless-neutrino density variable, 3*Omega_nu*a^-4 (H0=1 convention).",
+    "x_e": "Free-electron fraction from CAMB.",
+    "T_b": "Baryon temperature as returned by CAMB.",
+    "cs2b": "Baryon sound-speed-squared quantity as returned by CAMB."
+  },
+  "important": "This file is background/visibility data, not a computed TT power spectrum. The original NPZ remains the canonical binary input; CSV contains every 6000-point array above, and JSON contains the scalar values and schema."
+}

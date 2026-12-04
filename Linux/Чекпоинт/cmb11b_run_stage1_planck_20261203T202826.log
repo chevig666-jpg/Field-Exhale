@@ -1,0 +1,16 @@
+
+[2026-12-03T20:28:26+03:00] START tag=stage1_planck; nk=32; lmax=1500; workers=1; only_index=0; checkpoint=/tmp/opencode/Linux/Данные-КМВ/cmb11b_checkpoint_stage1_planck.npz
+
+[2026-12-03T20:28:26+03:00] CHECKPOINT loaded: completed=[1]; pending_indices=[0]; pending_k_mpc_inv=[1e-05]
+
+[2026-12-03T20:33:27+03:00] HEARTBEAT: elapsed=300.9s; pending_indices=[0]
+
+[2026-12-03T20:38:28+03:00] HEARTBEAT: elapsed=601.0s; pending_indices=[0]
+
+[2026-12-03T20:46:02+03:00] HEARTBEAT: elapsed=921.5s; pending_indices=[0]
+
+[2026-12-03T20:51:02+03:00] HEARTBEAT: elapsed=1221.7s; pending_indices=[0]
+
+[2026-12-03T20:53:54+03:00] POINT COMPLETE: index=0; k_mpc_inv=1e-05; solve_seconds=1392.8; completed=[0, 1]
+
+[2026-12-03T20:53:54+03:00] TARGETED RUN COMPLETE: index=0; full C_l calculation intentionally skipped

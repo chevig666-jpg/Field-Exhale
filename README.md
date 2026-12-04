@@ -37,14 +37,16 @@ conformal coupling to dark matter only (coefficient δc):
 
 ## Repository layout
 
-- `KANON.md` — project canon: all numbers with dates, status labels and protocols.
-- `PROMPT.md` — operating instructions for the canon and the solvers.
-- `kanon_nav.py` — section navigator:
+- `Linux/Канон/KANON.md` — project canon: all numbers with dates, status labels and protocols.
+- `Linux/Канон/PROMPT.md` — operating instructions for the canon and the solvers.
+- `Linux/Канон/kanon_nav.py` — section navigator:
 
-      python kanon_nav.py list
-      python kanon_nav.py show 4.9
+      python Linux/Канон/kanon_nav.py list
+      python Linux/Канон/kanon_nav.py show 4.9
 
-- `Расчётные-машины/` — solvers and fitting scripts.
+- `Linux/Расчётные-машины/` — solvers and fitting scripts.
+- `Linux/Данные-КМВ/`, `Linux/Чекпоинт/` — input data and run artifacts.
+- Other project notes and reports are kept in their corresponding directories under `Linux/`.
 
 ## Status labels (canon)
 
