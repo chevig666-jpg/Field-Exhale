@@ -71,3 +71,4 @@ conformal coupling to dark matter only (coefficient δc):
 This is work in progress. The CMB spectrum module is not validated; no cosmological
 parameter constraints from this repository should be cited until §4.9 is closed.
 
+## Warning!!! All computations were carried out by AI: DeepSeek (Flash 4.1, Free OpenCode), Copilot (GPT Luna 5.6, free), and Alisa AI. The author only provides general direction and does not claim to understand the subject.
