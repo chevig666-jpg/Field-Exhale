@@ -134,5 +134,5 @@ closed. This README is a reading aid — the canon prevails.
 MIT; see `LICENSE`.
 
 
-##  note on how this was made
+## A note on how this was made
 The author did not perform the calculations or write the code. His role was direction and editorial judgment: choosing what to pursue, stopping lines that had stalled, and deciding what was ready to publish. The calculations and drafts were produced by AI assistants (DeepSeek, Copilot, Alisa). He does not claim professional expertise in cosmology. The basis for every number is not the author's authority but the canon: a run, a date and a status.
