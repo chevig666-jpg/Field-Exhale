@@ -21,7 +21,7 @@ RUN = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..",
 H0_MPC = 100.0*0.6890/299792.458
 LMAX = 120
 A_START = 1e-6
-A_TC = 1.0 / 1200.0
+A_TC = 1.0 / 5000.0
 
 
 class Bg:
@@ -305,6 +305,35 @@ def theta_l(s, lmax, k):
     ls = np.arange(2, lmax+1)
     J = spherical_jn(ls[:, None], x[None, :])
     return J @ (S*w)
+
+
+def theta_l_uniform(s, lmax, k, n_uniform=20000, chunk=64):
+    """Theta_l on a uniform chi grid — the projection validated in step 0.
+
+    The ODE-grid trapezoid in theta_l() leaves a ~30% residual because the
+    source grid is not uniform in chi.  Here S(chi) is splined onto
+    n_uniform equally spaced chi points and integrated with trapezoid
+    weights (see report_step0_kscan_20261205.md).  k is in H0 units.
+    l is processed in chunks to bound memory at lmax = 1500.
+    """
+    chi = np.asarray(s["eta0"] - s["eta"])
+    order = np.argsort(chi)
+    chi = chi[order]
+    S = np.asarray(s["S"])[order]
+    cu = np.linspace(chi[0], chi[-1], n_uniform)
+    Su = CubicSpline(chi, S)(cu)
+    w = np.zeros_like(cu)
+    w[1:-1] = 0.5*(cu[2:] - cu[:-2])
+    w[0] = 0.5*(cu[1] - cu[0]); w[-1] = 0.5*(cu[-1] - cu[-2])
+    f = Su*w
+    x = k*cu
+    ls = np.arange(2, lmax+1)
+    out = np.empty(len(ls))
+    for start in range(0, len(ls), chunk):
+        part = ls[start:start+chunk]
+        J = spherical_jn(part[:, None].astype(float), x[None, :])
+        out[start:start+len(part)] = J @ f
+    return out
 
 
 def transfer_test(k_mpc=0.02, lmax=1500):
