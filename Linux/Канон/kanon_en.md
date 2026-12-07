@@ -1,6 +1,6 @@
 # PROJECT CANON — summary, statuses, machines
 
-Version 1.73, 07.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 1.74, 08.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -156,6 +156,20 @@ B took the bands inclusively, `l ∈ [lo, hi]`: n = 771/401/201/101; A in §1.71
 `max|new−CAMB|` over 30–1500: 0,769% versus 0,7686% in §1.71. The differences from the §1.71 table are only the boundary membership and rounding; none of the §1.71 conclusions change. **Verdict E of §1.71 stands**: the recount confirms the numbers, not the physics; the scientific validity of the model is a separate question (`ТИТУЛ.md`).
 
 1.73 — 11b, clarification of the ztc20k run duration (07.12.2026, 23:50). §1.71 gave the duration as 17 523,6 s (4 h 52 min) — that is only the final session after the last restart (17:37–22:29). The full run duration from the reports: first launch 06.12.2026 22:12:03, the final `C_l` written 07.12.2026 22:29:57 — 24 h 18 min, with restarts. The numbers, `a_tc`, the tag and verdict E are unchanged; the final session 17 523,6 s is correct.
+
+1.74 — 11b, the `z_tc` convergence probe at point 939: 20000 is on the asymptote (08.12.2026, 02:20). The point `k = 0.09994169155724478` Mpc^-1 (index 939) was recomputed with the same code (`cmb11b.py` `08fa3f77…`); only `A_TC = 1/(1+z_tc)` changed, `lmax = 1500`, `n_uniform = 10000`. The recompute at `z_tc = 20000` matched the §1.71 production `TH` row **bitwise** (`max|d| = 0`), so the probe and the run are one code. Time per point: 138.6 s (20000), 156.3 s (40000), 158.3 s (80000).
+
+Smoothed `Θ_l²` (Gaussian, σ = 12) at this `k`, band medians:
+
+| pair | 800–1200 | 1200–1400 | l = 1300 |
+|---|---:|---:|---:|
+| 5000 → 20000 | −0.9873% | −1.0378% | −1.0383% |
+| 20000 → 40000 | −0.0086% | −0.0073% | −0.0073% |
+| 40000 → 80000 | −0.0012% | −0.0011% | −0.0011% |
+
+The successive differences fall by a factor 6.4–7.3 per doubling of `z_tc`, faster than `1/z_tc²` (4) and far faster than `1/z_tc` (2): the curve reaches its asymptote rather than a power-law tail. A three-point `P = P∞ + A/z` extrapolation leaves `P∞/P_20000 − 1 = −0.014%` (800–1200) and `−0.012%` (1200–1400) at 20000; the decay is faster than `1/z`, so this is an upper bound: `|P∞ − P_20000| ≤ 0.015%`.
+
+**What this means.** The ~1% jump between 5000 and 20000 is, by the evidence of §1.51, the tight-coupling switch error; at 20000, at the peak of the integrand (`k ≈ l/χ_rec ≈ 0.09–0.10` for `l = 1200–1400`), it is already ≤0.015%. The −0.37% residual in the 1200–1400 band is **not** a `z_tc` artefact: it does not shrink at 40000/80000. A full run at 40000 would change `C_l` by ~0.01% and costs of order a day; it is not required. The decision to accept 20000 is the operator's; `l > 1000` stays closed until the residual is explained. The physics, grid and `a_tc` of §1.71 are unchanged. Artefacts: `Оптимизация/ztc_convergence.py`, `Данные-КМВ/ztc_convergence_20261208.npz`. Summary §8, blocker 7 and the §5.10 registry are brought into line with §1.71.
 
 **How to use:** this is the only file where the answer should be looked for, but it does not need to be read in full. Addressed navigation and showing a section:
 
@@ -1408,7 +1422,7 @@ The folder is split by purpose; the folder names are in Russian, the file names 
 | | `isw.py` | **module 7**, ISW: the baseline (EdS 0, ΛCDM 1, matter+Λ 0,610), §4.7, the report `report_isw.md` |
 | | `perturb.py` | **module 11a**, the perturbations of the coupled system: μ, D, f (§4.8, the report `report_perturb.md`) |
 | | `camb_ref.py` | the CAMB 2.0.5 reference for 11b (run by the venv python; ΛCDM spectra) |
-| | `cmb11b_bg.py`, `cmb11b.py`, `cmb11b_cl.py` | **module 11b**, stage 1: step 0 closed on 05.12.2026; the TT at δc = 0 computed on 06.12.2026 (1606 k after the low-end merge, criterion 1 over the whole range); the driver since 1.52 knows `--ztc`, the run `z_tc = 20000` is under way; no TE/EE; `cmp_src.py` — the source diagnostics |
+| | `cmb11b_bg.py`, `cmb11b.py`, `cmb11b_cl.py` | **module 11b**, stage 1: step 0 closed on 05.12.2026; the δc = 0 TT control: 1606 points, `z_tc = 20000`, verdict E (§1.71), convergence probe §1.74; no family TT or TE/EE; `cmp_src.py` — the source diagnostics |
 | | `Оптимизация/cmb11b_bg.py`, `Оптимизация/cmb11b.py`, `Оптимизация/cmb11b_cl.py` | separate optimized copies of 11b: the Planck control, checkpoint/resume, a fallback to one worker, a single-point launch and an error log; the originals preserved |
 | | `profile_pulls.py`, `profile_fit.py`, `profile_oldcov.py`, `profile_om314.py`, `log2json.py`, `desi_dr2_check.py`, `err_cost.py` | satellites and controls (each documented in the report of its step) |
 | | `machine.py`, `machine2.py` | the protocol machines; **not duplicates** — `machine.py` computes the ΛCDM growth with radiation, `machine2.py` — the DESI χ² (see §5.1–5.2) |
@@ -1489,7 +1503,7 @@ the import of the whole chain (`solver` → `profile_m` → `joint_cmb` → the 
 | **11a** | ✅ The perturbations of the coupled system (`perturb.py`) | the background (m, δc, branch) | μ(k,a), D(k,a), f, QS-ISW | 5/5: δc=0 → `growth.py` 1,9·10⁻⁴; m→∞ μ=1; m→0 μ=1+2δc²; μ≥1 (§4.8) |
 | **11b** | ⏳ CMB TT/TE/EE (an intrinsic hierarchy + the CAMB reference) | the background + the perturbations of 11a | TT/TE/EE, ΔC_l/C_l, χ² if Planck files exist | first steps 0–1 of §4.9 (normalization, k-convergence); then δc=0 → CAMB ≤1% (30≤l≤800), ≤3% up to 1500; TE/EE ≤5%; δc=0 is independent of m; m→30 → ΛCDM |
 
-**11b right now:** there is no valid C_l; `losfix` 3/32; no TE/EE; no χ².
+**11b right now:** the δc = 0 TT control has 1606 points and `z_tc = 20000` on the asymptote (§1.71, §1.74), max |ΔC_l/C_l| = 0.77% up to 1500; no family TT, no TE/EE; no χ².
 
 Machines 1–3 are the core: without them nothing from section 4 is computed.
 
@@ -1506,7 +1520,7 @@ Machines 1–3 are the core: without them nothing from section 4 is computed.
 4. **The definition of s** for verifying the Bianchi identity.
 5. ~~**The fσ8 data**~~ — **closed 02.12.2026:** 22 points of Sagredo et al. 2018 with covariance blocks in `fsigma8_data.py`; the growth computed (§2.10). **S8 (DES/KiDS) is still missing** — in the files only a paraphrase.
 6. ~~**The code of the coupled model** — did not survive in any session.~~ **Closed 02.12.2026:** modules 1–4 restored (`solver.py` §5.4, `profile_m.py` §5.5), 6 — `growth.py`, 8 — the grid, 9 — the harness (§5.9), 10 and 10b — Planck and the joint fit (§5.8). **Remaining: 11b (the CMB spectrum).** Module 5 closed on 03.12.2026 (`cpl.py`); module 7 (ISW) closed as the baseline on 03.12.2026 (`isw.py`, §4.7): EdS 0, ΛCDM 1, matter+Λ 0,610; module 11a (perturbations, μ/D/f) closed on 03.12.2026 (`perturb.py`, §4.8). The family ISW and the spectrum — inside 11b.
-7. **The CMB spectrum** (machine 11b): the TT at δc = 0 computed on 06.12.2026 on a 1511-point grid (`stage1_planck_khybrid`) and, after merging with the low end `k < 5·10⁻⁴` (`stage1_planck_lowk`, 96 points), on 1606 points meets criterion 1: max `|ΔC_l/C_l|` = 0,8752% at 30 ≤ l ≤ 800 and 1,0073% up to 1500; `l = 2/3/5` — −0,063%/−0,057%/+0,162%. TE/EE not computed. The family spectrum δc ≠ 0 not computed: the transfer of ρc to recombination is implemented only at the background level (`joint_cmb.py`, §2.13), so ε = 5,5% is a Δφ, not a ΔT/T; the growth with the channel computed (11a, §4.8): μ = 1 + 2δc²Ωc/Ωm, +0,6…1,7% to the force, +0,15…0,39% to D at z = 1. Without the family TT/TE/EE the sign and magnitude of ε in the spectrum are unchecked. The operative CMB blocker remains §4.9: TE/EE and step 4 (the low end and the merge closed on 06.12.2026). The mass profile §4.4 closed on 05.12.2026; the Gaussian-prior interval §4.6 closed by the report `report_joint_cmb_prior_20261205.md` on 05.12.2026.
+7. **The CMB spectrum** (machine 11b): the δc = 0 TT control computed on 06–07.12.2026 on 1606 points (`…_ztc20k`, `z_tc = 20000`, §1.71); max `|ΔC_l/C_l|` = 0.77% up to `l = 1500` (0.769% at 30–800), `l = 2/3/5` — −0.726/−0.314/+0.096%. The §1.74 probe: at 20000 the `z_tc` correction is ≤0.015%, so 20000 is sufficient. The shift against the 5000 run — +0.105/+0.667/+1.173/+1.239% in the bands 30–800/800–1200/1200–1400/1400–1500, **verdict E**: the `l > 1000` zone is closed, the −0.37% residual in 1200–1400 is unexplained. TE/EE not computed. The family spectrum δc ≠ 0 not computed: the transfer of ρc to recombination is implemented only at the background level (`joint_cmb.py`, §2.13), so ε = 5.5% is a Δφ, not a ΔT/T; the growth with the channel computed (11a, §4.8): μ = 1 + 2δc²Ωc/Ωm, +0.6…1.7% to the force, +0.15…0.39% to D at z = 1. Without the family TT/TE/EE the sign and magnitude of ε in the spectrum are unchecked. The operative CMB blocker remains §4.9: step 4 (the channel, TE/EE); the low end and the merge closed on 06.12.2026. The mass profile §4.4 closed on 05.12.2026; the Gaussian-prior interval §4.6 closed by the report `report_joint_cmb_prior_20261205.md` on 05.12.2026.
 
 ---
 
@@ -1545,7 +1559,7 @@ By AIC the channel loses 0,67 to the family without the channel and 2,35 to ΛCD
 
 **What is missing for a verdict.** Three things, all stated honestly:
 
-1. **A real CMB spectrum.** ε = 5,5% is an estimate from the background. There is no valid C_l: the old 32/32 is invalid (two LOS errors + a coarse grid), `losfix` 3/32. The modified growth of perturbations and the ISW contribution of the channel were not computed; the sign and the magnitude may change. The plan — §4.9, steps 0–2; step 0 (the normalization and the source projection) closed on 05.12.2026; the k-convergence and the spectrum remain. Without it, the result of §2.13 is an "indication", not a "measurement".
+1. **The family CMB spectrum.** ε = 5.5% is an estimate from the background. The δc = 0 TT control has 1606 points and is closed in `z_tc`: 20000 is on the asymptote (§1.71, §1.74), max `|ΔC_l/C_l|` = 0.77% up to 1500. But this is a control, not the family spectrum: there is no δc channel in the hierarchy and TE/EE are not implemented. The modified growth of perturbations and the ISW contribution of the channel were not computed; the sign and the magnitude may change. The plan — §4.9, step 4. Without it, the result of §2.13 is an "indication", not a "measurement".
 2. **Localizing δc.** `report_joint_cmb.md` confirms individual nodes of the hard constraint of §4.3; `report_joint_cmb_prior_20261205.md` reproduces the Gaussian-prior profile and the interval of §4.6 (`δc ∈ ≈[0,039; 0,090]`, `Δχ²(δc = 0) = 1,92` → ≈1,4σ). The localization remains weak: an interval, not a detection.
 3. **An independent check.** The entire gain is a single bin, LRG2 at z = 0,706; in the bins z = 0,934 and Lyα the family loses. Until this is confirmed by another survey, it is a trend, not a signal.
 

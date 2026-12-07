@@ -39,7 +39,7 @@ def run(ztc, atc=None):
     else:
         M.A_TC = atc
     t0 = time.time()
-    st = M.solve_k(k, b, N, method='LSODA')
+    st = M.solve_k(k, b, N)
     s = M.source_grid(k, st, b, N)
     th = M.theta_l_uniform(s, 1500, k, n_uniform=10000)
     return np.asarray(th), time.time() - t0
@@ -78,6 +78,7 @@ r = 100 * (pz[band] / pb[band] - 1)
 print(f'band 800-1500: min {r.min():+.3f}%  max {r.max():+.3f}%  '
       f'mean {r.mean():+.3f}%', flush=True)
 
+Path('/tmp/opencode/run').mkdir(parents=True, exist_ok=True)
 np.savez('/tmp/opencode/run/ztc_prodpoint.npz', k=k_mpc, th_5000=th0,
          th_20000=th1, th_prod=prod)
 print('saved: /tmp/opencode/run/ztc_prodpoint.npz', flush=True)
