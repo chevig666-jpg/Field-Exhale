@@ -77,7 +77,7 @@ separate question (CMB module, comparison with observational data), see
 - The multipoles l = 2…29 lie outside the interpretation bands; the
   quadrupole shift (−0.063 % → −0.726 %) is recorded in `Канон` as a caveat
   for the family zone l ≲ 30.
-- The 1606-k full run (phone, 4 h 52 min) is a separate artifact of system A;
+- The 1606-k full run (phone, 24 h 18 min with restarts) is a separate artifact of system A;
   this table covers its l = 2…1500 output.
 - The tolerance "within 0.002 pp" is rounding-level; the formal tolerance
   is defined in `Канон` §1.70.

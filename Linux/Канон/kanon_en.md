@@ -1,6 +1,6 @@
 # PROJECT CANON — summary, statuses, machines
 
-Version 1.72, 07.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 1.73, 07.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -127,7 +127,7 @@ In all cases this is the first measurement of the tight-coupling approximation e
 
 Physics, numbers, tag, `a_tc` and the driver unchanged; the run continues.
 
-1.71 — 11b, the `z_tc = 20000` finish and verdict E (07.12.2026, 22:40). The run `stage1_planck_khybrid_lowk_ztc20k` finished on 07.12 at 22:29: 1606/1606, `a_tc = 1/20001`, 17 523,6 s (4 h 52 min), 6 workers; checkpoint `cmb11b_checkpoint_…_ztc20k.npz` (md5 `3342022b…`), `C_l` `cmb11b_cl_…_ztc20k.npz` (19 322 710 bytes, md5 `004f0bd1…`), report `Чекпоинт/…_20261207T173722.md`. The §1.70 comparison on the common 1606 points: `ks` bitwise, `ls` 2…1500, CAMB identical; `old_cl` is byte-identical to the old `khybrid_lowk` (md5 `c6058ea9…`).
+1.71 — 11b, the `z_tc = 20000` finish and verdict E (07.12.2026, 22:40). The run `stage1_planck_khybrid_lowk_ztc20k` finished on 07.12 at 22:29: 1606/1606, `a_tc = 1/20001`, full run time 24 h 18 min (06.12 22:12 → 07.12 22:29, with restarts; final session 17 523,6 s = 4 h 52 min), 6 workers; checkpoint `cmb11b_checkpoint_…_ztc20k.npz` (md5 `3342022b…`), `C_l` `cmb11b_cl_…_ztc20k.npz` (19 322 710 bytes, md5 `004f0bd1…`), report `Чекпоинт/…_20261207T173722.md`. The §1.70 comparison on the common 1606 points: `ks` bitwise, `ls` 2…1500, CAMB identical; `old_cl` is byte-identical to the old `khybrid_lowk` (md5 `c6058ea9…`).
 
 | band | n | median Δ | max\|Δ\| | MAD | median δ | max\|δ\| |
 |---|---:|---:|---:|---:|---:|---:|
@@ -154,6 +154,8 @@ B took the bands inclusively, `l ∈ [lo, hi]`: n = 771/401/201/101; A in §1.71
 | 1400–1500 | 101 | +1,239% | 1,268 | 0,003 | −0,534% | 0,746 | 0,053 |
 
 `max|new−CAMB|` over 30–1500: 0,769% versus 0,7686% in §1.71. The differences from the §1.71 table are only the boundary membership and rounding; none of the §1.71 conclusions change. **Verdict E of §1.71 stands**: the recount confirms the numbers, not the physics; the scientific validity of the model is a separate question (`ТИТУЛ.md`).
+
+1.73 — 11b, clarification of the ztc20k run duration (07.12.2026, 23:50). §1.71 gave the duration as 17 523,6 s (4 h 52 min) — that is only the final session after the last restart (17:37–22:29). The full run duration from the reports: first launch 06.12.2026 22:12:03, the final `C_l` written 07.12.2026 22:29:57 — 24 h 18 min, with restarts. The numbers, `a_tc`, the tag and verdict E are unchanged; the final session 17 523,6 s is correct.
 
 **How to use:** this is the only file where the answer should be looked for, but it does not need to be read in full. Addressed navigation and showing a section:
 
