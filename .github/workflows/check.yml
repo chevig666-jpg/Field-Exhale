@@ -7,6 +7,12 @@ on:
 permissions:
   contents: read
 
+# The repository uses the SHA-256 object format. git init defaults to SHA-1,
+# and the fetch then dies with "mismatched algorithms: client sha1; server
+# sha256". GIT_DEFAULT_HASH makes checkout create the workspace in SHA-256.
+env:
+  GIT_DEFAULT_HASH: sha256
+
 jobs:
   docs-and-data:
     runs-on: ubuntu-latest
