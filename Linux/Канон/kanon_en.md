@@ -1,6 +1,6 @@
 # PROJECT CANON — summary, statuses, machines
 
-Version 1.70, 07.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 1.71, 07.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -126,6 +126,21 @@ In all cases this is the first measurement of the tight-coupling approximation e
 **Order.** After 1606 `tools/compare_cl.py` (read-only on the npz) prints the provenance (`md5`, matching `ks` and `ls`, `nk`, `lmax`) and the band table; the numbers go into the canon before any plot and before any verdict; the A–E verdict is issued by the operator. The origin of `old_cl.npz` is already established in §1.49 (md5 `c6058ea9…`), §1.52 (grid and background) and §1.59 (489 common points); re-checking it in the table is a formality.
 
 Physics, numbers, tag, `a_tc` and the driver unchanged; the run continues.
+
+1.71 — 11b, the `z_tc = 20000` finish and verdict E (07.12.2026, 22:40). The run `stage1_planck_khybrid_lowk_ztc20k` finished on 07.12 at 22:29: 1606/1606, `a_tc = 1/20001`, 17 523,6 s (4 h 52 min), 6 workers; checkpoint `cmb11b_checkpoint_…_ztc20k.npz` (md5 `3342022b…`), `C_l` `cmb11b_cl_…_ztc20k.npz` (19 322 710 bytes, md5 `004f0bd1…`), report `Чекпоинт/…_20261207T173722.md`. The §1.70 comparison on the common 1606 points: `ks` bitwise, `ls` 2…1500, CAMB identical; `old_cl` is byte-identical to the old `khybrid_lowk` (md5 `c6058ea9…`).
+
+| band | n | median Δ | max\|Δ\| | MAD | median δ | max\|δ\| |
+|---|---:|---:|---:|---:|---:|---:|
+| 30–800 | 770 | +0,105% | 0,184 | 0,066 | −0,022% | 0,769 |
+| 800–1200 | 400 | +0,667% | 0,858 | 0,147 | −0,111% | 0,481 |
+| 1200–1400 | 200 | +1,173% | 1,246 | 0,072 | −0,370% | 0,611 |
+| 1400–1500 | 100 | +1,239% | 1,267 | 0,003 | −0,532% | 0,746 |
+
+The 1400–1500 edge is not interpreted. The shift is broad-band: l=900 +0,28%, 1000 +0,67%, 1100 +0,80%, 1200 +0,86%, 1250 +1,00%, 1300 +1,17%, 1350–1500 +1,24…1,27%. By §1.70: A requires +0,8…+1,0% at 1200–1400 (median 1,17 — the window is exceeded), B — ~1% in every band (0,1% at 30–800), C is far off (|Δ| ≈ 1,2%), D is excluded (the shift is positive, stable, MAD 0,07). No outcome matched — **verdict E**: the numbers are fixed, no verdict is issued, a separate decision follows.
+
+Agreement with CAMB improved: max|new−CAMB| over 30–1500 0,77% versus 1,01%; median δ at 1200–1400 −0,37% versus +0,76%, at 800–1200 −0,11% versus +0,51%, at 30–800 −0,02% versus +0,07%. The new spectrum is below CAMB at high l (down to −0,61%), i.e. 20000 overshot zero instead of converging to it. The quadrupole l=2 moved from −0,06% to −0,73% (Δ +0,66%) — outside the §1.58 bands, but to be kept in mind for the family zone l ≲ 30. The `l > 1000` zone stays closed until a separate decision.
+
+Provenance caveat: the old run's `cmb11b.py` (`523250a2…`) was not saved; the restored `08fa3f77…` reproduced point 939 to `3,4·10⁻¹²` (§1.59), the physics unchanged. Separate decision: a convergence probe on one `k` at `z_tc` = 40000/80000, or accept 20000 with the −0,37% residual as a systematic, or return to the visibility/χ projection. Physics and `a_tc` unchanged.
 
 **How to use:** this is the only file where the answer should be looked for, but it does not need to be read in full. Addressed navigation and showing a section:
 

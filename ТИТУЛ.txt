@@ -6,7 +6,7 @@ Model: V(phi) = 0.5 m^2 phi^2, coupled to dark matter only (delta_c).
 Baryons are not coupled.
 
 [СТАТУС:НАЧАЛО]
-Canon version: 1.70, 2026-12-07
+Canon version: 1.71, 2026-12-07
 [СТАТУС:КОНЕЦ]
 
 Status and results:  README.md
