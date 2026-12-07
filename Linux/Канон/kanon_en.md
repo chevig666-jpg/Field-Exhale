@@ -1,6 +1,6 @@
 # PROJECT CANON — summary, statuses, machines
 
-Version 1.69, 07.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 1.70, 07.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -109,6 +109,23 @@ In all cases this is the first measurement of the tight-coupling approximation e
 
 1.68 — repository hygiene, the computation untouched (07.12.2026, 19:35). README reconciled with the canon through markers and the generator `tools/sync_status.py` (plus a CI check); the canon version is now a single one across `README.md`, `Linux/README.md` and `ТИТУЛ.md`. Added: an English title page `ТИТУЛ.md` / `ТИТУЛ.txt`, `REPRODUCING.md` (environment, commands, output files), `docs/checkpoint-format.md` (all npz keys and units), `tools/inspect_checkpoint.py`, `requirements.txt` and `.github/workflows/check.yml`. `Linux/README.md`, a duplicate of the root README, turned into an English folder index. `.gitignore` skips `run/*.sh`: run scripts may now live in the repository; logs and pid files remain ignored. The npz duplicates in `Данные-КМВ` and `Чекпоинт` are untouched in the git index — a separate decision. Physics, tag, `a_tc` and the checkpoint unchanged; the run continues.
 1.69 — two canons, one version (07.12.2026, 21:20). By the user's decision the canon is kept in two languages: `Канон/KANON.md` (Russian, primary) and `Канон/kanon_en.md` (this English translation, 1550 lines, folder names kept in Cyrillic, with a "Cyrillic ↔ English" path map). Both are maintained in parallel: every canon edit goes into both, the version number is shared. The version line of the English canon is synchronised by the same `tools/sync_status.py` (pattern `Version X.Y, DD.MM.YYYY`) and checked in CI. The English file was received from the phone (md5 `98441f51…`); this entry was added to it; the copies in the repository and on the phone are cross-checked after the edit. Physics, numbers, tag and `a_tc` unchanged; the run continues.
+
+1.70 — 11b, notation for the §1.58 verdict, fixed before the measurement (07.12.2026, 21:50). §1.52 and §1.53 wrote `ΔC_l = old − new`, while §1.58-A wrote `−0,8…−1,0%`, i.e. `new − old`: one and the same shift with opposite signs. Before any number is opened, a single definition is fixed; the thresholds, bands and conditions of A–D do not change, only the notation.
+
+**Definition.** `Δ_l ≡ (C_l(old) − C_l(new)) / C_l(old) · 100%`; positive Δ means the new spectrum is lower. This is the §1.52/§1.53 convention and is primary. The second, diagnostic leg: `δ_l ≡ (C_l(new) − C_l(CAMB)) / C_l(CAMB) · 100%`; positive δ means the new spectrum is above CAMB; do not compare the sign of δ with that of Δ.
+
+**The §1.58 outcomes in §1.70 notation** (thresholds unchanged):
+- A: `Δ = +0,8…+1,0%` at 1200–1400, markedly smaller at 800–1200; the δc = 0 control is good to ~0,2% at high `l`; the `l > 1000` zone opens and the working `z_tc = 20000` is fixed.
+- B: `|Δ| ≈ 1%` in every band 30–800, 800–1200, 1200–1400.
+- C: `|Δ| < 0,3%` at 1200–1400.
+- D: `Δ < 0` (the new spectrum higher), or sign alternation / spots; a tight-coupling switching defect or an instability, not a signal.
+- E: no outcome matches — the numbers are recorded, no verdict is issued, a separate decision follows.
+
+**Band statistics.** For each band print: median Δ, `max|Δ|`, MAD = median of `|Δ − median|`, and n. The median and MAD separate a stable shift (A) from spots and sign alternation (D); `max|Δ|` exposes local outliers. The same three numbers for δ. The 1400–1500 edge is printed but not interpreted (§1.51/§1.53).
+
+**Order.** After 1606 `tools/compare_cl.py` (read-only on the npz) prints the provenance (`md5`, matching `ks` and `ls`, `nk`, `lmax`) and the band table; the numbers go into the canon before any plot and before any verdict; the A–E verdict is issued by the operator. The origin of `old_cl.npz` is already established in §1.49 (md5 `c6058ea9…`), §1.52 (grid and background) and §1.59 (489 common points); re-checking it in the table is a formality.
+
+Physics, numbers, tag, `a_tc` and the driver unchanged; the run continues.
 
 **How to use:** this is the only file where the answer should be looked for, but it does not need to be read in full. Addressed navigation and showing a section:
 
