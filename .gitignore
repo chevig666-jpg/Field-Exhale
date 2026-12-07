@@ -5,3 +5,5 @@ __pycache__/
 # Run-time files: logs, pids, locks. The driver scripts themselves are tracked.
 run/*
 !run/*.sh
+Linux/Чекпоинт/cmb11b_*.npz
+Linux/Чекпоинт/cmb_bg_*.npz
