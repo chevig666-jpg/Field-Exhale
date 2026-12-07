@@ -309,6 +309,7 @@ def main():
     )
     pending = [(i, float(ks[i]), args.lmax) for i in pending_indices]
     workers = args.workers
+    pool_breaks = 0
     last_heartbeat = time.monotonic()
     last_done = time.monotonic()
     completed_since_sync = 0
@@ -353,6 +354,7 @@ def main():
                         i, theta, elapsed = future.result()
                         TH[i] = theta
                         done[i] = True
+                        pool_breaks = 0
                         pending = [item for item in pending if item[0] != i]
                         completed_since_sync += 1
                         last_done = time.monotonic()
@@ -383,9 +385,11 @@ def main():
                               f"elapsed {time.monotonic()-start:.1f}s",
                               flush=True)
         except BrokenProcessPool as exc:
+            pool_breaks += 1
             append_run_log(
                 report_path,
                 f"Ошибка BrokenProcessPool; workers={workers}; "
+                f"попытка {pool_breaks}/3; "
                 f"незавершённые индексы={[item[0] for item in pending]}; "
                 f"checkpoint содержит индексы="
                 f"{np.flatnonzero(done).tolist()}.",
@@ -393,12 +397,21 @@ def main():
             )
             if workers == 1:
                 raise
-            workers = 1
+            if pool_breaks >= 3:
+                workers = 1
+                append_run_log(
+                    report_path,
+                    "Три разрыва пула подряд без завершённых точек; "
+                    "откат на один воркер (сторож поднимет пул заново).",
+                    sync=False,
+                )
+                print("WARNING: 3 pool breaks in a row without progress; "
+                      "falling back to one worker", flush=True)
             pending = [item for item in pending if not done[item[0]]]
             last_done = time.monotonic()
             print(f"WARNING: worker exited unexpectedly ({exc}); "
-                  f"resuming {len(pending)} unfinished k with one worker",
-                  flush=True)
+                  f"resuming {len(pending)} unfinished k with {workers} "
+                  f"worker(s), attempt {pool_breaks}/3", flush=True)
         except TimeoutError:
             raise
         except Exception as exc:

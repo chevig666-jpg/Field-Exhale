@@ -1,7 +1,7 @@
 __pycache__/
-run/
-*.pyc
-__pycache__/
-run/
 *.pyc
 *.tar.gz
+
+# Run-time files: logs, pids, locks. The driver scripts themselves are tracked.
+run/*
+!run/*.sh
