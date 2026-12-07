@@ -4,12 +4,12 @@ The canon and the numerical reports are in Russian; this page is the English
 map of the directory. Directory names are Russian and are reproduced verbatim.
 
 <!-- СТАТУС:НАЧАЛО -->
-**Status:** work in progress · canon **1.68** · 2026-12-07
+**Status:** work in progress · canon **1.69** · 2026-12-07
 <!-- СТАТУС:КОНЕЦ -->
 
 | Folder | Contents |
 |---|---|
-| `Канон/` | `KANON.md` — the single source of truth, every number with a date and a validating run; `PROMPT.md` — operating procedure; `kanon_nav.py` — section navigator |
+| `Канон/` | `KANON.md` — the single source of truth, every number with a date and a validating run (Russian); `kanon_en.md` — the English translation, same version; `PROMPT.md` — operating procedure; `kanon_nav.py` — section navigator |
 | `Расчётные-машины/` | background, BAO, growth and ISW solvers (`machine.py`, `machine2.py`, …) |
 | `Расчётные-машины/Оптимизация/` | the CMB branch: `cmb11b.py` (physics), `cmb11b_cl.py` (driver), the 1606-point k grid |
 | `Данные-КМВ/` | input data, checkpoints and finished `C_l` archives |

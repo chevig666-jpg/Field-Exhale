@@ -1,0 +1,1551 @@
+# PROJECT CANON — summary, statuses, machines
+
+Version 1.69, 07.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
+(renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
+1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
+1.3 — module 9: validation harness, 11/11 (§5.9);
+1.4 — module 5: the CPL projection; the ellipse basis of §2.3 declared ⛔ (§4.5);
+1.5 — copy-editing after a full study: AIC/BIC, statuses of §4.4–§4.6, glossary §9,
+the 🔄 legend, spelling, precision footnotes.
+1.6 — module 7: pre-run revision — u ≠ Φ, the EdS controls separated, the family ISW assigned to machine 11;
+1.7 — module 7: ISW baseline computed (EdS 0, ΛCDM 1, matter+Λ 0,610);
+1.8 — module 11 split: §4.8 (11a — perturbations, μ/Σ, growth) and §4.9 (11b — TT/TE/EE); protocols written before the computation;
+1.9 — 11a computed: μ = 1 + 2δc²Ωc/Ωm (1,0060 / 1,0167), growth +0,15…0,39% by z = 1; QS-ISW retired (criterion 6 not met);
+1.10 — external replication of the ISW (`Сторонний наблюдатель/`): EdS and matter+Λ confirmed; the ΛCDM row is not independent (Ωr fitted); at the canonical Ωr the discrepancy of 5,75·10⁻⁴ is explained by the initial condition; the convention Ωr = 9,1·10⁻⁵ recorded.
+1.11 — 11b, stage 1: the intrinsic hierarchy and the background/visibility written; the metric (Φ+Ψ) reproduces CAMB in shape (9·10⁻⁵), but the TT control has not been run yet — the module stays ⏳.
+1.12 — 11b, stage 1: before the first TT run, the Planck control cosmology, the CAMB inputs for recombination, the spectrum units and the k-grid convergence check were fixed.
+1.13 — a separate `Расчётные-машины/Оптимизация/` added for 11b: a serial run with an atomic checkpoint after each k and restoration from the phone; the original machines unchanged.
+1.14 — the optimized copy of 11b switched from storing a dense Radau trajectory to `t_eval` at the line-of-sight nodes; the previous run was stopped at the first k with no result and no checkpoint.
+1.15 — after a low RSS but an unacceptable serial run time, the protocol changed to two independent worker processes; the checkpoint is saved upon completion of any point; a phone-sync error is printed explicitly but does not discard the local result.
+1.16 — the two-worker run ended in `BrokenProcessPool` after one saved point; the optimized machine now automatically resumes unfinished k values with one worker. Integrator tolerances are never relaxed automatically.
+1.17 — a standalone computation of a single k index and a run log added: start, checkpoint, heartbeat and tracebacks of caught errors; after a hard SIGKILL no traceback is obtainable, but the last heartbeat remains.
+1.18 — a standalone computation of the first k point launched with one worker; the start/checkpoint log is already synced into `Отчёты-расчётов`.
+1.19 — the first k point completed with one worker in 1392,8 s; the checkpoint now holds 2/32 points. The full C_l was deliberately not run.
+1.20 — the full grid computation resumed with two workers from the checkpoint 2/32; processing of the remaining points started.
+1.21 — two workers completed points 2–26; then the pool broke again. 27/32 points saved; the last five continued with one worker. Partial points give no spectral verdict.
+1.22 — the status of the full run and the interpretation limits of partial Θ_l(k) clarified; the old estimate "14 s per k" and a simple extrapolation from the first points are no longer to be treated as an estimate for the whole grid.
+1.23 — the checkpoint grew to 31/32; one point remains, k = 0,3 Mpc⁻¹. The current log converted into a Markdown snapshot; the optimized machine configured to create new `.md` logs.
+1.24 — technical launch logs go into `Чекпоинт` as `.md`; `Отчёты-расчётов` is reserved for narrative Markdown reports.
+1.25 — the full 11b grid computed (32/32); later the spectrum was declared invalid (two LOS errors and a coarse k-grid), the stage not closed.
+1.26 — the 11b revision revealed wrong visibility derivatives and an inconsistent polarization-quadrupole equation in the LOS source; fixed in the optimized copy, the spectrum not yet recomputed.
+1.27 — the corrected grid recomputation launched under a new tag; the two-worker pool broke again and fell back to one worker. Parallel `--transfer` diagnostics gave a non-constant ratio to CAMB and were recorded in a report.
+1.28 — confirmed that the active run uses the separate checkpoint `stage1_planck_losfix`; the old 32 points and the spectrum left untouched as invalid archived data.
+1.29 — a refined transfer test over k-matched ranges revealed non-constancy of the ratio to CAMB; the run `stage1_planck_losfix` was stopped after 3/32 points. The cause of the discrepancy is not yet established; the checkpoint saved.
+1.30 — `--test --k 0.02` executed: visibility and metric shape agree, but the source gives an 8,9% scatter. 846 is the ratio to `Weyl = (Φ+Ψ)/2`, that is, an amplitude ratio of 423; the normalization and the k-grid are not closed. The background NPZ exported to CSV.
+1.31 — 11b: the invalid numbers of the old 32/32 removed from the canon (archive in the report); criterion 1 reworded as "not tested"; recorded: the factor 2 in the CAMB Weyl, the missing mode normalization, the undeduced prefactor 16π/9 and the insufficiency of the 32-point grid; the grid density recalculated from the kernel phase (≈92 rad per step at k = 0,02) and from the acoustic period 2π/(k r*); a plan 0–5 added before the first valid TT/TE/EE.
+1.32 — `Канон/PROMPT.md` added: the operating instruction "how to work with the canon and the machines" (sources, editing rules, commands, tags, pitfalls); physics and numbers unchanged.
+1.33 — the way of reading the canon clarified: not cover to cover, but in semantic bundles (number + status + protocol + verdict); this rule added to `PROMPT.md` and to "How to use"; physics and numbers unchanged.
+1.34 — `Канон/kanon_nav.py` added: an addressable navigator (`list`, `show`, `find`); `PROMPT.md` switched to it; physics and numbers unchanged.
+1.35 — 11b, step 0: the chain `S → Θ_l → C_l` written out and closed analytically. `Φ₀ = 1` translates into `A_s` via `P_Φ = (4/9)P_ζ`; the prefactor `16π/9` is derived; `8,77` is the transition `P_ζ → P_Φ`, not a discrepancy. The ratio 423,156 is a diagnostic of `get_time_evolution`, not a mode rescaling: at k = 0,005…0,04 it equals 973,7/1237,6/418,4/−132,3. The constancy criterion `Θ_l/Δ_l` not met (0,144–0,177, residual 30,7%); the cause of the discrepancy is open, the grid not run.
+1.36 — the checkpoint rule: all `.npz` files from `Данные-КМВ/` (the background, the valid checkpoint 3/32, the archive of the invalid 32/32 and its spectrum) and all `.npz` files that the computation reads or writes are copied into `Linux/Чекпоинт/` under the same names; the originals in `Данные-КМВ/` remain canonical, and the md5 of the copy and the original are cross-checked. The diagnostic step-0 checkpoint `step0_k002_20261204.npz` and the registry `INDEX.md` are saved there as well; physics and verdicts unchanged.
+
+1.37 — 11b, step 0, item 3: the protocol of a self-consistent evolution of the metric and the initial conditions. Checked: the residual `dΦ/dN − Phi_p/Hc`, the corrected-IC variants, excluding the CDM density from the coupling, and projections; the intermediate criterion is a residual `< 10⁻⁶` and `Φ = 1 ± 10⁻³` at `a = 10⁻⁵…10⁻⁴`. Physics and verdicts unchanged.
+
+1.38 — 11b, step 0, item 3(c): the residual `dΦ/dN − Phi_p/Hc` taken with the self-consistent background `3H² = a²(ρ + 3Ω_Λ)` (`−3,7·10⁻¹¹` instead of `−15,692` with the NPZ background); the cause is the mismatch of `H_conf` and the sum of densities by `2,2·10⁻⁴`. The criterion `Φ = 1 ± 10⁻³` at `10⁻⁵…10⁻⁴` is not achievable for `k = 0,02` (horizon crossing; the CAMB `Weyl/k²` falls to `0,9697`); the shape of `Φ` agrees with CAMB within `1,3%`. Rerun of step 0: the amplitude of `Θ_l/Δ_l` rose toward `−3/2`, the shape residual stayed at `30,7%`; the cause is in the source, not the ICs. Physics and verdicts unchanged.
+1.39 — the contradiction audit: the reports `grid_report.md` and `report_joint_cmb.md` do not support the full profile of §4.4 or the Gaussian-prior interval of §4.6. These results are explicitly excluded from the current canon until recomputed; the separate points covered by `report_joint_cmb.md` are kept with their original scope of applicability. A rule of verifying reports and the provenance of numbers added to `PROMPT.md`. Before the recomputation, a mismatch of the code with the protocol was found: `joint_cmb.py` used `a_rec = 1/1101`; it has been brought to the fixed `a_rec = 1/1100`.
+1.40 — `joint_cmb.py` gained an optional two-process-workers mode for independent profile points; the serial mode remains the default. The ΛCDM control runs before any parallelization; the canonical physical equations and criteria unchanged.
+1.41 — the multi-node JSON machines `profile_m.py`, `joint_cmb.py` and `joint_cmb_prior.py` save an atomic snapshot after the first point/batch and update the same file with the full result upon completion; statuses and point counts are written explicitly. The ΛCDM controls and the finiteness of results are checked before continuing; a failure is recorded as `error`. `joint_cmb_prior.py` accepts only a complete profile with a consistent `a_rec`. Physics and criteria unchanged.
+1.42 — the full profile of §4.4 recomputed and recorded in `report_profile_m_dc_20261205.md`: 12/12 points, branch B, `a_rec=1/1100`; the result is a weak trend toward a larger mass without a convincing determination of m. The profile and the boundaries of inference updated in §2.13, §4.4 and §8; the model physics unchanged.
+1.43 — 11b, step 0 closed: the 30,7% residual was an artifact of the projection (trapezoid on a non-uniform ODE grid; a separate variant with origin `η[-1]` gave 9,38%); on a uniform χ-grid with `η0 = b.eta0` the residual at `k = 0,02` is 0,22%. The low-k residual was the quadrupole: the full hierarchy started at `z = 1200` with `Pg = E0 = 0`, although `g(1200) = 0,335 g_max`; starting at `z = 1500` gives `k = 0,005…0,03` residuals of 0,39/0,14/0,10/0,31/0,22/0,90%. The CAMB reference uses `BessIntBoost = 5`: at `boost = 2` the `l = 2` mode is truncated and flips sign for `k ≥ 0,03`; a manual projection of `T_source` confirms `boost = 5`. The step-0 criterion is met over the reliable range of `l`; the k-grid and steps 1–2 are unlocked. The working copy requires a one-line edit `A_TC = 1/1500` (in diagnostics — a monkey-patch, the original untouched). The family physics unchanged. **Addendum 1.45:** a start at `z = 1500` is insufficient at high `k`; the final start is `z = 5000`.
+
+1.44 — §4.6 closed by the report `report_joint_cmb_prior_20261205.md`: the archived numbers reproduced — ΛCDM with the prior `10,3276` versus `10,3274` (prior term `0,0087 < 0,01`), the node `m = 0,9, δc = 0,06` — `8,678` versus the hard `8,700` (a change of `−0,022 < 0,1`). A bug of the `lcdm` mode of `joint_cmb_prior.py` found and fixed: it started from the family row `m = 0,9, δc = 0` and gave `χ²_BAO ≈ 54`; starting from the canonical `h = 0,6890` returns `10,3276`. The profile at `m = 0,9`: `δc = 0,045` — `9,187`, `0,06` — `8,678`, `0,075` — `8,745` (measured; the archived estimate `8,72` replaced). The 1σ interval: conservative edges `[0,039; 0,090]`, exact crossings `[0,037; 0,085]`; `Δχ²(δc = 0) = 1,92`, i.e. 0 is outside the interval at ≈1,4σ. The conclusion of §2.13 unchanged: the channel is needed at the ≈1,4σ level, not a detection; the prior is one number, not TT/TE/EE. Physics and criteria unchanged.
+
+1.45 — 11b, step 0 closed definitively; the start of the full hierarchy moved from `z = 1500` to `z = 5000`. Reason: closing the first tight-coupling stage, `Db = 0,75 Dg`, `vb = 0,75 qg`, carries an error `O(k/opacity)`; at `z = 1500` and `k = 0,08` it equals `0,096` and contributes ≈7% to the acoustic amplitude (`c = −1,588`), while `Φ/Ψ` and `g` match CAMB. At `z = 5000`, `k/opacity = 0,008` for `k = 0,08`. The final k-scan `0,005…0,08`: `c = −1,499…−1,502` (a spread of ≈0,20%), residuals of 0,11–0,58% at `LMAX = 120`; re-projection of the saved sources up to `l = 300` — 0,11–0,56%, all bands ≤ 0,75%. `l = 2–3` at `k = 0,08` give 0,51% at `BessIntBoost = 10` (at `boost = 5` the `l = 2` mode has not yet converged). `LMAX = 400` does not change the source; at `k = 0,08` it matches CAMB to 0,25–0,45%. The edit `A_TC = 1/5000` was applied to the working copy after the diagnostics (monkey-patch in the runs); the k-grid and steps 1–2 unlocked. Report — `report_step0_kscan_20261205.md`. The family physics unchanged.
+
+1.46 — a general numerical rule added to the canon, §3.1: an interpolant that enters an integral with an oscillating kernel must be C² over the whole interval; PCHIP and piecewise-linear interpolation are forbidden. The occasion was a check of the 11b projection at `k = 0,02`: PCHIP gives an absolute error of 5·10⁻⁴ of the maximum of `Θ_l` versus 5·10⁻⁶ for `CubicSpline` at the same `n = 10000`. The rule is common to all machines; the physics and numbers of the family unchanged.
+
+1.47 — 11b, step 1: the k-grid rebuilt; the log-uniform 128-point run was stopped at 70/128 (`k = 0,0110868`) by the user's decision (`k = 0,0110868`); the checkpoint is intact, there is no final `C_l`, the run is reversible. Diagnosis: a log-uniform grid (`5·10⁻⁴…0,15`, `Δln k = 0,0449`) does not resolve the projection kernel `j_l(kχ*)`. The period of the kernel in k is constant, `2π/χ* = 4,54·10⁻⁴`, while the log-grid step `Δk = k·Δln k` grows with k, so the number of points per period `2π/(χ* k Δln k)` falls as `1/k`: 0,91 at `k = 0,0111`, 0,51 at `k = 0,02`, 0,10 at `k = 0,1`. Above `k ≈ 0,01` the quadrature aliases; convergence on such a grid is unreachable. The working grid has two steps in k: `dk = 7,57·10⁻⁵` (6 points per kernel period) up to `k = 0,02`, then `dk = 1,51·10⁻⁴` (3 points) up to `k = 0,2`; 1511 points in total, all 64 points of `kconv64` included. A free test against CAMB on the new grid (`χ = 13833 Mpc`): 30–800 — median 0,1385%, p90 0,2699%, max 0,4360% (`l = 350`); 800–1500 — median 0,2312%, p90 0,4707%, max 0,6158% (`l = 1500`), i.e. the criterion of §4.9 (1% and 3%) is met. The run `stage1_planck_khybrid` is going on 8 workers; the watchdog is 3600 s without a single completed point (a point at `k = 0,2` is expected to take 450–700 s). Physics and `S(η)` unchanged.
+
+1.48 — 11b, step 1: the main run `stage1_planck_khybrid` completed on 06.12 at 13:42, 1511/1511; 18 pool breaks, 0 hangs, 0 duplicates; the final `cmb11b_cl_stage1_planck_khybrid.npz` (18 184 268 bytes) and CSV (1499 rows, `l = 2…1500`) saved, md5 of inputs matches the control (`cmb11b.py 523250a2…`, background `5ab5d33f…`, grid `09b3735a…`, json `07cd221d…`). Cross-check with CAMB: max `|ΔC_l/C_l|` = 0,8752% at 30 ≤ l ≤ 800 and 1,0073% up to 1500 — criterion 1 met on the main grid; `l = 2` and `5` give −58,6% and −45,8% (expected: the low end `k < 5·10⁻⁴` not computed), `l = 10` — 0,4%, `l = 30` — 0,6%. The low-frequency block `stage1_planck_lowk` (96 points, LSODA, 8 workers) launched at 17:31; points at the low end take 884–1093 s; stopped by the operator at 4/96 (indices 5, 6, 7, 95; the boundary `5·10⁻⁴` imported), the checkpoint intact, a marker "stopped by the operator, not a machine failure" added to the log; relaunched under the same tag at 18:43 from 92/96. Radau at `k = 1,2286·10⁻⁵`: 992,0 s versus 1092,9 s (9% faster), but `max_rel` over `Θ_l` = 0,243, the criterion of 10⁻⁶ not met; at the seam `5·10⁻⁴` Radau reproduces the boundary bitwise but is 1,6 times slower than LSODA (21,3 versus 13,1 s). Decision — stay on LSODA, do not mix solvers and do not introduce a second seam. The cost of the block recalculated from the measured `t(k)`: α = 2,572; scenarios of 5,0/17,0/24,0 CPU hours and 0,7/2,3/3,3 wall hours, realistically ~1,5 h; the expectation model for watchdog v2 is the measured `t(k)`, deadlines by p99 in bins. Established: above `LMAX = 120` the hierarchy truncates to zero (`Jp[-1] = Gp[-1] = Ep[-1] = 0`), there is no closure; the hypothesis of a contribution of the truncation to the damping tail tested with the test `k = 0,1`: `LMAX 120→180` changes `Θ_l` by ≤0,1% at `l = 800` and ≤0,001% at `l ≥ 1000`; `n_uniform 10000→20000` — ≤0,001%. The truncation and the χ-projection resolution do not explain the 0,8% drift. §4.9 (status of step 1), §8 and the report registry updated. Physics and `S(η)` unchanged.
+
+1.49 — 11b, step 1 closed: the low-frequency block `stage1_planck_lowk` finished on 06.12 at 19:41, 96/96 in 3482,7 s (58 min) on 8 workers; 0 pool breaks (the kill at 17:51 was operator action, not a failure), 0 hangs, 0 duplicates, no quarantine. The merge `step1_merge.py`: 95 points added, the boundary `5·10⁻⁴` deduplicated, 1606 points in total, `k = 10⁻⁵…0,2`. Cross-check with CAMB over the full range: `l = 2/3/5` — −0,063%/−0,057%/+0,162% (before the merge: −58,6%/−45,8%); 30–800 — max 0,8752%, median 0,1394%, p90 0,3482%; 30–1500 — max 1,0073% (`l = 1295`), median 0,2858%, p90 0,7632%; 801–1500 — max 1,0073%. Criterion 1 met over the whole range. The residual drift of +0,8% at `l = 1200–1400` remains a diagnostic (LMAX and `n_uniform` rejected in 1.48; the `z_tc` test in 1.51 produced a signature; the run with `z_tc = 20000` is under way since 06.12 22:12, confirmation is the comparison of `C_l` after the finish, see 1.52–1.53). Files: `cmb11b_cl_stage1_planck_khybrid_lowk.npz` (19 322 580 bytes, md5 `c6058ea9…`) and CSV (1499 rows) in `Данные-КМВ`, a mirror on the phone. Steps 1–2 of §4.9 closed; TE/EE (step 3), the family run (step 4) and χ² (step 5) are open. Physics and `S(η)` unchanged.
+
+1.50 — 11b, pre-registration of the family CMB spectrum: a §2.13-bis added (06.12.2026, 20:48 MSK); the qualitative prediction recorded before the family run. Four zones/criteria: the ISW at `l ≲ 30` below the control; peaks `l ≈ 200–1000` — a smooth shift of relative amplitudes of order `Δμ = 2δc²Ωc/Ωm ≈ 0,6%` at `δc = 0,06`, with no alternating sign oscillations; `l > 1000` closed until the `+0,8%` drift is resolved; a signal is only a systematic deviation in these zones, consistent between TT/TE/EE, not a win in unpredicted bins. Frozen snapshot: `Отчёты-расчётов/prediction_family_cmb_20261206.md`, md5 `0063e6361437a1305a24fd33b4930da6`. Caveats: the family Boltzmann channel in `cmb11b.py` is not yet implemented; the "μ-toy" is a separate hypothesis; the transfer of `ρc` (`ε = +5,5%`) may shift the peaks; the pilot must separate `ε` and `μ`; TE/EE — after step 3 of §4.9. Log: `Чекпоинт/cmb11b_run_prediction_20261206T204800.md`. Physics and `S(η)` unchanged.
+
+1.51 — 11b, drift diagnostics: the `z_tc` test at the exact production point `k = 0,09994169155724478`. The baseline `z_tc = 5000` reproduces the stored `TH` **bitwise** (`max|d| = 0`). The variant `z_tc = 20000` lowers the smoothed `Θ_l²` by 0,99% at `l = 800–1200`, by 1,04% at `l = 1300`, by 1,36% at `l = 1400`; at `l = 1500` — the convolution edge (+2,76%), not to be interpreted. The observed drift of `C_l` of +0,8% at `l = 1200–1400` corresponds to `k ≈ 0,087–0,101`, where the effect is ~1%; conclusion: the drift is more likely numerical, from the tight-coupling transition at `z = 5000`, not from `LMAX`/`n_uniform`. The price at `k = 0,1` did not rise (213,5 versus 222,9 s). The zone `l > 1000` remains closed until the run with `z_tc = 20000`; the next step is a new tag on the same 1606-point grid, an estimate of ~10–12 wall hours on 8 workers. Physics and `S(η)` unchanged.
+
+1.52 — 11b, the `--ztc` driver and the run launch: a `--ztc` flag added to `cmb11b_cl.py` (`A_TC = 1/(1+z_tc)` in the workers) and an `a_tc` field in the checkpoint; `cmb11b.py` untouched (`523250a2…`), the driver `e03feec0…` → `4466c531…`. Protection against mixing physics tested: old checkpoints without `a_tc` are read as 1/5000; an attempt to reuse them at `a_tc = 1/20001` is rejected (checked on `khybrid` 1511 points and `lowk` 96). A self-test at the production point `k = 0,09994169155724478`: the first launch was without `--bg-tag` — 655 pool breaks, not a single point, stopped by the operator (record `Чекпоинт/cmb11b_selftest_ztc_fail_20261206T210646.md`); the second, with the correct background, gave a `TH` **bitwise** equal to production (`max|d| = 0`, 147,3 s). Launch on 06.12.2026 22:12 MSK: tag `stage1_planck_khybrid_lowk_ztc20k`, a 1606-point grid (`grid_step1_khybrid_lowk_1606.npy`, md5 `51a8b054…`), background `5ab5d33f…`, `z_tc = 20000`, LSODA, `n_uniform = 10000`, 8 workers, watchdog 3600 s, checkpoint and mirror after each point. Launch verified: 8 workers at 90–99% CPU, `a_tc = 4,99975·10⁻⁵` in the launch log. The live run log: `Чекпоинт/cmb11b_run_stage1_planck_khybrid_lowk_ztc20k_20261206T221203.md`. Expectation ~10–12 wall hours. Physics and `S(η)` unchanged.
+
+1.53 — 11b, three levels of the `z_tc` check (a methodological clarification).
+**Regression.** `--ztc` without the flag gives a bitwise `TH` (`max|d| = 0`). This is a check of the optionality of the flag and the reproducibility of old runs, not a confirmation of the drift.
+**Signature at one `k`.** `k = 0,09994169155724478`, `z_tc: 5000 → 20000`, Gaussian smoothing σ = 12 in `l`, the magnitude of `Θ_l²`: −0,99% at `l = 300–1200` (band spread 0,001–0,003), −1,04% at 1300, −1,36% at 1400; in 1400–1499 — the convolution edge (up to +2,76% at 1500), not to be interpreted. The effect is **broadband in `l` at fixed `k`**, not local at 1200–1400.
+**Projection.** `k = 0,1` contributes to `C_l` around `l ≈ k·χ* ≈ 1400`, so the signature and the median residual of `C_l` of +0,76% in 1200–1400 (800–1200: +0,46%; 30–800: +0,07%) agree in sign and order. But `C_l` is an integral over `k` with visibility weights and the χ-projection; a 1% effect at one `k` cannot be transferred to a band without a run.
+**Confirmation — only a comparison of the old and new `C_l` on the shared 1606 points.** Criterion: in 1200–1400, `ΔC_l = old − new` is +0,8…+1,0% (the new one closer to CAMB). If, at the same time, the shift in 800–1200 is also ~1%, then z_tc does not explain everything: the +0,46% residual will go to −0,5%, i.e. one band improves, the other worsens.
+Refutation: `|ΔC_l| < 0,3%` in 1200–1400 or a wrong sign — the cause is not z_tc, keep looking. Artifacts: `Оптимизация/ztc_signature.py` (md5 `52a57d5c…`), `Данные-КМВ/ztc_signature_20261206.npz` (md5 `400ea717…`), index 939, `LMAX = 120`, `n_uniform = 10000`, `lmax = 1500`. Physics and `S(η)` unchanged.
+
+1.54 — 11b, a clarification about the watchdog (06.12.2026, 22:40). The watchdog in `cmb11b_cl.py` is a **global** timer: it kills the pool only if not a single point completed within `--stall-timeout` (3600 s); an individual point may take longer than 3600 s if other workers keep delivering points and the timer resets. There are no per-k deadlines (v2, by the measured `t(k)`) in the code. First points of `z_tc = 20000`: index 7 (`k = 1,28028·10⁻⁵`) — 1212,7 s versus 912,7 s at `z_tc = 5000` (+33%); index 2 (`k = 1,04204·10⁻⁵`) — 1404,2 s versus 1586,0 s (−11%); the first point completed after 1214 s, the checkpoint and the mirror appeared. Physics and `S(η)` unchanged.
+
+1.55 — 11b, a plan for missed points (06.12.2026, 22:45, operator decision). If the run completes or fails and a point is missing from the checkpoint which, by the `t(k)` calibration, should take longer than ~7500 s, compute it separately: 1–3 independent processes, each with its own tag (`…_fix<i>_a/b/c`), `--only-index <i> --workers 1 --stall-timeout 0 --no-sync`, the same grid, background and `--ztc 20000`. More than one `--workers` with `--only-index` is pointless: there is one task, so "several workers" means several processes. Wait 1–2 h; if none delivered a point — investigate separately. If delivered — cross-check bitwise (`np.array_equal`); if they match, take any (LSODA is deterministic with the same inputs and single-threaded BLAS; threads are set to 1). On a mismatch, do not average the point; find the cause of the non-determinism. The found row is inserted into the main checkpoint and the driver restarted under the same tag — it will assemble `C_l` once `done` is full.
+
+1.56 — 11b, the watchdog and points longer than 7500 s (06.12.2026, 22:56). In the main run a point that needs more than 7500 s is **not killed** while other workers complete their points: the timer is global (1.54) and resets on every completion. Only the case "one long point left" is dangerous: then after 3600 s the pool restarts and the point starts over; the data are not corrupted, the checkpoint intact. For this case, plan 1.55 works: separate processes with `--stall-timeout 0` — the watchdog is off, the point is not touched. The first batch of the low end completed 8/8, a maximum of 2296 s versus 1819 s at `z_tc = 5000` (+26%), i.e. the risk window has passed. For future runs the right solution is per-k deadlines by the measured `t(k)` (v2), not a global timer.
+
+1.57 — 11b, the watchdog in a repair run (06.12.2026, 23:00, operator clarification). This concerns the endgame: after the main and repeat runs, gaps are found over `done` and the missing points are computed separately. For such a run, tell the watchdog explicitly that 7500 s is normal: `--stall-timeout 10800` (3 h). This replaces the `--stall-timeout 0` of 1.55: a fully disabled watchdog cannot tell a slow point from a hung one. Outside, set `timeout 14400` (4 h) so that a true hang does not spin forever; exit code 124 = hit the limit. The rest per 1.55: its own tag per process, `--only-index`, `--workers 1`, `--ztc 20000`, `--no-sync`, 1–3 processes, bitwise cross-check.
+
+1.58 — 11b, what each outcome will mean (pre-registered interpretation, 06.12.2026, 23:05). We compare the old spectrum (`z_tc = 5000`) with the new one (`20000`) on the shared 1606 points; bands 30–800, 800–1200, 1200–1400, the edge 1400–1500 is not interpreted.
+- **A. A shift of −0,8…−1,0% in 1200–1400, noticeably less in 800–1200.** The drift is numerical, the hypothesis confirmed: the δc=0 control is good to ~0,2% at high `l`, the zone `l > 1000` opens, the working `z_tc = 20000` is fixed for the family run.
+- **B. A shift of ~1% in all bands.** `z_tc` changes the scale but does not explain a localized drift; 1% exceeds the expected family signal (~0,5–0,6%), so the run with 5000 has not converged: the absolute scale must be recomputed at 20000, and the drift pursued further.
+- **C. |shift| < 0,3%.** `z_tc` is not the cause; the tight-coupling error is bounded above by 0,3%, the +0,8% drift remains, `l > 1000` stays closed, look in the visibility, the χ-projection or the LSODA tolerances.
+- **D. An upward, alternating-sign or patchy shift.** A tight-coupling switching defect or an instability; the code is unfit for the family run until fixed, so such a shift does not count as a signal.
+In all cases this is the first measurement of the tight-coupling approximation error on the full spectrum: without it, the family signal (~0,5%) is indistinguishable from numerical error (~1%).
+
+1.59 — 11b, emergency recovery and resumption (07.12.2026, 01:40). Overnight the opencode server stopped responding at 00:39 MSK (the log has no `shutdown`, only a new session at 01:18); the driver kept computing and wrote the checkpoint until 01:13, then died, and `/tmp/opencode` was wiped at the start of the new server. A mirror survived: the checkpoint `…_ztc20k.npz` (489/1606, `a_tc = 1/20001`, `ks` of 1606), the old `C_l` (md5 `c6058ea9…`), the run log. Restored: the grid from the `ks` of the checkpoint (md5 `51a8b054…` matched), `cmb11b.py` from the phone (md5 `08fa3f77…`; the run copy `523250a2…` did not survive), the driver with `--ztc`, `a_tc`, `--solver`, `--n-uniform`, `--grid-file`, `--sync-every`, `--stall-timeout` written anew. Checks: the `ztc20k` checkpoint and `old_cl` are consistent on all 489 shared points (corr ≈ 1; a ~0,03% difference — the `z_tc` effect); point 939 (`a_tc = 1/5000`, DOP853+Radau, background `bf_bg`) gives `max|d| = 3,4·10⁻¹²`; point 487 (`a_tc = 1/20001`) — `maxrel = 0` in the checkpoint and `2,5·10⁻⁹` through the driver. Key point: the driver background is `bf_bg` (§1.38), not `M.Bg`; checks against `M.Bg` give spurious 0,81 and −0,04. The `solver = LSODA` field in the checkpoint is a label; the actual method of `solve_k` is DOP853 (tight coupling) + Radau (full system); confirmed by an exact match at point 487. The working copy moved to `/root/Field-Exhale` (from `/tmp/opencode`); the run resumed on 07.12 01:40 from 489/1606 under the same tag, 8 workers; the driver and the checkpoint are mirrored to the phone. Physics and `S(η)` unchanged.
+
+1.60 — 11b, a reviver and a computation watchdog (07.12.2026, 02:50). So that a driver crash does not require a human, `revive.sh` and a rewritten `watch.sh` were added to `run/`. `revive.sh` brings the computation up if it is not running: it checks that the driver is indeed absent (pidfile + `/proc/<pid>/cmdline` + `ps` over `cmb11b_cl.py`), that not all 1606 are computed, that `numpy`/`scipy` import; it validates the checkpoint (`ks` of 1606, `a_tc = 1/20001`) and replaces a broken/alien one with the phone copy; missing code, background and checkpoint are pulled via `omalauncher get`, the grid is built from `ks`; it launches `launch_ztc20k.sh` through `setsid` (the pid is written by the script itself). At most once per 120 s; after 20 restarts it sets `run/REVIVE_OFF` and notifies. `watch.sh` once per 60 s: driver dead — call `revive.sh`; 15 min without new points — a notification to the phone; 1606 computed — "done" and exit. The flag `run/STOP` disables both the watchdog and the reviver (`touch run/STOP`). A hook in `~/.bashrc` calls `revive.sh` when an interactive terminal opens (the OpenCode window starts as `bash -c`, the hook does not fire there). What it cannot do: survive a container restart (it dies with it) and come up on an empty rootfs without `numpy`/`scipy` — in that case, only a notification. No autostart in the launcher. Physics, tag and `a_tc` unchanged.
+
+1.61 — 11b, a recovery snapshot (07.12.2026, 02:40). The whole `/root/Field-Exhale` (except the live checkpoint) packed into `Field-Exhale-20261207.tar.gz` (16 MB, md5 `0f3b17c1…`) and placed on the phone in `Linux/Данные-КМВ/`; the current checkpoint manually synced there as well. The instruction — `Linux/Чекпоинт/ВОССТАНОВЛЕНИЕ.md` (restore guide, md5 `b1b75a28…`). Order: `omalauncher get` the archive → `tar xzf` into `/root` → `get` the fresh checkpoint into `Linux/Данные-КМВ/` → `sh run/revive.sh`. If there is no `numpy/scipy` — `pacman -S python-numpy python-scipy`, no venv needed. The snapshot taken at 626/1606; after the finish it must be rebuilt (the live checkpoint is not in the archive; it is mirrored separately after each point). Since 02:51 the rebuild is automated: the watchdog, at `done = 1606`, runs `run/snapshot.sh` — it puts the fresh checkpoint, assembles the full snapshot `Field-Exhale-snapshot.tar.gz` (a permanent name, overwritten; without `.git`, the old snapshot and the live checkpoint), sends it to the phone and cross-checks md5 by downloading; the result arrives as a notification. Since 05:25 the working copy holds the whole `Linux` from the phone (185 files, 285 MB): references, primary sources, reports, old checkpoints. Physics unchanged.
+
+1.62 — 11b, a worker death and pool protection (07.12.2026, 06:55). At 06:44–06:50 one pool worker died (`BrokenProcessPool`, points 965–966): `cmb11b_cl.py` survives such a case but switches to ONE worker forever (lines 394–401, `workers = 1`), and the rate falls from 1,1 to 0,24 points/min (250–260 s per point) — the remaining 639 points would have cost ~44 h. At 06:52 the driver group was shut down (SIGTERM of the whole session) and at 06:52:58 brought up again by `revive.sh` with 8 workers (restart #1); the computation continued from 967/1606 under the same tag; one point was in flight, the checkpoint saved after the previous one. The cause of the worker death not established (LMK/OOM not proven: total python RSS ~0,2 GB, the cgroup hidden). A pool check added to `watch.sh`: every 60 s the number of forkserver children is counted; if it is below 4 and not all 1606 are computed, the driver is restarted, but no more often than once per 30 min (`WORKERS_MIN = 4`, `POOL_FIX = 1800`), with a notification to the phone. The physics body, the tag, `a_tc` and the checkpoint format unchanged. Mirroring of the checkpoint and the log to the phone is done by the driver itself (`omalauncher put`, lines 60/89). The phone on charge (19%, 42 °C); the charge grows slowly — watch that `charging: true`.
+
+1.63 — 11b, a pause for charging (07.12.2026, 06:56). By the user's decision the computation was stopped at 967/1606 so that the phone could charge without load: under 8 workers the charge barely grew (11% at 05:25 → 19% at 06:50), and a drain to zero would power the phone off and kill the run. Pause order: `touch run/STOP` (watchdog and reviver go silent) → SIGTERM of the whole driver session; the checkpoint saved after point 967, one point lost in flight. Resumption automated: `run/charge_wait.sh` (PID 18293) reads `omalauncher battery` every 5 min; at charge ≥ 85% and `charging = true` it removes `STOP`, calls `revive.sh` (continuation from 967), starts `watch.sh` and notifies. Log — `run/charge.log`; the wait timeout is 48 h. While `STOP` is in place, auto-raise does not work: a container restart during the pause will not raise the computation by itself. Physics, tag and `a_tc` unchanged.
+
+1.64 — 11b, start on command (07.12.2026, 07:00). Auto-resumption by charge canceled: the user wants to use the phone and start the computation themselves. `charge_wait.sh` stopped (PID 18293 removed), `run/STOP` left in place — the watchdog, the reviver and the `~/.bashrc` hook are silent; the computation will not start by itself. Starting on the user's command: remove `STOP`, then `sh run/revive.sh` (continuation from 967) and `setsid --fork sh run/watch.sh`. Charge — `omalauncher battery`. The checkpoint of 967 cross-checked against the phone copy: md5 `b821e178…` matched. Physics, tag and `a_tc` unchanged.
+
+1.65 — 11b, the computation resumed (07.12.2026, 08:33). On the user's command `run/STOP` was removed; `revive.sh` brought the driver up (restart #2, PID 3961) with 8 workers, continuing from 967/1606, 639 points in the queue; `watch.sh` (PID 4118) is watching again. The phone charged to 94%, 38 °C. Physics, tag and `a_tc` unchanged.
+
+1.66 — 11b, 6 workers and a series of crashes (07.12.2026, 17:02). Since 14:08 the workers have been dying roughly every 30 min: SIGKILL without a Python traceback (`BrokenProcessPool`), memory normal (8 workers ~0,7 GB, ~3,8 GB free), looks like the Android LMK/phantom-killer. Every time the pool collapsed to one worker; the watchdog restarted the driver (restarts #3–#8: 14:08, 14:38, 15:11, 15:41, 16:12, 16:42); over 14:08–16:56 the average rate fell to ~0,6 points/min. Eight workers were getting ~50% of a core each (~4 cores total), so 8 processes are not faster than 4. By the user's decision `launch_ztc20k.sh` moved to `--workers 6`; at 17:01:56 restart #9, 1399/1606 (207 remaining). The watchdog (`WORKERS_MIN = 4`) keeps watching the pool. Physics, tag and `a_tc` unchanged.
+
+1.67 — 11b, the pool no longer collapses to one worker (07.12.2026, 17:38). The cause of the 14:08–17:37 stalls: the old `cmb11b_cl.py` set `workers = 1` forever upon `BrokenProcessPool`, the watchdog waited out the cooldown and restarted the driver — a cycle costing up to 30 min. The driver fixed: a `pool_breaks` counter; on a break the pool is recreated with the same worker count, the counter resets after each completed point; after 3 consecutive breaks with not a single point — fall back to 1 worker (the watchdog will raise it again). Physics, tag, `a_tc` unchanged. md5 of the new driver `35d8b43f…` (was `c91bf08a…`), a backup of the old one — `run/cmb11b_cl_pre_patch_20261207.py`, the copy on the phone cross-checked. `watch.sh`: `POOL_FIX` 1800 → 600 s. `revive.sh`: the restart limit 20 → 50. Restart #11 at 17:37:27 (PID 24159), 6 workers, 1417/1606, 189 remaining.
+
+1.68 — repository hygiene, the computation untouched (07.12.2026, 19:35). README reconciled with the canon through markers and the generator `tools/sync_status.py` (plus a CI check); the canon version is now a single one across `README.md`, `Linux/README.md` and `ТИТУЛ.md`. Added: an English title page `ТИТУЛ.md` / `ТИТУЛ.txt`, `REPRODUCING.md` (environment, commands, output files), `docs/checkpoint-format.md` (all npz keys and units), `tools/inspect_checkpoint.py`, `requirements.txt` and `.github/workflows/check.yml`. `Linux/README.md`, a duplicate of the root README, turned into an English folder index. `.gitignore` skips `run/*.sh`: run scripts may now live in the repository; logs and pid files remain ignored. The npz duplicates in `Данные-КМВ` and `Чекпоинт` are untouched in the git index — a separate decision. Physics, tag, `a_tc` and the checkpoint unchanged; the run continues.
+1.69 — two canons, one version (07.12.2026, 21:20). By the user's decision the canon is kept in two languages: `Канон/KANON.md` (Russian, primary) and `Канон/kanon_en.md` (this English translation, 1550 lines, folder names kept in Cyrillic, with a "Cyrillic ↔ English" path map). Both are maintained in parallel: every canon edit goes into both, the version number is shared. The version line of the English canon is synchronised by the same `tools/sync_status.py` (pattern `Version X.Y, DD.MM.YYYY`) and checked in CI. The English file was received from the phone (md5 `98441f51…`); this entry was added to it; the copies in the repository and on the phone are cross-checked after the edit. Physics, numbers, tag and `a_tc` unchanged; the run continues.
+
+**How to use:** this is the only file where the answer should be looked for, but it does not need to be read in full. Addressed navigation and showing a section:
+
+    python Канон/kanon_nav.py list
+    python Канон/kanon_nav.py show 4.9
+
+Then read the semantic bundle: a number — together with its definition and status; a protocol — together with the machine and blockers; a verdict — together with §8.
+If the question is about numbers — section 2; about contradictions — 3; what to do — 4; what to compute with — 5–6;
+what is missing — 7; a brief verdict — 8.
+
+## Path map (Cyrillic ↔ English)
+
+| Cyrillic path | Meaning |
+|---|---|
+| `Канон/` | Canon (single source of truth) |
+| `Расчётные-машины/` | Computing machines (solvers, drivers) |
+| `Расчётные-машины/Оптимизация/` | Optimization (parallel workers, CMB) |
+| `Отчёты-расчётов/` | Computation reports |
+| `Данные-КМВ/` | CMB data (checkpoints, spectra) |
+| `Чекпоинт/` | Checkpoints (run logs, snapshots) |
+| `Конспект-теории/` | Theory notes (public-facing essay) |
+| `Первоисточники/` | Primary sources (history, protocol) |
+| `Сторонний-наблюдатель/` | Independent observer (external replication) |
+
+**Status legend:**
+
+| Tag | Meaning |
+|---|---|
+| ✅ CANON | verified, independent of the sign of the exchange; safe to use |
+| ⚠️ RECOMPUTE | depends on δc / the sign of the exchange; the numbers are stale, do not use |
+| ⛔ FORBIDDEN | obtained on a Bianchi-violating background; for history only |
+| 🔧 TOOL | code; its status is stated separately |
+| 🔄 RECOMPUTED | recomputed on the new basis; the numbers are valid from the stated date |
+---
+
+## 1. What this project is (the minimum of context)
+
+Two parts that must not be mixed:
+
+1. **The philosophical hypothesis "time = expansion."** Refuted by the very files: expansion is defined through time (a circle); Milne and the static de Sitter give time without expansion. Its living descendants: expansion as the general orientation of time, the entropic arrow, emergent time. There are no direct observational tests of the hypothesis.
+2. **The cosmological model** (what is actually computed): a massive canonical scalar field with a potential ½m²φ² and a conformal coupling only to dark matter, with a coefficient δc. The family of parameters (M, δc); Ωc0 is not a free parameter but a function of (M, δc) through early matching.
+
+The equations (canon):
+
+    Q_c = (δc/M_Pl)·ρc·φ̇,        Q_φ = −Q_c
+    ρ̇c + 3Hρc = Q_c
+    φ̈ + 3Hφ̇ + V,φ = −(δc/M_Pl)·ρc
+
+The sign follows rigidly from the action: it cannot be changed "at will" — otherwise the Bianchi identity breaks.
+
+---
+
+## 2. Canonical numbers
+
+### 2.1. The ΛCDM base (✅ verified by the run of 02.12.2026)
+
+`machine.py` after the patch: 14/14 anchors, the worst deviation 4,7·10⁻³ (the rounding of the reference 0,0096).
+
+| Quantity | Value | Note |
+|---|---|---|
+| r_pure | 0,637484 | growth ratio |
+| u(rec) | 0,818033 | growth slope at recombination |
+| r_norad | 0,778997 | without radiation |
+| r_mat_init | 0,691552 | init u=1 from rec |
+| r_floc_init (the old slope) | 0,660264 | init u=0,8947 |
+| f_loc(rec) = u*(rec) | 0,889514 | quasi-static |
+| P(rec), Q(rec) | 0,374906; 1,124719 | background |
+| E(a_eq), E(rec) | 0,708271; 0,501011 | an auxiliary E ∝ 1/(a²H), **not** H/H₀ |
+| E(today) | 0,009555 | the reference 0,0096 is rounding |
+| phases ED→eq, eq→rec, ED→rec, rec→today | 0,344928; 0,346199; 0,691127; 3,959553 | ∫P dN |
+
+Growth on this background: f(0) = 0,5128, γ ≈ 0,555, f(rec) = 0,8180.
+
+### 2.2. DESI DR2 (✅ verified by the run of `machine2.py`, ⚠️ the base recomputed on 02.12.2026)
+
+| Quantity | Value |
+|---|---|
+| ΛCDM best-fit | Ωm = 0,2975, H0·rd = 10 154 km/s |
+| χ² (the full block covariance) | **10,27** (dof = 11, χ²/dof = 0,934) |
+| χ² (diagonal) | 11,20 |
+| without Lyman-α | Ωm = 0,2991, Δχ² = −0,09 |
+| the normalization control | Ωm = 0,2943 → H0·rd = 10 179 → H0 = 69,20 |
+| data | 13 components: BGS D_V + 6 bins (D_M, D_H); z = 0,295…2,33 |
+| the worst pull | −1,97 (D_M, z = 0,51) |
+
+The data and the covariance are **official** (`CobayaSampler/bao_data/desi_bao_dr2`, the files in `Расчётные-машины/desi_dr2/`). The old numbers (Ωm = 0,3012, χ² = 17,56) were obtained with a **flipped sign of r_MH**: in the official covariance the D_M–D_H correlation is negative (−0,35…−0,49), while in `machine2.py` it was positive (+0,40…+0,50). The sign was fixed on 02.12.2026; χ² fell from 17,56 to 10,27 and matched the published DESI DR2 BAO-only ΛCDM. **The protocol reference of 17,74 is also wrong** — it was cross-checked against the same flipped correlation.
+
+⚠️ **Consequence:** the numbers of §2.3 (M\* = 1,11 ± 0,21, Δχ² = −3,4) were obtained on the old covariance and **were recomputed on 02.12.2026** — see §2.3 below (Δχ² = −1,374, 1,17σ; the reason for the discrepancy with −3,4 is analyzed there as well).
+
+### 2.3. The family at δc = 0 (🔄 RECOMPUTED 02.12.2026 on the official covariance)
+
+> ⚠️ **All numbers of this section are at Ωm = 0,300 (Ωφ(0) = 0,70, Ωb = 0,05),**
+> **i.e. at a normalization incompatible with Planck.** They are valid as computations but are not a verdict. The Planck-consistent result is §2.12: Δχ² = −0,313 at m = 0,60. The section is kept as a historical point and as a bin decomposition, which does not depend on the normalization.
+
+A direct χ² over the 13 components of DESI DR2, profiled over mass (`profile_m.py`, 23 nodes, 0,35…2,30; the pipeline self-check — ΛCDM reproduces 10,271 / 0,2975 / 29,5246):
+
+| Quantity | Value |
+|---|---|
+| the profile vertex | m* = 0,901 → **M\* = 1,516** |
+| χ²_min (dof = 11) | **8,897** (exactly 8,89699) |
+| ΛCDM, Ωm free | 10,271 (exactly 10,27104) |
+| **Δχ²** | **−1,374** (exactly −1,37405) (1 dof) |
+| significance | **1,17σ** one-sided (p = 0,12) |
+| 1σ in m | **[0,383; 1,217]** |
+| 1σ in M | [0,644; 2,046] |
+| w_eff(0) at the vertex | −0,618 |
+| A = c/(H₀·rd) | 30,041 |
+| the family background | Ωm = **0,300** (Ωφ(0)=0,70, Ωb=0,05) |
+
+The lower 1σ edge (0,383) is **not censored by the grid**: extending the profile to m = 0,25 gives a growing χ² (9,971 / 10,075 / 10,166 at m = 0,35 / 0,30 / 0,25), i.e. the minimum is internal. Below m = 0,25 shooting finds no bracket — this is a solver limitation, not one of the data.
+
+The decomposition by blocks (χ² of the family − χ² of ΛCDM):
+
+| block | ΛCDM | family | difference |
+|---|---:|---:|---:|
+| z = 0,295 (BGS) | 0,267 | 0,079 | −0,188 |
+| z = 0,510 | 4,210 | 3,608 | −0,602 |
+| **z = 0,706** | 3,815 | 2,562 | **−1,253** |
+| z = 0,934 | 0,825 | 1,136 | **+0,311** |
+| z = 1,321 | 0,415 | 0,282 | −0,133 |
+| z = 1,484 | 0,666 | 0,673 | +0,007 |
+| z = 2,330 (Lyα) | 0,073 | 0,556 | **+0,483** |
+| total | 10,271 | 8,897 | −1,374 |
+
+*The sum of the rounded blocks gives 8,896 and −1,375; the exact values are 8,89699 and −1,37405. The discrepancy of 0,001 is the rounding of the terms, not different backgrounds. The canon uses the exact values: χ²_min = 8,897, Δχ² = −1,374.*
+
+The whole gain is **a single bin, LRG2 at z = 0,706**. In two bins the family loses (z = 0,934 and Lyα). "Smeared over the mid-z block" (the old wording) — ⛔ wrong.
+
+#### Where "Δχ² = −3,4" came from: a different normalization of the background
+
+`hystory.md` (2c-3.3.1) records verbatim: *"the χ² machine held the background fixed (Ωm = 0,314, h = 0,68)"*. The same profile in that configuration (Ωφ(0) = 0,6859, `profile_om314.py`):
+
+| Quantity | Value |
+|---|---|
+| ΛCDM, Ωm = 0,314 (the protocol background) | **13,737** |
+| ΛCDM, Ωm = 0,2975 (the best) | 10,271 |
+| the family at Ωm = 0,314, the vertex m = 1,20 (M = 2,02) | **8,747** |
+| Δχ² versus ΛCDM(0,314) | **−4,99** |
+| Δχ² versus ΛCDM(the best) | **−1,52** |
+
+13,737 − 10,271 = **3,47**. That is the "−3,4": the family **erases the penalty for the shifted Ωm = 0,314** and returns to the level of the ΛCDM optimum. So −3,4 answers the question "does the field heal a bad normalization of the background", not "is it better than ΛCDM".
+
+**What is robust:** the absolute χ² of the family (8,75…8,90) is below ΛCDM (10,27) under **both** normalizations; the honest gain is −1,37…−1,52 (≈1,2σ). The vertex changes (M = 1,52 at Ωm=0,300; M = 2,02 at Ωm=0,314), not the depth.
+
+⛔ **The former "M\* = 1,11 ± 0,21, Δχ² = −3,4, 1,5σ" is not a reference.** The central value falls inside 1σ, but **the precision ±0,21 is not reproducible**: the measured 1σ in M units is [0,64; 2,05], 2,5 times wider.
+
+The track in the CPL plane (✅ recomputed 03.12.2026, `cpl.py`, §4.5):
+
+One takes the w of the **field**, w_φ = (x²−y²)/(x²+y²), not the full w_eff = Ωr/3 + x² − y² (the full one goes to 0 in the matter era and is unfit for CPL). An LMS projection over a ∈ [0,3; 1]:
+
+| Node | w0 | wa | w0 + wa | rms | distance to the ellipse |
+|---|---:|---:|---:|---:|---:|
+| Planck, δc = 0, m = 0,60 | −0,9497 | −0,0734 | −1,023 | 0,0014 | 3,58σ |
+| Ωm = 0,300, δc = 0, m = 0,90 | −0,8871 | −0,1645 | −1,052 | 0,0032 | 4,50σ |
+
+**The structural property is confirmed:** w0 + wa ≈ −1 (a deviation of 2–5% is the price of the linear approximation, rms 0,001–0,003); no phantom: w_φ ≥ −1.
+
+⛔ **The former table ("M = 1,50 → −0,571 / −0,429", the distances 8,2 / 7,7 / 6,8σ) is dead, for two independent reasons:**
+
+1. **The input was taken from the wrong object.** There stood the numbers of the full w_eff (≈ −0,57 on the old background), not the w of the field. For the node m = 0,89 the canonical background gives (−0,887, −0,165), not (−0,571, −0,429).
+2. **The ellipse basis is not reproducible.** By the numbers published below, the Mahalanobis for ΛCDM (−1, 0) gives Δχ² = 21,18, i.e. **4,60σ**, not the stated 3,1σ. So the "3,1σ" was measured with a different ellipse, and the "distance" column is not comparable either with ΛCDM or between rows. Incidentally, the conclusion "in the CPL metric the family is worse than ΛCDM" also falls: with this basis the family (3,58σ) is **closer** than ΛCDM (4,60σ), but both numbers are large and are not cited as a measurement.
+
+The DESI+CMB ellipse (published numbers, ⚠️ the basis not cross-checked): w0 = −0,752 ± 0,057, wa = −0,86 ± 0,22, ρ = −0,975, the center w0+wa ≈ −1,61.
+
+**A direct CPL fit to DESI DR2 (✅ 03.12.2026, instead of the ellipse).** (Ωm, w0, wa), A profiled, 13 components:
+
+| Ωm | 0,29 | 0,30 | 0,32 | 0,34 | 0,36 | **0,38** | 0,40 | 0,42 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| χ² | 9,41 | 8,85 | 7,68 | 6,67 | 5,97 | **5,64** | 5,71 | 6,15 |
+| w0 | −0,937 | −0,886 | −0,754 | −0,595 | −0,421 | **−0,240** | −0,054 | +0,133 |
+| wa | +0,130 | −0,112 | −0,662 | −1,261 | −1,881 | **−2,508** | −3,140 | −3,776 |
+
+The minimum 5,640 is at Ωm = 0,38 / w0 = −0,240 / wa = −2,508. Against ΛCDM (10,271): Δχ² = −4,63 for +2 parameters; the AIC is 13,64 versus 14,27 (+0,63 in favor of CPL — statistically empty). **This is a valley, not a point:** along it χ² changes by 0,3 for a shift of Ωm by 0,02. The best point lies 10,65σ away from the ellipse above — meaning that ellipse includes CMB (and/or SN), not the BAO alone.
+
+**Conclusion:** the CPL metric is not a discriminator until the ellipse basis is cross-checked; "CPL kills the family" — ⛔ not established. Details — `Отчёты-расчётов/report_cpl.md`.
+
+### 2.4. The structural algebra (✅ CANON, independent of the data)
+
+| Fact | Formula |
+|---|---|
+| the attractor of the matter era | x* = −(2/√6)·δc·Ωc (at Ωc→1: −(2/√6)δc) |
+| the dilution of DM | ρc ∝ a^(−3−2δc²) |
+| w_eff on the attractor | (2/3)δc² |
+| the accumulated dilution of DM by recombination | Δ_c = e^(−2,073·δc²) − 1, i.e. 2δc²·ln(a_eq/a_rec) |
+| at δc = 0,1 | Δ_c ≈ −2,05% |
+| the constraint from acceleration today | m/H0 ≲ 2,1 (at 2,1: w_eff = −0,27) |
+| the potential normalization | √2·m²φ² ≡ ½·M²φ², M = 2^(3/4)m, m = 2^(−3/4)M ≈ 0,5946M |
+
+⚠️ **Two different "transfers", which must not be confused.** The Δ_c row is the **accumulated change of the dilution of DM** over the matter era (a consequence of ρc ∝ a^(−3−2δc²)); it is negative and quadratic in δc: at δc = 0,1 it is −2%. The excursion transfer, which enters the CMB channel, is another quantity: ε = e^(δc·Δu) − 1, where Δu = u(a_rec) − u(1) is computed by the solver; it is **positive** and linear in δc: +1,74% at δc = 0,03, +5,53% at 0,06, ≈ +14% at 0,1 (§2.11; the exact value depends on m and on the background point — in the joint fit of §2.13 at δc = 0,1 it comes out as +14,14% versus +14,18% in the table of §2.11). Confusing these two quantities gives the wrong sign of the effect.
+
+### 2.5. Conventions to be treated as frozen (✅)
+
+- Step 1 was already in the canonical normalization ½m²φ²: m=1 gives −0,60 versus the canon −0,599. The anomaly is the number −0,49 from 2б-2.3, not step 1. A recomputation of the CPL table "in a unified normalization" is not needed.
+- The ISW baseline: 0,6375 is the honest growing mode; 0,779 is the approximation without radiation; 0,6914 is contaminated by the decaying mode. The controls of f: 0,6927 and 0,7718 (the literature 0,6925/0,7716).
+  ✅ Recomputed in §4.7: A(ΛCDM) = 0,725033, A(0,78) = 0,442005; the old anchor understates the ISW by a factor of 1,640.
+- R(0) = 3,000000 — a mandatory test of every background. A violation (3,10/2,94) = an energy leak.
+- **Recombination: z_rec = 1100, a_rec = 1/1100** (frozen on 03.12.2026, as in `machine.py`). The earlier runs of §2.13 ran at 1/1101: ε = 5,533% versus 5,527% — a shift of 0,006 pp, below the quoting precision. One control point was recomputed at 1100 (see §2.13) so that the convention is verified, not merely stated. Other values of a_rec are forbidden: otherwise the next computation will record a "discrepancy" where there is none.
+- **The sign of the ISW contribution of the channel is undetermined.** It may act **against** ε, so all numbers with the transfer are an upper bound, not a prediction (see §7, blocker 7). The same limitation is recorded in §2.13 and §4.3.
+
+### 2.6. The family at δc ≠ 0 (🔄 RECOMPUTED 02.12.2026 — by BAO alone the channel is not supported)
+
+> ⚠️ **The numbers of this section are at Ωm = 0,300 (not Planck).** The specific χ² values are valid only in this configuration. But the conclusion "by BAO the channel does not pay for itself" **is not final**: at the Planck normalization the channel has a different job — it removes the tension with Planck (§2.13), and there it pays off. Here only the BAO price of the extra parameter was measured.
+
+A grid of 4 masses × 4 δc × 2 branches = 28 nodes, 17,6 min on the phone (`grid_mdc.py`, `grid_post.py`; for dc = 0 only branch B is computed). The official DESI DR2 covariance.
+
+| Quantity | Value |
+|---|---|
+| the best node | m = 0,90, δc = 0,03, branch B |
+| χ²_min | **8,657** |
+| ΛCDM (Ωm free) | 10,271 |
+| Δχ² versus ΛCDM | **−1,614** |
+| the best node at δc = 0 | m = 0,90, χ² = **8,897** |
+| **the gain from turning on δc** | **−0,240 for +1 parameter** (p = 0,62) |
+
+**The δc channel does not pay for itself.** It buys 0,24 χ² and costs 2,0 by AIC:
+
+| model | χ² | k | AIC | BIC |
+|---|---:|---:|---:|---:|
+| ΛCDM (Ωm, A) | 10,271 | 2 | 14,271 | 15,401 |
+| **the family δc = 0 (m, A)** | **8,897** | 2 | **12,897** | **14,027** |
+| the family δc ≠ 0 (m, δc, A) | 8,657 | 3 | 14,657 | 16,352 |
+
+By AIC and BIC the ordering is: **the family δc=0 beats ΛCDM, and δc≠0 loses to both**. That is, the only thing supported by the data is the family background without the channel.
+
+The profile over δc (the minimum over m and branch) — flat near zero:
+
+| δc | 0 | 0,03 | 0,06 | 0,10 |
+|---|---:|---:|---:|---:|
+| χ²_min | 8,897 | **8,657** | 8,678 | 9,536 |
+| Δχ² | +0,240 | 0 | +0,021 | +0,879 |
+
+**δc = 0 lies within 0,5σ of the vertex** — the data do not argue with the canon. A rough 1σ upper bound from the grid: **|δc| ≲ 0,11** (with a step of 0,03 and 4 masses this is an estimate, not a measurement).
+
+The χ² map (Δχ² versus the best node, the minimum over branches):
+
+| m \ δc | 0 | 0,03 | 0,06 | 0,10 |
+|---|---:|---:|---:|---:|
+| 0,60 | +0,703 | +0,648 | +0,832 | +1,349 |
+| **0,90** | +0,240 | **0** | +0,021 | +0,886 |
+| 1,20 | +1,097 | +0,504 | +0,204 | +0,879 |
+| 1,60 | +6,746 | +5,266 | +4,178 | +4,090 |
+
+m = 1,6 is excluded at any δc (+4,1 and worse).
+
+**Branch A is cut off by the data.** On all 12 nodes with δc ≠ 0 branch A is worse than B, and the gap grows with mass: at m = 1,2, δc = 0,06 — 10,808 versus 8,862; at m = 1,6 — 18,147 versus 12,836. So the branch prior does not affect the result even at equal weights of 1/2. The phase-space measure confirms this (`branch_prior.py`): |J_A|/|J_B| = 0,98…0,92, weights 0,49–0,52. The blocker is removed by two independent methods.
+
+**The old "bimodality" was a pair of branches.** The former modes (M = 1,18; δc = 0,05) weight 57% and (M = 0,95; δc = 0,22) weight 43% are the branches A and B of the same node, not two physical solutions. As soon as one sees that A is worse by 1–3 units of χ², the bimodality disappears: one minimum remains.
+
+What happened to the old numbers:
+
+| What | Old number | Status 02.12.2026 |
+|---|---|---|
+| the bimodality (M, δc) | (1,18; 0,05) 57% and (0,95; 0,22) 43% | ⛔ these are branches A/B; A is cut off by the data |
+| MCMC, DESI+CMB | Δχ² = −2,7; w_eff(0) = −0,53 ± 0,03 | ⛔ one-way coupling; the grid gives −1,61 |
+| + SN | Δχ² = −1,9; weights 48/52; the SN block +1,0 | ⚠️ not recomputed (no SN data in the files) |
+| the full CMB | Δχ² = −2,1; weights 63/37; AIC +3,9 | ⚠️ the spectrum not computed; the transfer of ρc to recombination implemented on 02.12.2026 (§2.13), but that is a background, not a spectrum |
+| growth | Δχ² = +7,9; weight <5%; δc = 0,05 ± 0,03 | 🔄 recomputed: δc=0 gives −0,29 by fσ8 (see §2.10) |
+| the full stack | Δχ² = −0,5; AIC +3,5; lnZ −1,5 | ⛔ the base of 17,56 is invalid |
+| "σ8 only upward" | a property of the mechanism | ⚠️ not tested: the σ8 of the family is 0,743 versus 0,750 |
+
+The canonical branch values at δc = +0,1 are **recomputed, the sign label corrected** (see contradiction 9; the solver `solver.py`, R(0) = 3,000000 at all nodes):
+
+| Node | Branch | w_eff(0) | x0 | Old (was at the label δc = −0,1) |
+|---|---|---:|---:|---:|
+| m=1,5; δc=0,1 | B | **−0,4397** | −0,8836 | −0,5153 |
+| m=1,5; δc=0,1 | A | **−0,5086** | +0,7577 | −0,4327 |
+| m=2,0; δc=0,1 | B | **−0,2688** | −1,1373 | −0,3563 |
+| m=2,0; δc=0,1 | A | **−0,3482** | +1,0273 | −0,2610 |
+
+**The ordering of the branches by magnitude is inverted:** earlier B was below A, now above. The old −0,48 and −0,30 — ⛔ an artifact of the one-way coupling (R_int(0) = 3,10/2,94).
+
+### 2.7. ⛔ FORBIDDEN (for history only)
+
+- The whole table 3.1б: m = 1…4, w0/wa, distances, ISW/ΛCDM, χ²_RSD, Δχ² (−5,1…+18,2).
+- ISW/ΛCDM = 2,1–4,5 (normalized to 0,78 — the approximation without radiation).
+  ✅ The baseline recomputed in §4.7: 0,78 is an artifact, the honest mode is 0,6375;
+  the old numbers rescale into 1,28–2,74. The family ISW is machine 11.
+- χ²_RSD, Δχ² = 1,6…24,9, a suppression of σ8 by 8–18%, a bound m/H0 ≤ 3.
+- "The best variant within 0,15 of DESI".
+- "The transfer of +16%", Δφ_rec ≈ 1,5 M_Pl.
+- The wording "CMB untouched".
+
+### 2.8. The arithmetic of the protocol (✅ verified independently)
+
+| Claim | Check |
+|---|---|
+| "+1,5σ BAO" | Δχ² = 3,4 at 1 dof → 1,51σ one-sided ✔ |
+| "growth ~3σ" | Δχ² = 7,9 at 1 dof → 2,58σ (not 3) |
+| δc = 0,05 ± 0,03 | 1,67σ from zero |
+| lnZ = −2,2 | BF(family/ΛCDM) = 0,111 → ΛCDM ahead 9:1 |
+| lnZ = −1,5 | BF = 0,223 → ΛCDM ahead 4,5:1 |
+| AIC +3,9 / +4,1 / +3,5 | at k=2 it must be +1,9 / +2,1 / +3,5 ✘ (an error of +2 in two rows) |
+
+### 2.9. The machine-time budget (measured on this phone)
+
+8 ARM cores, Radau on a stiff system; ρc spans 15 orders of magnitude, so the step is fractional. The numbers below are not estimates but measurements.
+
+| What | Nodes | Time |
+|---|---:|---|
+| one node, δc = 0 | 1 | 8–20 s |
+| one node, δc ≠ 0 | 1 | 19–36 s |
+| the acceptance battery `--selftest` | 28 | 11 min |
+| the grid for the fit of 9 m × 5 δc × 2 branches | 90 | ~40 min |
+| the dense grid of 41 m × 11 δc × 2 branches | 902 | ~6,5 h |
+
+**The main consequence:** a direct MCMC on the background solver is impossible. 10⁵ likelihood calls × 25 s = 29 days. A surrogate is needed: compute E(a) on the grid once (a night), interpolate by a spline, and run MCMC on it — there a single call becomes microsecond-scale. This must be built into module 8, otherwise it will "hang" not on physics but on arithmetic.
+
+**Measurement 02.12.2026:** a grid of 4 m × 4 δc × 2 branches = 28 nodes, 17,6 min (an average of 38 s/node on a loaded machine). Extrapolation to 90 nodes — ~57 min, to 902 — ~9,5 h.
+
+*Note 03.12.2026: the rows of the table above are estimates before the measurement (≈25 s/node on a free machine); the current numbers are in the measurement below (38 s/node under load). Plan grids by the measurement.*
+
+**Measurement 02.12.2026, the joint fit (§2.13):** one evaluation of the system (node + χ²) — 25–30 s on a free machine and **~50 s under load**; one Newton step costs 3 evaluations. So a root — 3 steps ≈ 7–8 min, and the control check at δc = 0 (mandatory) — about the same again. Plan the joint fit as "10 min per node", not "2 min".
+
+### 2.10. The growth of structure fσ8 (✅ RECOMPUTED 02.12.2026)
+
+> ⚠️ **Computed at Ωm = 0,300 (not Planck), m = 0,90.** At the Planck normalization the vertex moves to m = 0,60 and Δχ² must be recomputed; the direction ("not worse than ΛCDM") does not depend on the normalization, the magnitude does.
+
+A BAO-independent observable of the same model. Data: Sagredo, Silva Lafaurie & Sapone 2018 (arXiv:1808.05660), Table 2 — **22 points**, z = 0,02…1,94; the covariance blocks of WiggleZ (3 points) and SDSS-IV (4 points) included, the diagonal cross-checked against the tabular σ (`fsigma8_data.py`).
+
+The GR growth equation (for δc = 0 the channel does not enter the equations of motion):
+
+    δ'' + (2 + dlnH/dN) δ' − 1,5 Ωm(a) δ = 0,   Ωm(a) = Ωm0 a⁻³ / E²(a)
+
+σ8,0 enters linearly and is fitted analytically; the prediction is divided by the reference-cosmology correction `fac(z) = [H d_A]/[H d_A]_ref` (eq. 29 of the paper).
+
+| Model | χ²(fσ8), dof 21 | σ8,0 |
+|---|---:|---:|
+| ΛCDM, Ωm = 0,2975 | 13,717 | 0,7535 |
+| ΛCDM, Ωm = 0,300 | 13,719 | 0,7501 |
+| the family δc = 0, m = 0,90 | **13,431** | **0,7425** |
+| Δχ² of the family | **−0,288** | |
+
+**The correction `fac` is not cosmetics.** Without it ΛCDM gives 13,132 and σ8 = 0,765: a difference of 0,585 in χ². That is exactly the scale on which "−1,37 versus −3,4" is discussed, so `fac` is mandatory and the reference cosmology must be the same for all models.
+
+**The pulls of the family without structure** (−1,56…+1,51): the model does not heal any point but traces the curve slightly differently. At δc = 0 the δc channel does not enter the growth at all, so this is a test of the background, not of the coupling.
+
+**A caveat about the data:** the three points at z = 0,02 (0,428 ± 0,047; 0,398 ± 0,065; 0,314 ± 0,048) disagree with each other at 1,7σ — different surveys, different reference cosmologies. This is a permanent additive term in χ² that no model removes; the absolute 13,7 must not be read as "good/bad", only differences.
+
+**The sum of the two observables** (the same number of parameters: Ωm is fixed for the family, free for ΛCDM):
+
+| | BAO | fσ8 | total |
+|---|---:|---:|---:|
+| ΛCDM | 10,271 | 13,719 | 23,990 |
+| the family δc = 0, m = 0,90 | 8,897 | 13,431 | **22,328** |
+| Δχ² | −1,374 | −0,288 | **−1,662** (≈1,3σ) |
+
+Both observables favor the family; the direction is consistent, but the magnitude is 1,3σ. This is still a trend, not a signal.
+
+⚠️ **Read only differences, not absolutes.** χ²(fσ8) = 13,43 is **not** "good": the three points at z = 0,02 give a permanent floor of ~1,7σ that no model removes. Comparing 13,43 with 13,72 is fine; reading 13,43 as a quality score is not. Otherwise a future reader will decide the model "agrees with the growth", whereas it is merely "not worse than ΛCDM on data with a known defect".
+
+### 2.11. The CMB channel: the transfer of ρc to recombination (⚠️ FIRST PASS, 02.12.2026)
+
+The formula from the log (§2a, verified by two independent paths):
+
+    Δρc/ρc = e^{δc·(φ_rec − φ_0)/M_Pl} − 1 ≡ ε
+
+`(φ_rec − φ_0)/M_Pl = u(a_rec) − u(1)` — the same `u` that stands in the potential `m²u²/6`, so it is computed from the solver without extra integration (`cmb_transfer.py`).
+
+| m | δc | branch | Δφ/M_Pl | ε |
+|---:|---:|---|---:|---:|
+| 0,9 | 0 | B | +0,266 | 0 |
+| 0,6 | 0,03 | B | +0,490 | +1,48% |
+| **0,9** | **0,03** | **B** | **+0,580** | **+1,75%** |
+| 1,2 | 0,03 | B | +0,673 | +2,04% |
+| 0,6 | 0,03 | A | +0,138 | +0,41% |
+| 0,9 | 0,03 | A | +0,047 | +0,14% |
+| 1,2 | 0,03 | A | −0,048 | −0,14% |
+| 0,9 | 0,06 | B | +0,896 | +5,52% |
+| 0,9 | 0,06 | A | +0,362 | +2,19% |
+| 0,9 | 0,10 | B | +1,326 | +14,18% |
+| 0,9 | 0,10 | A | +0,789 | +8,21% |
+
+It agrees with the log (at δc = 0,1 it was ~10–16%; here 14,2%). The physics: the coupling **doubles the crawl** (0,27 → 0,58 at δc = 0,03); branch A at small δc is nearly frozen (the field turns around and returns), so ε there is ~0.
+
+#### A found problem: the background is not normalized to Planck
+
+With the `h` inferred from the BAO fit (A = c/(H₀r_d) = 30,041, r_d = 147,09 Mpc → h = 0,6785):
+
+| | ω_c | ω_b |
+|---|---:|---:|
+| the model (Ωb = 0,05, Ωm = 0,300) | 0,11503 | 0,02302 |
+| Planck 2018 | 0,1200 ± 0,0012 | 0,02237 ± 0,00015 |
+| the discrepancy | **−4,1σ** | **+4,3σ** |
+
+The `ω_b/ω_c` of the model is 0,2001 versus the Planckian 0,1864 — **+7,3% baryons per unit of DM**. The background was tuned to BAO, not to Planck, and this must be fixed before any CMB computation. It has nothing to do with the δc coupling: baryons are not coupled.
+
+#### ⛔ The table "the required Ωc(0)" is moved to §10.1 — but the direction of the effect survived
+
+In the first pass there stood here a table "the required Ωc(0) at fixed h = 0,6785", on whose basis it was written "the channel may remove the BAO↔Planck tension". **The table is wrong by method**: h is not a free quantity; at the Planck normalization both h and Ωm are functions of m, while the table turned Ωc at a frozen h — i.e. it probed a direction that does not exist in the parameter space of the model. It is moved to history (§10.1) with the status ⛔.
+
+**But the conclusion itself returned from a correct computation.** At δc = 0 (no transfer) the channel does not remove the tension — Ωm = 0,3165, BAO worse (§2.12). But at δc = 0,06 the joint fit of §4.3 gives Ωm = 0,3002, χ² = 8,700 and satisfaction of the Planckian condition at recombination (§2.13). So the table guessed the sign without having the right to claim it — and it was the fit, not the table, that confirmed it.
+
+#### The precision caveat about ε
+
+ε is computed from the difference φ_rec − φ_0 of the **background**. This is an upper estimate: for a real CMB one also needs the modified growth of perturbations and the ISW contribution of the channel, which are absent here. The order of magnitude is right (it agrees with the log), but this is not a ready prediction for Planck.
+
+**The main point:** the only live application of the δc channel is precisely the CMB, not BAO. By BAO it does not pay for the extra parameter (§2.6). So if the channel is to be tested, it is here, and only by the joint fit.
+
+### 2.12. The renormalization of the background to Planck — the result of step 1 (02.12.2026)
+
+Executed per the protocol of §4.1, written down in advance. `background_planck.py`, `background_planck_scan.py`. The fixed point: Ωb/Ωc = 0,1864 (Planck), Ωb = 0,157126·Ωm, Ωc = 0,842874·Ωm, Ωφ(0) = 1 − Ωm − Ωr; one solves for Ωm with ω_c = Ωc·h² = 0,1200, where h = c/(A·r_d), r_d = 147,09 Mpc.
+
+#### The machine control passed
+
+| | Ωm | h | ω_c | χ²_BAO |
+|---|---:|---:|---:|---:|
+| ΛCDM, a free BAO fit | 0,2975 | 0,6903 | 0,11949 | 10,2710 |
+| **ΛCDM, the fixed point** | **0,2999** | **0,6890** | **0,12000** | **10,3484** |
+| the Planck price for ΛCDM | | | | **+0,077** |
+
+One expected Ωm ≈ 0,299, h ≈ 0,690, a price of ~0 — it matched. So the machine is right, and the large price of the family will be its own property, not a general problem of the method.
+
+⚠️ In the row "a free BAO fit" the ω_c = 0,11949 was obtained by **dividing** ω_m by the Planckian ratio (ω_c = ω_m/1,1864). The BAO fit itself does not determine the split of ω_m into baryons and DM (verified: χ² does not change under a shift of Ωb by 0,03%, because both scale as a⁻³). At Ωb = 0,05 it would be ω_c = 0,11793. The row shows that the free fit by itself gives an ω_c 0,4σ from the Planckian one — but this statement holds **at the chosen split**, not a measurement of ω_c.
+
+⚠️ **On the precision of quoting.** Near Ωm = 0,3165 the slope dχ²/dΩm ≈ 306 (verified: 10,5818 / 10,5956 / 10,6125 at Ωm = 0,316500 / 0,316545 / 0,316600). The fourth digit of Ωm is worth **0,014 χ²**, i.e. more than the last digit in the tables. Therefore Ωm = 0,3165 and χ² = 10,596 are inconsistent at 0,01: χ² = 10,596 corresponds to Ωm = 0,31655. In the tables below Ωm is given to 4 digits, χ² to 3; the last digit of χ² must not be treated as significant. This is not a computation error but a different precision of the two quantities.
+
+#### The intermediate point m = 0,9: the sign flips
+
+| | Ωm | h | χ²_BAO | the Planck price |
+|---|---:|---:|---:|---:|
+| ΛCDM | 0,2999 | 0,6890 | **10,348** | +0,077 |
+| the family δc = 0, m = 0,9 | 0,3165 | 0,6706 | **10,596** | **+1,70** |
+
+| | the BAO fit at Ωm = 0,300 | at the Planck normalization |
+|---|---:|---:|
+| ΛCDM | 10,271 | 10,348 |
+| the family m = 0,9 | 8,897 | 10,596 |
+| **Δχ²** | **−1,374** | **+0,247** |
+
+**The mechanism.** To fit BAO, the family needs h ≈ 0,6785. To hit the Planckian ω_c, one needs h ≈ 0,689. It cannot do both at once: the family drifts to Ωm = 0,3165 (above the ΛCDM 0,2999), there h falls to 0,6706, and the BAO fit worsens by 1,7.
+
+⚠️ This is **not** the final conclusion: m = 0,9 is not the profile vertex at the Planck normalization. The full scan (below) puts the vertex at m = 0,60, where the sign is opposite. The row is needed as a control of the mechanism, not as a verdict.
+
+⚠️ **A methodological error of the first run (fixed).** The mass profile was computed at a single Ωm = 0,3165, found for m = 0,9, and gave "m = 1,2 → 9,110", i.e. "the family beats ΛCDM". **This number is invalid:** h depends on m (0,6760 / 0,6706 / 0,6631 at m = 0,6 / 0,9 / 1,2), so each mass has its own fixed point. With an honest computation m = 1,2 gives **13,015** — 3,9 worse than ΛCDM, not 1,2 better. The difference between "9,110" and "13,015" is exactly the price paid for a wrongly frozen quantity.
+
+#### The mass profile at the Planck normalization (each m has its own point)
+
+| m | Ωm | h | χ² | Δχ² versus ΛCDM(Planck) |
+|---:|---:|---:|---:|---:|
+| 0,20 | — | — | **no bracket** | — |
+| 0,25 | 0,3013 | 0,6873 | 10,278 | −0,070 |
+| 0,30 | 0,3019 | 0,6867 | 10,234 | −0,115 |
+| 0,35 | 0,3026 | 0,6859 | 10,187 | −0,161 |
+| 0,40 | 0,3034 | 0,6851 | 10,141 | −0,207 |
+| 0,50 | 0,3052 | 0,6830 | 10,065 | −0,284 |
+| **0,60** | **0,3075** | **0,6805** | **10,035** | **−0,313** |
+| 0,70 | 0,3101 | 0,6776 | 10,087 | −0,261 |
+| 0,80 | 0,3131 | 0,6743 | 10,260 | −0,088 |
+| 0,90 | 0,3165 | 0,6706 | 10,596 | +0,247 |
+| 1,05 | 0,3223 | 0,6646 | 11,499 | +1,151 |
+| 1,20 | 0,3289 | 0,6579 | 13,015 | +2,667 |
+| 1,35 | 0,3362 | 0,6507 | 15,291 | +4,943 |
+| 1,50 | 0,3442 | 0,6431 | 18,466 | +8,117 |
+
+The minimum is **internal, at m = 0,60**: χ² = 10,035 versus 10,348 for ΛCDM.
+
+#### The lower bound in mass (protocol §4.2 executed)
+
+| m | 0,20 | 0,25 | 0,30 | 0,35 | 0,40 |
+|---|---:|---:|---:|---:|---:|
+| χ² | no bracket | 10,278 | 10,234 | 10,187 | 10,141 |
+
+χ² **grows monotonically** when moving down, toward the analytic limit χ²(m → 0) = χ²_ΛCDM = 10,348. This is criterion (b) of §4.2: the trend is unambiguous, the extrapolation lands in the known limit. **The solver wall at m = 0,20 is not a property of the data, and a second bracket is not needed.** The minimum is internal.
+
+Separately: the expectation that at the Planck normalization the wall would come earlier was not confirmed — it is in the same place, between 0,20 and 0,25.
+
+#### The outcome of step 1
+
+| | Ωm=0,300 (not Planck) | the Planck normalization |
+|---|---:|---:|
+| χ²_min of the family | 8,897 (m = 0,90) | **10,035 (m = 0,60)** |
+| χ² ΛCDM | 10,271 | 10,348 |
+| **Δχ²** | **−1,374** (1,17σ) | **−0,313** (0,56σ) |
+| the vertex | m = 0,90 | m = 0,60 |
+| AIC (ΛCDM / family) | — | 12,35 / **14,03** |
+| BIC (ΛCDM / family) | — | 12,91 / **15,16** |
+
+**The advantage shrank 4,4-fold and became statistically empty.** 0,56σ for one extra parameter: by AIC ΛCDM wins by 1,69, by BIC by 2,25.
+
+**The vertex moved by 33%** (0,90 → 0,60). This is not a refinement but a sign that the mass is not determined: Δχ² < 1 over the whole interval m ∈ [0,4; 0,9], and the profile is flat (from 0,40 to 0,70 χ² changes by 0,1).
+
+**Conclusion.** The family background, at a Planck-consistent normalization, is **not better than ΛCDM**: −0,31 χ² for +1 parameter is a draw with a tilt toward ΛCDM. The −1,374 was bought by a normalization that Planck does not allow: the family needs h ≈ 0,6785 for BAO, while Planck requires h ≈ 0,689, and they can be reconciled only by pushing Ωm up, where the BAO fit worsens.
+
+**This is variant B, the lower bound.** Here ω_c is compared **today** and there is no transfer. If one compares at recombination (variant А), the tension is removed by the channel itself: §2.13. So the table "the outcome of step 1" must not be quoted as a property of the model — it is a property of the model **without the channel**.
+
+### 2.13. The joint fit BAO + Planck with the transfer ε (02.12.2026) — the channel returns the model to the game
+
+Executed per the protocol of §4.3. `joint_cmb.py`. Planck measures ω_c **at recombination**, so ω_c(0)·(1 + ε) = 0,1200, while baryons are not transferred: ω_b(0) = 0,02237. A system of two equations in (Ωm, h); ε is recomputed from the node at every step.
+
+**The control passed exactly:** at δc = 0, §2.12 is reproduced — Ωm = 0,3165, h = 0,6706, χ² = 10,5957.
+
+| δc | ε | Ωm | h | ω_c(0) | χ²_BAO | Δχ² versus ΛCDM (10,348) |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 0 | 0,3165 | 0,6706 | 0,12000 | 10,596 | +0,247 |
+| 0,03 | +1,74% | 0,3124 | 0,6702 | 0,11794 | 10,171 | −0,178 |
+| 0,045 | +3,37% | 0,3072 | 0,6713 | 0,11609 | 9,374 | −0,974 |
+| **0,06** | **+5,53%** | **0,3002** | **0,6733** | **0,11371** | **8,700** | **−1,648** |
+| 0,10 | +14,14% | 0,2739 | 0,6822 | 0,10513 | 12,940 | +2,592 |
+
+δc = 0,045 was added by a refinement run and **is not between 0,03 and 0,06 in quality**: 10,171 → 9,374 → 8,700 — the descent is monotonic, i.e. the minimum is not at 0,045 but closer to 0,06. On the other hand, 0,10 is already worse by 4,2, so the vertex is narrow: δc* ≈ 0,06, and the bounds 0,045…0,10 bracket it.
+
+**The channel does exactly what a renaming could not:** at δc = 0,06 it simultaneously
+(a) satisfies Planck in ω_c **at recombination**,
+(b) returns Ωm to 0,3002 — i.e. **to the BAO optimum of 0,2975** (a deviation of +0,0027),
+(c) preserves the BAO gain: χ² = 8,700 versus 10,348 for ΛCDM.
+
+So the 4σ tension of the background (§2.12) **does not necessarily have to be healed by renormalization**: the channel heals it, and then the old normalization Ωm ≈ 0,300 turns out not to be an error but a consequence of δc ≠ 0. This is the first result of the day **in favor** of the model.
+
+#### The price: two extra parameters
+
+| model | k | χ² | AIC |
+|---|---:|---:|---:|
+| ΛCDM (Ωm fixed by ω_c, A free) | 1 | 10,348 | **12,35** |
+| the family δc = 0 (m, A) | 2 | 10,035 | 14,03 |
+| **the family δc = 0,06 (m, δc, A)** | 3 | **8,700** | 14,70 |
+
+By AIC the channel **does not pay for itself**: +0,67 versus the family without the channel and +2,35 versus ΛCDM. By BIC it is worse (a penalty of ln 13 = 2,56 per parameter). So the precise wording is:
+
+> The channel removes the tension with Planck and restores the BAO gain, but it does so at the price of two parameters, so AIC/BIC still prefer the simpler models. The model **stops being excluded** (it was 4σ) but **does not become preferred**.
+
+This differs strongly both from "confirmed" and from yesterday's "not confirmed".
+
+#### The mass dependence: the profile recomputed on 05.12.2026
+
+The full profile of §4.4 was rerun over the grid m = {0,60; 0,75; 0,90} × δc = {0; 0,045; 0,060; 0,075}, branch B, variant A, `a_rec=1/1100`. `report_profile_m_dc_20261205.md` contains the command, the inputs, the control, the log and the full table. All 12 points converged; the ΛCDM control reproduced.
+
+| m | δc* | ε | Ωm | h | ωc(0) | χ² | Δχ² versus ΛCDM (10,348) |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0,60 | 0,045 | +2,97% | 0,2982 | 0,6825 | 0,11654 | 9,259 | −1,090 |
+| 0,75 | 0,060 | +5,26% | 0,2953 | 0,6795 | 0,11401 | 8,860 | −1,489 |
+| **0,90** | **0,060** | **+5,53%** | **0,3002** | **0,6733** | **0,11371** | **8,700** | **−1,648** |
+
+**Conclusion:** the minima decrease with mass, but this is a weak trend, not a determination of a preferred mass. The minimum at m = 0,90 lies on the upper edge of the tested grid. The minimum at m = 0,60 equals 9,259: it does not reach the refutation threshold of ≤8,80 and is slightly above the softening interval up to 9,20. However, the confirmation criterion fails over the whole range of δc: at δc = 0,045 the point m = 0,60 beats m = 0,90 by 0,116, and the minima of m = 0,75 and 0,90 differ by only 0,160. So the profile does not confirm a robust preference for the heavy mass and does not refute it; m and δc remain degenerate. This is a discrete map, not a posterior and not a search for the global minimum beyond the grid.
+
+**A historical record before the run of 05.12.2026.** Before the full report appeared, the profile was marked as unverified; `grid_report.md` describes a different configuration, and `report_joint_cmb.md` confirms only individual points. The previous table and interpretations are kept below as an archive for the provenance of claims; the operative conclusion is given above and in §4.4.
+
+#### The archived table of the former profile (kept for history)
+
+The full profile — §4.4 (three masses × four δc). The minima over δc recorded earlier:
+
+| m | δc* | ε | Ωm | h | ω_c(0) | χ² | Δχ² versus ΛCDM (10,348) |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0,60 | 0,045 | +2,97% | 0,2982 | 0,6825 | 0,11654 | 9,259 | −1,090 |
+| 0,75 | 0,060 | +5,26% | 0,2953 | 0,6795 | 0,11401 | 8,860 | −1,489 |
+| **0,90** | **0,060** | **+5,53%** | **0,3002** | **0,6733** | **0,11371** | **8,700** | **−1,648** |
+
+**An archived interpretation, not the current result.** Without the channel the vertex was recorded on the light field (m = 0,60, χ² = 10,035), and m = 0,90 was losing 0,56 (§2.12). **With the channel the opposite**: m = 0,90 is better by 0,56–0,72 depending on whether δc is optimized.
+
+The reason is visible in ε: at m = 0,6 the transfer is only 2,97% at its own optimum δc = 0,045 (and 4,98% at 0,06); at m = 0,9 it is 5,53%, because Δu grows with the mass. **m and δc are degenerate:** a light field needs a smaller δc. Therefore δc = 0,06 is the optimum at m = 0,90, not a joint constraint; the honest wording is δc = 0,045…0,06 depending on m (§4.4).
+
+The former estimate "at δc ≈ 0,045 for m = 0,6, Ωm will approach 0,297" was confirmed (0,2982, a deviation of +0,0007), but the gain grew to 1,09 instead of staying below 0,93 — i.e. the direction was guessed, the magnitude was not. One more reason not to quote estimates without a run.
+
+**The former practical conclusion (not confirmed):** the channel is not "yet another correction"; it changes which field is preferred. This is the second place in a day where δc ≠ 0 reverses a conclusion obtained at δc = 0 (the first was the very normalization of the background).
+
+#### A cross-check
+
+The grid of §2.6 at Ωm = 0,300 gave for (m = 0,9, δc = 0,06) χ² = 8,678. Here at Ωm = 0,3002 it is 8,700. The discrepancy of 0,02 is explained by two things: a shift of Ωm by 2·10⁻⁴ (the slope is ~60–100) and the fact that at δc ≠ 0 the coupling is proportional to **ρc**, while the split of Ωm into baryons and DM here is different (ω_b fixed, Ωb = 0,04935 instead of 0,05). For δc = 0 the split does not matter at all (verified: χ² agrees to 10⁻⁶).
+
+#### Caveats without which the number must not be read
+
+- **Variant A is an upper bound.** ε is computed from the background; the modified growth of perturbations and the ISW contribution of the channel are not included. A real CMB spectrum was not computed.
+- **δc is fitted, not predicted.** The channel gives the shape ε(δc), but the amplitude is set by a free δc. So this is a consistency check, not a prediction.
+- **The same bin.** The gain still sits in LRG2 at z = 0,706; in the bins z = 0,934 and Lyα the family loses (§2.3).
+- **The profile is discrete:** in §4.4, δc = 0,045/0,060/0,075 were tested with a step of 0,015; the continuous minimum is not localized. For m = 0,90 the minimum is also not localized, since this is the upper edge of the tested grid.
+
+---
+
+### 2.13-bis. The prediction of the family CMB spectrum (pre-registration, 06.12.2026)
+
+Status: a qualitative prediction recorded **before** the family run; the numerical profile of `ΔC_l` is appended after the pilot on `kconv64`. The family Boltzmann channel in `cmb11b.py` is not yet implemented; the prediction refers to the model after its implementation; the "μ-toy" is a separate hypothesis. Frozen snapshot of the text:
+`Отчёты-расчётов/prediction_family_cmb_20261206.md`,
+md5 `0063e6361437a1305a24fd33b4930da6`.
+
+1. **ISW, `l ≲ 30`.** We expect the family TT below the δc = 0 control:
+   `μ > 1` strengthens clustering, the potentials decay more slowly, the late ISW contribution weakens. This is a check of sign and coherence, not of per-pixel significance: at `l ≲ 30` the cosmic variance is large.
+2. **The peaks, `l ≈ 200–1000`.** We expect a smooth, not patchy change of the relative peak amplitudes (against the δc = 0 control) of order
+   `Δμ = 2δc²Ωc/Ωm ≈ 0,6%` at `δc = 0,06`; without sharp alternating-sign oscillations. If the family background includes the transfer of `ρc`
+   (`ε = +5,5%` at `δc = 0,06`), a shift of the peak positions is also allowed; the pilot must separate the contributions of `ε` and `μ`.
+3. **`l > 1000`.** The zone is closed to interpretation until the residual drift of `+0,8%` at `l = 1200–1400` is resolved. Any agreement there does not count as a signal.
+4. **The signal criterion.** Only a systematic deviation in zones 1–2, consistent between TT, TE and EE, counts as a signal
+   (TE/EE — after step 3 of §4.9). A win in unpredicted bins does not count as a signal.
+
+**Caveats, recorded together with the prediction.**
+- The `μ` of 11a is the force felt by dark matter; for the CMB one needs the contribution of the field to the metric, not a ready-made `μ` substitution. So the "μ-toy" cannot be considered a test of this prediction.
+- `Δμ ≈ 0,6%` is an order of magnitude; the response coefficient of `C_l` is unknown and is checked by the pilot.
+- The transfer of `ρc` changes the background, so the δc = 0 control and the family run may have different `S(η)`; that is part of the signal, not an error.
+- The residual drift of `+0,8%` at `l = 1200–1400` is probably numerical (the `z_tc` test); zone 3 will open after its resolution, not at will.
+
+**After the pre-registration (06.12.2026, 21:00).** The `z_tc` test at the exact point `k = 0,0999417` produced a signature: `z_tc = 20000` lowers the smoothed `Θ_l²` by about 1% in the broad band `l = 300–1200` (1,04% at 1300, 1,36% at 1400), which agrees with the `+0,8%` drift in sign and order but is not a confirmation: `C_l` is an integral over `k`. Item 3 unchanged: the zone is closed until the run with `z_tc = 20000`; the numerical profile of `ΔC_l` — after the pilot; the comparison criterion — 1.53.
+
+---
+
+## 3. Contradictions and how they are resolved
+
+| # | Contradiction | Verdict |
+|---|---|---|
+| 1 | The protocol "closed" vs "all δc≠0 under recomputation" | The full profile of §4.4 closed on 05.12.2026; the conclusion — a weak trend without a robust preference for a mass |
+| 2 | "The track exactly on w0+wa=−1" vs "residuals up to 0,21" | Both are true for different things: the exact track of the model = −1,00; the CPL fit of distances gives −1,03…−1,21 |
+| 3 | 6,4σ vs 6,8σ vs 6,0σ | **Closed on 03.12.2026, all three dead:** 6,8σ — the track on the old background; 6,4σ — family/min. approach; 6,0σ — step 1 by Mahalanobis; the ellipse basis is not reproducible (ΛCDM gives 4,60σ instead of 3,1σ), and the input was taken from the full w_eff, not the w of the field. The replacement is the direct CPL fit (§2.3, §4.5) |
+| 4 | "The field gains energy, x crawls upward (x≈δ)" vs the canon B (x0<0) | The v3 phrase mixes branch A (x0>0) with the direction of the energy of branch B. The canon B: DM gives away, the field gains, x0<0 |
+| 5 | Normalization: to recompute or not | Do not recompute: step 1 is already the canon; the anomaly −0,49 is in 2б-2.3 |
+| 6 | ISW 0,64/0,69/0,78 | Resolved: 0,6375 is the honest mode, 0,779 without radiation, 0,6914 contaminated by the decaying mode |
+| 7 | "σ8 only upward" | Not necessarily: it depends on the sign/branch; under recomputation |
+| 8 | The definition of s is missing | The identity s′ = 2sḢ cannot be rigorously verified while s is undefined |
+| 9 | **The table Р‑2 (δc≠0) is not reproducible on the recorded equation.** All its rows come out only at δc of the opposite sign (δc = −0,1 instead of +0,1) | Resolved: the system is invariant under (u, x, δc) → (−u, −x, −δc). The numbers of Р‑2 are valid, but **the δc sign label in them is flipped**, and branches A/B stand in the reverse order. The Bianchi identity holds in both conventions (R(0)=3,000000), so the closure check does not catch this shift — only the physics catches it: with the recorded sign the field rolls downward, while in Р‑2 branch B goes from +0,461 to +1,273, i.e. upward |
+| 10 | **The sign of r_MH in `machine2.py` is flipped:** +0,46 instead of −0,45. χ² ΛCDM = 17,56 instead of 10,27 | Fixed on 02.12.2026 against the official DESI DR2 files. Physics: at a fixed D_V the estimates of D_M and D_H anticorrelate. **The protocol reference of 17,74 inherited the same error**, so all Δχ² cross-checked against it must be re-verified |
+| 11 | **Two different background normalizations in adjacent steps.** 2c-3.3.1 computed χ² at a fixed Ωm = 0,314; the reconstructed solver holds Ωm = 0,300 (Ωφ(0)=0,70, Ωb=0,05). Hence "Δχ² = −3,4" and "−1,37" are not different answers but different questions | Recorded 02.12.2026. −3,4 = the return of Ωm=0,314 to the ΛCDM optimum (13,74 → 10,3); −1,37 = the gain at Ωm=0,300. **Updated 02.12.2026: neither of these normalizations is Planck-consistent (§2.12); at the Planck normalization and δc = 0 the value −1,374 shrinks to −0,313 (m = 0,60), i.e. to 0,56σ, and loses to ΛCDM by AIC/BIC. At δc = 0,06 (the channel) −1,374 comes back (8,700) together with consistency with Planck — but at the price of two parameters (§2.13).** The former vertex M\* = 1,11 is also not reproduced: at Ωm=0,300 the vertex is M = 1,52; at Ωm=0,314 it is M = 2,02; the 1σ of the profile is [0,64; 2,05] |
+| 12 | **The row order of Lyα.** In the official DESI DR2 file Lyα goes as (D_H, D_M), while all other bins go as (D_M, D_H); in `machine2.py` Lyα was written as (D_M, D_H) | Caught only by per-entry pulls: feeding the `machine2.py` vector into the field read in the file's order gives χ² = 132 074 with otherwise normal components. Rule: build predictions by the rows of the file (`qty`), not by the list of bins |
+| 13 | **The "bimodality" (M, δc) is a pair of branches A/B, not two solutions.** The modes (M=1,18; δc=0,05) 57% and (M=0,95; δc=0,22) 43% | Verified 02.12.2026: on all 12 nodes of the grid with δc≠0 branch A is worse than B by 0,3…5,3 units of χ². Once this is seen, the bimodality disappears — one minimum remains. The phase-space measure gives weights 0,49–0,52, i.e. the branch-selection rule does not affect the result |
+| 14 | **"Δχ² = −2,7 by DESI+CMB" is not reproduced.** The grid on the official covariance gives −1,61 at δc=0,03, and even that does not pay for the extra parameter (AIC +1,76) | The cause — the one-way coupling (R(0)=3,10/2,94) and the old covariance. **What is true:** by BAO alone the channel does not pay for itself, and δc = 0 lies within 0,5σ of the vertex. **What changed on 02.12.2026:** at the Planck normalization the channel has a different job — it removes the 4σ tension of the background (§2.13), and there it nearly pays for itself (Δχ² = −1,896 at a threshold of −2). So "not supported" refers to BAO, not to the model as a whole |
+
+### 3.1. A general numerical rule: interpolation in oscillator integrals
+
+**The rule.** If an interpolated function enters an integral with an oscillating kernel (`∫ S(χ) j_l(kχ) dχ`, line-of-sight, filters, etc.), the interpolant must be twice continuously differentiable (C²) over the whole integration interval. Piecewise-linear and PCHIP interpolations are not allowed: their second derivative jumps at every node, and the oscillating kernel turns these steps into a spurious high-frequency contribution. As the number of nodes grows, such an error decreases more slowly than that of a C² spline, and on a working grid it can exceed the error of a smooth interpolant by orders of magnitude.
+
+**How to check.** Compare against a dense reference grid by the absolute error normalized to the global maximum of the function, not only by the relative error at the nodes: near the zeros of `Θ_l` the relative error is meaningless. Agreement of two runs with each other only confirms the absence of step noise; it does not verify the correctness of the source `S(χ)`.
+
+**The special case of §4.9.** At `k = 0,02` and `n = 10000` PCHIP gives a relative error of max 5,9 (at a node near a zero of `Θ_l`), an rms of 0,15 and an absolute error of 5·10⁻⁴ of the global maximum; `CubicSpline` — 1,2·10⁻², 4,5·10⁻⁴ and 5·10⁻⁶ respectively. Therefore `CubicSpline` is used in the projection: this is a consequence of the rule, not a separate choice of 11b.
+
+---
+
+## 4. What must be done (in order, with criteria)
+
+**Rule:** do not start a computation until the conventions are frozen. Otherwise the numbers will "drift" again.
+
+1. **Freeze the conventions.** The sign (Q_c = +δcρcφ̇/M, Q_φ = −Q_c), the normalization (½m²φ², m = 2^(−3/4)M), the branch prior A/B, the phase convention for oscillating nodes.
+   *Criterion:* one paragraph in this file, marked "frozen", and no computation violates it.
+2. **Build the canonical background solver.** The variables (x, y, u, Ωr, Ωb, Ωc), the exchange from the very start, shooting over φ_i onto Ωφ(0) = 0,7, both branches.
+   *Criterion:* R(0) = 3,000000 at every node; the closure 10⁻¹⁴; convergence 10⁻¹¹.
+3. **Recompute the δc≠0 rows.** w_eff(0), branches A/B, the distances D_M, D_H.
+   *Criterion:* reproduce the canonical **−0,4397 / −0,2688 (B)** and **−0,5086 / −0,3482 (A)** — already done, `solver.py` (§2.6). The old −0,5153/−0,3563 and −0,4327/−0,2610 — ⛔ the label of the other sign of δc.
+4. **A direct 13-component χ² on the canons** (the main verdict):
+   4a — ✅ **DONE 02.12.2026** (`profile_m.py`): the profile over M at δc=0 gives M* = 1,52, χ²_min = 8,896, Δχ² = −1,374 (1,17σ) on the base of χ²_ΛCDM = 10,27.
+   ⚠️ **At Ωm = 0,300.** At the Planck normalization Δχ² = −0,313 at m = 0,60 (§2.12) — that is the verdict.
+   The protocol's 1,11 ± 0,21 and −3,4 are not reproduced (contradictions 10–11);
+   4b — ✅ **DONE 03.12.2026** per the protocol of §4.4: the grid (m, δc), branch B, variant A;
+   the profile re-verified on 05.12.2026 and formally closed (§4.4); the branch weights taken — A is cut off by the data at all nodes (§7, blocker 3).
+   *Criterion:* for §4.4 — the mass criteria of §4.4.
+5. **CPL — only an illustration.** The main verdict is the direct χ². A CPL fit with a valley profile (χ²≤1) and the Mahalanobis; fix a single object of comparison.
+6. **Growth and RSD on the canonical backgrounds.** D″ + (2+Ḣ/H)D′ = 1,5Ωm·μ(δc)·D.
+   *Criterion:* δc→0 reproduces the ΛCDM growth to 10⁻⁴; the direction of σ8 is determined, not postulated.
+7. ✅ **ISW on the honest base of 0,6375**: the baseline closed (§4.7: EdS 0, ΛCDM 1, matter+Λ 0,610); the full k-weighting with the survey kernel and the family ISW — machine 11.
+8. **Evidence.** AIC/BIC and lnZ; fix the AIC arithmetic (k=2).
+9. **The Bianchi identity to the end.** Define s, verify s′ = 2sḢ in sympy; the FD residual — on three grids.
+10. **Re-assemble the protocol** — only after 2–8, with new numbers and without the old ones.
+
+### 4.1. Protocol: the renormalization of the background to Planck (✅ DONE 02.12.2026; the protocol written BEFORE the computation)
+
+Written in advance so that the change of the canon is traceable, not "it just happened".
+
+**What changes.** Currently the background is set by hand: Ωb = 0,05, Ωφ(0) = 0,70 → Ωm = 0,300. After the step the background is set by Planck: ω_b = 0,02237, ω_c = 0,1200, and Ωb, Ωc, Ωφ are derived from them.
+
+**How it is computed (the fixed point).** The parameter is Ωm. For each Ωm:
+
+1. Ωb = 0,157126·Ωm, Ωc = 0,842874·Ωm — this fixes ω_b/ω_c = 0,1864 (Planck);
+2. Ωφ(0) = 1 − Ωm − Ωr — the solver normalization;
+3. `solver.node(0.9, 0, B)` → E(a) → a BAO fit by a single constant A = c/(H₀r_d);
+4. r_d = 147,09 Mpc (Planck), h = c/(A·r_d);
+5. ω_c = Ωc·h²; one solves for Ωm at which ω_c = 0,1200.
+
+There is one equation because the ratio ω_b/ω_c is fixed by step 1: ω_c = 0,1200 automatically gives ω_b = 0,02237.
+
+**The machine control.** The same code on ΛCDM must give Ωm ≈ 0,299, h ≈ 0,690 and a χ² differing from the free BAO fit (10,271) by no more than 0,1 — for ΛCDM the ω_c prior costs almost nothing. **Not** 0,3153: the Planckian Ωm = 0,3153 also relies on the distance to last scattering, which this fixed point does not have. If the control gives 0,3153 — the Planckian Ωm has leaked into the code by accident; if it gives something far from 0,299 — the error is in the fixed point, not in the model.
+
+**Criteria.**
+
+- ✅ the step is accepted if the fixed point converges (|ω_c − 0,1200| < 1e−5) and the ΛCDM control passes;
+- ⚠️ "the Planck price for BAO" = χ²_BAO at the new normalization minus 8,897 (the family δc = 0 at Ωm = 0,300). This number enters the canon as a separate row;
+- ⛔ if the fixed point does not converge at Ωm ∈ [0,28; 0,36] — the model is incompatible with Planck at any Ωm, and this is recorded as a result, not bypassed by tuning.
+
+**What will be rewritten if the step passes:** §2.1 (a row "the Planck normalization" added), §2.3 (the vertex and χ² on the new background), §2.11 (the column "the required Ωc(0)" becomes exact), §7 blocker 2 (closes), §8 (the verdict).
+
+**What does not change:** the structural algebra (§2.4), the conventions (§2.5), R(0) = 3, the sign of r_MH, the profile over Lyα. They do not depend on the background normalization.
+
+### 4.2. Protocol: the lower bound in mass (✅ DONE 02.12.2026; the protocol written BEFORE the computation)
+
+**The problem.** At Ωm = 0,300 shooting loses the bracket between m = 0,20 and 0,25 (`no bracket: m=0.2`). At the Planck normalization Ωm and h depend on m nonlinearly, so the wall may come earlier or later — not known in advance.
+
+**What is known analytically, not from the computation.** As m → 0 the field decouples, and the family degenerates into ΛCDM. So the limit is known exactly:
+
+    χ²(m → 0) = χ²_ΛCDM = 10,348   (the Planck normalization)
+
+This makes the second bracket **unnecessary in substance**: we know where the profile is heading.
+
+**The criterion of a "sufficiently small mass".** m_suff is the smallest mass for which at least one of the following holds:
+
+- **(a)** |χ²(m) − 10,348| < 0,05 (within rounding), or
+- **(b)** the trend is monotonic over three consecutive nodes, and a linear extrapolation to m → 0 lands in 10,348 ± 0,05.
+
+If (a) or (b) is met — the absence of a bracket below is a solver limitation, not one of the data, and the mass verdict is closed: the minimum is internal, the boundary understood.
+
+**If neither (a) nor (b) is met before the wall** — this is recorded as an open question, and the mass verdict is bounded below ("m is no smaller than such-and-such"), not declared final.
+
+⛔ **Forbidden:** declaring the minimum a boundary one merely because the computation stopped. The solver wall is not a property of the data.
+
+**The result (02.12.2026).** Criterion (b) is met: χ² = 10,278 / 10,234 / 10,187 at m = 0,25 / 0,30 / 0,35, monotonically toward the limit of 10,348; below m = 0,20 shooting loses the bracket. The minimum is internal (m = 0,60), the boundary understood, the second bracket not needed. The numbers — §2.12.
+
+### 4.3. Protocol: the joint fit BAO + Planck with the transfer ε(δc) (✅ DONE 02.12.2026; the protocol written BEFORE the computation)
+
+**The question.** Planck measures ω_c **at recombination**, not today. If the δc channel raises ρc toward recombination by ε, then the Planckian ω_c = 0,1200 corresponds to a today's ω_c(0) = 0,1200/(1 + ε), i.e. a **smaller** one. That is exactly what was missing: at Ωm = 0,300 the model gives ω_c(0) = 0,11503 (−4,1σ).
+
+The key difference from §10.1: there h was wrongly frozen and Ωc turned. Here what is frozen is not h but the Planckian **ω_c(rec)**, and Ωm is solved through it — this is a legitimate equation, because ω_c(rec) is a measured quantity, not a model parameter.
+
+**Two bounds, both mandatory.**
+
+| variant | how it is compared with Planck | status |
+|---|---|---|
+| **B** (conservative) | ω_c(0) = 0,1200, no transfer | the lower bound of the effect; already computed (§2.12) |
+| **A** (with transfer) | ω_c(0)·(1 + ε) = 0,1200 | the upper bound of the effect; computed now |
+
+⛔ Variant A **must not** be quoted as a result without the words "an upper bound":
+ε is computed from the background, without the modified growth and the ISW.
+
+**How it is computed (two Planckian constraints, not one).** The channel couples only ρc, so **baryons are not transferred**: ω_b(0) = ω_b(rec) = 0,02237. Only ω_c is transferred. So the ratio ω_b/ω_c **today is no longer Planckian** — it is 0,1864·(1 + ε). Freezing it, as in §4.1, is not allowed here: that would give ω_b = 0,02237/(1 + ε) = 0,0212 at ε = 5,5%, i.e. −7,8σ.
+
+For each pair (m, δc) a system of two equations in (Ωm, h) is solved:
+
+1. Ωb = 0,02237/h², Ωc = Ωm − Ωb, Ωφ(0) = 1 − Ωm − Ωr;
+2. the solver node → E(a) and ε = e^{δc·Δu} − 1 from the same node;
+3. a BAO fit over A → h_BAO = c/(A·r_d), r_d = 147,09 Mpc;
+4. the equations: **(ω_c(0)·(1 + ε) − 0,1200 = 0)** and **(h − h_BAO = 0)**.
+
+The second equation is needed because h enters Ωb = 0,02237/h²: BAO and Planck must yield the same h. The system is solved by Newton's method with a numerical Jacobian (2 extra nodes per iteration, ~5 iterations).
+
+**The control:** at ε = 0 the system must reduce to §2.12 — there the ratio ω_b/ω_c = 0,1864 and ω_b = 0,02237 hold simultaneously, so the solutions coincide. That is the check that the two constraints do not conflict in the limit δc = 0.
+
+**An error of the first edition of the protocol caught (before the first result).** Initially it said here "Ωb = 0,157126·Ωm, as in §4.1" — i.e. the ratio ω_b/ω_c was frozen **today** while only ω_c was transferred. That would have given ω_b(0) = 0,02237/(1 + ε) = 0,0212 at ε = 5,5%, i.e. **−7,8σ** from Planck. The error is that the channel couples only ρc; baryons are conserved and cannot be transferred. Fixed before the launch; the computation was stopped and rewritten. The fifth case of one class in a day: a quantity taken in one configuration survived a change of configuration.
+
+ε depends on Ωm weakly (it is the field excursion), but freezing it is **forbidden** — that is exactly the error of §10.1. So ε is recomputed from the same node at **every** step of the root search: the equation is solved self-consistently from the start, without external iterations. More expensive (6–8 nodes per root instead of 2), but leaves no room for "a frozen quantity that survived its own computation".
+
+**The machine control.** At δc = 0 it must be ε = 0 and a reproduction of §2.12: m = 0,9 → Ωm = 0,3165, h = 0,6706, χ² = 10,596. If it does not match — the error is in the implementation of the transfer, not in the model.
+
+**Criteria.**
+
+- ✅ the channel is justified if, at the Planck normalization, it gives Δχ² ≤ −2 versus variant B (the AIC threshold at +1 parameter) **and** Ωm returns to the BAO optimum of 0,2975 ± 0,005;
+- ⚠️ if −2 < Δχ² < 0 — "it eases but does not pay for itself", recorded as a trend;
+- ⛔ if Δχ² ≥ 0 — the channel does not help even by CMB, and this is a final negative verdict on the only live application.
+
+**What was rewritten per the result:** §2.11 (the status and the direction table), §2.13 (variant A added), §8 (the CMB verdict), §10.1 (the table stays ⛔, but its conclusion returned through the legitimate route). The CMB blocker remains: the spectrum has not been computed.
+
+**What this step does not do:** it does not compute a real CMB spectrum. It is a test of direction and magnitude through a single transfer, not a replacement of the Boltzmann code. The full spectrum is a separate module (machine 11), and without it the CMB verdict stays an "indication", not a "measurement".
+
+#### The result (02.12.2026, `joint_cmb.py`, `joint_cmb_m09.log`)
+
+The control converged exactly: δc = 0 → 0,3165 / 0,6706 / 10,5957.
+
+| m | δc | Ωm | h | ε | ω_c(0) | χ² | Δχ² versus B |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0,90 | 0,03 | 0,3124 | 0,6702 | +1,74% | 0,11794 | 10,171 | −0,425 |
+| 0,90 | 0,045 | 0,3072 | 0,6713 | +3,37% | 0,11609 | 9,374 | −1,222 |
+| **0,90** | **0,06** | **0,3002** | **0,6733** | **+5,53%** | **0,11371** | **8,700** | **−1,896** |
+| 0,90 | 0,10 | 0,2739 | 0,6822 | +14,14% | 0,10513 | 12,940 | +2,344 |
+
+**By the protocol criteria: ⚠️ "it eases but does not pay for itself."** Both conditions are met except the threshold: Ωm returns to the BAO optimum (0,3002 versus 0,2975, a deviation of +0,0027 — inside ±0,005), the tension with Planck is removed, but Δχ² = −1,896 **falls short of −2 by 0,10**. This is not nitpicking: −2 is exactly the price of one parameter by AIC, and the channel does not work it off.
+
+**What this means and what it does not.** The criterion was written before the computation, and the result landed in the middle column, not in ✅. It must not be recorded as "the channel confirmed"; recording it as "refuted" is also wrong (this is not ⛔). The precise wording — in §2.13 and §8: the model stops being excluded but does not become preferred.
+
+### 4.4. Protocol: the two-dimensional profile (m, δc) (CLOSED 05.12.2026; the criteria written BEFORE reading the result)
+
+**The question.** §2.13 claims that the channel "flips the mass preference upward": at δc = 0,06 the heavy field beats the light one (8,700 versus 9,420). But this is a comparison of two points, not a profile. For m = 0,60 only δc = 0,06 was searched. If the light field has its own optimum δc ≈ 0,045, which gives χ² ≈ 8,8–8,9, the claim would weaken to "the mass is not determined even with the channel".
+
+**What is computed.** A grid m ∈ {0,60; 0,75; 0,90} × δc ∈ {0,045; 0,060; 0,075}, branch B, variant A (with the transfer), the machine `joint_cmb.py`. Plus the already-known rows of δc = 0 at the same masses. Before the run, 8 new nodes were expected (~8 min each); the control repeat of 05.12 recomputed all 12 rows of the profile.
+
+**The criteria (before the result).**
+
+- ⛔ **"it pulls the mass upward" refuted** if the min over δc at m = 0,60 gives χ² ≤ 8,80 (i.e. within 0,10 of 8,700). Then the mass is not determined, and the "flip" is an artifact of having searched only one point for the light field.
+- ⚠️ **weakened** if the min at m = 0,60 falls into 8,80…9,20: the direction exists but within 0,5 χ².
+- ✅ **confirmed as a direction** if the min at m = 0,60 > 9,20 and the gap between the masses is > 0,5 χ² over the whole range of δc.
+- In any outcome, the δc optimum is recorded separately at each mass: if it shifts with the mass, then δc and m are degenerate, and §2.13 must say so.
+
+**What the protocol does not do.** It does not turn the grid into a posterior: AIC is computed at each point with k = 3 (m, δc, A); ln Z is not computed. The profile over (m, δc) is a map, not a proof.
+
+#### The result (05.12.2026; `report_profile_m_dc_20261205.md`)
+
+The full profile computed by the current version of `joint_cmb.py` with two workers on CPU 6–7. The command and the SHA-256 of the sources/inputs are recorded in the report. The ΛCDM control: Ωm = 0,3165, h = 0,6706, χ² = 10,5957; all 12 rows converged.
+
+| m | δc | Ωm | h | ε | χ² | Δχ² versus ΛCDM | ΔAIC versus ΛCDM (k=3) |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0,60 | 0 | 0,3075 | 0,6805 | 0,00% | 10,036 | −0,313 | +3,687 |
+| 0,60 | 0,045 | 0,2982 | 0,6825 | +2,97% | 9,259 | −1,090 | +2,910 |
+| 0,60 | 0,060 | 0,2913 | 0,6850 | +4,98% | 9,420 | −0,929 | +3,071 |
+| 0,60 | 0,075 | 0,2827 | 0,6884 | +7,53% | 10,817 | +0,468 | +4,468 |
+| 0,75 | 0 | 0,3116 | 0,6760 | 0,00% | 10,154 | −0,195 | +3,805 |
+| 0,75 | 0,045 | 0,3023 | 0,6773 | +3,17% | 9,118 | −1,231 | +2,769 |
+| 0,75 | 0,060 | 0,2953 | 0,6795 | +5,26% | 8,860 | −1,489 | +2,511 |
+| 0,75 | 0,075 | 0,2867 | 0,6826 | +7,90% | 9,608 | −0,741 | +3,259 |
+| 0,90 | 0 | 0,3165 | 0,6706 | 0,00% | 10,596 | +0,247 | +4,247 |
+| 0,90 | 0,045 | 0,3072 | 0,6713 | +3,37% | 9,374 | −0,974 | +3,026 |
+| **0,90** | **0,060** | **0,3002** | **0,6733** | **+5,53%** | **8,700** | **−1,648** | **+2,352** |
+| 0,90 | 0,075 | 0,2915 | 0,6760 | +8,26% | 8,792 | −1,556 | +2,444 |
+
+The `ΔAIC` in the map uses the k = 3 prescribed by the protocol for the profile (m, δc, A), including in the δc = 0 rows. For a separate nested model with δc strictly fixed at zero, k = 2; its profile minimum has AIC = 14,04 (§2.13). These two comparisons must not be mixed.
+
+**Applying the criteria.** At m = 0,60 the minimum is 9,259: above the refutation threshold of 8,80 and slightly above the softening interval up to 9,20. The confirmation condition fails: at δc = 0,045, m = 0,60 beats m = 0,90 by 0,116; the minima of m = 0,75 and 0,90 differ by 0,160. So a robust gap of >0,5 over the whole range of δc is absent. By the pre-registered thresholds the outcome fell into neither the positive nor the negative category: **not refuted, but not confirmed either; the mass is not determined by this grid**. The grid minimum is at m = 0,90, its upper edge; the global minimum is not established. δc* shifts from 0,045 at m = 0,60 to 0,060 at m = 0,75 and 0,90, pointing to a degeneracy of m and δc.
+
+At the best point Δχ² = −1,648 versus ΛCDM, but ΔAIC = +2,35 versus ΛCDM; the χ² gain does not make the family preferred. This is a discrete profile, not a posterior.
+
+#### The archived table before the full recomputation (kept for provenance)
+
+Until 05.12.2026 there was no report on the full profile, so the values below were not used as current results. The state was corrected by the report `report_profile_m_dc_20261205.md`; the table is kept as a historical record. The nodes δc = 0,030 and 0,100 for m = 0,90 were taken from the separate computations of §4.3 and are not part of the new grid of §4.4.
+
+#### The preserved historical values (not a result)
+
+χ² over BAO at the Planck normalization; bold — the minimum over δc at the given m.
+
+| m \ δc | 0 | 0,030 | 0,045 | 0,060 | 0,075 | 0,100 | min |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| **0,60** | 10,035 | — | **9,259** | 9,420 | 10,818 | — | **9,259** |
+| **0,75** | 10,154 | — | 9,118 | **8,860** | 9,608 | — | **8,860** |
+| **0,90** | 10,596 | 10,171 | 9,374 | **8,700** | — | 12,940 | **8,700** |
+
+**The historical interpretation (before the full recomputation):** earlier it was recorded from this table that the channel "pulls the mass upward". It was replaced by the conclusion of the table above: the direction is not robustly confirmed.
+
+**The archived caveat (not the current conclusion):** the former reading of the table called the mass conclusion "a confirmation on the edge". It is not the current verdict; see the application of the pre-registered criteria above.
+
+#### The Gaussian prior and the 1σ interval over δc at m = 0,90 (✅ DONE 05.12.2026)
+
+**Status.** The archived numbers of §4.6 reproduced and recorded in `Отчёты-расчётов/report_joint_cmb_prior_20261205.md`; the protocol — §4.6. The ΛCDM control with the prior: `χ²_total = 10,3276` versus the archived `10,3274`, the prior term `0,0087 < 0,01`. The node `m = 0,9, δc = 0,06`: `8,678` versus the hard `8,700`, a change of `−0,022 < 0,1`. The hard equality did not distort the vertex.
+
+| δc | χ² (prior, min over Ωm/A) | Δχ² versus the best (8,678) | source |
+|---:|---:|---:|---|
+| 0 | 10,596 | 1,92 | a hard row, the prior ≈0 |
+| 0,030 | 10,171 | 1,49 | an archived estimate, not recomputed |
+| 0,045 | 9,187 | 0,51 | **measured** |
+| **0,060** | **8,678** | **0,00** | **measured** |
+| 0,075 | 8,745 | 0,07 | **measured** (the archived estimate 8,72 replaced) |
+| 0,090 | 10,469 | 1,79 | an archived estimate, not recomputed |
+
+The 1σ interval: conservative edges over the grid **δc ∈ ≈[0,039; 0,090]**; exact crossings of Δχ² = 1 — ≈[0,037; 0,085]. The edges are interpolated between the points; at 0,045/0,060/0,075 the prior minima were computed by `joint_cmb_prior.py`, at 0,030/0,090 — archived estimates.
+
+**The substantive conclusion.** δc = 0 is not a "lower bound outside the interval" in any grand sense but at a distance of ~0,05 (≈0,9χ²) from the best. "The channel is needed" is a ≈1,4σ statement, not a major win. The interval [0,039; 0,090] is wider than the expected 0,05–0,06; the upper edge is derived from the profiled prior, not from the single point δc = 0,06. For m = 0,60 the interval is wider still — δc = 0 there gives Δχ² = 0,78 < 1, i.e. the light field with the transfer is not "justified" even at 1σ.
+
+**What this changes in §2.13.** The conclusion "the channel flips the mass preference upward" is confirmed by the profile; the conclusion "δc = 0,06" remains "δc = 0,045…0,06 depending on m". The step in δc (0,015) is sufficient to see the shift of the vertex; the 1σ interval was obtained by a linear/quadratic interpolation of χ²(δc) at fixed m.
+
+### 4.5. Protocol: the CPL projection and the distance to the ellipse (✅ DONE 03.12.2026; the criteria written BEFORE the computation)
+
+**The question.** In §2.3, before the recomputation, there stood a table "the CPL distances of the track to the DESI+CMB ellipse" (6,8σ for M = 1,68) marked ✅. But its input — the (w0, wa) of the model, taken from the old background — was there, while the ellipse basis itself was never cross-checked. One must obtain the number anew and check what it even means.
+
+**What is computed (`cpl.py`, without a solver call at each step).**
+
+1. **The exact track.** From the solver node one takes w_eff(a) = −1 − (2/3)·dlnH/dlna on the grid a ∈ [0,3; 1]. This is not a fit but an identity for the background.
+2. **The CPL projection.** w(a) = w0 + wa(1−a) is fitted to w_eff(a) by a weighted least squares over the same interval. One gets the (w0, wa) point of the model — and the projection residual, which shows how well CPL describes this track at all.
+3. **The projection control.** For ΛCDM the projection must give exactly (−1, 0) with a zero residual. If not — an error in the sign or the weights.
+4. **The distance to the ellipse.** The Mahalanobis with the published numbers of §2.3 (w0 = −0,752 ± 0,057; wa = −0,86 ± 0,22; ρ = −0,975), σ = √Δχ².
+5. **The own valley.** Independently of the published ellipse — a direct CPL fit to the same 13 points of DESI DR2: (Ωm, w0, wa), E²(z) in closed form. Control: at (w0, wa) = (−1, 0) it must reproduce 10,271 / 0,2975 / 29,5246.
+6. **A single object.** One object of comparison is fixed: "the track of the family at the Planck normalization, the vertex over m" — not the M = 1,68 of the old table.
+
+**Criteria.**
+
+- ✅ the table of §2.3 is confirmed if the Mahalanobis distance of ΛCDM reproduces the stated 3,1σ (±0,2) and the distance of the track — 6,8σ (±0,3);
+- ⚠️ if ΛCDM does not give 3,1σ, the ellipse basis in §2.3 is not the one used for measuring; then the whole "distance" column is marked ⛔, and only the direct fit of item 5 counts;
+- ⛔ "CPL kills the family" is not considered established while the distance is measured to an ellipse whose center itself is not reproduced on ΛCDM.
+
+**What the protocol does not do.** CPL is a **projection** (a two-parameter approximation), not a model. The distance to the ellipse measures how much the track resembles a CPL variant of ΛCDM and says nothing about the quality of the family by BAO.
+
+#### The result (03.12.2026, `cpl.py`, `report_cpl.md`)
+
+- **Control 1 passed:** at (w0, wa) = (−1, 0), χ² = 10,27106, A = 29,5255.
+- **Control 2 failed:** ΛCDM gives 4,60σ to the ellipse of §2.3, not 3,1σ.
+- **The track projection:** Planck m = 0,60 → (−0,9497, −0,0734), the sum −1,023, rms 0,0014; Ωm = 0,300 m = 0,90 → (−0,8871, −0,1645), the sum −1,052, rms 0,0032. The structural w0 + wa ≈ −1 confirmed.
+- **The direct fit:** a valley with a minimum χ² = 5,640 at Ωm = 0,38, w0 = −0,240, wa = −2,508; the AIC better than ΛCDM by 0,63 (empty).
+- **By the criteria: ⚠️ the second criterion fired** — the ellipse basis is not the one used for measuring. The "distance" column of §2.3 → ⛔; "CPL kills the family" → not established. The table of §2.3 rewritten with the numbers above.
+
+**A side finding (for unification).** In `profile_m.chi2_lcdm` and `desi_dr2_check.py` radiation enters as a **constant** Ωr = 2,469·10⁻⁵, not as Ωr(1+z)⁴. Physically the latter is right, but it gives the control 10,2747 instead of 10,27104. The difference of 0,004 does not affect the conclusions, but `cpl.py` was brought to the constant so that the control converges; at some point this should be unified.
+
+---
+
+### 4.6. Protocol: Planck as a Gaussian prior instead of a hard equality (✅ DONE 05.12.2026: the archived numbers reproduced; the criteria written BEFORE the computation)
+
+**The objection to §2.13.** The system requires ω_c(rec) = 0,1200 **exactly**, while Planck gives σ(ω_c) ≈ 0,0011 (≈ 1%). A hard equality is a zero error of Planck, and it makes the vertex over δc **sharper than it is**: the narrow interval 0,045–0,10 is partly bought not by the data but by the absence of an error. This is exactly the class of error as contradiction #11: a quantity (the σ of Planck) thrown out and its place taken by a point.
+
+**What changes.**
+
+1. The constraint becomes a Gaussian prior for **both** models:
+
+       χ²_total = χ²_BAO(A) + ((ω_c(0)·(1+ε) − 0,1200)/0,0011)²,
+
+   where for ΛCDM ε = 0 (no transfer) and for the family ε comes from the same node.
+2. **The parameters are (Ωm, A), not (Ωm, h).** Under the hard equality h was tied to A via h = h_BAO; under the prior there is no root, and a free h together with a profiled A would be a double count of the same normalization. So A is a parameter, and h = c/(100·A·r_d) is **derived**, with ω_c(0) = (Ωm − ω_b/h²)·h² computed from it. This makes the system self-consistent at every point, not only at the root.
+3. **The parameter count for AIC.** With the prior, Ωm is no longer determined by an equality, so k_ΛCDM = 2 (Ωm, A), k_family = 4 (m, δc, Ωm, A). The difference k_family − k_ΛCDM = 2 is the same as before (3 − 1), so **the AIC difference is comparable with the old one, but the absolute values are not**.
+
+**The recombination convention is fixed here: z_rec = 1100, a_rec = 1/1100** (as in `machine.py`). `A_REC` in `joint_cmb.py` and `cmb_transfer.py` brought to 1/1100. The former numbers of §2.13 were computed at 1/1101: there ε is 5,533% versus 5,527% — a shift of 0,006 percentage points, below the quoting precision (ε is given to 0,01%). One control point is recomputed at 1100 so that this claim is verified, not merely stated.
+
+**Criteria.**
+
+- ✅ the prior is accepted if ΛCDM pays ≈ 0 (χ² 10,348 + prior term < 0,01) and the χ² of the family changes by less than 0,1: then the conclusion of §2.13 did not depend on the hardness;
+- ⚠️ if the χ² of the family **falls** by more than 0,5 — the hard equality did distort the vertex, and §2.13 must be rewritten with the new numbers;
+- the interval of δc is given by Δχ² = 1 (1σ) from the profile over δc at fixed m; the width of the interval is the main result of this step;
+- ⛔ if the 1σ interval of δc includes 0, the wording "the channel is needed" is withdrawn regardless of the AIC.
+
+**The results (05.12.2026; the report `report_joint_cmb_prior_20261205.md`).**
+
+- ✅ The first criterion: ΛCDM with the prior `χ²_total = 10,3276` (the archive `10,3274`), the prior term `0,0087 < 0,01`; the family `m = 0,9, δc = 0,06` — `8,678` versus the hard `8,700`, a change of `−0,022 < 0,1`. The hard equality did not distort the vertex; the conclusion of §2.13 stands.
+- ✅ The 1σ interval: conservative edges `δc ∈ ≈[0,039; 0,090]`, exact crossings `≈[0,037; 0,085]`; `Δχ²(δc = 0) = 1,92` → "the channel is needed" at the level of ≈1,4σ.
+- The profile: 0,045 — 9,187; 0,06 — 8,678; 0,075 — 8,745 (measured; the archived estimate 8,72 replaced); 0,030/0,090 — archived estimates.
+
+**The fixed bug of the `lcdm` mode.** `joint_cmb_prior.py` started from `hard_center(0.9, 0.0)` — the family row `m = 0,9, δc = 0`, not ΛCDM. The local optimizer stayed nearby and gave `χ²_BAO ≈ 54`, `χ²_total ≈ 69,9`. Starting from the canonical `h = 0,6890` returns `10,3276`. The fix is one line; the physics unchanged; the diff is in the report.
+
+**What the protocol does not do.** It does not replace the CMB spectrum: the prior is still one number (ω_c at recombination), not TT/TE/EE. The sign of the ISW contribution of the channel is undetermined and may act **against** ε (see §7, blocker 7), so all numbers with the transfer remain an upper bound.
+
+#### The control (03.12.2026; reproduced 05.12.2026)
+
+ΛCDM with the prior: Ωm = 0,2992, h = 0,6895, ω_c(0) = 0,11989, χ²_BAO = 10,3173, the prior term 0,0101, **χ²_total = 10,3274**. Against the hard 10,348 — a price of 0,02. The first half of the criterion ✅: ΛCDM barely feels the prior.
+
+The reproduction of 05.12.2026 after fixing the start: Ωm = 0,2993, h = 0,6895, ω_c(0) = 0,11990, χ²_BAO = 10,3189, the prior 0,0087, **χ²_total = 10,3276**.
+
+**Why this is not a tautology.** In the hard solution ω_c(rec) = 0,1200 by construction, so the prior term there is zero, and the minimum with the prior can only be **below** the hard χ². The magnitude of this gain is the answer to the question of whether the hard equality distorted the vertex: if it is < 0,1 — it did not (✅); if > 0,5 — it did (⚠️, rewrite §2.13). An order-of-magnitude estimate: a 1σ shift by the prior (Δω_c = 0,0011) corresponds to Δh/h ≈ 0,5% and ΔA ≈ 0,15; the BAO curvature in A is about 290, i.e. a 1σ excursion costs ~3 units of χ². So the optimum sits deep inside 1σ, but the gain may well be 0,1–0,5 — that is computed, not guessed.
+
+#### The result: a check at m = 0,9, δc = 0,06 (03.12.2026)
+
+A minimum over (Ωm, A) with the prior, `joint_cmb_prior.py`, z_rec = 1100:
+
+| | the hard §2.13 | with the prior |
+|---|---:|---:|
+| Ωm | 0,3002 | 0,2996 |
+| h | 0,6733 | 0,6737 |
+| ε | 5,53% | 5,53% |
+| ω_c(0) | 0,11371 | 0,11360 |
+| χ²_BAO | 8,700 | 8,668 |
+| the prior term | 0 (by construction) | 0,01 |
+| **χ²_total** | **8,700** | **8,678** |
+
+A gain of 0,022 < 0,1 → **✅ the hard equality did not distort the vertex.** The shifts of Ωm (−0,0006) and h (+0,0004) are within the grid step. So Planck could have been taken by equality, but now this is **verified**, not assumed.
+
+**Incidentally, the convention was also checked.** The same node at z_rec = 1100 gives ε = 5,53% (5,527%); at 1101 it was 5,533% — a shift of 0,006 pp, χ² unchanged. The claim of §5 "below the quoting precision" confirmed by a number.
+
+### 4.7. Protocol: ISW (computationally-methodological) (✅ DONE: the baseline 03.12.2026;
+the family ISW — machine 11; the criteria written BEFORE the computation)
+
+**The question.** How much ISW contribution does the family (a massive field + the δc transfer) add to the ΛCDM channel, and how does this ISW/ΛCDM relate to ΛCDM — especially to EdS. The numbers "ISW/ΛCDM = 2,1–4,5" of table 3.1б are invalid: they were computed on an un-settled baseline Φ₀/Φ_rec (0,64 / 0,69 versus the anchor 0,78) — **§7 blocker-6; the closure deferred this** ("the open ISW tail — not a recomputation but a deferred step 4").
+
+**What is computed.**
+- the full ISW and the k-weighted ISW with the survey kernel — separated;
+- tests on the backgrounds EdS and matter+Λ;
+- normalization to the baseline Φ₀/Φ_rec = 0,6375 (the honest growing mode; the controls of f: 0,6927 / 0,7718 — the literature), the variant 0,78 — without radiation (the approximation on which the old 2,1–4,5 was normalized).
+
+**The boundaries of the module.** Module 7 is responsible only for the baseline (EdS / matter+Λ / ΛCDM); the contribution of the family requires the modified growth of perturbations and is computed in machine 11. A number "the ISW of the family" from module 7 — ⛔.
+
+**The conventions (frozen here):** the baseline Φ₀/Φ_rec = 0,6375; the old normalization (2,1–4,5) — to 0,78 — is recorded as an artifact. The modified growth of perturbations and the ISW contribution of the channel in the spectrum are machine 11, not 7.
+
+**Criteria.**
+- ✅ EdS: Φ₀/Φ_rec = 1,000000 **and** ISW_EdS = 0 — these are two different controls: the normalization of the potential (D ∝ a → Φ = const) and the physical absence of ISW; "ISW/ΛCDM = 1" mixed them;
+- ⚠️ if the ISW×galaxies cross-correlation agrees with ΛCDM at 10–20%, and the 2× enhancement gives 5–10σ — a serious constraint, but only after the baseline is settled (that is why module 7 was opened after it, not before);
+- ⛔ if, after the recomputation, the number 2,1–4,5 disappears from the "honest" base — "ISW is the main tension" falls out of our reach.
+
+**What the protocol does not do.** It does not measure directly; it computes the predicted ISW ratio on specific backgrounds and clusters and compares with EdS.
+
+#### The result (03.12.2026, `isw.py`, `report_isw.md`)
+
+**First — a machine revision.** The first version of `isw.py` took `state_at(...)[0]` — the background field u, not the metric potential Φ — and formulated the EdS control as "ISW/ΛCDM = 1". This mixed the normalization Φ₀/Φ_rec with the physics: in EdS D ∝ a, Φ = const, hence ISW_EdS = 0. The machine rewritten: Φ ∝ D(a)/a, the integral ∂Φ/∂t, the backgrounds EdS / matter+Λ / ΛCDM.
+
+| background | Φ0/Φrec = r | A = 2(1−r) | A/A_ΛCDM |
+|---|---:|---:|---:|
+| EdS | 1,000000 | 0,000000 | 0,000000 |
+| matter+Λ (0,78) | 0,778997 | 0,442005 | 0,609635 |
+| **ΛCDM (the honest mode)** | **0,637484** | **0,725033** | **1,000000** |
+
+**Controls.** EdS: r = 1,000000, A = 0 — ✅; ΛCDM: r = 0,637484 — ✅; matter+Λ: r = 0,778997 versus 0,77901 — ✅; the total-variation integral agrees with 1−r to 4,3e-10 (ΛCDM) and 4,3e-15 (matter+Λ).
+
+**The artifact of 0,78.** A(0,78)/A(ΛCDM) = 0,610, i.e. the old normalization understated the ISW by a factor of 1,640; the old 2,1–4,5 on the honest base rescale into 1,28–2,74. This is a normalization shift, not a computation of the family.
+
+**The boundaries.** The family ISW (δc ≠ 0) is not computed: one needs δφ, δc, Φ, Ψ — machine 11. The k-weighted ISW requires the survey kernel and P(k); not computed here. The full ISW is single-mode, without a projection.
+
+**The verdict.** ✅ The baseline closed; module 7 closed as the methodological base. The family ISW and the CMB spectrum — module 11. The external replication of this base — §5.11: EdS and matter+Λ confirmed; the ΛCDM row of the replication is not independent.
+
+### 4.8. Protocol: the perturbations of the coupled system — μ(k,a), Σ(k,a), growth (machine 11a)
+(⏳ 03.12.2026; the criteria written BEFORE the computation)
+
+**The question.** Does the channel (δc ≠ 0) change the growth of DM perturbations and the potential, on which scales and by how much; does it enhance or suppress σ8 and ISW.
+
+**Why a separate protocol.** Module 11 in §6 was recorded as a single item "TT/TE/EE + the modified growth". These are two different machines with different controls: the perturbations of the coupled system (11a) and the spectrum (11b). Mixing them in one run means having no verifiable stage at all. So 11 is split, with the criteria below.
+
+**What is computed (11a).** A linear system in the Newtonian gauge, conformal time: the field χ = δφ/M_Pl, DM (δc, θc), baryons (δb, θb) uncoupled, the metric (Φ, Ψ). The coupling β = δc in units of M_Pl; the source of the field is −a²βρcδc — the sign is consistent with the background (□φ − V,φ = +βρc gives in FRW φ̈ + 3Hφ̇ + V,φ = −βρc, which is what stands in `solver.py`); the fifth force enters the Euler equation of DM as Ψ + βχ. The derivation of the equations — in the report; the canon carries the result.
+
+**Approximations (fixed).** Quasi-static: k ≫ aH and k ≫ H; the terms with Φ′ and the metric in the field equation omitted. For growth and σ8 this is standard; for the ISW on the horizon it is not, so the ISW of 11a is tagged "quasi-static" and does not enter the verdict (the honest ISW is 11b).
+
+**The output.** μ(k,a) = G_eff/G, Σ(k,a) (lensing), D(k,a), f(k,a), the ratio of σ8 to ΛCDM, QS-ISW.
+
+**Readiness criteria (all mandatory).**
+1. δc = 0 at any m: D(k,a) matches `growth.py` to 1e-3; Φ₀/Φ_rec = 0,637484 (§4.7).
+2. The heavy field: m/H₀ = 300, k = 0,001 h/Mpc (k ≈ 4,3 H₀): μ = 1 ± 1e-3 — the field does not manage to respond on scales beyond the Yukawa radius 1/(am).
+   *A correction of 03.12.2026, before the physical run:* the first edition said "m/H₀ = 30, k ≤ 0,1", but that is deep **inside** the radius 1/(30H₀) ≈ 100 h/Mpc, where μ must be 1+2β², not 1. The test showed exactly that (1,0113 at β = 0,1). The error was in the criterion, not in the code.
+3. m → 0, k ≫ aH: μ = 1 + 2δc² ± 1e-3 (Damour–Nordtvedt); at δc = 0,1 this is 1,020.
+4. k → 0: D(k, a = 0,5) reaches a plateau — on superhorizon scales there is no growth in k (compare the two smallest k; D(1) = 1 by definition and unfit for this).
+5. δc > 0 ⇒ μ ≥ 1 at all k: the fifth force attracts. A violation is a sign error, not physics; the run in that case is invalid.
+
+**A correction on the facts (03.12.2026, before the physical run).** During debugging, criterion 6 was added — the stability of the ratio A_family/A_ΛCDM to the normalization point. It is **not met**: 0,8795 (normalized at z = 1000) versus 0,8709 (z = 300), a difference of 0,86% at a threshold of 0,5%. The reason is physical: at z = 1000 the quasi-statics is not yet valid (g(300) = 1,36 versus 1,57 for `machine.py`), so the absolute QS-ISW is shifted. Consequence: **QS-ISW in 11a is ⚠️ a diagnostic and does not enter the verdict**; the exact ISW on the horizon is only 11b. Criteria 1–5 are met (see the §4.8 result).
+
+**The boundaries.** 11a gives neither TT/TE/EE nor an honest ISW on the horizon (that is 11b). The numbers of 11a must not be quoted as a CMB constraint.
+
+#### The result (03.12.2026, `perturb.py`, `report_perturb.md`)
+
+A system of 6 equations (§4.8) solved for three nodes; the coupling sign β = −δc, the enhancement μ ∝ β², so it does not depend on the sign of δc.
+
+**Controls 1–5 — all ✅:** δc = 0 against `growth.py` (max|ΔD| = 1,9·10⁻⁴); m = 300 → μ = 1 (1,0000); Ωb = 0, m → 0 → μ = 1 + 2δc² (1,004953 versus 1,005; 1,019824 versus 1,020); the plateau of D(0,5) as k → 0; μ ≥ 1 at δc > 0.
+**Control 6 (the stability of QS-ISW) not met:** 0,8795 versus 0,8709 — 0,86% at a threshold of 0,5%. Consequence: QS-ISW is ⚠️ a diagnostic, not a result.
+
+| m/H₀ | δc | μ(0), k = 0,1 | 1 + 2δc²Ωc/Ωm | f(0) | f(0), β = 0 | D_family/D_GR (z=1) | A_QS/A_GR |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0,6 | 0,06 | 1,006012 | 1,00600 | 0,51505 | 0,51349 | 0,99853 | 0,958 |
+| 0,9 | 0,06 | 1,006006 | 1,00600 | 0,51470 | 0,51315 | 0,99855 | 0,959 |
+| 1,5 | 0,10 | 1,016684 | 1,01667 | 0,51827 | 0,51405 | 0,99614 | 0,893 |
+
+**What this means.**
+- The fifth force gives +0,6% (δc = 0,06) and +1,7% (δc = 0,1) to the force on DM; this is exactly 2β²Ωc/Ωm and does not depend on k on all RSD scales (the field is light).
+- D(1)/D_GR(1) = 1 **by construction** (D is normalized at a = 1); the ratio is meaningful at z > 0: at a fixed amplitude today, the family grew stronger by 0,15…0,39% over z = 1…0.
+- For module 6 (§5.7) this is a correction of 0,15…0,39% at z = 1 — 20 times smaller than the data errors; Δχ² changes by less than 0,01. No recomputation needed.
+- QS-ISW: the fifth force *decreases* the ISW by 4…11% relative to the same background without the coupling (the potential is deeper, less decay). The sign is preliminary; the magnitude ⛔.
+- Σ = 1 is a prediction of the model (Φ = Ψ, the δρ_φ contribution suppressed by (H/k)²), not a number.
+
+**The boundaries.** TT/TE/EE — 11b. The background is the solver one (Ωφ(0) = 0,7, Ωm = 0,2999), not the Planckian fit of §2.13 (Ωm = 0,3002): the numbers do not transfer here.
+
+### 4.9. Protocol: CMB TT/TE/EE (machine 11b) (✅ step 0 on 05.12.2026; ✅ step 1 on 06.12.2026; ✅ step 2 — TT δc=0, criterion 1 — 06.12.2026; step 3 ⏳; the criteria BEFORE the computation)
+
+**The question.** What is the spectrum of the family (δc ≠ 0) in TT/TE/EE, and does the channel change the sign and magnitude of ε versus the background estimate of §2.13.
+
+**The base.** An intrinsic hierarchy: photons (T, E), baryons, DM, massless neutrinos; tight coupling up to z_tc, then the full hierarchy; line-of-sight. At stage 1 δc = 0: the field does not enter the perturbations, the coupling of DM to the field is off. The field and the coupling terms — step 4 (the family run). The control — CAMB 2.0.5 (a ready aarch64 wheel), on the same cosmology. The virtual environment lives outside the folder and disappears when the server restarts; it is recreated:
+
+    python -m venv --system-site-packages /tmp/opencode/venv
+    /tmp/opencode/venv/bin/python -m pip install --no-cache-dir camb
+
+The system python 3.14 is under PEP 668, so install only inside the venv.
+
+**Stage 1 — a TT/TE/EE control at δc = 0 (first TT, then TE/EE; the protocol before the run).**
+
+- The control cosmology is the Planckian ΛCDM fixed point of §2.12: ω_b = 0,02237, ω_c = 0,1200, h = 0,6890, Ω_m = 0,2999. The historical Ω_m = 0,300 and the protocol Ω_m = 0,314 are not to be used here.
+- CAMB 2.0.5 supplies the background and recombination (`H(a)`, η, x_e, opacity, visibility, τ); the intrinsic hierarchy and line-of-sight use these arrays as a fixed input. This isolates the test of the hierarchy/integration; it is **not** a test of a self-consistent recombination of the coupled model. For the family runs one needs one's own, or separately calibrated, recombination.
+- The control initial parameters: A_s = 2,1·10⁻⁹, n_s = 0,965, k₀ = 0,05 Mpc⁻¹, τ = 0,054, T_CMB = 2,7255 K, N_eff = 3,046; massless neutrinos, as in the intrinsic hierarchy. This is a consistency test of the implementation, not a claim about full Planck modeling with a neutrino mass of 0,06 eV.
+- The intrinsic and CAMB TT are compared for one control cosmology, identical initial parameters, no lensing, and in one convention: raw C_l in µK². If the intrinsic integrator returns a dimensionless C_l, it must be converted to µK² via T_CMB; comparing C_l with D_l, or a dimensionless C_l with µK², is forbidden.
+- The mode normalization and C_l are fixed explicitly. `initial_tc` sets Φ₀ = 1 (`Dg = −2`, `Dc = −1,5`, `Dr = −2` at `a = 10⁻⁶`); this is a normalization to a unit initial potential, not to curvature. The chain is closed analytically: `C_l = (2/π)∫dk·k²·P_Φ·|Θ_l^{Φ=1}|²`, `P_Φ = (4/9)P_ζ`, `P_ζ = (2π²/k³)·A_s·(k/k₀)^{n_s−1}`, whence `C_l = (16π/9)·A_s·∫dlnk·(k/k₀)^{n_s−1}·|Θ_l^{Φ=1}|²`. The multiplier `8π²/9 = (16π/9)/(2/π)` is the transition `P_ζ → P_Φ`, not a discrepancy. CAMB defines `Weyl = (Φ+Ψ)/2`; the CAMB `Δ_l` is normalized to curvature (`ζ = 1`), so `|Δ_l^{CAMB}| = (2/3)|Δ_l^{Φ=1}|` and one must compare `|Θ_l^{Φ=1}|` with `(3/2)|Δ_l^{CAMB}|` (the sign — by convention), not with the `Weyl` from `get_time_evolution` without a separate calibration.
+- First run a diagnostic computation, then a convergence check of the k-integral on a successive refinement of the grid. The readiness criteria below apply only after the numerical error of the grid is below the comparison tolerance. Family spectra, χ² and conclusions about the transfer are not computed at this stage.
+- Run the computation only from the copies in `Расчётные-машины/Оптимизация/`, by two worker processes over independent k (not a multithreading of one ODE). After each completed k, atomically save the intermediate transfers and sync the checkpoint into `Linux/Данные-КМВ/`; every `.npz` from `Данные-КМВ/` and every `.npz` the computation reads or writes must be copied into `Linux/Чекпоинт/` under the same names, with the md5 of the copy and the original cross-checked — literally all of them, not only the ones needed by the current run (the registry: `Чекпоинт/INDEX.md`); after a restart, restore the latest checkpoint. If the grid or lmax do not match the checkpoint, stop and pick a new tag instead of overwriting the data. A sync error must be shown explicitly; the local computation and the checkpoint are not discarded. On an unexpected worker termination, repeat the remaining points with one worker; never relax the ODE tolerances automatically. Do not touch the original machines.
+- The integrator must not store a dense interpolant of the whole ODE trajectory: output values are requested via `t_eval` only on the line-of-sight grid and at the stage boundaries. The accuracy is defined by the given rtol/atol and grid controls; memory savings do not change the physical system.
+- A diagnostic lower tier (not for a C_l verdict):
+
+      cd /tmp/opencode/Linux/Расчётные-машины/Оптимизация
+      /tmp/opencode/venv/bin/python cmb11b_cl.py --nk 32 --lmax 1500 \
+          --workers 2 --tag stage1_planck_diag --bg-tag stage1_planck
+
+  The tag `stage1_planck` is an invalid archive; do not use it for a new computation.
+
+**Readiness criteria** apply after steps 0–1 of the plan below: without an explicit normalization and a k-convergence they carry no force.
+1. δc = 0: TT against CAMB ≤ 1% at 30 ≤ l ≤ 800 and ≤ 3% up to l = 1500; TE/EE — sign and phase, amplitude ≤ 5%.
+2. δc = 0, any m: the spectrum does not depend on m (the field is uncoupled).
+3. m/H₀ = 30: the family converges to the ΛCDM spectrum.
+4. The family run: ΔC_l/C_l and the shift of the first peak; the sign of ε in the spectrum is compared with the background ε = 5,5% (§2.13).
+5. χ² against Planck — only by the official TT/TE/EE files (when available, downloaded into `Первоисточники/planck/`); otherwise only ΔC_l/C_l, without substituting χ².
+
+**Boundaries.** Without the Planck files χ² is not computed. "CMB untouched" — ⛔, until 11b is closed.
+
+#### The current state (06.12.2026; step 0 closed, the TT δc=0 merged, criterion 1 met; TE/EE ⏳)
+
+**What was done.**
+- `cmb11b_bg.py` — the background and visibility from CAMB (`x_e`, `opacity`, `visibility`) plus the conformal age η. The working file `Данные-КМВ/cmb_bg_stage1_planck.npz`: z* = 1089,90; r* = 144,450 Mpc; r_drag = 147,110 Mpc; η₀ = 3,242664; η* = 0,064469; Δη = 3,178194 (in units of H₀⁻¹); ∫g dη = 0,999998. In the code k is converted into H₀ units: k_code = k/H₀ = 87,03 at k = 0,02 Mpc⁻¹, so x* = k_code·Δη = 276,574. Substituting k in Mpc⁻¹ directly into η gives 0,064 — that is not x*. χ* = Δη·c/H₀ ≈ 13,83 Gpc — the distance to the last-scattering surface; r* = 144,45 Mpc is the sound horizon, and substituting r* for χ* is forbidden (a spurious x* ≈ 2,9).
+- `cmb11b.py` — the intrinsic hierarchy in the Newtonian gauge: tight coupling up to z = 1200 (the working copy; in the step-0 diagnostics — up to z = 5000), then the full system (photons T/E, baryons, DM, massless neutrinos, lmax = 120), line-of-sight with analytic derivatives.
+- `cmb11b_cl.py` — the TT spectrum by the formula `C_l = (16π/9)·A_s·∫dlnk·(k/k₀)^{n_s−1}·|Θ_l|²` (k in Mpc⁻¹), multiprocess. The formula corresponds to `Θ_l` at `Φ₀ = 1`; the derivation of the prefactor — in the step-0 protocol.
+- `Данные-КМВ/cmb_bg_stage1_planck.npz` exported into `Чекпоинт/cmb_bg_stage1_planck.csv`: 6000 rows × 24 columns; an exact round-trip conversion verified.
+
+**What was established (diagnostics, not a C_l verdict).**
+- The background and visibility: `g-err = 1,97·10⁻⁶`, `∫g dη = 0,999998`; the background is fit as a fixed input.
+- The metric at k = 0,02: the ratio `(Φ+Ψ)/Weyl_CAMB = 846,312` with a spread of `7,38·10⁻⁵` over z = 100…2000. CAMB defines `Weyl = (Φ+Ψ)/2` (`camb/symbolic.py`: `Phi_N + Psi_N − 2·phi = 0`), so the ratio of the intrinsic amplitude `(Φ+Ψ)` to the CAMB `(Φ+Ψ)` is 423,156. This is a diagnostic of the `get_time_evolution` output, not a mode rescaling: at k = 0,005/0,01/0,02/0,04 the same ratio is 973,7/1237,6/418,4/−132,3, i.e. it is not a constant. The ISW shape at k = 0,02 matches (a correlation of 0,999997), but the amplitude ratio of 424,2 is also not a universal factor. The mode normalization is closed analytically (see the protocol above), not via 423.
+- The source at k = 0,02: `S/T_CAMB = 727,643` with a spread of `8,90·10⁻²` where g > 2% max. This is a ratio of source to source in different units (`S` in H₀, `T_CAMB` in Mpc⁻¹); `727,643·H₀ = 0,16725` — a dimensionless scale close to the transfer ratio of 0,144–0,168. A residual of ~10–15% is the difference in the composition of the source (monopole, ISW, Doppler, quadrupole), not a normalization factor of `C_l`. **A correction of 05.12.2026:** after `A_TC = 1/5000` the residual at `k = 0,02` is 0,28%; the number 727,643 remains a diagnostic of units, not a physical residual.
+- The transfer at k = 0,02: the best constant ratio `Θ_l/Δ_l^CAMB = 0,1616`; the correlation 0,941; the residual after the constant 30,7% of the rms. After cutting `|Δ_l| > 0,2 max`, the medians over the bands are `0,1438` (l = 2–30), `0,1391` (30–100), `0,1770` (100–200), `0,1676` (200–300); the relative spread within the bands 0,50/0,44/0,40/0,06. A drift of ~23%; one constant cannot describe the transfer within 2%. **A correction of 05.12.2026:** this number was obtained by a trapezoid on a non-uniform ODE grid and is not a physical residual. On a uniform χ-grid with `η0 = b.eta0` the residual at `k = 0,02` is 0,28% after starting the full hierarchy at `z = 5000`; see the status of 05.12.2026 below and `report_step0_kscan_20261205.md`.
+- The transfer at different k: the ratio `Θ_l/Δ_l` changes and flips sign; the old medians over different l bands (`0,01587` at k = 0,002; `0,12082` at k = 0,01; `−0,00750` at k = 0,035; `−1,28107` at k = 0,08) confirmed this but mixed k and l. A clean test at a fixed z = 1000: the metric ratio 973,7/1237,6/418,4/−132,3 at k = 0,005/0,01/0,02/0,04. The root cause of the discrepancy not established. **A correction of 05.12.2026:** the old medians mixed k and l and were a projection artifact; after the uniform χ-grid and `A_TC = 1/5000` the ratio at a fixed k is constant (`c = −1,50`), see the status of 05.12.2026 below.
+- The hypothesis of a missed cross term in `g''` checked and rejected: `Bg.vis` contains `op1`, `op2` and the formula `op·e^{−τ}(op²−3·op·op1+op1²+op·op2)`; this specific error does not explain the discrepancy.
+- The three ratios — 846/423 (the metric), 727 (the source) and 0,144 (the transfer) — belong to different objects. Step 0 showed: the mode normalization is set
+  analytically (`Φ₀ = 1`, `P_Φ = (4/9)P_ζ`, the prefactor `16π/9`), not by the ratio of 423; 423 is a diagnostic of the `get_time_evolution` output, which is not `Δ_l^{Φ=1}`. For the CAMB `Δ_l` (`ζ = 1`) the proper comparison is `|Θ_l|` against `(3/2)|Δ_l|`; the observed ratio of 0,14–0,18 instead of 1,5 remains an open discrepancy of the implementation, not a normalization constant.
+- The only valid checkpoint after the fixes: `Данные-КМВ/cmb11b_checkpoint_stage1_planck_losfix.npz`, 3/32 (indices 0, 1, 2; k = 10⁻⁵…1,94·10⁻⁵), `max|Θ_l| = 1,36·10⁻⁵`. This is a superhorizon tail (kχ* ≈ 0,14–0,27), not a spectrum; no C_l was built.
+
+**What is invalid.**
+- The full run of 32/32 and its `C_l` — an archive. After the discovery of two errors of the LOS source (the visibility derivatives; E₂), its `Θ_l` and `C_l` are not a measurement of the model and are not quoted in the canon. The files `cmb11b_checkpoint_stage1_planck.npz` and `cmb11b_cl_stage1_planck.npz` remain in `Данные-КМВ` only as an archive.
+- The 32-point grid `k = 10⁻⁵…0,3` is diagnostic, not a basis for a C_l verdict. At `Δlnk = 0,333` the phase of the projection kernel `j_l(kχ*)` changes by `x*·Δlnk` ≈ 92 rad per step at k = 0,02 (about 15 periods) and ≈ 460 rad at k = 0,1; the kernel is unresolved. The acoustic period of the source in `ln k`, `2π/(k r*)`, gives 6,5 points at k = 0,02, 1,3 at k = 0,1 and 0,44 at k = 0,3; above k ≈ 0,05 it is unresolved too. The k-integral is unresolved; the convergence not tested.
+- Criterion 1 on the corrected code **was not tested**. The wording "failed" refers to the invalid run and does not enter the current status.
+- TE/EE were not computed: `cmb11b_cl.py` has only TT. χ² was not computed: there are no Planck TT/TE/EE files in `Первоисточники/`.
+
+**The final computation of 11b** is a valid TT/TE/EE spectrum for δc = 0 passing criterion 1, plus the family `ΔC_l/C_l` and the first-peak shift for δc ≠ 0; χ² — only with the official Planck files available. Right now this computation does not exist; below is the plan by which it is obtained.
+
+**Technically.** The old default `--tag stage1_planck` points at an invalid checkpoint. For the `losfix` branch, specify `--tag stage1_planck_losfix --bg-tag stage1_planck` explicitly; for the new steps — a new tag, without overwriting the archive.
+
+#### The action plan before the first valid spectrum
+
+**Step 0. The normalization audit (no grid, one k = 0,02).**
+- Write out the chain `S → Θ_l → C_l` with explicit coefficients: the definition of `S`, `Θ_l = ∫S j_l dη`, the prefactor of `C_l`, the convention for `A_s` and `Φ₀`.
+- Fix the factor 2: CAMB `Weyl = (Φ+Ψ)/2`; check what exactly `get_time_evolution("Weyl")` returns and compare `Φ+Ψ` with `2·Weyl` (or with `Weyl` if the output is already doubled).
+- The mode normalization: `initial_tc` sets `Phi0 = 1`. The explicit translation: `P_Φ = (4/9)P_ζ`, `C_l = (2/π)∫dk·k²·P_Φ·|Θ_l^{Φ=1}|²` `= (16π/9)·A_s·∫dlnk·(k/k₀)^{n_s−1}·|Θ_l^{Φ=1}|²`. The multiplier 423,156 must not be used for this: it is not a constant in k.
+- The prefactor `16π/9` is derived: `(2/π)·(4/9)·2π² = 16π/9`; `8π²/9 = 8,77` is the ratio `(16π/9)/(2/π)`, i.e. the transition `P_ζ → P_Φ`, not a discrepancy. For the CAMB `Δ_l` (`ζ = 1`) the equivalent formula is `C_l = 4π·A_s·∫dlnk·(k/k₀)^{n_s−1}·|Δ_l|²`; comparing with `16π/9` gives exactly `4/9`.
+- Compare `Θ_l` with `Δ_l` in one normalization: `|Δ_l^{CAMB}| = (2/3)|Δ_l^{Φ=1}|`, i.e. `|Θ_l^{Φ=1}|` against `(3/2)|Δ_l^{CAMB}|` (the sign — by convention). The `Weyl` from `get_time_evolution` is unfit for this check without a separate calibration.
+- Compare `Θ_l` with the CAMB `Δ_l` at k = 0,02 over l bands; decompose the contributions of `monopole`, `ISW`, `Doppler`, `quadrupole` separately, not only the total `S`.
+- **Criterion:** `Θ_l/Δ_l` — a single constant within 2% over a reliable range of l after an explicit normalization, or a specific term found that produces the discrepancy. No `C_l` at this step: for it one needs a k grid (step 1).
+- **If not met — do not launch the grid.**
+- **Status 04.12.2026:** the chain written out and closed analytically; the constancy criterion not met: `Θ_l/Δ_l` = 0,144–0,177, a residual of 30,7%; the ISW at k = 0,02 gives 424,2 relative to CAMB, the monopole at l = 200 is about 0,18 of CAMB. The cause of the implementation discrepancy not established; do not launch the grid.
+
+**Item 3. The self-consistent evolution of the metric and the initial conditions (04.12.2026; the protocol before the computation).**
+- Check whether the turnaround of `Φ` is a consequence of the initial state: compute the residual `dΦ/dN − Phi_p/Hc` at `a = 10⁻⁶` for (a) the current `initial_tc`; (b) a state in which one variable (the CDM density) is expressed from the Poisson constraint while `Φ` evolves by (0-i); (c) the state after back-shooting from `a = 10⁻³`.
+- If the residual does not vanish, resolve the coupling as differential-algebraic: exclude one variable (the CDM density) from the Poisson constraint and integrate the rest together with `Φ` by (0-i). This is a diagnostic variant: it does not replace the full system but checks whether a constant-`Φ` trajectory exists.
+- The intermediate criterion: `|dΦ/dN − Phi_p/Hc| < 10⁻⁶` and `Φ = 1 ± 10⁻³` over `a = 10⁻⁵…10⁻⁴`.
+- After that, repeat step 0 at `k = 0,02` and check `Θ_l/Δ_l` by the 2% criterion.
+- Do not launch the k grid or steps 1–2 until the criterion is met.
+
+- **Status 04.12.2026 (item 3, after the computation):** (a) with the current `initial_tc` and the NPZ background the residual is `−15,692`; the cause is the mismatch of `H_conf` and the sum of the NPZ densities by `2,2·10⁻⁴`. (b) A DAE with `Dc` excluded from the constraint (the NPZ background): `Φ` reaches `1,0466`, `Dc` reaches `−8,04`; the criterion not met. (c) on the background `3H² = a²(ρ + 3Ω_Λ)` (the `BF` background) the residual is `−3,7·10⁻¹¹`, i.e. `< 10⁻⁶`; no DAE needed. `Φ = 1 ± 10⁻³` over `a = 10⁻⁵…10⁻⁴` is not achieved: tuning the common velocity gives `Φ(10⁻⁵) = 1` but `Φ(10⁻⁴) = 0,95695`; this is a horizon crossing (`k/H ≈ 0,8`), and the CAMB `Weyl/k²` itself falls to `0,9697`. The shape of `Φ` agrees with CAMB within `1,3%`. A rerun of step 0 at `k = 0,02`: the amplitude of `Θ_l/Δ_l` rose from `0,144–0,177` to `−1,43…−1,58` (the expected `−3/2`), but the shape residual stayed at **30,7%**. Conclusion: the inconsistency of `Φ`/IC produced an amplitude suppression but does not explain the step-0 residual; the cause is in the source (`monopole`, `ISW`, `Doppler`, quadrupole). The criterion `Φ = 1 ± 10⁻³` over `10⁻⁵…10⁻⁴` is proposed to be replaced by a comparison of the shape `Φ/Φ_CAMB` within `2%` down to `10⁻⁴`, or to restrict `a ≤ 3·10⁻⁵`. Do not launch the grid or steps 1–2.
+
+- **Status 05.12.2026 (step 0 closed):** the 30,7% was an artifact of the ODE-grid trapezoid, not a physical residual; a separate variant with origin `η[-1]` gave 9,38%. On a uniform χ-grid with `η0 = b.eta0` the residual at `k = 0,02` is 1,82% before the fix and 0,22% after starting at `z = 1500`. The cause of the low-k residual is the quadrupole: the full hierarchy started at `z = 1200` with `Pg = E0 = 0`, although `g(1200) = 0,335 g_max`; starting at `z = 1500` removes the missed source over `z = 1200…1500` (the quadrupole at `k = 0,005`: 79,5% → 2,17%). A start at `z = 1500` proved insufficient at high k: the closing of the first tight-coupling stage (`Db = 0,75 Dg`, `vb = 0,75 qg`) carries an error `O(k/opacity)`; at `k = 0,08` and `z = 1500` `k/opacity = 0,096`, which gives ≈7% to the acoustic amplitude (`c = −1,588`) with matching `Φ/Ψ` and `g` (0,01%). The final start is `z = 5000` (`k/opacity ≤ 0,008` for `k ≤ 0,08`). The final k-scan `0,005…0,08`: `c = −1,499…−1,502` (a spread of ≈0,20%), residuals of 0,11–0,58% at `LMAX = 120`; a re-projection of the saved sources up to `l = 300` — 0,11–0,56%, all bands ≤ 0,75%; `k = 0,08`, `l = 2–3` — 0,51% at `BessIntBoost = 10` (at `boost = 5` the `l = 2` mode has not yet converged). The CAMB reference — `BessIntBoost = 5`: at `boost = 2` the `l = 2` mode is truncated and flips sign for `k ≥ 0,03`; a manual projection of `T_source` confirms `boost = 5`. `LMAX = 400` does not change the result. The step-0 criterion met; the former blocking of the k grid and steps 1–2 lifted. The edit `A_TC = 1/5000` applied to the working copy after the diagnostics (monkey-patch in the runs). Report: `Отчёты-расчётов/report_step0_kscan_20261205.md`.
+
+**Step 1. Convergence in k.**
+- At fixed l = 200, 500, 800 compute `C_l` on 2–3 grids (e.g., 32 → 64 → 128 points in k, same range).
+- Estimate the density by the kernel phase: four points per half-period of `j_l` require `Δlnk ≲ π/(4x*)`; at k = 0,02 this is 0,0028 (about 3,6·10³ points over the whole range), at k = 0,1 — 5,7·10⁻⁴ (about 1,8·10⁴). So 32 → 64 → 128 is only a first test, not a guarantee. If convergence is not achieved, replace the trapezoid in k by an adaptive or analytic integration of `j_l`, or restrict the range of k where the contribution to `C_l` is significant.
+- The interpolation of the source in the projection — only C² (`CubicSpline`); PCHIP and linear are forbidden by the general rule §3.1.
+- **Criterion:** the relative change of `C_l` between the last grids is below the comparison tolerance (1% at 30 ≤ l ≤ 800, 3% up to 1500). Only then does criterion 1 carry force.
+- Fix the minimal density and range of k; keep the 32-point grid only as a diagnostic.
+- **Status 06.12.2026 (working, step 1):** the log-uniform 128-point run (`5·10⁻⁴…0,15`, `Δln k = 0,0449`) stopped at 70/128 (`k = 0,0110868`; the checkpoint intact, no final `C_l`, the run reversible). The cause — quadrature aliasing: the kernel period `2π/χ* = 4,54·10⁻⁴` is constant in k, while the log-grid step `k·Δln k` grows, so the points per period `2π/(χ* k Δln k)` are 0,91 at `k = 0,0111`, 0,51 at `0,02`, 0,10 at `0,1`; above `k ≈ 0,01` the kernel is unresolved. The working grid is `grid_step1_var_pp6_3_kmax02.npy` (1511 points; `dk = 7,57·10⁻⁵`, 6 points per kernel period, up to `k = 0,02`, then `1,51·10⁻⁴`, 3 points, up to `0,2`); the 64 points of `kconv64` added. A free test against CAMB: 30–800 — median 0,1385%, p90 0,2699%, max 0,4360%; 800–1500 — 0,2312/0,4707/0,6158%; the criterion met. The run `stage1_planck_khybrid`; the worker count: **8 on cores 0–7 — the working mode by the user's decision; the reason — the load is not critical for the system** (the system outside the launcher is stable, active cooling, memory normal). At nearly the same `k` a point on 8 workers is not slower (a median of 191,4 s versus 201,8 s on 6); the throughput is higher by 20–40%; 6 — the reserve. The watchdog — 3600 s without a completed point, not a per-point timeout. The low end `k < 5·10⁻⁴` — a separate run (96 points, `10⁻⁵…5·10⁻⁴`; the boundary `5·10⁻⁴` shared with the main grid), the merge — `step1_merge.py`. Report: `Отчёты-расчётов/report_step1_workers_20261206.md`. **The outcome of the main run (06.12.2026, 13:42).** `stage1_planck_khybrid` completed: 1511/1511, 18 pool breaks, 0 hangs, 0 duplicates, no quarantine; the final `cmb11b_cl_stage1_planck_khybrid.npz` (18 184 268 bytes) and CSV (1499 rows, `l = 2…1500`) saved. The md5 of the inputs match the control (`cmb11b.py 523250a2…`, the background `5ab5d33f…`, the grid `09b3735a…`, the json `07cd221d…`). Cross-check with CAMB: max `|ΔC_l/C_l|` = 0,8752% at 30 ≤ l ≤ 800 and 1,0073% up to 1500 — criterion 1 met on the main grid; after merging the low end it must be checked again. `l = 2` and `5` give −58,6% and −45,8% (expected: the low end `k < 5·10⁻⁴` not computed), `l = 10` — 0,4%, `l = 30` — 0,6%. **The low end `k < 5·10⁻⁴`.** A separate block `stage1_planck_lowk` (96 points, LSODA, 8 workers) launched at 17:31; the low-end points take 884–1093 s; points 0–4 did not complete within 18 min. Stopped by the operator at 4/96 (indices 5, 6, 7, 95; the boundary `5·10⁻⁴` imported), the checkpoint intact; a marker "stopped by the operator, not a machine failure" added to the log. Relaunched under the same tag at 18:43 from 92/96. Radau at `k = 1,2286·10⁻⁵`: 992,0 s versus 1092,9 s (9% faster), but `max_rel` over `Θ_l` = 0,243, the criterion of 10⁻⁶ not met; at the seam `5·10⁻⁴` Radau reproduces the boundary bitwise but is 1,6 times slower than LSODA (21,3 versus 13,1 s). Decision — stay on LSODA, do not mix solvers, no second seam. The cost of the block recalculated from the measured `t(k)`: α = 2,572; scenarios of 5,0/17,0/24,0 CPU hours and 0,7/2,3/3,3 wall hours, realistically ~1,5 h. The expectation model for watchdog v2 — the measured `t(k)`, deadlines by p99 in bins. **The hierarchy closure.** Established: above `LMAX = 120` the hierarchy truncates to zero (`Jp[-1] = Gp[-1] = Ep[-1] = 0`), there is no closure `l/(2l−1)·(k/H)·Θ_{l−1}`. The hypothesis of a contribution of the truncation to the damping tail tested at `k = 0,1`: `LMAX 120→180` changes `Θ_l` by ≤0,1% at `l = 800` and ≤0,001% at `l ≥ 1000`; `n_uniform 10000→20000` — ≤0,001%. The truncation and the χ-projection resolution do not explain the 0,8% drift. The tight-coupling transition measured on 06.12 at the exact point `k = 0,0999417`: `z_tc = 20000` lowers the smoothed `Θ_l²` by about 1% in the band `l = 300–1200` (1,04% at 1300, 1,36% at 1400; the baseline `z_tc = 5000` reproduces `TH` bitwise). This is a signature at one `k`, agreeing with the `C_l` drift of +0,8% at 1200–1400 in sign and order, but not a confirmation: `C_l` is an integral over `k`. Confirmation or refutation will come from the comparison of the old and new `C_l` on the shared 1606 points (the criterion — 1.53); the zone `l > 1000` stays closed until that comparison. Reports: `report_step1_workers_20261206.md`, `report_step1_lowk_20261206.md`. **The low-end finish and the merge (06.12.2026, 19:41).** The block `stage1_planck_lowk` completed 96/96 in 3482,7 s (58 min) on 8 workers; 0 pool breaks (the kill at 17:51 — operator action, not a failure), 0 hangs, 0 duplicates, no quarantine. `step1_merge.py` added 95 points, the boundary `5·10⁻⁴` deduplicated, 1606 points in total, `k = 10⁻⁵…0,2`. Cross-check with CAMB: `l = 2/3/5` — −0,063%/−0,057%/+0,162% (before the merge −58,6%/−45,8%); 30–800 — max 0,8752%, median 0,1394%, p90 0,3482%; 30–1500 — max 1,0073% (`l = 1295`), median 0,2858%, p90 0,7632%. Criterion 1 met over the whole range. The residual drift of +0,8% at `l = 1200–1400` — a diagnostic (LMAX and `n_uniform` rejected in 1.48; the `z_tc` test in 1.51: `z_tc = 20000` lowers `Θ_l²` by 0,99–1,36% at `l = 800–1400`; the likely cause — the numerical tight-coupling transition; a run with `z_tc = 20000` launched 06.12.2026 22:12 MSK (tag `stage1_planck_khybrid_lowk_ztc20k`, 1606 points, 8 workers, ~10–12 h), see 1.52). Files: `cmb11b_cl_stage1_planck_khybrid_lowk.npz` (19 322 580 bytes, md5 `c6058ea9…`) and CSV (1499 rows) in `Данные-КМВ`, a mirror on the phone.
+
+**Step 2. TT at δc = 0.**
+- On the converged grid compute TT, convert to µK², compare with CAMB.
+- **Criterion 1:** ≤1% at 30 ≤ l ≤ 800; ≤3% up to l = 1500.
+- **Status 06.12.2026:** the TT δc=0 computed and merged; criterion 1 met (max 0,8752% at 30 ≤ l ≤ 800, 1,0073% up to 1500).
+
+**Step 3. TE/EE.**
+- Implement the E source and the TE/EE spectra; check the sign, phase and amplitude.
+- **Criterion:** sign and phase match; amplitude ≤5%.
+
+**Step 4. The family run δc ≠ 0.**
+- Assemble the coupled system: `cmb11b.py` is currently δc = 0; `perturb.py` gives the field + DM but not the photon hierarchy. The coupling terms are needed in the photon–baryon hierarchy, not a flag switch.
+- Compute `ΔC_l/C_l`, the first-peak shift, the sign of ε; compare with the background ε = 5,5% (§2.13).
+- **Criterion 4:** the sign and magnitude of ε in TT/TE/EE consistent with the background estimate; the peak shift stated as a number.
+
+**Step 5. χ².**
+- Only by the official Planck TT/TE/EE files in `Первоисточники/planck/`.
+- **Criterion 5:** χ² with the dof and covariance stated; without the files — only `ΔC_l/C_l`, without substituting χ².
+
+**The order is rigid:** 0 → 1 → 2 → 3 → 4 → 5. Steps 1–2 must not be swapped: without a k-convergence criterion 1 is meaningless. Step 4 must not start before step 2: the family spectrum is compared against an already valid control.
+
+## 5. What machines already exist
+
+### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
+
+- **What it does:** a ΛCDM background and linear growth in Riccati form: u′ = Q − Pu − u², E′ = −PE, D = exp∫u dN; P = 2 + dlnH/dN, Q = 1,5Ωm(a).
+- **Check:** 14/14 anchors; `python machine.py` prints the battery.
+- **Fixed:** a broken docstring (`""` → `"""`); np.trapz → np.trapezoid; a flipped E_factor; phase_ED_to_eq now actually integrates; `__main__` added.
+- **What it cannot do:** no field, δc, Q_c, CPL, ISW, fσ8 for the coupled model.
+- **Good for:** a control ΛCDM base and the growth reference at δc=0.
+
+### 5.2. `machine2.py` — 🔧 READY, fixed on 02.12.2026
+
+- **What it does:** a χ² over DESI DR2 for flat ΛCDM; 13 components, a block covariance with the correlation r_MH; a minimization over (Ωm, H0·rd).
+- **Check:** Ωm = 0,2975, H0·rd = 10 154, χ² = 10,27 (dof 11); without Lyα Δχ² = −0,09; an independent cross-check — `desi_dr2_check.py` gives the same.
+- **What was fixed:** the data and σ replaced by official ones; **the sign of r_MH** (+ → −); χ² fell from 17,56 to 10,27.
+- **What it cannot do:** no field, δc, CPL; no interface for an external E(z).
+- **Good for:** the χ² reference and the source of the DESI data (Z_BIN, DATA, ERR, COV).
+- **Do not confuse:** the numbers "17,56 / 11,42 / 69,12" in the old files — with the wrong sign of r_MH.
+
+### 5.3. What did not exist at all
+
+A complete code of the coupled model (background + distances + χ² + growth + ISW) was **not** in the folder. All the δc≠0 numbers were obtained by code that did not survive.
+
+**Update 02.12.2026.** Modules 1–2 restored: `solver.py` (see 5.4).
+
+**Update 03.12.2026 — the item closed in substance.** Restored and verified:
+1–2 (`solver.py`), 3–4 (`profile_m.py`), 6 (`growth.py`), 8 (the grid),
+9 (`harness.py`, 11/11), 10 and 10b (`background_planck.py`, `joint_cmb.py`).
+Only 11 (the CMB spectrum) is missing; 5 (CPL) closed on 03.12.2026 (`cpl.py`, §4.5),
+7 (ISW) — as the baseline (`isw.py`, §4.7); the family ISW — inside 11.
+No lost code remains in the folder.
+
+### 5.4. ✅ `solver.py` — modules 1–2 (written from scratch)
+
+- **What it does:** the background solver of the coupled system + shooting over Ωφ(0) = 0,7, both branches, both sign conventions of the source (`--flip`), a diagnostic mode `--oneway`.
+- **Formulation:** the state (u, x, ln ρc); H is not integrated but taken from the Friedman constraint — so m/H₀ is exactly what is set (the old code drifted to 1,61 at the label 1,5).
+- **Check:** the 8/8 nodes of Р‑1 (δc = 0) reproduced to the last significant digit of the reference; R(0) = 3,000000; the closure < 1e-12. The nodes of Р‑2 (δc≠0) reproduce at **δc = −0,1**.
+- **What it cannot do:** the solver itself gives only the background. CPL — `cpl.py`; growth — `growth.py`; a grid instead of a posterior — `grid_mdc.py`; the checks — `harness.py`; no ISW and no CMB spectrum (§6, machines 7 and 11).
+- **Good for:** a replacement of the lost code for all background numbers; `--table` gives E(a) — the input for the distances module.
+
+### 5.5. ✅ `profile_m.py` — modules 3–4 (the distances + the DESI χ²), written 02.12.2026
+
+- **What it does:** takes E(a) from `solver.node()`, computes D_M/rd, D_H/rd, D_V/rd from the official files of `desi_dr2/`, profiles χ² over mass at δc = 0 (one constant A = c/(H₀r_d) per node, equivalent to r_d).
+- **The grid output:** `profile_m.json` marks `running`, then saves the first node as `partial`; after the whole grid it atomically updates the same file with the status `complete`, the configuration and the full node set. A partial JSON is not a result.
+- **Self-check:** the same pipeline on ΛCDM reproduces **10,2710 / 0,2975 / 29,5246** to the last digit of the independent `desi_dr2_check.py`. On a mismatch the grid computation stops with the status `error`; the finiteness of each node is checked before writing. A spline against `quad` — 4·10⁻¹³.
+- **Bugs found and fixed (its own):** it integrated E instead of 1/E; the formula D_V³ = z·D_M²·D_H (without the (1+z)²); a 2D Nelder–Mead under-computed the ΛCDM control — replaced by a nested brent; a `brent` with a fixed bracket failed on heavy nodes — replaced by `bounded`.
+- **Satellites:** `profile_pulls.py` (pulls and bin contributions), `profile_fit.py` (a parabola, bounds, significance), `profile_oldcov.py` (three covariances), `profile_om314.py` (the protocol configuration Ωm = 0,314), `log2json.py` (log → JSON).
+- **Good for:** the χ² module for the grid (M, δc, branch) — step 4b.
+
+### 5.6. ✅ `grid_mdc.py` + `grid_post.py` — step 4b (written 02.12.2026)
+
+- **What they do:** `grid_mdc.py` iterates over the nodes (m, δc, branch), calling `solver.node()` and the χ² from `profile_m.py` at each. The result is written to JSON **after every node** — an interruption does not lose what is computed, and a rerun fills in what is missing. `grid_post.py` builds the profiles over δc and m, the Δχ² map, AIC/BIC and the branch-weight table.
+- **The run:** 28 nodes (4 m × 4 δc × 2 branches; δc=0 — only B) in **17,6 min**.
+- **The result:** δc ≠ 0 does not pay for itself — 0,24 χ² for an extra parameter; by AIC it is worse than both δc = 0 models. Branch A is worse than B at all 12 nodes.
+- **A limitation:** ln Z is not computed (a grid surrogate is needed).
+
+### 5.7. ✅ `growth.py` + `growth_scan.py` + `fsigma8_data.py` — module 6 (02.12.2026)
+
+- **The data:** 22 fσ8 points of Sagredo et al. 2018 (arXiv:1808.05660), the covariance blocks of WiggleZ and SDSS-IV, the diagonal cross-checked against the tabular σ.
+- **The growth:** δ'' + (2 + dlnH/dN)δ' − 1,5Ωm(a)δ = 0, Radau, rtol 1e-10; σ8,0 fitted analytically (it enters linearly).
+- **The correction `fac(z) = [H d_A]/[H d_A]_ref` is mandatory:** without it ΛCDM gives 13,132 instead of 13,717 — a shift of 0,59 in χ², i.e. the scale of the entire effect under discussion.
+- **The control:** ΛCDM → χ² = 13,72, σ8 = 0,750. The family m = 0,9 → 13,43, Δχ² = −0,288.
+- **A limitation:** the δc channel does not enter the growth equations (strictly δc = 0); this is a test of the background, not of the coupling.
+
+### 5.8. ✅ `joint_cmb.py` — the joint fit BAO + Planck (02.12.2026)
+
+- **What it does:** a 2-D Newton over (Ωm, h) with a numerical Jacobian and damping; at each iteration it recomputes the node and ε(δc) from it — no frozen quantities (the protocol §4.3).
+- **Two constraints:** ω_b(0) = 0,02237 without transfer; ω_c(0)·(1+ε) = 0,1200. The second equation h = h_BAO is needed because h enters Ωb = 0,02237/h².
+- **The control built in:** at δc = 0 it must reproduce §2.12 (Ωm = 0,3165, h = 0,6706, χ² = 10,5957) with finite residuals; on a mismatch the script stops and records `error` without computing further.
+- **The result:** δc = 0,06 → Ωm = 0,3002, χ² = 8,700, Δχ² = −1,896 versus variant B (§2.13). `run/joint_cmb.json` holds the status, the configuration, the point count and the result rows; the first batch is saved as `partial`, and after the grid the same path is atomically updated to `complete`.
+- **Profiling:** the last argument sets the number of process workers (1 by default); independent nodes can be computed in parallel, e.g. `... B 2`. The ΛCDM control runs before the workers start; the processes isolate the mutable solver parameters.
+- **The prior §4.6:** `joint_cmb_prior.py` saves the first node and the full result into one `run/joint_prior.json`; the source of the hard centers is only a `joint_cmb.json` with the status `complete`, a matching `a_rec`, the expected row count and convergence at every point.
+- **A limitation:** ε is by the background (an upper bound); the CMB spectrum is not computed.
+
+### 5.9. ✅ `harness.py` — module 9, the validation harness (03.12.2026)
+
+- **Why:** five times on 02.12 the same error repeated by hand — a quantity computed in one configuration survived a change of configuration (§10.1, §4.1, §4.3). The harness checks this automatically.
+- **Three levels:** `python harness.py` (fast, 6 checks, ~18 s); `--full` (+ the solver: R(0), closure, branches, the Ωb/Ωc split, 9 checks, 5,5 min); `--slow` (+ the `joint_cmb` control, 11 checks, 14,5 min).
+- **State isolation:** each check sets `solver.OPHI0`/`OB0` itself and restores them afterward (`class frozen`) — otherwise the next check inherits someone else's background.
+- **What is checked:** the 13 DESI components, det > 0, the Lyα order (D_H, D_M); the ΛCDM BAO 10,27104 / 0,2975 / 29,5246; the units A → h; the fσ8 growth 13,719 / 0,7501; the Planckian ΛCDM 0,2999 / 0,6890 / 10,3484; **synthetic data** (data generated by ΛCDM at Ωm = 0,30 give χ² = 0 and A = 29,9 — it catches systematics in the distances and the A fit); R(0) = 3,000000 at three nodes, the closure 3,3·10⁻¹⁶; χ² does not depend on the Ωb/Ωc split (10,58184 — at Ωm = 0,316500; the control of §2.13 — 10,5957 at Ωm = 0,31655; the difference 0,014 — the slope dχ²/dΩm ≈ 306, see §2.12 on the root tolerance); the `joint_cmb` control at δc = 0 → 0,3165 / 0,6706 / 10,5957.
+- **The result 03.12.2026:** 11/11 in 14,5 min, `run/harness.json`.
+- **Two traps found while writing it** (both in existing code, not in the harness): (a) `profile_m.chi2_lcdm()` **ignores the passed Ωm** and always profiles it itself — a call "to check a point" actually checks the vertex; (b) `background_planck.solve()` requires the function to receive a dict with the key `wc`, not a pair (χ², h) — otherwise the very first call fails.
+- **A limitation:** the harness does not check physics, only the reproducibility of the canonical numbers. The new physics (modules 5, 7, 11) is not covered by it.
+
+### 5.10. The composition of the folder (the revision of 04.12.2026, laid out by task)
+
+The folder is split by purpose; the folder names are in Russian, the file names are kept Latin because they import one another.
+
+| Folder | File | Role |
+|---|---|---|
+| **`Канон/`** | `KANON.md` | the single source of numbers and verdicts |
+| | `PROMPT.md` | the prompt instruction for the agent: reading in addressed bundles, the canon editing rules, launching the machines; **not a source of numbers** |
+| | `kanon_nav.py` | the addressable navigator over the canon (`list`, `show`, `find`); **not a source of numbers** |
+| **`Конспект-теории/`** | `time_expansion_summary_v3.md` | the public-facing introduction (ed. 05.12.2026); **not a source of numbers**; numerical statuses live only in the canon |
+| **`Первоисточники/`** | `hystory.md` | the original log, **read-only**, the primary source |
+| | `protokol_2c-2e.md` | the original pipeline protocol, **read-only** |
+| **`Сторонний наблюдатель/`** | `KANON_FIX.md` | the editorial branch v1.5 (an archive); its edits entered the canon 1.5; **not a source**; moved from `Первоисточники/` on 03.12.2026 |
+| | `isw_baseline_report.md`, `isw_baseline_replica.py` | the external replication of §4.7: EdS and matter+Λ confirmed; the ΛCDM row not independent (Ωr fitted); the analysis — §5.11 |
+| **`Отчёты-расчётов/`** | `report_background_planck.md`, `report_joint_cmb.md`, `report_joint_cmb_prior_20261205.md` | the reports of steps 1–2 (the current normalization); the last closes §4.6 |
+| | `solver_report.md`, `profile_report.md`, `grid_report.md` | the reports of steps 3–4 (the numbers at Ωm = 0,300, marked) |
+| | `progon_machine_20261202.md` | step 0: a run of `machine.py` (14/14 anchors); χ² = 17,56 here — the protocol reference, later refuted (§2.2) |
+| | `report_harness.md` | module 9: the harness, 11/11 in 14,5 min (03.12.2026) |
+| | `report_cpl.md` | module 5: the CPL projection, the ellipse ⛔, the valley (03.12.2026) |
+| | `report_isw.md` | module 7: ISW, the baseline (03.12.2026) |
+| | `report_perturb.md` | module 11a: perturbations, μ/D/f, QS-ISW (03.12.2026) |
+| | `report_cmb11b_first_points_20261203.md` | **an archive**: the chronicle of the first points of `stage1_planck` (2/32); the run invalid, not a verdict |
+| | `report_cmb11b_full_run_20261203.md` | **an archive**: the invalid run 32/32 (two LOS errors + a coarse k-grid); the numbers do not enter the canon |
+| | `cmb11b_test_k002_20261203.md` | the current diagnostics of k = 0,02: background, metric, source, transfer; not a verdict |
+| | `report_norm_audit_20261204.md` | step 0 of §4.9: the chain `S → Θ_l → C_l`, the derivation of `16π/9`, a check of `Θ_l/Δ_l`; the normalization closed, the constancy criterion not met (diagnostics) |
+| | `report_step0_kscan_20261205.md` | **the closure of step 0 of §4.9:** the 30,7% is a projection artifact; the quadrupole over `z = 1200…1500`; the tight-coupling closure, the start `z = 5000`; the k-scan `0,005–0,08` |
+| | `report_step1_workers_20261206.md` | step 1 of §4.9: 128 stopped at 70/128, the grid 1511, the free test, 8 workers, the watchdog; the worker decision |
+| | `report_step1_lowk_20261206.md` | step 1 of §4.9: the low end `k < 5·10⁻⁴` — the stop, the restart, the finish, the merge; the Radau measurement, the cost of the block, the calibration of `t(k)` |
+| | `prediction_family_cmb_20261206.md` | the frozen pre-registration of the family CMB spectrum (§2.13-bis); md5 `0063e636…` |
+| **`Расчётные-машины/`** | `solver.py`, `profile_m.py`, `cmb_transfer.py`, `joint_cmb.py`, `joint_cmb_prior.py`, `background_planck*.py` | machines 1–4, 10, 10b; `joint_cmb_prior.py` — the prior of §4.6 |
+| | `grid_mdc.py`, `grid_post.py`, `branch_prior.py` | machine 8 (a grid instead of MCMC) |
+| | `growth*.py`, `fsigma8_data.py` | machine 6 (growth) |
+| | `harness.py` | **module 9**, the validation harness (§5.9, the report `report_harness.md`) |
+| | `cpl.py` | **module 5**, the CPL projection and the valley (§4.5, the report `report_cpl.md`) |
+| | `isw.py` | **module 7**, ISW: the baseline (EdS 0, ΛCDM 1, matter+Λ 0,610), §4.7, the report `report_isw.md` |
+| | `perturb.py` | **module 11a**, the perturbations of the coupled system: μ, D, f (§4.8, the report `report_perturb.md`) |
+| | `camb_ref.py` | the CAMB 2.0.5 reference for 11b (run by the venv python; ΛCDM spectra) |
+| | `cmb11b_bg.py`, `cmb11b.py`, `cmb11b_cl.py` | **module 11b**, stage 1: step 0 closed on 05.12.2026; the TT at δc = 0 computed on 06.12.2026 (1606 k after the low-end merge, criterion 1 over the whole range); the driver since 1.52 knows `--ztc`, the run `z_tc = 20000` is under way; no TE/EE; `cmp_src.py` — the source diagnostics |
+| | `Оптимизация/cmb11b_bg.py`, `Оптимизация/cmb11b.py`, `Оптимизация/cmb11b_cl.py` | separate optimized copies of 11b: the Planck control, checkpoint/resume, a fallback to one worker, a single-point launch and an error log; the originals preserved |
+| | `profile_pulls.py`, `profile_fit.py`, `profile_oldcov.py`, `profile_om314.py`, `log2json.py`, `desi_dr2_check.py`, `err_cost.py` | satellites and controls (each documented in the report of its step) |
+| | `machine.py`, `machine2.py` | the protocol machines; **not duplicates** — `machine.py` computes the ΛCDM growth with radiation, `machine2.py` — the DESI χ² (see §5.1–5.2) |
+| | `desi_dr2/` | the official mean/cov of DESI DR2 |
+| **`Данные-КМВ/`** | `cmb_bg_stage1_planck.npz` | the working background of 11b: z*, r*, η₀, η*, visibility |
+| | `cmb11b_checkpoint_stage1_planck_khybrid.npz` | the checkpoint of the main run of step 1: 1511/1511 (06.12.2026) |
+| | `cmb11b_cl_stage1_planck_khybrid.npz` | the final TT δc=0: 1511 k × 1499 l; `l = 2…1500` |
+| | `cmb11b_cl_stage1_planck_khybrid.csv` | the TT with the CAMB reference, 1499 rows |
+| | `cmb11b_cl_stage1_planck_khybrid_lowk.npz` | the TT δc=0 after the low-end merge: 1606 k × 1499 l, md5 `c6058ea9…` |
+| | `ztc_signature_20261206.npz` | the signature of `z_tc: 5000 → 20000` at `k = 0,09994169155724478`: the `Θ_l` of both variants and the production row, md5 `400ea717…` (1.53) |
+| | `cmb11b_cl_stage1_planck_khybrid_lowk.csv` | the TT with the CAMB reference after the merge, 1499 rows, md5 `1d04cf2e…` |
+| | `cmb11b_checkpoint_stage1_planck_lowk.npz` | the checkpoint of the low end `k < 5·10⁻⁴`: 96/96 (06.12.2026, 19:41) |
+| | `cmb11b_checkpoint_stage1_planck_losfix.npz` | the historical checkpoint of step 0 (3/32); not current |
+| | `cmb11b_checkpoint_stage1_planck.npz`, `cmb11b_cl_stage1_planck.npz` | the archive of the invalid full run; do not quote |
+| **`Чекпоинт/`** | `cmb_bg_stage1_planck.csv`, `cmb_bg_stage1_planck_table.csv`, `cmb_bg_stage1_planck_metadata.json` | an exact export of the background (6000 × 24), the table and the metadata |
+| | `cmb_bg_stage1_planck.npz` | an exact copy of the working background; md5 `5ab5d33fe5faa046d721c97f739da75e` |
+| | `cmb11b_checkpoint_stage1_planck_losfix.npz` | an exact copy of the valid checkpoint 3/32; md5 `46dde5e614b16ec51c7386410c60697a` |
+| | `cmb11b_checkpoint_stage1_planck_khybrid.npz`, `cmb11b_checkpoint_stage1_planck_lowk.npz` | the current mirrors — on the phone, `Linux/Чекпоинт/` (md5 cross-checked); the local folder keeps the archive of step 0 |
+| | `step0_k002_20261204.npz` | the diagnostic checkpoint of step 0 (`k = 0,02` Mpc⁻¹); md5 `398791cf206496cd13cebc723e137616`; not a verdict |
+| | `cmb11b_checkpoint_stage1_planck.npz`, `cmb11b_cl_stage1_planck.npz` | archived copies of the invalid 32/32; md5 `e02aa377…`, `5e37e85c…`; do not quote |
+| | `INDEX.md` | the table of md5, sources and statuses of all `.npz` |
+| | `cmb11b_run_stage1_planck_20261203T202826.log` | the log of the first point of `stage1_planck` (2/32); an archive, not a verdict |
+| | `cmb11b_run_stage1_planck_20261203T212159.md` (and `.log`), `cmb11b_run_stage1_planck_losfix_20261203T222629.md` | technical logs; the first is the archive of the invalid 32/32, the second is the stop of `losfix` at 3/32 |
+| | `checkpoint_completed_points.csv`, `checkpoint_export.json`, `cmb11b_checkpoint_stage1_planck.npz` | snapshots of the invalid 32/32 checkpoint (`stage1_planck`); an archive, do not quote |
+
+**Launching after the layout.** The scripts do not depend on the current directory: they take the path to themselves and to `desi_dr2/` from `__file__`. This works too:
+
+    cd Расчётные-машины && python desi_dr2_check.py
+    python Расчётные-машины/joint_cmb.py 0.9 0.06 B
+
+Verified after the move: `desi_dr2_check.py` gives χ² = 10,2710, Ωm = 0,2975;
+the import of the whole chain (`solver` → `profile_m` → `joint_cmb` → the grid → growth) — without errors.
+
+**Moved to `archive_Linux_20261203/` (outside the folder) as diverging from the canon:**
+`analysis_results.md`, `deepseek_calculation_report_20261202.md`,
+`deepseek_calculation_task.md` (external audits of the state *before* the fixes, with the base 17,56 and broken coding), `audit.md`, `general_plan.md` (plans, executed differently and entered into §4), `otchet_20261202.md` (an early report on the edits of `machine.py`, entered into §5.1–5.2). Nothing was deleted irreversibly.
+
+**No duplicate machines found.** Pairs that look like duplicates were checked:
+`background_planck_scan.py` imports `background_planck.py` (not a copy); `joint_cmb.py` and `cmb_transfer.py` compute ε for different tasks (the joint fit versus the ε table over nodes); `machine2.py` and `desi_dr2_check.py` — two independent implementations of the same ΛCDM control, which is the method itself.
+
+
+---
+
+
+### 5.11. ✅ `isw.py` — module 7, ISW: the baseline (03.12.2026)
+
+- **Why:** to close the "open ISW tail" — not a recomputation but the deferred step 4 from `audit.md`: the baseline Φ₀/Φ_rec must settle before the numbers 2,1–4,5 of ISW/ΛCDM can carry force.
+- **The input:** the background (ΛCDM / EdS / matter+Λ), Φ(a) from linear growth.
+- **The output:** r = Φ₀/Φ_rec, A = 2(1−r), A/A_ΛCDM. The result: EdS 0, ΛCDM 1, matter+Λ 0,610.
+- **The readiness criterion:** EdS r=1, A=0; ΛCDM r=0,637484; matter+Λ r=0,77900 — all ✅. The family ISW and the k-weighting — machine 11.
+
+**An external replication (03.12.2026, `Сторонний наблюдатель/`).** An independent code, written from §4.7 without access to `isw.py`, confirms EdS (r = 1,000000) and matter+Λ (0,778981 versus 0,778997, a difference of 1,6·10⁻⁵), as well as the artifact of 0,78 (1,6403 versus 1,640). **The ΛCDM row is not independent:** its Ωr is fitted by bisection from the condition r = 0,637484, so "< 10⁻⁶" is the meeting of a target, not a prediction. At the fixed canonical Ωr = 9,1·10⁻⁵ the same replication gives 0,638059 (+5,75·10⁻⁴, 0,09%), and the spread over a_start = 10⁻⁵…10⁻⁷ is 10⁻³. The cause is the initial condition D = 0, D′ = 1 instead of the Meszaros one D = 1 + 1,5β, D′ = 1,5β: with it the replication gives **0,637483746** at Ωr = 9,1·10⁻⁵, does not depend on a_start (10⁻⁵…10⁻⁸) and matches `machine.py` (0,637483737) to 9·10⁻⁹; at Ωr = 9,196142·10⁻⁵ — 0,636263192 versus 0,636263042. So "Ωr* = 9,196·10⁻⁵" is not a definition of the radiation density but an effective value compensating the start error; the sensitivity dr/dΩr ≈ −1,24·10³ is correct, but the requirement of Ωr to 10⁻⁷ is meaningless while the start error gives 10⁻³. **Conclusion:** the replication is useful as an external regression test after a one-line fix of the start; in its published form its ΛCDM numbers and the "standard Ωr" must not be quoted. It computes neither the family ISW nor the CMB — it does not advance 11b.
+
+**A convention to be recorded.** §4.7 does not fix Ωr; `machine.py` uses 9,1·10⁻⁵. That is 0,8% below the standard 9,18·10⁻⁵ at h = 0,675 (and 2,2% below 9,30·10⁻⁵ at h = 0,6706). The shift of r is (1…3)·10⁻³, of A — 0,3…0,8%; for the ratio A(0,78)/A(ΛCDM) this is below 0,8%, but for a six-digit r the convention must be stated explicitly.
+
+### 5.12. ✅ `perturb.py` — module 11a, the perturbations of the coupled system (03.12.2026)
+
+- **What it does:** a linear system of 6 equations (δc, Θc, δb, Θb, χ, χ′), quasi-statics, both couplings; μ(k,a), D(k,a), f(k,a), QS-ISW.
+- **The check:** 5/5 mandatory controls (§4.8): δc = 0 → `growth.py` (1,9·10⁻⁴); m → ∞ → μ = 1; Ωb = 0, m → 0 → μ = 1 + 2δc²; the plateau at k → 0; μ ≥ 1. The result: μ = 1,0060 / 1,0167; a growth of +0,15…0,39% by z = 1.
+- **What it cannot do:** a spectrum (11b); an honest ISW on the horizon (QS; criterion 6 not met — a 0,86% drift); a full hierarchy with radiation.
+- **Good for:** a growth module with the channel — a correction to §5.7 and the input for 11b.
+
+## 6. What machines are needed
+
+| # | Module | Input | Output | Readiness criterion |
+|---|---|---|---|---|
+| 1 | ✅ The background solver of the coupled system (`solver.py`) | (m, δc, branch, φ_i) | φ(a), x(a), Ω(a), w_eff(a), E(a) | R(0)=3,000000; the closure 1e-14 |
+| 2 | ✅ Shooting/normalization (`solver.py`) | Ωφ(0)=0,7 | φ_i, Ωc0 | convergence 1e-11; both branches |
+| 3 | ✅ Distances (`profile_m.py: distances`) | E(a) | D_M/r_d, D_H/r_d, D_V | ΛCDM reproduces 10,271 / 0,2975 / 29,5246 |
+| 4 | ✅ The χ² driver of DESI (`profile_m.py`, `profile_pulls.py`) | E(a) + the official files | χ², Δχ², pulls by bins | ΛCDM = 10,271; the family −1,374 at Ωm=0,300, **−0,313 at Planck** (§2.12) |
+| 5 | ✅ The CPL projection + the valley (`cpl.py`) | the w of the field from the node | w0, wa, rms, distance, the valley over Ωm | the ΛCDM control → 10,27106 at (−1,0); the track w0+wa = −1,02…−1,05; the ellipse of §2.3 ⛔ (§4.5) |
+| 6 | ✅ The fσ8 growth (`growth.py`, `growth_scan.py`, `fsigma8_data.py`) | the background + 22 points | D, f, fσ8, σ8 | the ΛCDM control: χ²=13,72, σ8=0,750; the family Δχ²=−0,288 |
+| 7 | ✅ ISW (the baseline) | the background, Φ(a) from linear growth | ISW/ΛCDM | EdS 0, ΛCDM 1, matter+Λ 0,610; the family ISW — machine 11 |
+| 8 | ✅ A grid (M, δc, branch) instead of MCMC (`grid_mdc.py`, `grid_post.py`) | all likelihoods | profiles, the map, AIC/BIC | 28 nodes in 17,6 min; δc≠0 does not pay for itself (AIC +1,76) |
+| 9 | ✅ The validation harness (`harness.py`) | — | a test report + `run/harness.json` | 11/11: R(0)=3,000000 at three nodes, the closure 3,3·10⁻¹⁶, synthetic data, the joint_cmb control (§5.9) |
+| 10 | ✅ The renormalization of the background to Planck (`background_planck.py`, `background_planck_scan.py`) | ω_b = 0,02237, ω_c = 0,1200, r_d = 147,09 | Ωm, h, χ² at the Planck normalization | the ΛCDM control: Ωm=0,2999, h=0,6890, a price of +0,077; the family: m=0,60, Δχ²=−0,313 |
+| 10b | ✅ The joint fit BAO+Planck with the transfer ε (`joint_cmb.py`) | ω_b, ω_c(rec), ε(δc) | Ωm, h, χ² at δc ≠ 0 | the control δc=0 → §2.12; δc=0,06 → Ωm=0,3002, χ²=8,700 |
+| **11a** | ✅ The perturbations of the coupled system (`perturb.py`) | the background (m, δc, branch) | μ(k,a), D(k,a), f, QS-ISW | 5/5: δc=0 → `growth.py` 1,9·10⁻⁴; m→∞ μ=1; m→0 μ=1+2δc²; μ≥1 (§4.8) |
+| **11b** | ⏳ CMB TT/TE/EE (an intrinsic hierarchy + the CAMB reference) | the background + the perturbations of 11a | TT/TE/EE, ΔC_l/C_l, χ² if Planck files exist | first steps 0–1 of §4.9 (normalization, k-convergence); then δc=0 → CAMB ≤1% (30≤l≤800), ≤3% up to 1500; TE/EE ≤5%; δc=0 is independent of m; m→30 → ΛCDM |
+
+**11b right now:** there is no valid C_l; `losfix` 3/32; no TE/EE; no χ².
+
+Machines 1–3 are the core: without them nothing from section 4 is computed.
+
+**The replacement of MCMC (machine 8).** A direct MCMC on the phone is unrealistic: 10⁵ steps × 25 s ≈ 29 days. Instead — a dense grid (M, δc, branch) + post-processing (profiles, the Δχ² map, AIC/BIC, the branch weights). This gives everything needed for a verdict except ln Z; an honest ln Z requires a surrogate (a spline over the grid) — a module for the future.
+
+
+---
+
+## 7. Blockers (what is physically missing)
+
+1. ~~**The exact tables of DESI DR2** (D_M, D_H, the full covariance). Only the numbers hardcoded into `machine2.py` with preliminary r_MH were in the folder.~~ **Closed 02.12.2026:** the official files are in `Расчётные-машины/desi_dr2/`, `machine2.py` switched to them. Along the way, a sign error of r_MH was found (see §2.2 and contradiction 10).
+2. **The background normalization — resolved 02.12.2026, but with two outcomes.** It turned out the background (Ωb = 0,05, Ωm = 0,300) deviates from Planck by 4σ: ω_c = 0,11503 at h = 0,6785, with ω_b/ω_c overstated by 7,3%. The renormalization per protocol §4.1 executed (§2.12): ΛCDM pays 0,08 χ² for Planck, the family — **1,70** at m = 0,9 and **0,68** at m = 0,6 (the vertex after the renormalization). Over the full profile the advantage of the family shrinks from −1,374 (Ωm = 0,300, m = 0,90) to **−0,313** (Planck, m = 0,60), i.e. to 0,56σ, and by AIC/BIC ΛCDM wins by 1,69 / 2,25. **The second outcome:** if ω_c is compared at recombination, not today, the channel itself removes the tension (§2.13): at δc = 0,06 and Ωm = 0,3002 it gives χ² = 8,700 with consistency with Planck. So the 4σ is not necessarily a normalization error — it may be an indication of δc ≠ 0. **Decision:** all verdicts — at the Planck normalization (ω_b = 0,02237, ω_c = 0,1200); keep Ωm = 0,300 only as the historical configuration for cross-checking −3,4 and −1,37, with the mandatory tag "incompatible with Planck without the channel". Ωm = 0,314 — only for cross-checking with the protocol.
+3. ~~**The branch prior A/B.** At δc≠0 there are two models per node; without a selection rule the posterior weights are undefined.~~ **Closed 02.12.2026, by two independent methods:** (a) the phase-space measure |J_A|/|J_B| = 0,98…0,92 → weights 0,49–0,52 (`branch_prior.py`); (b) the data themselves cut off A — on all 12 nodes with δc≠0 branch A is worse than B by 0,3…5,3 units of χ². The selection rule does not affect the result.
+4. **The definition of s** for verifying the Bianchi identity.
+5. ~~**The fσ8 data**~~ — **closed 02.12.2026:** 22 points of Sagredo et al. 2018 with covariance blocks in `fsigma8_data.py`; the growth computed (§2.10). **S8 (DES/KiDS) is still missing** — in the files only a paraphrase.
+6. ~~**The code of the coupled model** — did not survive in any session.~~ **Closed 02.12.2026:** modules 1–4 restored (`solver.py` §5.4, `profile_m.py` §5.5), 6 — `growth.py`, 8 — the grid, 9 — the harness (§5.9), 10 and 10b — Planck and the joint fit (§5.8). **Remaining: 11b (the CMB spectrum).** Module 5 closed on 03.12.2026 (`cpl.py`); module 7 (ISW) closed as the baseline on 03.12.2026 (`isw.py`, §4.7): EdS 0, ΛCDM 1, matter+Λ 0,610; module 11a (perturbations, μ/D/f) closed on 03.12.2026 (`perturb.py`, §4.8). The family ISW and the spectrum — inside 11b.
+7. **The CMB spectrum** (machine 11b): the TT at δc = 0 computed on 06.12.2026 on a 1511-point grid (`stage1_planck_khybrid`) and, after merging with the low end `k < 5·10⁻⁴` (`stage1_planck_lowk`, 96 points), on 1606 points meets criterion 1: max `|ΔC_l/C_l|` = 0,8752% at 30 ≤ l ≤ 800 and 1,0073% up to 1500; `l = 2/3/5` — −0,063%/−0,057%/+0,162%. TE/EE not computed. The family spectrum δc ≠ 0 not computed: the transfer of ρc to recombination is implemented only at the background level (`joint_cmb.py`, §2.13), so ε = 5,5% is a Δφ, not a ΔT/T; the growth with the channel computed (11a, §4.8): μ = 1 + 2δc²Ωc/Ωm, +0,6…1,7% to the force, +0,15…0,39% to D at z = 1. Without the family TT/TE/EE the sign and magnitude of ε in the spectrum are unchecked. The operative CMB blocker remains §4.9: TE/EE and step 4 (the low end and the merge closed on 06.12.2026). The mass profile §4.4 closed on 05.12.2026; the Gaussian-prior interval §4.6 closed by the report `report_joint_cmb_prior_20261205.md` on 05.12.2026.
+
+---
+
+## 8. The current verdict
+
+The family (M, δc) is **not confirmed as a discovery but is not excluded either**. Over the day the verdict went through four states, and what distinguishes them matters:
+
+| background | χ²_BAO | Δχ² versus ΛCDM | consistency with Planck |
+|---|---:|---:|---|
+| Ωm = 0,314 (the protocol) | 13,737 | +3,47 | not tested |
+| Ωm = 0,300, δc = 0 | 8,897 | **−1,374** | **no, 4σ** |
+| the Planck normalization, δc = 0 | 10,035 | −0,313 | yes |
+| **Planck + the channel, δc = 0,06** | **8,700** | **−1,648** | **yes** |
+
+**The main change of today.** Previously "the gain of −1,37" and "consistency with Planck" were incompatible: to get the first one needs h ≈ 0,6785; to get the second — h ≈ 0,689; both at once is impossible (§2.12). The δc channel resolves this contradiction: at δc = 0,06 it raises ρc **at recombination** by 5,5%, and then Planck sees ω_c(rec) = 0,1200 with today's ω_c(0) = 0,1137 (§2.13). At the same time Ωm returns to 0,3002 — almost exactly the BAO optimum of 0,2975 — and the BAO fit stays at 8,700 versus 10,348 for ΛCDM.
+
+**But this is not a confirmation.** The channel buys the consistency at the price of two parameters (m and δc against a single A for ΛCDM):
+
+| model | k | χ² | AIC | BIC |
+|---|---:|---:|---:|---:|
+| ΛCDM | 1 | 10,348 | **12,35** | **12,91** |
+| the family δc = 0 | 2 | 10,035 | 14,03 | 15,16 |
+| the family δc = 0,06 | 3 | 8,700 | 14,70 | 16,39 |
+
+By AIC the channel loses 0,67 to the family without the channel and 2,35 to ΛCDM. So the precise verdict: **the model stops being excluded but does not become preferred.** −1,65 χ² for two parameters is p ≈ 0,44, i.e. statistically empty; the value of the result is not the magnitude but that the 4σ contradiction is gone.
+
+**ISW: the baseline is closed, the family contribution is not.** The honest mode gives Φ₀/Φ_rec = 0,637484; EdS — 1 (ISW = 0), matter+Λ — 0,778997 (A/A_ΛCDM = 0,610). The old anchor of 0,78 understated the ISW by a factor of 1,640, so the old 2,1–4,5 on the honest base rescale into 1,28–2,74 — but this is a normalization shift, not a computation of the family. The family ISW requires δφ, δc, Φ, Ψ and is computed in machine 11 (§4.7, §5.11).
+
+**The growth with the channel computed (11a, §4.8), and it is weak.** The fifth force gives +0,6% (δc = 0,06) and +1,7% (δc = 0,1) — exactly 2δc²Ωc/Ωm; at a fixed amplitude today the family grew stronger by 0,15…0,39% by z = 1. That is 20 times below the fσ8 errors, so the Δχ² of module 6 does not change. The QS-ISW is preliminarily *below* ΛCDM by 4…11%, but the absolute number is withdrawn (criterion 6, 0,86%): the ISW on the horizon is the business of 11b.
+
+**The other observables — unchanged.** By growth fσ8 the family is slightly better (13,431 versus 13,719, Δχ² = −0,288 at Ωm = 0,300), but the absolute 13,4 must not be read as "good": the three points at z = 0,02 give a permanent floor of ~1,7σ that no model removes. By BAO alone the channel still does not pay for itself (AIC +1,76, §2.6) — its job is precisely reconciling BAO with Planck, not improving BAO.
+
+**The mass profile with the channel checked** (12 points, §4.4, `report_profile_m_dc_20261205.md`). The χ² minima: 9,259 at m = 0,60; 8,860 at m = 0,75; 8,700 at m = 0,90. There is a weak shift of the minimum toward a larger mass, but the condition of a robust gap of >0,5 over the whole range of δc fails: at δc = 0,045 the light point beats the heavy one, and the gap between the minima of m = 0,75 and 0,90 is 0,160. So "the channel pulls the mass upward" is not confirmed; the mass is not determined by the grid, and a global minimum beyond its upper edge is not excluded.
+
+**Branch A is cut off by the data** at all 12 nodes with δc ≠ 0, so the branch prior does not affect the result; the old "bimodality" was a pair of branches A/B, not two physical solutions. The canonical branch is B.
+
+**What is missing for a verdict.** Three things, all stated honestly:
+
+1. **A real CMB spectrum.** ε = 5,5% is an estimate from the background. There is no valid C_l: the old 32/32 is invalid (two LOS errors + a coarse grid), `losfix` 3/32. The modified growth of perturbations and the ISW contribution of the channel were not computed; the sign and the magnitude may change. The plan — §4.9, steps 0–2; step 0 (the normalization and the source projection) closed on 05.12.2026; the k-convergence and the spectrum remain. Without it, the result of §2.13 is an "indication", not a "measurement".
+2. **Localizing δc.** `report_joint_cmb.md` confirms individual nodes of the hard constraint of §4.3; `report_joint_cmb_prior_20261205.md` reproduces the Gaussian-prior profile and the interval of §4.6 (`δc ∈ ≈[0,039; 0,090]`, `Δχ²(δc = 0) = 1,92` → ≈1,4σ). The localization remains weak: an interval, not a detection.
+3. **An independent check.** The entire gain is a single bin, LRG2 at z = 0,706; in the bins z = 0,934 and Lyα the family loses. Until this is confirmed by another survey, it is a trend, not a signal.
+
+**The former "M\* = 1,11 ± 0,21, Δχ² = −3,4" is not reproduced:** −3,4 was measured relative to a ΛCDM with a fixed Ωm = 0,314 and means a return to the ΛCDM optimum, not a gain (contradictions 10–11).
+
+---
+
+## 9. Glossary
+
+- **m** — the field mass in the potential ½m²φ² (in the solver — m/H₀); **M** — the label of protocol step 1; M = 2^(3/4)m.
+- **δc** — the dimensionless coefficient of the conformal coupling to dark matter.
+- **x** — the field kinetics: x = φ̇/(√6 M_Pl H); **N** = ln a; **u** = dlnD/dN.
+- **w_eff** — the effective equation of state of the full tensor.
+- **Branch A/B** — two non-equivalent solutions of the normalization at δc≠0 (the coupling breaks φ→−φ).
+  ⚠️ **The branch label is tied to the sign of δc:** {δc = +0,1, branch B} ≡ {δc = −0,1, branch A}
+  by the invariance (u, x, δc) → (−u, −x, −δc). In the old tables the branches are labeled
+  by the convention δc = −0,1, so their ordering by w_eff is inverted relative to the canonical one.
+- **R(0)** — the energy-conservation control; the canon is 3,000000.
+- **The one-way coupling (oneway)** — an old bug: the field equation has no exchange source; it violates Bianchi, R(0) = 3,10/2,94.
+
+---
+
+## 10. History: refuted estimates
+
+This section exists so that refuted numbers **do not live in the main text** but are also not lost: they must be recognizable if they resurface in old files or in conversation.
+
+### 10.1. ⛔ The table "the required Ωc(0) at a frozen h" — and how its conclusion returned honestly
+
+The chronology matters, because here the same conclusion was first refuted and later confirmed — but by a different computation, not by this table.
+
+**What was recorded in §2.11** on the basis of the table "the required Ωc(0) at a fixed h = 0,6785":
+
+| ε | the required Ωc(0) | the resulting Ωm |
+|---:|---:|---:|
+| 0 | 0,2607 | 0,3107 |
+| 1,75% | 0,2562 | 0,3062 |
+| 5,52% | 0,2471 | 0,2971 |
+| 14,18% | 0,2283 | 0,2783 |
+
+and the conclusion "the δc channel removes the BAO↔Planck tension".
+
+**Why the table is wrong.** It held h frozen while changing Ωc — i.e. it moved in a direction that does not exist in the parameter space of the model. At the Planck normalization both h and Ωm are functions of m: h falls as m grows (0,6851 → 0,6431 at m = 0,4 → 1,5), and holding ω_c at a smaller h is possible only with a larger Ωm. A direct computation at δc = 0 gives Ωm = 0,3165, not 0,2971, and the BAO fit there is **worse**, not better (§2.12). So the table is moved here with the status ⛔.
+
+**A refinement worth keeping in mind.** h = 0,6785 is **not** "outside the range of the model" — it is reached at m ≈ 0,65. The error is not in the value but in the status: h is not a free knob. That is why "outside the model" would have been an imprecise wording, and "not a free quantity" — the precise one.
+
+**What happened next.** An hour later, the joint fit of §4.3 (not the table!) showed that the conclusion "the channel removes the tension" is nevertheless right: at δc = 0,06 the channel gives Ωm = 0,3002 and χ² = 8,700 while satisfying the Planckian condition at recombination (§2.13). The table was wrong **by method**, not **in direction**: it guessed the sign of the effect but had no right to assert it.
+
+**A double lesson.**
+1. An estimate of "what if" with a frozen quantity that is actually tied to the others must be marked as an illustration — otherwise it will survive its own computation. This was the fourth case of one class at the time of writing; the fifth was the transfer of ω_b/ω_c in §4.3.
+2. The reverse lesson: refuting a method does not refute the conclusion. When the conclusion returns from a correct computation, it must be entered anew, not "remembered as refuted".

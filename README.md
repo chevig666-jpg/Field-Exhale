@@ -5,13 +5,14 @@ conformal coupling to dark matter against DESI DR2 BAO, the Planck-normalised
 background, growth data and — in progress — the CMB.
 
 <!-- СТАТУС:НАЧАЛО -->
-**Status:** work in progress · canon **1.68** · 2026-12-07
+**Status:** work in progress · canon **1.69** · 2026-12-07
 <!-- СТАТУС:КОНЕЦ -->
 
 The family is neither confirmed as a discovery nor excluded. The CMB module is
 not validated; no TT/TE/EE constraints are claimed.
 
-Title page: [`ТИТУЛ.md`](ТИТУЛ.md) · How to run: [`REPRODUCING.md`](REPRODUCING.md)
+Title page: [`ТИТУЛ.md`](ТИТУЛ.md) · How to run: [`REPRODUCING.md`](REPRODUCING.md) ·
+Canon: [English](Linux/Канон/kanon_en.md)
 
 ## Model
 
@@ -101,7 +102,10 @@ empty: Δχ² = −1.65 for two extra parameters, p ≈ 0.44; ΔAIC = +2.35 and
 - `tools/` — `sync_status.py` (canon version → documents),
   `inspect_checkpoint.py` (keys, shapes, md5 of a result file).
 - `Linux/Канон/KANON.md` — canon: every number with its date, status and
-  validating run; the single source of truth. Current version 1.68.
+  validating run; the single source of truth, Russian.
+- `Linux/Канон/kanon_en.md` — the English canon, a full translation kept in
+  step with the Russian one; folder names stay Cyrillic, with a
+  "Cyrillic ↔ English" path map. Both share one version number.
 - `Linux/Канон/PROMPT.md` — operating procedure for the canon and solvers.
 - `Linux/Канон/kanon_nav.py` — section navigator:
 
