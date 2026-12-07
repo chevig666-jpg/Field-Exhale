@@ -1,6 +1,6 @@
 # PROJECT CANON — summary, statuses, machines
 
-Version 1.71, 07.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 1.72, 07.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -141,6 +141,19 @@ The 1400–1500 edge is not interpreted. The shift is broad-band: l=900 +0,28%, 
 Agreement with CAMB improved: max|new−CAMB| over 30–1500 0,77% versus 1,01%; median δ at 1200–1400 −0,37% versus +0,76%, at 800–1200 −0,11% versus +0,51%, at 30–800 −0,02% versus +0,07%. The new spectrum is below CAMB at high l (down to −0,61%), i.e. 20000 overshot zero instead of converging to it. The quadrupole l=2 moved from −0,06% to −0,73% (Δ +0,66%) — outside the §1.58 bands, but to be kept in mind for the family zone l ≲ 30. The `l > 1000` zone stays closed until a separate decision.
 
 Provenance caveat: the old run's `cmb11b.py` (`523250a2…`) was not saved; the restored `08fa3f77…` reproduced point 939 to `3,4·10⁻¹²` (§1.59), the physics unchanged. Separate decision: a convergence probe on one `k` at `z_tc` = 40000/80000, or accept 20000 with the −0,37% residual as a systematic, or return to the visibility/χ projection. Physics and `a_tc` unchanged.
+
+1.72 — 11b, an independent recount of the §1.71 table (07.12.2026, 23:40). Per the operator, system B (Alice AI) built an environment from scratch and recounted the §1.71 table from the two ready spectra — `old_cl.npz` (md5 `c6058ea9…`) and `…_ztc20k.npz` (md5 `004f0bd1…`) — without access to A's code. Report: `Replication/REPLICATION.md`, table: `Replication/B_recalc.csv`; exports of the same spectra — `Replication/A_old_cl.csv` and `A_new_cl_ztc20k.csv`. This is a recount of numbers from ready files, not an independent physics run: the code, the grid and the CAMB array are the same on both sides.
+
+B took the bands inclusively, `l ∈ [lo, hi]`: n = 771/401/201/101; A in §1.71 — half-open `[lo, hi)`: 770/400/200/100. The boundaries l = 800/1200/1400 belong to both adjacent bands, so 1474 memberships = 1471 unique multipoles at l = 30…1500. A check against the npz reproduces B's table to rounding (differences ≤ 0,002 pp):
+
+| band | n | median Δ | max\|Δ\| | MAD | median δ | max\|δ\| | MAD δ |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 30–800 | 771 | +0,105% | 0,184 | 0,066 | −0,022% | 0,769 | 0,128 |
+| 800–1200 | 401 | +0,669% | 0,860 | 0,146 | −0,110% | 0,481 | 0,090 |
+| 1200–1400 | 201 | +1,174% | 1,246 | 0,071 | −0,371% | 0,611 | 0,105 |
+| 1400–1500 | 101 | +1,239% | 1,268 | 0,003 | −0,534% | 0,746 | 0,053 |
+
+`max|new−CAMB|` over 30–1500: 0,769% versus 0,7686% in §1.71. The differences from the §1.71 table are only the boundary membership and rounding; none of the §1.71 conclusions change. **Verdict E of §1.71 stands**: the recount confirms the numbers, not the physics; the scientific validity of the model is a separate question (`ТИТУЛ.md`).
 
 **How to use:** this is the only file where the answer should be looked for, but it does not need to be read in full. Addressed navigation and showing a section:
 
