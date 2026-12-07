@@ -1,0 +1,5 @@
+# Environment of the stage-1 runs (Field-Exhale, December 2026).
+# Python 3.14.10, Linux aarch64 (Arch Linux ARM under proot).
+numpy==2.5.5
+scipy==1.18.1
+camb==2.0.5

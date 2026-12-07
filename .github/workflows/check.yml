@@ -1,0 +1,30 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  docs-and-data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Canon version is in sync with README and the title page
+        run: python3 tools/sync_status.py --check
+
+      - name: Python sources compile
+        run: |
+          python3 -m py_compile tools/*.py
+          python3 -m py_compile "Linux/Расчётные-машины/Оптимизация/cmb11b.py"
+          python3 -m py_compile "Linux/Расчётные-машины/Оптимизация/cmb11b_cl.py"
+
+      - name: Data files are readable
+        run: |
+          pip install --quiet numpy
+          python3 tools/inspect_checkpoint.py \
+            "Linux/Данные-КМВ/cmb11b_checkpoint_stage1_planck_kconv64.npz"

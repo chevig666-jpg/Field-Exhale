@@ -1,0 +1,20 @@
+FIELD-EXHALE
+Testing dark matter as the condensate of a massive scalar field
+with a conformal coupling
+
+Model: V(phi) = 0.5 m^2 phi^2, coupled to dark matter only (delta_c).
+Baryons are not coupled.
+
+[СТАТУС:НАЧАЛО]
+Canon version: 1.68, 2026-12-07
+[СТАТУС:КОНЕЦ]
+
+Status and results:  README.md
+How to reproduce:    REPRODUCING.md
+Canon (all numbers): Linux/Канон/KANON.md
+Data format:         docs/checkpoint-format.md
+Repository:          github.com/chevig666-jpg/Field-Exhale
+
+No discovery. m and delta_c are not measured. No TT/TE/EE spectrum
+and no CMB chi2. A number without a date and a validating run is not
+part of the canon.

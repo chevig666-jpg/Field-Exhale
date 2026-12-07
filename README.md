@@ -4,9 +4,14 @@ Reproducible cosmological computation testing a massive scalar field with a
 conformal coupling to dark matter against DESI DR2 BAO, the Planck-normalised
 background, growth data and — in progress — the CMB.
 
-**Status: work in progress** (canon 1.42, 5 December 2026). The family is
-neither confirmed as a discovery nor excluded. The CMB module is not validated;
-no TT/TE/EE constraints are claimed.
+<!-- СТАТУС:НАЧАЛО -->
+**Status:** work in progress · canon **1.68** · 2026-12-07
+<!-- СТАТУС:КОНЕЦ -->
+
+The family is neither confirmed as a discovery nor excluded. The CMB module is
+not validated; no TT/TE/EE constraints are claimed.
+
+Title page: [`ТИТУЛ.md`](ТИТУЛ.md) · How to run: [`REPRODUCING.md`](REPRODUCING.md)
 
 ## Model
 
@@ -69,12 +74,16 @@ empty: Δχ² = −1.65 for two extra parameters, p ≈ 0.44; ΔAIC = +2.35 and
 - **CPL.** The track satisfies w0 + wa ≈ −1 structurally (no phantom). A direct
   CPL fit gives a broad degenerate valley. The published DESI+CMB ellipse
   distance does not reproduce even for ΛCDM, so "sigma" claims are void.
-- **CMB TT/TE/EE — open.** The normalisation chain is closed analytically:
-  Φ0 = 1, P_Φ = (4/9)P_ζ, prefactor 16π/9; the ratio 423 is a diagnostic of
-  one CAMB output, not a mode conversion. The step 0 criterion fails: Θ_l/Δ_l
-  is not constant (0.144–0.177), the shape residual is 30.7%, and the
-  source-component balance does not match CAMB. `losfix` stopped at 3/32;
-  k-convergence is not tested. There is no TT/TE/EE spectrum and no χ².
+- **CMB TT/TE/EE — step 0 closed, spectrum open.** The normalisation chain is
+  closed analytically: Φ0 = 1, P_Φ = (4/9)P_ζ, prefactor 16π/9; the ratio 423
+  is a diagnostic of one CAMB output, not a mode conversion. The old 30.7%
+  shape residual was an ODE-grid projection artefact; the remaining low-k
+  error came from starting the full hierarchy at z = 1200. With the switch at
+  z_tc = 5000 (k/opacity ≤ 0.008) the k-scan gives Θ_l/Δ_l = −1.499…−1.502
+  (spread 0.2%) and a re-projected shape residual ≤0.75% in all bands. A
+  1606-point TT run at z_tc = 20000 is in progress; the comparison with the
+  previous run (`old_cl.npz`) is not finished. TE/EE are not implemented and
+  no CMB χ² is quoted.
 
 ## What is not claimed
 
@@ -86,8 +95,13 @@ empty: Δχ² = −1.65 for two extra parameters, p ≈ 0.44; ΔAIC = +2.35 and
 
 ## Repository layout
 
+- `ТИТУЛ.md`, `ТИТУЛ.txt` — English title page; the canon version is generated.
+- `REPRODUCING.md` — environment, commands, expected runtimes.
+- `docs/checkpoint-format.md` — every key in the `.npz` files and their units.
+- `tools/` — `sync_status.py` (canon version → documents),
+  `inspect_checkpoint.py` (keys, shapes, md5 of a result file).
 - `Linux/Канон/KANON.md` — canon: every number with its date, status and
-  validating run; the single source of truth. Current version 1.42.
+  validating run; the single source of truth. Current version 1.68.
 - `Linux/Канон/PROMPT.md` — operating procedure for the canon and solvers.
 - `Linux/Канон/kanon_nav.py` — section navigator:
 
@@ -95,7 +109,7 @@ empty: Δχ² = −1.65 for two extra parameters, p ≈ 0.44; ΔAIC = +2.35 and
       python Linux/Канон/kanon_nav.py show 4.9
 
 - `Linux/Расчётные-машины/` — solvers and fitting scripts; `Оптимизация/`
-  holds the two-worker CMB branch.
+  holds the CMB branch: `cmb11b.py`, the driver and the 1606-point k grid.
 - `Linux/Данные-КМВ/`, `Linux/Чекпоинт/` — input data, checkpoints and the
   file registry.
 - `Linux/Отчёты-расчётов/` — numerical reports, including the 12-point profile.
@@ -122,6 +136,8 @@ empty: Δχ² = −1.65 for two extra parameters, p ≈ 0.44; ΔAIC = +2.35 and
   are not part of the canon.
 - The canon is maintained in Russian; this README is the English entry point.
   Directory names are Russian and are reproduced verbatim.
+- The canon version is propagated into `README.md`, `Linux/README.md` and
+  `ТИТУЛ.md` by `tools/sync_status.py`; CI fails if the copies disagree.
 
 ## Disclaimer
 
