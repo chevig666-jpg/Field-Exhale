@@ -15,6 +15,6 @@ Canon (all numbers): Linux/Канон/KANON.md
 Data format:         docs/checkpoint-format.md
 Repository:          github.com/chevig666-jpg/Field-Exhale
 
-No discovery. m and delta_c are not measured. No TT/TE/EE spectrum
-and no CMB chi2. A number without a date and a validating run is not
-part of the canon.
+No discovery. m and delta_c are not measured. TT at delta_c = 0 is a
+control; no family TT, no TE/EE and no CMB chi2. A number without a date
+and a validating run is not part of the canon.

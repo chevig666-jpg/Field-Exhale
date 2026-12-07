@@ -8,8 +8,9 @@ background, growth data and — in progress — the CMB.
 **Status:** work in progress · canon **1.73** · 2026-12-07
 <!-- СТАТУС:КОНЕЦ -->
 
-The family is neither confirmed as a discovery nor excluded. The CMB module is
-not validated; no TT/TE/EE constraints are claimed.
+The family is neither confirmed as a discovery nor excluded. The CMB module has
+a validated δc = 0 TT control but no family spectrum; no TT/TE/EE constraints
+are claimed.
 
 Title page: [`ТИТУЛ.md`](ТИТУЛ.md) · How to run: [`REPRODUCING.md`](REPRODUCING.md) ·
 Canon: [English](Linux/Канон/kanon_en.md)
@@ -75,22 +76,28 @@ empty: Δχ² = −1.65 for two extra parameters, p ≈ 0.44; ΔAIC = +2.35 and
 - **CPL.** The track satisfies w0 + wa ≈ −1 structurally (no phantom). A direct
   CPL fit gives a broad degenerate valley. The published DESI+CMB ellipse
   distance does not reproduce even for ΛCDM, so "sigma" claims are void.
-- **CMB TT/TE/EE — step 0 closed, spectrum open.** The normalisation chain is
-  closed analytically: Φ0 = 1, P_Φ = (4/9)P_ζ, prefactor 16π/9; the ratio 423
-  is a diagnostic of one CAMB output, not a mode conversion. The old 30.7%
-  shape residual was an ODE-grid projection artefact; the remaining low-k
-  error came from starting the full hierarchy at z = 1200. With the switch at
-  z_tc = 5000 (k/opacity ≤ 0.008) the k-scan gives Θ_l/Δ_l = −1.499…−1.502
-  (spread 0.2%) and a re-projected shape residual ≤0.75% in all bands. A
-  1606-point TT run at z_tc = 20000 is in progress; the comparison with the
-  previous run (`old_cl.npz`) is not finished. TE/EE are not implemented and
-  no CMB χ² is quoted.
+- **CMB TT — stage 1 finished, verdict E.** The normalisation chain is closed
+  analytically: Φ0 = 1, P_Φ = (4/9)P_ζ, prefactor 16π/9; the ratio 423 is a
+  diagnostic of one CAMB output, not a mode conversion. The old 30.7% shape
+  residual was an ODE-grid projection artefact; the remaining low-k error came
+  from starting the full hierarchy at z = 1200. With the switch at z_tc = 5000
+  (k/opacity ≤ 0.008) the k-scan gives Θ_l/Δ_l = −1.499…−1.502 (spread 0.2%).
+  The 1606-point TT run at z_tc = 20000 finished on 07.12.2026 (24 h 18 min,
+  6 workers). The shift against the z_tc = 5000 run is +0.105% (30–800),
+  +0.667% (800–1200), +1.173% (1200–1400), +1.239% (1400–1500). The 1200–1400
+  window exceeds the pre-registered +1.0% and no outcome A–D fits, so
+  **verdict E**: the numbers are fixed, no verdict is passed, and l > 1000
+  stays closed. Against CAMB the new spectrum is closer overall (max |δ| 0.77%
+  vs 1.01%) but undershoots at high l (median δ −0.37% in 1200–1400). TE/EE are
+  not implemented and no CMB χ² is quoted.
 
 ## What is not claimed
 
 - No discovery. The family is neither confirmed nor excluded.
 - No measurement of m or δc. The 12-point map does not determine either.
-- No CMB TT/TE/EE result. ε = 5.5% is a background estimate, not a spectrum.
+- No CMB TT/TE/EE constraint. The TT stage 1 is a δc = 0 control against CAMB,
+  not a likelihood; TE/EE and the family spectrum are not implemented.
+  ε = 5.5% is a background estimate, not a spectrum.
 - No σ-level exclusion from the DESI+CMB ellipse.
 - No family ISW on the horizon.
 
@@ -145,9 +152,10 @@ empty: Δχ² = −1.65 for two extra parameters, p ≈ 0.44; ΔAIC = +2.35 and
 
 ## Disclaimer
 
-Work in progress. The CMB spectrum module is not validated; no cosmological
-parameter constraints from this repository should be cited until §4.9 is
-closed. This README is a reading aid — the canon prevails.
+Work in progress. The CMB TT control at δc = 0 is computed; the family spectrum
+and TE/EE are not, so no cosmological parameter constraints from this repository
+should be cited until §4.9 is closed. This README is a reading aid — the canon
+prevails.
 
 ## License
 
