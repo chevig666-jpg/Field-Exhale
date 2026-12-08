@@ -1,6 +1,6 @@
 # PROJECT CANON — summary, statuses, machines
 
-Version 1.78, 08.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 1.79, 08.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -238,6 +238,20 @@ The B check is PASS on the criterion; the discrepancy is descriptive and closed.
 in B use a different metric (band max|Δ|/max|CAMB|), not the per-mode 0.77% of §1.71; not a discrepancy.
 Artifact: `Replication/replication_B_…csv`; `Replication/REPLICATION.md` extended with
 the E section. Physics, `z_tc`, grid and `C_l` unchanged.
+
+1.79 — 11b, pre-registration of the k = 0.2–0.3 tail run and of the l > 1000 decision (08.12.2026, 09:45). The TT residual of −0.37% in 1200–1400 (§1.77) is not explained by the quadrature step. Thinning the already computed TH on 0.1–0.2 by two (every second point, C_l recomputed from the same TH) changes the band median at 1200–1400 by −0.083%, at 1400–1500 by +0.020%; thinning 0.15–0.2 by two — by −0.001% and +0.038%; the Richardson correction on refinement is ~+0.03%, an order of magnitude below the residual. The large local spikes (up to 5.8%) occur only where TT C_l ≈ 5·10⁻¹⁶ µK² and do not affect the median. A probe of the §1.77 checkpoint: at l = 1200, 39.7% of TT comes from k > 0.1; at 1300, 79.1%; at 1400, ~100%; the deficit is concentrated in the k tail, not in the step. A CAMB transfer-function estimate (`get_cmb_transfer_data("scalar").delta_p_l_k[0]`, q in Mpc⁻¹, ∫_{0.2}^{0.3}/∫_{0}^{0.2} over dln q): +0.03/+0.05/+0.13/+0.14/+0.21/+0.41/+0.43/+0.66% at l = 800/900/1000/1100/1200/1300/1400/1500. This is not a criterion, only the expected order; the exact value will come from the run. The decisive test is therefore an extension to 0.3, not a doubling of 0.1–0.2.
+
+**Pre-registration (before the run).** Tag `stage1_planck_khybrid_lowk_k03tail_ztc20k` — new, never reused; grid `grid_step1_khybrid_lowk_k03tail_662.npy` (662 points, k = 0.2…0.3, step 1.5128593040847203·10⁻⁴, md5 `9fd894f18115e311407459c43e9f62f3`); the union grid `grid_step1_khybrid_lowk_2267.npy` (2267 points, md5 `f4390335172dde933c0f820a32e3b8d7`) is derived and is not passed to the run. Parameters: z_tc = 20000, a_tc = 1/20001, lmax = 1500, n_uniform = 10000, LSODA, bg_tag = stage1_planck, 16 shards of 41–42 points, the code of the commit containing this entry. The spectra add exactly: C_l(0–0.3) = C_l(0–0.2) + C_l(0.2–0.3), because the trapezoid over the union grid is the sum of the trapezoids over the two segments sharing the node 0.2; the old C_l is the release `stage1-ztc20k-teee` (commit `398c629`, C_l md5 `8d027628…`, checkpoint md5 `9ea9d0e8…`). The tail step 1.5129·10⁻⁴ is practically the same as 1.5140·10⁻⁴ on 0.15–0.2; the last interval of the old grid is shorter (1.3119·10⁻⁴), and the union grid keeps both.
+
+**Continuity.** TH at the shared node k = 0.2 (index 0 of the tail, index 1605 of the old grid) must agree to ≤ 10⁻⁶ relative; 0 is expected. If larger, the run is not merged: diagnose first, no verdict.
+
+**Criterion.** After the addition, A and the medians of δ are computed for the bands 30–1000, 1000–1199, 1200–1400, 1400–1500 by the §1.77 definition (A is the least-squares scale in the band; δ is (own − CAMB)/CAMB). The decision is made on TT:
+- |1 − A_TT(1200–1400)| ≤ 0.002 and |ΔA_TT(30–1000)| ≤ 0.0005 → the residual is explained by the k truncation; the l > 1000 zone opens for interpretation, the working k_max = 0.3 (2267 points), and in the family run l > 1000 is computed on this grid;
+- |1 − A_TT(1200–1400)| > 0.002 → the residual is fixed as a T systematic, the l > 1000 zone stays closed; no new numerical knobs are introduced in stage 1; the family run stays in 30–1000, where the §1.77 control gives +0.003%.
+
+The 1400–1500 band is an edge, not interpreted in §1.58, but for opening l > 1000 it is checked separately: if after the addition |1 − A_TT(1400–1500)| > 0.002, only 1000–1400 opens and 1400–1500 stays closed; this is fixed in the verdict, not decided afterwards. EE/TE are not the subject: they are recomputed with the same tail and must stay within the step-3 criterion (§1.77); their failure would mean an addition error, not physics.
+
+**Order.** Run → merge → continuity check → addition → band table → numbers into the canon (§1.80) → verdict. Plots and χ² after the numbers; χ² still requires the Planck files. Physics, z_tc, a_tc and the TT reference of §1.75 are unchanged.
 
 **How to use:** this is the only file where the answer should be looked for, but it does not need to be read in full. Addressed navigation and showing a section:
 
