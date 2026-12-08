@@ -294,16 +294,20 @@ state its relation to the §1.80 pre-registration directly: **the
 EE ≤ TT/50 flag is formally violated.** In the §1.81 numbers EE/TT =
 0.012/0.368 = 0.033 (TT/31); with one statistic (the median tail
 contribution over 1200–1500) 0.0136/0.418 = 0.033 (TT/31); the 0.02
-threshold is exceeded 1.6 times. With the A scale EE/TT = 0.042
-(TT/24), the same conclusion. The TE flag has no formal threshold:
-TE/TT = 0.34 (§1.81 had 0.39, dividing the TE median by A_TT), CAMB
-gives 0.27–0.29. The cause is the order-of-magnitude constants of
-§1.80, not the computation: the `k = 0.2` seam is bitwise (0.0), the
-recompute of the sum from the union checkpoint is 4.6·10⁻¹⁵ (TT/EE)
-and 1.5·10⁻¹⁴ (TE), and the shifts themselves, 10⁻²%, are two orders
-of magnitude below any addition error at such a seam. Independent
-check: the CAMB tail (0.2–0.3 over 0–0.2, the same transfer functions;
-AccuracyBoost 1 and 2 — the numbers do not change) over 1200–1500
+threshold is exceeded 1.6 times. With the A scale of the same
+1200–1500 band, ΔA_EE/ΔA_TT = 0.0156%/0.369% = 0.0424 (TT/24), the
+same conclusion. At 1200–1400 the threshold is violated even by the
+reference: EE/TT = 0.0219 (TT/46) for CAMB against 0.0216 (TT/46) for
+ours — both above 0.02, so TT/50 is physically unattainable in that
+band for a calculation truncated at k = 0.2. The TE flag has no formal
+threshold: TE/TT = 0.34 (§1.81 had 0.39, dividing the TE median by
+A_TT), CAMB gives 0.27–0.29. The cause is the order-of-magnitude
+constants of §1.80, not the computation: the `k = 0.2` seam is bitwise
+(0.0), the recompute of the sum from the union checkpoint is 4.6·10⁻¹⁵
+(TT/EE) and 1.5·10⁻¹⁴ (TE), and the shifts themselves, 10⁻²%, are two
+orders of magnitude below any addition error at such a seam.
+Independent check: the CAMB tail (0.2–0.3 over 0–0.2, the same transfer
+functions; AccuracyBoost 1 and 2 — the numbers do not change) over 1200–1500
 gives TT +0.430%, EE +0.0139%, TE +0.118%, i.e. EE/TT = 0.032
 (TT/31), TE/TT = 0.27; ours +0.418%, +0.0136%, +0.143% (EE/TT =
 0.033, TE/TT = 0.34). In the 1200–1400 and 1400–1500 sub-bands the
@@ -311,8 +315,9 @@ individual TT/EE contributions agree within 2–5%; TE changes sign at
 the zeros (mean −7% at 1400–1500), so the median TE/TT at the §1.58
 edge is not stable. **Outcome: EE ≈ TT/31 is the physical signature
 of the k truncation, confirmed by the independent CAMB tail; the
-TT/50 threshold was too tight. The flag is recorded as formally
-violated; the §1.81 verdict does not change and rests on the §1.79 TT
+TT/50 threshold was not merely tight but unattainable at 1200–1400
+(even CAMB violates it). The flag is recorded as formally violated;
+the §1.81 verdict does not change and rests on the §1.79 TT
 criterion (5.1·10⁻⁵ ≤ 2·10⁻³; 3·10⁻⁶ ≤ 5·10⁻⁴), not on the flags.**
 The CAMB numbers are a diagnostic, not a criterion.
 
