@@ -1,0 +1,135 @@
+{
+  "tag": "stage1_planck_khybrid_lowk_k03_ztc20k",
+  "role": "combined 2267-point TT/TE/EE control at delta_c = 0; the k = 0.2-0.3 tail explains the l > 1000 TT residual and opens that zone (canon 1.81)",
+  "run_id": "48003131863",
+  "date_utc": "2026-12-08T08:26:02+00:00",
+  "derived_from": {
+    "old": {
+      "tag": "stage1_planck_khybrid_lowk_ztc20k_teee",
+      "release": "stage1-ztc20k-teee",
+      "commit": "398c629a611e41a2eb7cf70533c98ea4202310b3cf8df820e8ab4f94317c13aa",
+      "cl_md5": "8d02762843717c8ba0782245802941d9",
+      "checkpoint_md5": "9ea9d0e84f842354279b76fa4c79782a",
+      "nk": 1606,
+      "kmax": 0.2
+    },
+    "tail": {
+      "tag": "stage1_planck_khybrid_lowk_k03tail_ztc20k",
+      "run_id": "48003131863",
+      "cl_md5": "bf0b35ff518a8dc7fae0c46d8ad1d1d9",
+      "cl_sha256": "c30a18fd78ad832a10929211e9805c89fc9e72c85e87fcf4da30de0cb43075c5",
+      "cl_bytes": 16019388,
+      "checkpoint_md5": "fa71047a9fdb727635d29848b25fc5e9",
+      "checkpoint_sha256": "0c227b10a00defa1c9226123b5c5e3c684b204a493409c5829c6e42b65ca116d",
+      "checkpoint_bytes": 15885756,
+      "log_md5": "558b6930c633ec940fef5f468e568a94",
+      "log_sha256": "5b89d57e11eb6a16cda9366d9da2add5f8bd5999a0e152526a092711569c7017",
+      "log_bytes": 3914,
+      "nk": 662,
+      "kmin": 0.2,
+      "kmax": 0.3
+    }
+  },
+  "grids": {
+    "old": {
+      "file": "Linux/Расчётные-машины/Оптимизация/grid_step1_khybrid_lowk_1606.npy",
+      "md5": "51a8b054878f1bc5626746057a7b5c51",
+      "n": 1606
+    },
+    "tail": {
+      "file": "Linux/Расчётные-машины/Оптимизация/grid_step1_khybrid_lowk_k03tail_662.npy",
+      "md5": "9fd894f18115e311407459c43e9f62f3",
+      "n": 662
+    },
+    "union": {
+      "file": "Linux/Расчётные-машины/Оптимизация/grid_step1_khybrid_lowk_2267.npy",
+      "md5": "f4390335172dde933c0f820a32e3b8d7",
+      "n": 2267
+    }
+  },
+  "parameters": {
+    "ztc": 20000,
+    "a_tc": 4.999750012499375e-05,
+    "lmax": 1500,
+    "n_uniform": 10000,
+    "solver": "LSODA",
+    "bg_tag": "stage1_planck",
+    "shards": 16,
+    "workers_per_shard": 2,
+    "merge_workers": 1
+  },
+  "timing": {
+    "started_utc": "2026-12-08T06:32:56+00:00",
+    "finished_utc": "2026-12-08T08:26:02+00:00",
+    "wall_time_s": 6786,
+    "slowest_shard_s": 6730,
+    "merge_s": 52
+  },
+  "seam": {
+    "k": 0.2,
+    "tt_rel": 0.0,
+    "ee_rel": 0.0,
+    "tolerance": 1e-06,
+    "passed": true
+  },
+  "addition": {
+    "formula": "C_l(0-0.3) = C_l(0-0.2) + C_l(0.2-0.3)",
+    "recompute_vs_sum_max_rel": {
+      "TT": 4.551914400963142e-15,
+      "EE": 4.884981308350689e-15,
+      "TE": 1.532107773982716e-14
+    }
+  },
+  "bands": [
+    {
+      "lo": 30,
+      "hi": 1000,
+      "n": 971,
+      "TT": {"A_old": 1.000027, "A": 1.000030017682968, "median_delta_old": -0.000257, "median_delta": -2.420828572802236e-05, "rms": 0.00289253748170209, "max_band": 0.005639171546537088},
+      "EE": {"A": 1.0000540748974762, "median_delta": 4.40533567924728e-05, "rms": 0.0016710675445486157, "max_band": 0.004422463480081369},
+      "TE": {"A": 0.9994933613288872, "median_delta": -7.669201277094029e-05, "rms": 0.003916961228611394, "max_band": 0.00991290528938532}
+    },
+    {
+      "lo": 1000,
+      "hi": 1199,
+      "n": 200,
+      "TT": {"A_old": 0.998321, "A": 0.9997974290314724, "median_delta_old": -0.001680, "median_delta": -0.0001307591628999516, "rms": 0.001008774253698151, "max_band": 0.0032261039325152704},
+      "EE": {"A": 1.0004233669402132, "median_delta": 0.00025867205889962275, "rms": 0.0007284158527468116, "max_band": 0.0011206732977752814},
+      "TE": {"A": 0.9998395976602397, "median_delta": 0.00010554879673996265, "rms": 0.0019423813549159195, "max_band": 0.0041576448403274026}
+    },
+    {
+      "lo": 1200,
+      "hi": 1400,
+      "n": 201,
+      "TT": {"A_old": 0.996726, "A": 1.000051270619718, "median_delta_old": -0.003707, "median_delta": -7.216308166280161e-05, "rms": 0.0008671995945965769, "max_band": 0.0016171343794596819},
+      "EE": {"A": 1.0000052639218873, "median_delta": 9.848870202677773e-05, "rms": 0.00048695947103397904, "max_band": 0.0010106511436317963},
+      "TE": {"A": 0.9994318994126913, "median_delta": -0.0007713561038562577, "rms": 0.0020285178433272376, "max_band": 0.0033478112731998473}
+    },
+    {
+      "lo": 1400,
+      "hi": 1500,
+      "n": 101,
+      "TT": {"A_old": 0.994759, "A": 0.9995441755056343, "median_delta_old": -0.005339, "median_delta": -0.0004051709637894474, "rms": 0.000662667251673155, "max_band": 0.0013840936779327703},
+      "EE": {"A": 1.0002704032119218, "median_delta": 0.0001428508850911392, "rms": 0.000818443919108062, "max_band": 0.0013546880346591006},
+      "TE": {"A": 1.0011123096584582, "median_delta": 0.0014380172251491352, "rms": 0.001978324241771804, "max_band": 0.0023322712134666796}
+    }
+  ],
+  "verdict": {
+    "criterion_1200_1400": 5.1270619718e-05,
+    "criterion_1200_1400_limit": 0.002,
+    "criterion_dA_30_1000": 3.0e-06,
+    "criterion_dA_30_1000_limit": 0.0005,
+    "edge_1400_1500": 0.0004558244943657,
+    "edge_1400_1500_limit": 0.002,
+    "opened": "l > 1000, k_max = 0.3 (2267 points)"
+  },
+  "csv": {
+    "file": "Linux/Данные-КМВ/cmb11b_cl_stage1_planck_khybrid_lowk_k03_ztc20k.csv",
+    "bytes": 161531,
+    "md5": "38fc3c0c516abd94cdc86434de2f4821",
+    "sha256": "6b044695465adf0d81fba98f69c749f60c21b5c47d0561f9ca6076322284b201",
+    "rows": 1499,
+    "git": true
+  },
+  "note": "The full checkpoint and final npz are not committed; they stay in GitHub Actions artifacts or release assets. Git keeps the log, the compact combined CSV and this manifest. combine_k03tail.py reproduces the addition and the table."
+}

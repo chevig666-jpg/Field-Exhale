@@ -5,7 +5,7 @@ conformal coupling to dark matter against DESI DR2 BAO, the Planck-normalised
 background, growth data and — in progress — the CMB.
 
 <!-- СТАТУС:НАЧАЛО -->
-**Status:** work in progress · canon **1.80** · 2026-12-08
+**Status:** work in progress · canon **1.81** · 2026-12-08
 <!-- СТАТУС:КОНЕЦ -->
 
 The family is neither confirmed as a discovery nor excluded. The CMB module has
@@ -76,7 +76,8 @@ empty: Δχ² = −1.65 for two extra parameters, p ≈ 0.44; ΔAIC = +2.35 and
 - **CPL.** The track satisfies w0 + wa ≈ −1 structurally (no phantom). A direct
   CPL fit gives a broad degenerate valley. The published DESI+CMB ellipse
   distance does not reproduce even for ΛCDM, so "sigma" claims are void.
-- **CMB TT — stage 1 finished, verdict E.** The normalisation chain is closed
+- **CMB TT — stage 1 finished, verdict E; the l > 1000 tail closed in §1.81.**
+  The normalisation chain is closed
   analytically: Φ0 = 1, P_Φ = (4/9)P_ζ, prefactor 16π/9; the ratio 423 is a
   diagnostic of one CAMB output, not a mode conversion. The old 30.7% shape
   residual was an ODE-grid projection artefact; the remaining low-k error came
@@ -86,9 +87,11 @@ empty: Δχ² = −1.65 for two extra parameters, p ≈ 0.44; ΔAIC = +2.35 and
   6 workers). The shift against the z_tc = 5000 run is +0.105% (30–800),
   +0.667% (800–1200), +1.173% (1200–1400), +1.239% (1400–1500). The 1200–1400
   window exceeds the pre-registered +1.0% and no outcome A–D fits, so
-  **verdict E**: the numbers are fixed, no verdict is passed, and l > 1000
-  stays closed. Against CAMB the new spectrum is closer overall (max |δ| 0.77%
-  vs 1.01%) but undershoots at high l (median δ −0.37% in 1200–1400). The
+  **verdict E**: the numbers are fixed and no verdict is passed for that
+  comparison. The k = 0.2–0.3 tail (§1.81) then removed the high-l deficit:
+  median δ in 1200–1400 goes from −0.37% to −0.01%, A_TT = 1.000051, and the
+  l > 1000 zone opens with k_max = 0.3 (2267 points). Against CAMB the combined
+  spectrum has max |δ| 0.78% (at l = 432) and no high-l undershoot. The
   TT/TE/EE control at δc = 0 is closed (§1.77); no CMB χ² is quoted.
 
 ## Replication layers

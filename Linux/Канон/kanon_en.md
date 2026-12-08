@@ -1,6 +1,6 @@
 # PROJECT CANON — summary, statuses, machines
 
-Version 1.80, 08.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 1.81, 08.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -136,7 +136,7 @@ Physics, numbers, tag, `a_tc` and the driver unchanged; the run continues.
 | 1200–1400 | 200 | +1,173% | 1,246 | 0,072 | −0,370% | 0,611 |
 | 1400–1500 | 100 | +1,239% | 1,267 | 0,003 | −0,532% | 0,746 |
 
-The 1400–1500 edge is not interpreted. The shift is broad-band: l=900 +0,28%, 1000 +0,67%, 1100 +0,80%, 1200 +0,86%, 1250 +1,00%, 1300 +1,17%, 1350–1500 +1,24…1,27%. By §1.70: A requires +0,8…+1,0% at 1200–1400 (median 1,17 — the window is exceeded), B — ~1% in every band (0,1% at 30–800), C is far off (|Δ| ≈ 1,2%), D is excluded (the shift is positive, stable, MAD 0,07). No outcome matched — **verdict E**: the numbers are fixed, no verdict is issued, a separate decision follows.
+The 1400–1500 edge is not interpreted. The shift is broad-band: l=900 +0,28%, 1000 +0,67%, 1100 +0,80%, 1200 +0,86%, 1250 +1,00%, 1300 +1,17%, 1350–1500 +1,24…1,27%. By §1.70: A requires +0,8…+1,0% at 1200–1400 (median 1,17 — the window is exceeded), B — ~1% in every band (0,1% at 30–800), C is far off (|Δ| ≈ 1,2%), D is excluded (the shift is positive, stable, MAD 0,07). No outcome matched — **verdict E**: the numbers are fixed, no verdict is issued, a separate decision follows. **§1.81 clarification:** E meant that the pre-registered set A–D did not cover the observed shift, not that data were absent; the subsequent path is §1.79–§1.80, verdict §1.81.
 
 Agreement with CAMB improved: max|new−CAMB| over 30–1500 0,77% versus 1,01%; median δ at 1200–1400 −0,37% versus +0,76%, at 800–1200 −0,11% versus +0,51%, at 30–800 −0,02% versus +0,07%. The new spectrum is below CAMB at high l (down to −0,61%), i.e. 20000 overshot zero instead of converging to it. The quadrupole l=2 moved from −0,06% to −0,73% (Δ +0,66%) — outside the §1.58 bands, but to be kept in mind for the family zone l ≲ 30. The `l > 1000` zone stays closed until a separate decision.
 
@@ -258,6 +258,35 @@ The 1400–1500 band is an edge, not interpreted in §1.58, but for opening l > 
 - **TE/EE are flags, not a criterion.** The tail shift in TE is expected to be about half the TT shift, and EE at most TT/50; this is a guide for checking the addition, not an A–E outcome. EE/TE are recomputed with the same tail and must stay within the step-3 criterion (§1.77); their failure would mean an addition error, not physics.
 - **The 1400–1500 edge.** It remains a non-interpreted §1.58 band and at the same time the §1.79 gate: if |1 − A_TT| > 0.002, only 1000–1400 opens. This is not a new threshold but the condition already written.
 - **The 0.03% and 0.37% estimates** remain separate: 0.03% is the step error, 0.37% the current residual; they do not form an interval and do not replace the 0.2% threshold. No new thresholds.
+
+1.81 — 11b, the k = 0.2–0.3 tail run and the l > 1000 verdict (08.12.2026, 16:50). Run `48003131863` (tag `stage1_planck_khybrid_lowk_k03tail_ztc20k`, 16 shards + merge) completed: 662/662, 16/16, slowest shard 6730 s (1 h 52 min 10 s), wall 6786 s (1 h 53 min 6 s, 06:32:56–08:26:02 UTC), merge 52 s. `ks` bitwise equals `grid_step1_khybrid_lowk_k03tail_662.npy` (md5 `9fd894f1…`), `TH`/`EH` (662, 1499), no NaN/Inf, `z_tc = 20000`, `a_tc = 1/20001`, `lmax = 1500`, `n_uniform = 10000`, LSODA. Checkpoint `…_k03tail_ztc20k.npz` (15 885 756 bytes, md5 `fa71047a…`, sha256 `0c227b10…`), `C_l` (16 019 388 bytes, md5 `bf0b35ff…`, sha256 `c30a18fd…`), log `Чекпоинт/…_20261208T082552.md` (3 914 bytes, md5 `558b6930…`, sha256 `5b89d57e…`). The merge line "TT 30–1500: 99.9999%" is the share of the 0.2–0.3 tail in the full `C_l`, not an error; comparison with CAMB is meaningful only after the addition.
+
+**Continuity.** `TH` and `EH` at the shared node `k = 0.2` (index 0 of the tail, 1605 of the old grid) agree bitwise: relative difference 0.0 ≤ 10⁻⁶. The run is merged.
+
+**Addition.** `C_l(0–0.3) = C_l(0–0.2) + C_l(0.2–0.3)`: the old `C_l` of the release `stage1-ztc20k-teee` (md5 `8d027628…`) plus the tail. Recompute from the union checkpoint (2267 points) against the sum: 4.6·10⁻¹⁵ (TT/EE), 1.5·10⁻¹⁴ (TE), so the addition is exact; the node 0.2 enters each integral with half weight (§1.80), no separate term.
+
+**Band table** (`A` is the §1.77 least-squares scale, δ = (own − CAMB)/CAMB; rms and max are per band, max normalized to max|CAMB| of the band):
+
+| `l` band | n | A_TT before | A_TT after | median δ before | median δ after | TT rms | TT max |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 30–1000 | 971 | 1.000027 | 1.000030 | −0.0257% | −0.0024% | 0.289% | 0.564% |
+| 1000–1199 | 200 | 0.998321 | 0.999797 | −0.1680% | −0.0131% | 0.101% | 0.323% |
+| 1200–1400 | 201 | 0.996726 | 1.000051 | −0.3707% | −0.0072% | 0.087% | 0.162% |
+| 1400–1500 | 101 | 0.994759 | 0.999544 | −0.5339% | −0.0405% | 0.066% | 0.138% |
+
+Pointwise max|δ| over 30–1500 is 0.779% at `l = 432` (the tail does not change it); the table gives the band max as in §1.77.
+
+**The §1.79 criterion.** `|1 − A_TT(1200–1400)| = 5.1·10⁻⁵ ≤ 2·10⁻³`; `|ΔA_TT(30–1000)| = 3·10⁻⁶ ≤ 5·10⁻⁴`. The TT residual at high `l` is explained by the k truncation: −0.371% → −0.007% at 1200–1400, −0.534% → −0.041% at 1400–1500, −0.168% → −0.013% at 1000–1199; at 30–1000 `A` did not move (+3·10⁻⁶). The edge gate: `|1 − A_TT(1400–1500)| = 4.56·10⁻⁴ ≤ 2·10⁻³`, so the whole 1000–1500 range opens; the 1400–1500 band itself remains the non-interpreted §1.58 edge.
+
+**TE/EE flags.** The tail shift in TE 1200–1500 is +0.142% ≈ 0.39 of TT +0.368%; in EE +0.012% ≈ TT/30 (the §1.80 expectation: TE ≈ half of TT, EE ≤ TT/50). After the addition `A` for EE 1200–1500 is 1.000019 (worst band 1000–1199 1.000423, 0.042%), for TE 1200–1500 0.999736 (worst 1400–1500 1.001112, 0.111%); rms 0.051%/0.203%, band max 0.101%/0.335%. The step-3 criterion (§1.77, 5%) is met with margin; exceeding it would mean an addition error (§1.80), and there is none. TE `A` is not computed at CAMB zeros (|δ| is undefined there); max is the §1.77 band value.
+
+**CAMB guide** (not a criterion): the median tail contribution is +0.399% at 1200–1400 and +0.474% at 1400–1500 against the transfer-function estimate +0.21…+0.43% and +0.66% at `l = 1500`; the order and the growth towards the edge agree.
+
+**Verdict: the TT residual at `l > 1000` is explained by the k truncation; the `l > 1000` zone opens for interpretation, the working `k_max = 0.3` (the 2267-point union grid), and the family run will be computed on it, including `l > 1000`.** Earlier statements that "the l > 1000 zone is closed" (§1.71, §1.75, §7, §8) are read with this correction. The meaning of verdict E in §1.71 is clarified there: it was a non-coverage by the set A–D, not absence of data; the path §1.79–§1.80 is completed by this verdict.
+
+**Data.** Full `.npz` do not go into git (§1.76); the tail ones are artifacts `final-…_k03tail_ztc20k` (90 days). Git keeps the log, the compact combined-spectrum CSV `Данные-КМВ/cmb11b_cl_stage1_planck_khybrid_lowk_k03_ztc20k.csv` (1499 rows, 161 531 bytes, md5 `38fc3c0c…`) and the manifest `Данные-КМВ/cmb11b_k03_manifest.json` (5 744 bytes, md5 `466f7996…`); `Оптимизация/combine_k03tail.py` reproduces the addition and the table. The release `stage1-ztc20k-teee` and the tag `stage1-ztc20k` do not move. Physics, `z_tc`, `a_tc`, the grids and the §1.75 TT reference are unchanged.
+
+The next step is to define what the family run predicts in 30–1000 and in the now-open 1000–1500 (which numbers and signs are compared) before starting the channel; the channel has not started. Plots and χ² after the numbers; χ² still requires the Planck files.
 
 **How to use:** this is the only file where the answer should be looked for, but it does not need to be read in full. Addressed navigation and showing a section:
 
