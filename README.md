@@ -163,4 +163,21 @@ MIT; see `LICENSE`.
 
 
 ## A note on how this was made
-The author did not perform the calculations or write the code. His role was direction and editorial judgment: choosing what to pursue, stopping lines that had stalled, and deciding what was ready to publish. The calculations and drafts were produced by AI assistants (DeepSeek, Copilot, Alisa). He does not claim professional expertise in cosmology. The basis for every number is not the author's authority but the canon: a run, a date and a status.
+
+This project is the result of a conceptual study of the relation between time
+and matter, embodied in code through the OmaLauncher mobile development
+environment. The author acted as a "conductor": he used AI models to turn a
+philosophical hypothesis into a working software system, with GitHub Actions as
+the cloud computing core. The whole cycle — from the architectural idea on a
+smartphone to the automated code run — shows that technological constraints are
+not an obstacle to building complex technical systems.
+
+The author did not perform the calculations or write the code. His role was
+direction and editorial judgment: choosing what to pursue, stopping lines that
+had stalled, and deciding what was ready to publish. The calculations and
+drafts were produced by AI assistants (DeepSeek, Copilot, Alisa). He does not
+claim professional expertise in cosmology. The basis for every number is not
+the author's authority but the canon: a run, a date and a status.
+
+- Development tool: [OmaLauncher](https://github.com/SimonSchubert/omalauncher)
+- Device: IQOO VIVO 15R 12/512, Snapdragon 8 Gen 5 (Adreno 829)

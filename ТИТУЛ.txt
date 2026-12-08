@@ -15,6 +15,21 @@ Canon (all numbers): Linux/Канон/KANON.md
 Data format:         docs/checkpoint-format.md
 Repository:          github.com/chevig666-jpg/Field-Exhale
 
+HOW THIS WAS MADE
+
+A conceptual study of the relation between time and matter, embodied in
+code through the OmaLauncher mobile development environment. The author
+acted as a "conductor", using AI models to turn a philosophical hypothesis
+into a working software system, with GitHub Actions as the cloud computing
+core. The whole cycle, from the architectural idea on a smartphone to the
+automated run, shows that technological constraints are not an obstacle to
+complex technical systems. The calculations and drafts were produced by AI
+assistants (DeepSeek, Copilot, Alisa); the basis for every number is the
+canon.
+
+Development tool: OmaLauncher, github.com/SimonSchubert/omalauncher
+Device:           IQOO VIVO 15R 12/512, Snapdragon 8 Gen 5 (Adreno 829)
+
 No discovery. m and delta_c are not measured. TT at delta_c = 0 is a
 control; no family TT, no TE/EE and no CMB chi2. A number without a date
 and a validating run is not part of the canon.
