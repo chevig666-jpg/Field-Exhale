@@ -1,0 +1,142 @@
+name: cmb-run
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "checkpoint tag (new; never reuse an existing tag)"
+        required: true
+        default: "stage1_planck_khybrid_lowk_ztc20k_teee"
+      grid_file:
+        description: "k grid .npy, relative to Linux/Расчётные-машины/Оптимизация"
+        required: true
+        default: "grid_step1_khybrid_lowk_1606.npy"
+      ztc:
+        description: "tight-coupling redshift"
+        required: true
+        default: "20000"
+      lmax:
+        description: "lmax"
+        required: true
+        default: "1500"
+      n_uniform:
+        description: "uniform chi points for T and E"
+        required: true
+        default: "10000"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cmb-${{ inputs.tag }}
+  cancel-in-progress: false
+
+env:
+  GIT_DEFAULT_HASH: sha256
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  MKL_NUM_THREADS: "1"
+  NSHARDS: "16"
+
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7,
+                8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install pinned dependencies
+        run: pip install numpy==2.5.5 scipy==1.18.1
+
+      - name: Compute shard
+        env:
+          TAG: ${{ inputs.tag }}
+          GRID: ${{ inputs.grid_file }}
+          ZTC: ${{ inputs.ztc }}
+          LMAX: ${{ inputs.lmax }}
+          NUNIFORM: ${{ inputs.n_uniform }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          cd "Linux/Расчётные-машины/Оптимизация"
+          NK=$(python3 -c "import numpy as np,sys; print(len(np.load(sys.argv[1])))" "$GRID")
+          timeout 12600 python3 cmb11b_cl.py \
+            --grid-file "$GRID" \
+            --tag "$TAG" --bg-tag stage1_planck \
+            --lmax "$LMAX" --workers 2 --solver LSODA \
+            --n-uniform "$NUNIFORM" --ztc "$ZTC" \
+            --index-start "$SHARD" --index-stop "$NK" --index-step "$NSHARDS" \
+            --checkpoint-every 5 --report-every 10 \
+            --no-sync --stall-timeout 3600 || test $? -eq 124
+
+      - name: Upload shard checkpoint
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.shard }}
+          path: "Linux/Данные-КМВ/cmb11b_checkpoint_${{ inputs.tag }}.npz"
+          if-no-files-found: warn
+
+  merge:
+    needs: shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install pinned dependencies and CAMB
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gfortran
+          pip install numpy==2.5.5 scipy==1.18.1 camb==2.0.5
+
+      - name: Download shards
+        uses: actions/download-artifact@v4
+        with:
+          path: shards
+          pattern: shard-*
+
+      - name: Merge checkpoints and finish C_l
+        env:
+          TAG: ${{ inputs.tag }}
+          GRID: ${{ inputs.grid_file }}
+          ZTC: ${{ inputs.ztc }}
+          LMAX: ${{ inputs.lmax }}
+          NUNIFORM: ${{ inputs.n_uniform }}
+        run: |
+          python3 tools/merge_checkpoint_shards.py \
+            --output "Linux/Данные-КМВ/cmb11b_checkpoint_${TAG}.npz" \
+            --expect-tag "$TAG" shards/shard-*/*.npz
+          cd "Linux/Расчётные-машины/Оптимизация"
+          python3 cmb11b_cl.py \
+            --grid-file "$GRID" \
+            --tag "$TAG" --bg-tag stage1_planck \
+            --lmax "$LMAX" --workers 1 --solver LSODA \
+            --n-uniform "$NUNIFORM" --ztc "$ZTC" --no-sync
+
+      - name: Upload final products
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-${{ inputs.tag }}
+          path: |
+            Linux/Данные-КМВ/cmb11b_cl_${{ inputs.tag }}.npz
+            Linux/Данные-КМВ/cmb11b_checkpoint_${{ inputs.tag }}.npz
+            Linux/Чекпоинт/cmb11b_run_${{ inputs.tag }}_*.md
+          if-no-files-found: warn

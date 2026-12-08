@@ -7,3 +7,10 @@ run/*
 !run/*.sh
 Linux/Чекпоинт/cmb11b_*.npz
 Linux/Чекпоинт/cmb_bg_*.npz
+
+# Full E-run transfer matrices are kept in GitHub Actions artifacts or as
+# release assets; only the spectra and the manifest go into git.
+Linux/Данные-КМВ/cmb11b_checkpoint_*_e.npz
+Linux/Данные-КМВ/cmb11b_cl_*_e.npz
+Linux/Данные-КМВ/cmb11b_checkpoint_*_teee.npz
+Linux/Данные-КМВ/cmb11b_cl_*_teee.npz

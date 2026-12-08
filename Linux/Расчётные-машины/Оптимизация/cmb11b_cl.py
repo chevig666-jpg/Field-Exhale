@@ -1,4 +1,4 @@
-"""Parallel, resumable TT calculation for 11b stage 1.
+"""Parallel, resumable TT + TE + EE calculation for 11b stage 1.
 
 Run from the phone's Linux folder:
     python cmb11b_cl.py --grid-file <grid.npy> --tag <new-tag> \
@@ -6,8 +6,10 @@ Run from the phone's Linux folder:
         --ztc 20000 --sync-every 1
 
 Each completed k is atomically checkpointed and synchronized to the phone.
-Theta_l uses the uniform-chi projection validated in step 0
-(theta_l_uniform in cmb11b.py), not the ODE-grid trapezoid.
+Theta_l and E_l use the uniform-chi projections validated in step 0
+(theta_l_uniform / E_l_uniform in cmb11b.py), not the ODE-grid trapezoid.
+E_l is the reduced CAMB transfer; the sqrt((l+2)!/(l-2)!) factor enters
+only when C_l^EE and C_l^TE are formed.
 
 The checkpoint stores solver, n_uniform and a_tc so that runs with different
 physics or projection settings can never be resumed from each other.
@@ -36,7 +38,7 @@ K0 = 0.05
 T_CMB_UK = 2.7255e6
 PHONE_DATA = "Linux/Данные-КМВ"
 PHONE_LOGS = "Linux/Чекпоинт"
-DEFAULT_A_TC = 1.0 / 5000.0
+DEFAULT_A_TC = 1.0 / 20001.0
 _WORKER_BG = None
 _WORKER_N = None
 _WORKER_N_UNIFORM = None
@@ -116,9 +118,10 @@ def restore_checkpoint(path: Path):
 
 def load_checkpoint(path, ks, lmax, tag, *, solver, n_uniform):
     TH = np.zeros((len(ks), lmax - 1), dtype=np.float64)
+    EH = np.zeros_like(TH)
     done = np.zeros(len(ks), dtype=bool)
     if not path.exists():
-        return TH, done
+        return TH, EH, done
 
     with np.load(path) as saved:
         if (str(saved["tag"].item()) != tag
@@ -128,6 +131,16 @@ def load_checkpoint(path, ks, lmax, tag, *, solver, n_uniform):
             raise ValueError(
                 f"Checkpoint {path} does not match this run; "
                 "preserve it and choose a new --tag."
+            )
+        if "EH" not in saved.files:
+            raise ValueError(
+                f"Checkpoint {path} has no E transfer (made before TE/EE); "
+                "choose a new --tag."
+            )
+        if saved["EH"].shape != EH.shape:
+            raise ValueError(
+                f"Checkpoint {path} has EH shape {saved['EH'].shape}, "
+                f"expected {EH.shape}."
             )
         saved_solver = (str(saved["solver"].item())
                         if "solver" in saved.files else "LSODA")
@@ -149,12 +162,13 @@ def load_checkpoint(path, ks, lmax, tag, *, solver, n_uniform):
                 f"this run uses a_tc={M.A_TC!r} (different z_tc); "
                 "choose a new --tag.")
         TH[:] = saved["TH"]
+        EH[:] = saved["EH"]
         done[:] = saved["done"]
-    return TH, done
+    return TH, EH, done
 
 
-def save_checkpoint(path, ks, TH, done, lmax, tag, *, solver, n_uniform):
-    atomic_save(path, ks=ks, TH=TH, done=done, lmax=np.array(lmax),
+def save_checkpoint(path, ks, TH, EH, done, lmax, tag, *, solver, n_uniform):
+    atomic_save(path, ks=ks, TH=TH, EH=EH, done=done, lmax=np.array(lmax),
                 tag=np.array(tag), solver=np.array(solver),
                 n_uniform=np.array(n_uniform), a_tc=np.array(M.A_TC))
     sync_to_phone(path)
@@ -176,7 +190,9 @@ def compute_one(item):
     source = M.source_grid(k, states, _WORKER_BG, _WORKER_N)
     theta = M.theta_l_uniform(source, lmax, k,
                               n_uniform=_WORKER_N_UNIFORM)
-    return i, theta, time.monotonic() - start
+    e_red = M.E_l_uniform(source, lmax, k,
+                          n_uniform=_WORKER_N_UNIFORM)
+    return i, theta, e_red, time.monotonic() - start
 
 
 def camb_cl(lmax):
@@ -188,12 +204,14 @@ def camb_cl(lmax):
     p.set_for_lmax(lmax, lens_potential_accuracy=0)
     p.DoLensing = False
     p.set_accuracy(AccuracyBoost=2.0)
+    p.Accuracy.BessIntBoost = 10.0
     from camb.initialpower import InitialPowerLaw
     p.InitPower = InitialPowerLaw(As=A_S, ns=NS, pivot_scalar=K0)
     res = camb.get_results(p)
     cls = res.get_cmb_power_spectra(
-        p, CMB_unit="muK", raw_cl=True)["unlensed_scalar"][:, 0]
-    return cls[2:lmax + 1]
+        p, CMB_unit="muK", raw_cl=True)["unlensed_scalar"]
+    sel = slice(2, lmax + 1)
+    return cls[sel, 0], cls[sel, 1], cls[sel, 3]
 
 
 def main():
@@ -210,11 +228,16 @@ def main():
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--solver", default="LSODA",
                     choices=["LSODA", "Radau", "DOP853", "RK45", "BDF"])
-    ap.add_argument("--n-uniform", type=int, default=10000)
+    ap.add_argument("--n-uniform", type=int, default=10000,
+                    help="uniform chi points for T and E (E needs >= 20000)")
     ap.add_argument("--ztc", type=float, default=None,
-                    help="tight-coupling redshift (default 5000)")
+                    help="tight-coupling redshift (default 20000)")
     ap.add_argument("--sync-every", type=int, default=1,
-                    help="upload checkpoint every N completed k (0=never)")
+                    help="upload checkpoint every N completed k (0=every k)")
+    ap.add_argument("--checkpoint-every", type=int, default=1,
+                    help="save the local checkpoint every N completed k")
+    ap.add_argument("--report-every", type=int, default=1,
+                    help="append the per-run report every N completed k")
     ap.add_argument("--stall-timeout", type=float, default=3600.0,
                     help="abort after this many seconds without a completed "
                          "k (0 disables the guard)")
@@ -222,6 +245,13 @@ def main():
                     help="copy completed k from another checkpoint (repeatable)")
     ap.add_argument("--only-index", type=int,
                     help="compute only this zero-based k-grid index (0 is kmin)")
+    ap.add_argument("--index-start", type=int,
+                    help="first zero-based k-grid index of a contiguous block")
+    ap.add_argument("--index-stop", type=int,
+                    help="one past the last index of the block (exclusive)")
+    ap.add_argument("--index-step", type=int, default=1,
+                    help="stride within the block (default 1; use nshards "
+                         "with --index-start=<shard> for a balanced split)")
     ap.add_argument("--no-sync", action="store_true",
                     help="keep checkpoints local instead of uploading each one")
     args = ap.parse_args()
@@ -241,8 +271,20 @@ def main():
         args.kmin = float(ks[0]); args.kmax = float(ks[-1])
     if args.only_index is not None and not 0 <= args.only_index < args.nk:
         ap.error("--only-index must be within the k grid")
+    if (args.index_start is None) != (args.index_stop is None):
+        ap.error("--index-start and --index-stop must be given together")
+    if args.index_start is not None:
+        if args.only_index is not None:
+            ap.error("--only-index and --index-start/--index-stop are "
+                     "mutually exclusive")
+        if not 0 <= args.index_start < args.index_stop <= args.nk:
+            ap.error("require 0 <= index-start < index-stop <= nk")
+        if args.index_step < 1:
+            ap.error("--index-step must be >= 1")
     if args.ztc is not None and args.ztc <= 0:
         ap.error("--ztc must be positive")
+    if args.checkpoint_every < 1 or args.report_every < 1:
+        ap.error("--checkpoint-every and --report-every must be >= 1")
     a_tc = 1.0 / (1.0 + args.ztc) if args.ztc is not None else DEFAULT_A_TC
     M.A_TC = a_tc
     solver_name = args.solver
@@ -260,12 +302,14 @@ def main():
         f"a_tc={a_tc!r}; ztc={args.ztc}; reuse_tag={args.reuse_tag}; "
         f"sync_every={args.sync_every}; kmin={args.kmin}; "
         f"kmax={args.kmax}; only_index={args.only_index}; "
+        f"index_start={args.index_start}; index_stop={args.index_stop}; "
+        f"index_step={args.index_step}; "
         f"checkpoint={checkpoint}.",
     )
     try:
         if not args.no_sync and not checkpoint.exists():
             restore_checkpoint(checkpoint)
-        TH, done = load_checkpoint(
+        TH, EH, done = load_checkpoint(
             checkpoint, ks, args.lmax, args.tag,
             solver=solver_name, n_uniform=args.n_uniform)
     except Exception as exc:
@@ -278,7 +322,7 @@ def main():
             other = Path(M.RUN) / f"cmb11b_checkpoint_{reuse}.npz"
             if not other.exists() and not args.no_sync:
                 restore_checkpoint(other)
-            THo, doneo = load_checkpoint(
+            THo, EHo, doneo = load_checkpoint(
                 other, ks, args.lmax, reuse,
                 solver=solver_name, n_uniform=args.n_uniform)
         except Exception as exc:
@@ -287,17 +331,23 @@ def main():
             continue
         copied = doneo & ~done
         TH[copied] = THo[copied]
+        EH[copied] = EHo[copied]
         done |= copied
         append_run_log(report_path,
                        f"Reuse {reuse}: скопировано {int(copied.sum())} точек.")
     N = M.make_grid()
     start = time.monotonic()
-    remaining = int(np.count_nonzero(~done))
-    if args.only_index is None:
-        pending_indices = [i for i in range(len(ks)) if not done[i]]
-    else:
+    if args.only_index is not None:
         pending_indices = ([args.only_index]
                            if not done[args.only_index] else [])
+    elif args.index_start is not None:
+        pending_indices = [i for i in
+                           range(args.index_start, args.index_stop,
+                                 args.index_step)
+                           if not done[i]]
+    else:
+        pending_indices = [i for i in range(len(ks)) if not done[i]]
+    remaining = len(pending_indices)
     print(f"TT start: {remaining}/{args.nk} k remain; "
           f"{args.workers} workers; checkpoint={checkpoint}; "
           f"requested indices={pending_indices}", flush=True)
@@ -313,6 +363,8 @@ def main():
     last_heartbeat = time.monotonic()
     last_done = time.monotonic()
     completed_since_sync = 0
+    completed_since_checkpoint = 0
+    completed_since_report = 0
     while pending:
         try:
             with ProcessPoolExecutor(
@@ -351,34 +403,41 @@ def main():
                             last_heartbeat = now
                         continue
                     for future in completed:
-                        i, theta, elapsed = future.result()
+                        i, theta, e_red, elapsed = future.result()
                         TH[i] = theta
+                        EH[i] = e_red
                         done[i] = True
                         pool_breaks = 0
                         pending = [item for item in pending if item[0] != i]
                         completed_since_sync += 1
+                        completed_since_checkpoint += 1
+                        completed_since_report += 1
                         last_done = time.monotonic()
-                        if not args.no_sync and (
-                                args.sync_every <= 0
-                                or completed_since_sync >= args.sync_every):
-                            save_checkpoint(checkpoint, ks, TH, done,
-                                            args.lmax, args.tag,
-                                            solver=solver_name,
-                                            n_uniform=args.n_uniform)
-                            completed_since_sync = 0
-                        elif args.no_sync or args.sync_every > 0:
-                            atomic_save(checkpoint, ks=ks, TH=TH, done=done,
+                        sync_due = (not args.no_sync and (
+                            args.sync_every <= 0
+                            or completed_since_sync >= args.sync_every))
+                        checkpoint_due = (
+                            completed_since_checkpoint >= args.checkpoint_every)
+                        if sync_due or checkpoint_due:
+                            atomic_save(checkpoint, ks=ks, TH=TH, EH=EH,
+                                        done=done,
                                         lmax=np.array(args.lmax),
                                         tag=np.array(args.tag),
                                         solver=np.array(solver_name),
                                         n_uniform=np.array(args.n_uniform),
                                         a_tc=np.array(M.A_TC))
-                        message = (f"Точка завершена: индекс={i}; "
-                                   f"k_mpc_inv={ks[i]:.12g}; "
-                                   f"время расчёта={elapsed:.1f} с; "
-                                   f"завершённые индексы="
-                                   f"{np.flatnonzero(done).tolist()}.")
-                        append_run_log(report_path, message)
+                            completed_since_checkpoint = 0
+                        if sync_due:
+                            sync_to_phone(checkpoint)
+                            completed_since_sync = 0
+                        if completed_since_report >= args.report_every:
+                            message = (f"Точка завершена: индекс={i}; "
+                                       f"k_mpc_inv={ks[i]:.12g}; "
+                                       f"время расчёта={elapsed:.1f} с; "
+                                       f"завершённые индексы="
+                                       f"{np.flatnonzero(done).tolist()}.")
+                            append_run_log(report_path, message)
+                            completed_since_report = 0
                         print(f"k {i + 1}/{args.nk} ({ks[i]:.6g} Mpc^-1) "
                               f"done in {elapsed:.1f}s; "
                               f"{np.count_nonzero(~done)} remain; "
@@ -425,6 +484,14 @@ def main():
             )
             raise
 
+    atomic_save(checkpoint, ks=ks, TH=TH, EH=EH, done=done,
+                lmax=np.array(args.lmax), tag=np.array(args.tag),
+                solver=np.array(solver_name),
+                n_uniform=np.array(args.n_uniform),
+                a_tc=np.array(M.A_TC))
+    if not args.no_sync:
+        sync_to_phone(checkpoint)
+
     if args.only_index is not None:
         append_run_log(
             report_path,
@@ -435,33 +502,77 @@ def main():
               flush=True)
         return 0
 
+    if args.index_start is not None:
+        requested = range(args.index_start, args.index_stop, args.index_step)
+        missing = [i for i in requested if not done[i]]
+        if missing:
+            exc = RuntimeError(
+                f"Shard is incomplete: {len(missing)} requested k missing, "
+                f"first indices {missing[:10]}")
+            append_run_log(report_path, "Неполный шард; C_l не сохранялся.",
+                           exc=exc)
+            raise exc
+        append_run_log(
+            report_path,
+            f"Шард завершён: index_start={args.index_start}; "
+            f"index_stop={args.index_stop}; index_step={args.index_step}. "
+            "Полный C_l намеренно не рассчитывался; его считает merge-job.",
+        )
+        print("Shard complete; full C_l calculation skipped.", flush=True)
+        return 0
+
     if not np.all(done):
         exc = RuntimeError("Not all k points are complete; refusing C_l output")
         append_run_log(report_path, "Неполная k-сетка; C_l не сохранялся.", exc=exc)
         raise exc
 
-    integrand = TH**2 * (ks / K0)[:, None]**(NS - 1.0)
-    Cl_dimless = (16.0 * np.pi / 9.0) * A_S * np.trapezoid(
-        integrand, x=np.log(ks), axis=0)
-    Cl_uK2 = Cl_dimless * T_CMB_UK**2
-    Clc = camb_cl(args.lmax)
     ls = np.arange(2, args.lmax + 1)
-    ratio = Cl_uK2 / Clc
-    print("\n l      C_l own [uK^2]   C_l CAMB [uK^2]   ratio")
-    for lo, hi in [(30, 800), (30, min(1500, args.lmax))]:
-        sel = (ls >= lo) & (ls <= hi)
-        if np.any(sel):
-            print(f"max |ΔC_l/C_l|, {lo}≤l≤{hi}: "
-                  f"{np.max(np.abs(ratio[sel]-1)):.4%}")
+    base = (ks / K0)[:, None]**(NS - 1.0)
+    pref = (16.0 * np.pi / 9.0) * A_S
+    Cl_TT_dimless = pref * np.trapezoid(
+        TH**2 * base, x=np.log(ks), axis=0)
+    ctnorm = (ls - 1.0) * ls * (ls + 1.0) * (ls + 2.0)
+    E_full = EH * np.sqrt(ctnorm)[None, :]
+    Cl_EE_dimless = pref * np.trapezoid(
+        E_full**2 * base, x=np.log(ks), axis=0)
+    Cl_TE_dimless = pref * np.trapezoid(
+        TH * E_full * base, x=np.log(ks), axis=0)
+    Cl_TT_uK2 = Cl_TT_dimless * T_CMB_UK**2
+    Cl_EE_uK2 = Cl_EE_dimless * T_CMB_UK**2
+    Cl_TE_uK2 = Cl_TE_dimless * T_CMB_UK**2
+    Clc_TT, Clc_EE, Clc_TE = camb_cl(args.lmax)
+    hi = min(1500, args.lmax)
+    sel = (ls >= 30) & (ls <= hi)
+    print(f"TT 30-{hi}: max |Δ/T| = "
+          f"{np.max(np.abs(Cl_TT_uK2[sel]/Clc_TT[sel]-1)):.4%}")
+    print(f"EE 30-{hi}: max |Δ/T| = "
+          f"{np.max(np.abs(Cl_EE_uK2[sel]/Clc_EE[sel]-1)):.4%}")
+    print(f"TE 30-{hi}: corr = "
+          f"{np.corrcoef(Cl_TE_uK2[sel], Clc_TE[sel])[0, 1]:.4f}; "
+          f"max |Δ|/max|CAMB| = "
+          f"{np.max(np.abs(Cl_TE_uK2[sel]-Clc_TE[sel])) / np.max(np.abs(Clc_TE[sel])):.4%}")
+    print("\n l    TT own     TT CAMB    ratio    "
+          "EE own     EE CAMB    ratio    TE own     TE CAMB    ratio")
     for ell in [2, 5, 10, 20, 30, 50, 80, 100, 150, 200, 250, 300,
                 400, 500, 600, 700, 800, 900, 1000, 1200, 1500]:
         if ell <= args.lmax:
             i = ell - 2
-            print(f"{ell:5d} {Cl_uK2[i]:14.4e} {Clc[i]:14.4e} "
-                  f"{ratio[i]:9.4f}")
+            print(f"{ell:5d} {Cl_TT_uK2[i]:11.4e} {Clc_TT[i]:11.4e} "
+                  f"{Cl_TT_uK2[i]/Clc_TT[i]:8.4f}  "
+                  f"{Cl_EE_uK2[i]:11.4e} {Clc_EE[i]:11.4e} "
+                  f"{Cl_EE_uK2[i]/Clc_EE[i]:8.4f}  "
+                  f"{Cl_TE_uK2[i]:11.4e} {Clc_TE[i]:11.4e} "
+                  f"{Cl_TE_uK2[i]/Clc_TE[i]:8.4f}")
 
-    atomic_save(final, ks=ks, TH=TH, Cl_dimless=Cl_dimless,
-                Cl_uK2=Cl_uK2, Cl_camb_uK2=Clc, ls=ls,
+    atomic_save(final, ks=ks, TH=TH, EH=EH,
+                Cl_TT_dimless=Cl_TT_dimless,
+                Cl_EE_dimless=Cl_EE_dimless,
+                Cl_TE_dimless=Cl_TE_dimless,
+                Cl_dimless=Cl_TT_dimless,
+                Cl_uK2=Cl_TT_uK2,
+                Cl_EE_uK2=Cl_EE_uK2, Cl_TE_uK2=Cl_TE_uK2,
+                Cl_camb_uK2=Clc_TT, Cl_camb_EE_uK2=Clc_EE,
+                Cl_camb_TE_uK2=Clc_TE, ls=ls,
                 nk=np.array(args.nk), lmax=np.array(args.lmax),
                 solver=np.array(solver_name),
                 n_uniform=np.array(args.n_uniform), a_tc=np.array(M.A_TC))

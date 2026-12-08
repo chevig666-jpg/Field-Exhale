@@ -1,4 +1,4 @@
-"""Модуль 11b, этап 1: собственная иерархия CMB (TT) в ньютоновской калибровке.
+"""Модуль 11b, этап 1: собственная иерархия CMB (TT, TE, EE) в ньютоновской калибровке.
 
 Запускать venv-питоном (нужен scipy; camb — только для сверки):
     /tmp/opencode/venv/bin/python cmb11b.py --test
@@ -21,7 +21,7 @@ RUN = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..",
 H0_MPC = 100.0*0.6890/299792.458
 LMAX = 120
 A_START = 1e-6
-A_TC = 1.0 / 5000.0
+A_TC = 1.0 / 20001.0
 
 
 class Bg:
@@ -327,6 +327,35 @@ def theta_l_uniform(s, lmax, k, n_uniform=20000, chunk=64):
     w[0] = 0.5*(cu[1] - cu[0]); w[-1] = 0.5*(cu[-1] - cu[-2])
     f = Su*w
     x = k*cu
+    ls = np.arange(2, lmax+1)
+    out = np.empty(len(ls))
+    for start in range(0, len(ls), chunk):
+        part = ls[start:start+chunk]
+        J = spherical_jn(part[:, None].astype(float), x[None, :])
+        out[start:start+len(part)] = J @ f
+    return out
+
+
+def E_l_uniform(s, lmax, k, n_uniform=20000, chunk=64):
+    """E_l(k): reduced E transfer in the CAMB convention.
+
+    E_l = int (15/8) g(eta) polter(eta) j_l(k chi) / (k chi)^2 dchi,
+    chi = eta0 - eta.  CAMB stores exactly this reduced transfer in
+    delta_p_l_k[1]; the sqrt((l+2)!/(l-2)!) factor is applied only when
+    forming C_l^EE.  k is in H0 units.  l is processed in chunks.
+    """
+    chi = np.asarray(s["eta0"] - s["eta"])
+    order = np.argsort(chi)
+    chi = chi[order]
+    src = (np.asarray(s["g"])[order]
+           * np.asarray(s["polter"])[order])
+    cu = np.linspace(chi[0], chi[-1], n_uniform)
+    src_u = CubicSpline(chi, src)(cu)
+    w = np.zeros_like(cu)
+    w[1:-1] = 0.5*(cu[2:] - cu[:-2])
+    w[0] = 0.5*(cu[1] - cu[0]); w[-1] = 0.5*(cu[-1] - cu[-2])
+    x = k*cu
+    f = src_u*w*(15.0/8.0)/(x*x)
     ls = np.arange(2, lmax+1)
     out = np.empty(len(ls))
     for start in range(0, len(ls), chunk):

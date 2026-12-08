@@ -1,0 +1,97 @@
+"""Merge per-shard checkpoints written by cmb11b_cl.py.
+
+Each shard is a full-size npz with the same ks/TH/EH/done layout and the
+same tag; only the done mask and the rows of its own block are filled in.
+The merge checks that the metadata agree, that no k point was computed
+twice with different values, and writes one checkpoint that the driver can
+finish (compute C_l) without solving anything again.
+
+    python3 tools/merge_checkpoint_shards.py \
+        --output "Linux/Данные-КМВ/cmb11b_checkpoint_<tag>.npz" \
+        shard-0.npz shard-1.npz ...
+"""
+from __future__ import annotations
+
+import argparse
+import os
+from pathlib import Path
+
+import numpy as np
+
+META = ("ks", "lmax", "tag", "solver", "n_uniform", "a_tc")
+
+
+def load(path: Path):
+    with np.load(path) as d:
+        missing = [key for key in ("TH", "EH", "done", *META) if key not in d.files]
+        if missing:
+            raise SystemExit(f"{path}: missing keys {missing}")
+        meta = {key: d[key] for key in META}
+        return meta, d["TH"], d["EH"], d["done"].astype(bool)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("shards", nargs="+")
+    ap.add_argument("--output", required=True)
+    ap.add_argument("--expect-tag", default=None)
+    args = ap.parse_args()
+
+    base = None
+    out_TH = out_EH = out_done = None
+    for name in args.shards:
+        path = Path(name)
+        meta, TH, EH, done = load(path)
+        if args.expect_tag is not None and str(meta["tag"].item()) != args.expect_tag:
+            raise SystemExit(
+                f"{path}: tag={meta['tag'].item()!r}, expected {args.expect_tag!r}")
+        if base is None:
+            base = meta
+            out_TH = np.zeros_like(TH)
+            out_EH = np.zeros_like(EH)
+            out_done = np.zeros_like(done)
+        else:
+            for key in META:
+                if not np.array_equal(base[key], meta[key]):
+                    raise SystemExit(
+                        f"{path}: {key} differs from the first shard "
+                        f"({meta[key]!r} vs {base[key]!r})")
+        overlap = out_done & done
+        if np.any(overlap):
+            dT = np.max(np.abs(out_TH[overlap] - TH[overlap]))
+            dE = np.max(np.abs(out_EH[overlap] - EH[overlap]))
+            if dT > 1e-12 or dE > 1e-12:
+                raise SystemExit(
+                    f"{path}: {int(overlap.sum())} overlapping rows differ "
+                    f"(max |dT|={dT:.3e}, max |dE|={dE:.3e})")
+        new = done & ~out_done
+        out_TH[new] = TH[new]
+        out_EH[new] = EH[new]
+        out_done |= done
+        print(f"{path.name}: {int(done.sum())} done, "
+              f"{int(new.sum())} new, {int(out_done.sum())} total", flush=True)
+
+    if base is None:
+        raise SystemExit("no shards")
+    if not np.all(out_done):
+        missing = np.flatnonzero(~out_done)
+        raise SystemExit(
+            f"incomplete: {len(missing)} rows missing, first indices "
+            f"{missing[:10].tolist()}")
+
+    out = Path(args.output)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out.with_name(out.name + ".tmp")
+    with tmp.open("wb") as stream:
+        np.savez(stream, TH=out_TH, EH=out_EH, done=out_done,
+                 lmax=base["lmax"], tag=base["tag"], solver=base["solver"],
+                 n_uniform=base["n_uniform"], a_tc=base["a_tc"],
+                 ks=base["ks"])
+        stream.flush()
+        os.fsync(stream.fileno())
+    os.replace(tmp, out)
+    print(f"merged: {out} ({len(out_done)} rows)")
+
+
+if __name__ == "__main__":
+    main()

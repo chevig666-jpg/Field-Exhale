@@ -1,0 +1,25 @@
+{
+  "tag": "stage1_planck_kconv64_e",
+  "role": "diagnostic pilot; not a production C_l",
+  "grid_file": "Linux/Расчётные-машины/Оптимизация/grid_step1_planck_kconv64.npy",
+  "grid_md5": "8c82fd12b4fe2970290eca69f198d57c",
+  "nk": 64,
+  "lmax": 1500,
+  "ztc": 20000,
+  "a_tc": 4.999750012499375e-05,
+  "n_uniform": 10000,
+  "solver": "LSODA",
+  "workers": 6,
+  "runtime_s": 1577.3,
+  "checkpoint": {
+    "file": "Linux/Данные-КМВ/cmb11b_checkpoint_stage1_planck_kconv64_e.npz",
+    "bytes": 1537870,
+    "md5": "b6336e0cc77a75e5a1151dc6abc4eddd"
+  },
+  "final": {
+    "file": "Linux/Данные-КМВ/cmb11b_cl_stage1_planck_kconv64_e.npz",
+    "bytes": 1672172,
+    "md5": "c5d36241c929db46c3a295af590edd43"
+  },
+  "note": "The full E checkpoint and final npz are not committed; they stay on the phone mirror and are uploaded as GitHub Actions artifacts for the shard smoke test."
+}
