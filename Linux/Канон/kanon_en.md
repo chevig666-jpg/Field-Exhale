@@ -1,6 +1,6 @@
 # PROJECT CANON — summary, statuses, machines
 
-Version 1.82, 08.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 1.83, 08.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -200,7 +200,16 @@ The next step is the full E run of 1606 `k` with the tag `stage1_planck_khybrid_
 
 The step-3 criterion of §4.9 — "sign and phase match; amplitude ≤ 5%" — is met. Against CAMB 2.0.5 (`BessIntBoost = 10`; against the default CAMB it differs by ≤ 0.011%).
 
-Measurement convention (fixed here, does not change the criterion): `A` is the least-squares scale ratio in the band (`own = A·CAMB`); rms and max are the rms and maximum of `|own − CAMB|`, normalized by the rms and max of CAMB **of the same band**; the 30–1500 row uses the whole range.
+Measurement convention (fixed here, does not change the criterion):
+`A` is the least-squares scale in the band, **not the ratio of sums**:
+it minimizes `Σ (C_l^own − A·C_l^CAMB)²`, i.e.
+`A = Σ C_l^own·C_l^CAMB / Σ (C_l^CAMB)²`, with the sums over the same
+`l` band, no extra weights; `own = A·CAMB` is the model notation, not a
+formula for `A`. The ratio of sums `Σ C_l^own / Σ C_l^CAMB` is a
+different number and must not be compared with the `A` of the tables.
+rms and max are the rms and maximum of `|own − CAMB|`, normalized by
+the rms and max of CAMB **of the same band**; the 30–1500 row uses the
+whole range.
 
 | `l` band | EE `A` | EE rms | EE max | TE `A` | TE rms | TE max |
 |---|---:|---:|---:|---:|---:|---:|
@@ -265,7 +274,7 @@ The 1400–1500 band is an edge, not interpreted in §1.58, but for opening l > 
 
 **Addition.** `C_l(0–0.3) = C_l(0–0.2) + C_l(0.2–0.3)`: the old `C_l` of the release `stage1-ztc20k-teee` (md5 `8d027628…`) plus the tail. Recompute from the union checkpoint (2267 points) against the sum: 4.6·10⁻¹⁵ (TT/EE), 1.5·10⁻¹⁴ (TE), so the addition is exact; the node 0.2 enters each integral with half weight (§1.80), no separate term.
 
-**Band table** (`A` is the §1.77 least-squares scale, δ = (own − CAMB)/CAMB; rms and max are per band, max normalized to max|CAMB| of the band):
+**Band table** (`A` is the §1.77 least-squares scale, **not the ratio of sums**: `A = Σ own·CAMB / Σ CAMB²`; δ = (own − CAMB)/CAMB; rms and max are per band, max normalized to max|CAMB| of the band):
 
 | `l` band | n | A_TT before | A_TT after | median δ before | median δ after | TT rms | TT max |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -294,19 +303,19 @@ state its relation to the §1.80 pre-registration directly: **the
 EE ≤ TT/50 flag is formally violated.** In the §1.81 numbers EE/TT =
 0.012/0.368 = 0.033 (TT/31); with one statistic (the median tail
 contribution over 1200–1500) 0.0136/0.418 = 0.033 (TT/31); the 0.02
-threshold is exceeded 1.6 times. With the A scale of the same
-1200–1500 band, ΔA_EE/ΔA_TT = 0.0156%/0.369% = 0.0424 (TT/24), the
-same conclusion. At 1200–1400 the median tail ratio violates the
-threshold even for the reference: EE/TT = 0.0219 (TT/46) for CAMB against
-0.0216 (TT/46) for ours — both above 0.02, so TT/50 is physically
-unattainable in that band for a calculation truncated at k = 0.2.
-The TE flag has no formal threshold: TE/TT = 0.34 (§1.81 had 0.39,
-dividing the TE median by A_TT), CAMB gives 0.27–0.29. The cause is
-the order-of-magnitude constants of §1.80, not the computation: the
-`k = 0.2` seam is bitwise
-(0.0), the recompute of the sum from the union checkpoint is 4.6·10⁻¹⁵
-(TT/EE) and 1.5·10⁻¹⁴ (TE), and the shifts themselves, 10⁻²%, are two
-orders of magnitude below any addition error at such a seam.
+threshold is exceeded 1.6 times. With the least-squares (§1.77) A scale
+of the same 1200–1500 band, ΔA_EE/ΔA_TT = 0.0156%/0.369% = 0.0424
+(TT/24), the same conclusion. At 1200–1400 the median tail ratio
+violates the threshold even for the reference: EE/TT = 0.0219 (TT/46)
+for CAMB against 0.0216 (TT/46) for ours — both above 0.02, so TT/50
+is physically unattainable in that band for a calculation truncated at
+k = 0.2. The TE flag has no formal threshold: TE/TT = 0.34 (§1.81 had
+0.39, dividing the TE median by A_TT), CAMB gives 0.27–0.29. The cause
+is the order-of-magnitude constants of §1.80, not the computation: the
+`k = 0.2` seam is bitwise (0.0), the recompute of the sum from the
+union checkpoint is 4.6·10⁻¹⁵ (TT/EE) and 1.5·10⁻¹⁴ (TE), and the
+shifts themselves, 10⁻²%, are two orders of magnitude below any
+addition error at such a seam.
 Independent check: the CAMB tail (0.2–0.3 over 0–0.2, the same transfer
 functions; AccuracyBoost 1 and 2 — the numbers do not change) over
 1200–1500 gives TT +0.430%, EE +0.0139%, TE +0.118%, i.e. EE/TT = 0.032
@@ -321,6 +330,15 @@ TT/50 threshold was not merely tight but unattainable at 1200–1400
 the §1.81 verdict does not change and rests on the §1.79 TT
 criterion (5.1·10⁻⁵ ≤ 2·10⁻³; 3·10⁻⁶ ≤ 5·10⁻⁴), not on the flags.**
 The CAMB numbers are a diagnostic, not a criterion.
+
+1.83 — 11b, a note for outsiders checking `A` (08.12.2026, 20:37).
+`A` is the least-squares scale, **not the ratio of sums**:
+`A = Σ C_l^own·C_l^CAMB / Σ (C_l^CAMB)²` over one `l` band, with no
+extra weights; `own = A·CAMB` is the model notation, not a formula for
+`A`. The ratio of sums `Σ C_l^own / Σ C_l^CAMB` is a different number
+and must not be compared with the `A` of the tables. The formula and
+the prohibition are added to §1.77 and to the caption of the §1.81
+table. The numbers, criteria and verdicts are unchanged.
 
 **How to use:** this is the only file where the answer should be looked for, but it does not need to be read in full. Addressed navigation and showing a section:
 

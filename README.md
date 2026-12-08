@@ -5,7 +5,7 @@ conformal coupling to dark matter against DESI DR2 BAO, the Planck-normalised
 background, growth data and — in progress — the CMB.
 
 <!-- СТАТУС:НАЧАЛО -->
-**Status:** work in progress · canon **1.82** · 2026-12-08
+**Status:** work in progress · canon **1.83** · 2026-12-08
 <!-- СТАТУС:КОНЕЦ -->
 
 The family is neither confirmed as a discovery nor excluded. The CMB module has
@@ -89,7 +89,8 @@ empty: Δχ² = −1.65 for two extra parameters, p ≈ 0.44; ΔAIC = +2.35 and
   window exceeds the pre-registered +1.0% and no outcome A–D fits, so
   **verdict E**: the numbers are fixed and no verdict is passed for that
   comparison. The k = 0.2–0.3 tail (§1.81) then removed the high-l deficit:
-  median δ in 1200–1400 goes from −0.37% to −0.01%, A_TT = 1.000051, and the
+  median δ in 1200–1400 goes from −0.37% to −0.01%, A_TT = 1.000051
+  (least-squares scale, not a ratio of sums; §1.83), and the
   l > 1000 zone opens with k_max = 0.3 (2267 points). Against CAMB the combined
   spectrum has max |δ| 0.78% (at l = 432) and no high-l undershoot. The
   TT/TE/EE control at δc = 0 is closed (§1.77); no CMB χ² is quoted.
