@@ -1,6 +1,6 @@
 # PROJECT CANON — summary, statuses, machines
 
-Version 1.84, 08.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 1.85, 08.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -362,6 +362,21 @@ replace the table's 0.268%/0.425%, and the 5% criterion passes under
 either definition. "Verdict A" in the CSV is the first §1.79 outcome,
 not the §1.71 verdict E. The numbers, criteria and verdicts are
 unchanged.
+
+1.85 — 11b, §2.13-ter: the family run is fixed to compare against the
+§2.13 control (`δc = 0`, `h = 0.6706`, `Ωm = 0.3165`), not the Planck
+control (`h = 0.6890`); same-h (`h = 0.6733`) is a diagnostic. Two
+caveats: zero validation on the new background (criterion 1 of §4.9
+before the comparison) and a single CAMB recombination at
+`ω_b = 0.02237`, `ω_c(rec) = 0.12` (the field fraction at `z = 1100`
+is `2.3·10⁻⁹`). Prediction: peak shift `+0.31%`, residual amplitude of
+order `0.6%`, TT lower at `l ≲ 30`, TE/EE coherent; `l > 1000` opened
+by §1.81, the 1400–1500 edge by the §1.79 gate
+(`4.56·10⁻⁴ ≤ 0.002`). An ε-control is introduced (§2.13 background,
+coupling off) to separate ε and μ. Criterion 3 of §4.9 is corrected:
+at `m/H0 = 30` the CMB scales lie inside the radius (`μ = 1 + 2δc²`),
+the screening limit is `m/H0 ≫ 10³`. The numbers, criteria and
+verdicts of §1.81/§1.82 are unchanged.
 
 **How to use:** this is the only file where the answer should be looked for, but it does not need to be read in full. Addressed navigation and showing a section:
 
@@ -951,6 +966,132 @@ md5 `0063e6361437a1305a24fd33b4930da6`.
 - The residual drift of `+0,8%` at `l = 1200–1400` is probably numerical (the `z_tc` test); zone 3 will open after its resolution, not at will.
 
 **After the pre-registration (06.12.2026, 21:00).** The `z_tc` test at the exact point `k = 0,0999417` produced a signature: `z_tc = 20000` lowers the smoothed `Θ_l²` by about 1% in the broad band `l = 300–1200` (1,04% at 1300, 1,36% at 1400), which agrees with the `+0,8%` drift in sign and order but is not a confirmation: `C_l` is an integral over `k`. Item 3 unchanged: the zone is closed until the run with `z_tc = 20000`; the numerical profile of `ΔC_l` — after the pilot; the comparison criterion — 1.53.
+
+### 2.13-ter. The family run: control, recombination and prediction (pre-registration, 08.12.2026)
+
+Status: the comparison is fixed **before** the implementation of the
+channel and before the pilot. The numbers below are the background and
+geometry; the response of `C_l` is checked by the run. §2.13-bis is not
+rewritten; this section fixes what the family spectrum is compared
+with and how.
+
+**Node.** `m = 0.9`, `δc = 0.06`, branch B, variant A, `a_rec = 1/1100`.
+Background §2.13: `Ωm = 0.3002`, `h = 0.6733`, `ω_b = 0.02237`,
+`ω_c(0) = 0.11371`, `ω_c(rec) = 0.1200`, `ε = +5.53%`.
+
+**Control.** The primary control is `δc = 0` with the same §2.13
+procedure: `Ωm = 0.3165`, `h = 0.6706`, `ω_b = 0.02237`,
+`ω_c(0) = ω_c(rec) = 0.1200`. Only then is the difference between the
+family and control spectra an effect of `δc`, not of the `h`/`Ωm`
+difference from the BAO fit. The Planck control §2.12 (`h = 0.6890`)
+is not used as the primary one: the comparison with it gives −1.82%
+and includes the `h` shift from the BAO fit. The comparison at the
+same `h = 0.6733` (`Ωm = 0.3140`) gives −0.01% and remains a
+**diagnostic** of the pure channel response, not a verdict.
+
+**Caveat 1: zero validation on the new background.** The `δc = 0`
+control at `h = 0.6706`, `Ωm = 0.3165` is a new background; it is not
+ΛCDM at the same `Ωm`/`h`, but a field with `w(a)`: `w(1) = −0.885`,
+`w(0.5) = −0.973`, `w(0.1) = −0.9997`. The §1.71/§1.77 validation at
+`h = 0.6890` does not automatically carry over. The reference is CAMB
+on the same background (the tabulated field `w(a)` at `δc = 0`), not
+CAMB at other `Ωm`/`h`. The reference CAMB uses the same
+`Ω_r = 9.15·10⁻⁵` (at `T_CMB = 2.7255` this is `N_eff = 2.934`; the
+physical `N_eff = 3.046` gives `Ω_r = 9.29·10⁻⁵` and 0.4% in `H²` at
+`z = 1100`); the agreement of `E(a)` with the solver over
+`z = 0…1100` is ≤3·10⁻⁴, checked before the run. Before the comparison with the family, the control must pass
+criterion 1 of §4.9 on this background: TT ≤1% at 30–800 and ≤3% up
+to 1500, TE/EE — sign, phase, amplitude ≤5%. If it does not pass, the
+family comparison is not made; the background/line-of-sight is fixed
+first.
+
+**Caveat 2: recombination.** A single recombination is fixed for the
+control and the family — CAMB at `ω_b = 0.02237`,
+`ω_c(rec) = 0.1200`, `T_CMB = 2.7255`, `N_eff = 3.046`; no separate
+recombination is introduced for the family. Reason: at `z = 1100` the
+field energy fraction is `ρφ/ρ_tot = 2.3·10⁻⁹`, the field is frozen,
+and `ω_b` and `ω_c(rec)` coincide with the control; the changed family
+background enters the line-of-sight, not the recombination
+microphysics. The residual `H(a)` difference at `z = 1100` is 0.4%
+in `H²` (the `Ω_r` normalization), below criterion 1; if the tail
+shows >1% unexplained by the channel, the decision is revisited with
+a separate run, not by tuning.
+
+**Prediction (before the run).**
+- Geometry: `d_A(family)/d_A(§2.13 control) = 1.00307`, i.e. the peaks
+  shift towards larger `l` by **+0.31%** (`Δl/l`). This is the
+  response to `ε = +5.53%` with a single fit procedure; the sign is
+  positive.
+- Amplitude: after removing the shift, a smooth change of the relative
+  amplitudes of order `Δμ = 2δc²Ωc/Ωm ≈ 0.6%` remains; without
+  alternating-sign oscillations. The sign of the residual is not
+  predicted — the run measures it; the §11a expectation: `μ = 1.0060`,
+  growth to `z = 1` +0.15…0.39%, QS-ISW −4…−11% (diagnostic).
+- `l ≲ 30`: the family TT is below the control (weaker ISW); the sign
+  is negative, the magnitude comes from the run; a coherence check,
+  not per-pixel significance.
+- TE/EE: the same geometric shift; the signs do not change above the
+  `10⁻⁶·max|CAMB|` threshold; the amplitude response of EE is not
+  predicted, but must be coherent with TT (no opposite sign). No new
+  alternating-sign oscillations.
+- `l > 1000`: the zone is open per §1.81
+  (`A_TT(1200–1400) = 1.000051`); the prediction is the same
+  shift/scale, with no new features. The 1400–1500 edge enters by the
+  §1.79 gate: with `|1 − A_TT(1400–1500)| = 4.56·10⁻⁴ ≤ 0.002`,
+  1000–1500 is interpreted; otherwise only 1000–1400.
+
+**Criteria (pre-registered).**
+1. The run is 2267/2267, the same grid, the `k = 0.2` seam bitwise,
+   without NaN/Inf.
+2. TT: the measured shift `α` in 30–1000 has the sign of `ε` (positive,
+   peaks towards larger `l`); the quantitative check is
+   `|α − 0.31%| ≤ 0.1%`. If larger, the difference belongs to the
+   perturbation response of the channel, not the background; this is a
+   result, not a tuning.
+3. After removing `α`, the residual is smooth, without
+   alternating-sign oscillations; TE/EE have the same sign of the
+   shift, without sign changes above the threshold.
+4. `l > 1000`: the same shift/scale in 1000–1400; 1400–1500 is
+   interpreted only if `|1 − A| ≤ 0.2%` at the edge (§1.79),
+   otherwise only 1000–1400.
+
+**Addendum to §2.13-bis (08.12.2026, before the family numbers).**
+- Item 3 of §2.13-bis is rewritten: the `l > 1000` zone is open. The
+  conditions of §1.79/§1.80 are met:
+  `|1 − A_TT(1200–1400)| = 5.1·10⁻⁵ ≤ 0.002`,
+  `|ΔA_TT(30–1000)| = 3·10⁻⁶ ≤ 5·10⁻⁴`, the edge
+  `|1 − A_TT(1400–1500)| = 4.56·10⁻⁴ ≤ 0.002`; therefore 1000–1500 is
+  interpreted. In the family comparison the gate is the same: if the
+  residual edge background is `|1 − A| > 0.2%`, only 1000–1400 is
+  interpreted. The frozen file is not rewritten; the correction is
+  dated.
+- The pilot must separate `ε` and `μ` (item 2 of §2.13-bis). For this,
+  the **ε-control**: the §2.13 background (`E(a)`, `ρc(a)` with
+  `ε = +5.53%`), perturbations with `δc = 0` (the coupling is off).
+  Then "family − ε-control" is the pure μ effect at fixed geometry,
+  and "ε-control − §2.13 control" is the background `ε`. The
+  ε-control is a diagnostic, not a model: at `δc = 0` and
+  `ωc(0) ≠ ωc(rec)` the background is not consistent with the
+  perturbation equations; it does not enter the verdict.
+- Criterion 3 of §4.9 in the form "`m/H0 = 30` → ΛCDM" does not hold:
+  the radius `1/(30H0) ≈ 100 Mpc/h`, the CMB scales lie inside it
+  (`k ≫ m`), so `μ = 1 + 2δc²`, not 1 — the same correction as in
+  §4.8 (03.12.2026). The screening limit is `m/H0 ≫ k_max/H0 ≈ 10³`;
+  the "channel off" limit is the ε-control. The pilot checks both
+  limits; convergence at `m/H0 = 30` would be an error.
+
+**Order.** First the channel regressions on the family background:
+(a) bitwise `δc = 0` on the stage-1 grid (the `δc = 0` branch does not
+integrate the field and must reproduce the current combined spectrum);
+(b) criterion 2 of §4.9 (`δc = 0`, any `m`: the spectrum does not
+depend on `m`); (c) criterion 3 in the corrected form (above). Then the
+ε-control and the pilot, then the full 2267-point run. The channel is
+not started before the regressions.
+
+**Condition of item 3 of §2.13-bis.** Met and extended above: §1.81
+opened `l > 1000` (`A_TT(1200–1400) = 1.000051`, `|1−A| = 5.1·10⁻⁵`,
+edge `4.56·10⁻⁴`); the frozen file
+`prediction_family_cmb_20261206.md` is not rewritten.
 
 ---
 
