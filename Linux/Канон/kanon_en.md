@@ -369,7 +369,10 @@ control (`h = 0.6890`); same-h (`h = 0.6733`) is a diagnostic. Two
 caveats: zero validation on the new background (criterion 1 of §4.9
 before the comparison) and a single CAMB recombination at
 `ω_b = 0.02237`, `ω_c(rec) = 0.12` (the field fraction at `z = 1100`
-is `2.3·10⁻⁹`). Prediction: peak shift `+0.31%`, residual amplitude of
+is `2.3·10⁻⁹`). `N_eff` is set explicitly by `Ω_r = 9.15·10⁻⁵` (2.934
+at `h = 0.6706`, 2.994 at `h = 0.6733`; the default 3.046 would shift
+`r_s` by 0.39%, more than the signal). Prediction: peak shift
+`+0.31%`, residual amplitude of
 order `0.6%`, TT lower at `l ≲ 30`, TE/EE coherent; `l > 1000` opened
 by §1.81, the 1400–1500 edge by the §1.79 gate
 (`4.56·10⁻⁴ ≤ 0.002`). An ε-control is introduced (§2.13 background,
@@ -378,8 +381,9 @@ at `m/H0 = 30` the CMB scales lie inside the radius (`μ = 1 + 2δc²`),
 the screening limit is `m/H0 ≫ 10³`; at `m = 30` the ISW zone is
 screened (zero is the expectation, not a bug), for `m = 0.9` at
 `l = 2–5` use `μ(k)`, not 1.006; `m = 3000` is regression (a) at a
-fixed background. The numbers, criteria and verdicts of §1.81/§1.82
-are unchanged.
+fixed background. The pilot is `kconv64` + 20 low-`k` points; the
+bitwise `δc = 0` is only 64 k (the full-grid reference already exists).
+The numbers, criteria and verdicts of §1.81/§1.82 are unchanged.
 
 **How to use:** this is the only file where the answer should be looked for, but it does not need to be read in full. Addressed navigation and showing a section:
 
@@ -999,10 +1003,14 @@ control at `h = 0.6706`, `Ωm = 0.3165` is a new background; it is not
 `h = 0.6890` does not automatically carry over. The reference is CAMB
 on the same background (the tabulated field `w(a)` at `δc = 0`), not
 CAMB at other `Ωm`/`h`. The reference CAMB uses the same
-`Ω_r = 9.15·10⁻⁵` (at `T_CMB = 2.7255` this is `N_eff = 2.934`; the
-physical `N_eff = 3.046` gives `Ω_r = 9.29·10⁻⁵` and 0.4% in `H²` at
-`z = 1100`); the agreement of `E(a)` with the solver over
-`z = 0…1100` is ≤3·10⁻⁴, checked before the run. Before the comparison with the family, the control must pass
+`Ω_r = 9.15·10⁻⁵`; `N_eff` is set explicitly and depends on `h`,
+because the solver fixes `Ω_r`, not `Ω_r h²`: `N_eff = 2.934` at
+`h = 0.6706` (control) and `2.994` at `h = 0.6733` (family). The
+physical `N_eff = 3.046` gives `Ω_r = 9.29·10⁻⁵` and shifts `r_s` by
+−0.39% (CAMB 2.0.5: 144.996 → 144.433 Mpc), i.e. the peaks move by
++0.39% in `l` — more than the predicted +0.31% signal; substituting
+the CAMB default is not allowed. The agreement of `E(a)` with the
+solver over `z = 0…1100` is ≤3·10⁻⁴, checked before the run. Before the comparison with the family, the control must pass
 criterion 1 of §4.9 on this background: TT ≤1% at 30–800 and ≤3% up
 to 1500, TE/EE — sign, phase, amplitude ≤5%. If it does not pass, the
 family comparison is not made; the background/line-of-sight is fixed
@@ -1010,15 +1018,20 @@ first.
 
 **Caveat 2: recombination.** A single recombination is fixed for the
 control and the family — CAMB at `ω_b = 0.02237`,
-`ω_c(rec) = 0.1200`, `T_CMB = 2.7255`, `N_eff = 3.046`; no separate
+`ω_c(rec) = 0.1200`, `T_CMB = 2.7255` and `N_eff` matched to
+`Ω_r = 9.15·10⁻⁵` (2.934 at `h = 0.6706`; the family's exact 2.994
+differs by 0.8% in `Ω_r h²` and 0.2% in `H²` at `z = 1100`, below
+criterion 1); the CAMB default 3.044/3.046 is not used. No separate
 recombination is introduced for the family. Reason: at `z = 1100` the
 field energy fraction is `ρφ/ρ_tot = 2.3·10⁻⁹`, the field is frozen,
 and `ω_b` and `ω_c(rec)` coincide with the control; the changed family
 background enters the line-of-sight, not the recombination
-microphysics. The residual `H(a)` difference at `z = 1100` is 0.4%
-in `H²` (the `Ω_r` normalization), below criterion 1; if the tail
-shows >1% unexplained by the channel, the decision is revisited with
-a separate run, not by tuning.
+microphysics. After matching `Ω_r`, the residual `H(a)` difference at
+`z = 1100` is within the ≤3·10⁻⁴ agreement; the 0.4% in `H²` would
+appear only with the physical `N_eff = 3.046` instead of the matched
+value — that is why `N_eff` is set explicitly. If the tail shows >1%
+unexplained by the channel, the decision is revisited with a separate
+run, not by tuning.
 
 **Prediction (before the run).**
 - Geometry: `d_A(family)/d_A(§2.13 control) = 1.00307`, i.e. the peaks
@@ -1106,13 +1119,23 @@ a separate run, not by tuning.
   `ε(m)`, its own background/CAMB/fit) — is separate work, not a
   regression.
 
-**Order.** First the channel regressions on the family background:
-(a) bitwise `δc = 0` on the stage-1 grid (the `δc = 0` branch does not
-integrate the field and must reproduce the current combined spectrum);
-(b) criterion 2 of §4.9 (`δc = 0`, any `m`: the spectrum does not
-depend on `m`); (c) criterion 3 in the corrected form (above). Then the
-ε-control and the pilot, then the full 2267-point run. The channel is
-not started before the regressions.
+**Order.** First the channel regressions:
+(a) bitwise `δc = 0` on the stage-1 background, grid `kconv64`
+(64 points, `k = 5·10⁻⁴…0.15`); the `δc = 0` branch does not integrate
+the field and must reproduce the corresponding rows of the current
+combined spectrum bitwise. The full 2267 grid is not run for the
+bitwise regression: the full-grid reference already exists; if any of
+the 64 points is not bitwise, the regression is expanded, and only then
+the full grid. (b) criterion 2 of §4.9 (`δc = 0`, any `m`: the spectrum
+does not depend on `m`); (c) criterion 3 in the corrected form (above).
+Then the ε-control and the pilot on `kconv64` + 20 low-`k` points
+(`1·10⁻⁵…5·10⁻⁴`), then the full 2267-point run. The pilot is a code
+check, not a verdict: `C_l` on 64 k does not converge at 30–300
+(medians 0.95–0.99, IQR 0.73–1.20, §1.76), there is no verdict for
+`l < 100`, and `k < 5·10⁻⁴` is absent from `kconv64`, so without the
+low `k` the ISW at `l = 2–5` cannot be checked; the numbers `α`, 0.6%
+and ISW come only from the full run. The channel is not started before
+the regressions.
 
 **Condition of item 3 of §2.13-bis.** Met and extended above: §1.81
 opened `l > 1000` (`A_TT(1200–1400) = 1.000051`, `|1−A| = 5.1·10⁻⁵`,
