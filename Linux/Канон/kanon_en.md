@@ -1,6 +1,6 @@
 # PROJECT CANON — summary, statuses, machines
 
-Version 1.81, 08.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 1.82, 08.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -287,6 +287,34 @@ Pointwise max|δ| over 30–1500 is 0.779% at `l = 432` (the tail does not chang
 **Data.** Full `.npz` do not go into git (§1.76); the tail ones are artifacts `final-…_k03tail_ztc20k` (90 days). Git keeps the log, the compact combined-spectrum CSV `Данные-КМВ/cmb11b_cl_stage1_planck_khybrid_lowk_k03_ztc20k.csv` (1499 rows, 161 531 bytes, md5 `38fc3c0c…`) and the manifest `Данные-КМВ/cmb11b_k03_manifest.json` (5 744 bytes, md5 `466f7996…`); `Оптимизация/combine_k03tail.py` reproduces the addition and the table. The release `stage1-ztc20k-teee` and the tag `stage1-ztc20k` do not move. Physics, `z_tc`, `a_tc`, the grids and the §1.75 TT reference are unchanged.
 
 The next step is to define what the family run predicts in 30–1000 and in the now-open 1000–1500 (which numbers and signs are compared) before starting the channel; the channel has not started. Plots and χ² after the numbers; χ² still requires the Planck files.
+
+1.82 — 11b, the EE flag: formal record and the CAMB-tail check
+(08.12.2026, 17:15). §1.81 recorded "EE +0.012% ≈ TT/30" but did not
+state its relation to the §1.80 pre-registration directly: **the
+EE ≤ TT/50 flag is formally violated.** In the §1.81 numbers EE/TT =
+0.012/0.368 = 0.033 (TT/31); with one statistic (the median tail
+contribution over 1200–1500) 0.0136/0.418 = 0.033 (TT/31); the 0.02
+threshold is exceeded 1.6 times. With the A scale EE/TT = 0.042
+(TT/24), the same conclusion. The TE flag has no formal threshold:
+TE/TT = 0.34 (§1.81 had 0.39, dividing the TE median by A_TT), CAMB
+gives 0.27–0.29. The cause is the order-of-magnitude constants of
+§1.80, not the computation: the `k = 0.2` seam is bitwise (0.0), the
+recompute of the sum from the union checkpoint is 4.6·10⁻¹⁵ (TT/EE)
+and 1.5·10⁻¹⁴ (TE), and the shifts themselves, 10⁻²%, are two orders
+of magnitude below any addition error at such a seam. Independent
+check: the CAMB tail (0.2–0.3 over 0–0.2, the same transfer functions;
+AccuracyBoost 1 and 2 — the numbers do not change) over 1200–1500
+gives TT +0.430%, EE +0.0139%, TE +0.118%, i.e. EE/TT = 0.032
+(TT/31), TE/TT = 0.27; ours +0.418%, +0.0136%, +0.143% (EE/TT =
+0.033, TE/TT = 0.34). In the 1200–1400 and 1400–1500 sub-bands the
+individual TT/EE contributions agree within 2–5%; TE changes sign at
+the zeros (mean −7% at 1400–1500), so the median TE/TT at the §1.58
+edge is not stable. **Outcome: EE ≈ TT/31 is the physical signature
+of the k truncation, confirmed by the independent CAMB tail; the
+TT/50 threshold was too tight. The flag is recorded as formally
+violated; the §1.81 verdict does not change and rests on the §1.79 TT
+criterion (5.1·10⁻⁵ ≤ 2·10⁻³; 3·10⁻⁶ ≤ 5·10⁻⁴), not on the flags.**
+The CAMB numbers are a diagnostic, not a criterion.
 
 **How to use:** this is the only file where the answer should be looked for, but it does not need to be read in full. Addressed navigation and showing a section:
 
