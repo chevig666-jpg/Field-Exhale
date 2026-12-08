@@ -1,6 +1,6 @@
 # PROJECT CANON — summary, statuses, machines
 
-Version 1.75, 08.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 1.76, 08.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -172,6 +172,29 @@ The successive differences fall by a factor 6.4–7.3 per doubling of `z_tc`, fa
 **What this means.** The ~1% jump between 5000 and 20000 is, by the evidence of §1.51, the tight-coupling switch error; at 20000, at the peak of the integrand (`k ≈ l/χ_rec ≈ 0.09–0.10` for `l = 1200–1400`), it is already ≤0.015%. The −0.37% residual in the 1200–1400 band is **not** a `z_tc` artefact: it does not shrink at 40000/80000. A full run at 40000 would change `C_l` by ~0.01% and costs of order a day; it is not required. The decision to accept 20000 is the operator's; `l > 1000` stays closed until the residual is explained. The physics, grid and `a_tc` of §1.71 are unchanged. Artefacts: `Оптимизация/ztc_convergence.py`, `Данные-КМВ/ztc_convergence_20261208.npz`. Summary §8, blocker 7 and the §5.10 registry are brought into line with §1.71.
 
 1.75 — 11b, the `z_tc` decision: 20000 accepted (08.12.2026, 02:33). The operator's decision on the §1.74 probe: the residual at 20000 is ≤0.015% (smoothed `Θ_l²`, point 939); a further doubling of `z_tc` changes the power by 0.009%/0.001%, so a full run at 40000 is not required. The working value is fixed: `z_tc = 20000`, `a_tc = 1/20001`; the `C_l` `…_ztc20k.npz` (md5 `004f0bd1…`) is the δc = 0 TT reference, and the tag `stage1-ztc20k` is not moved. The `l > 1000` zone stays closed for interpretation: the −0.37% residual in 1200–1400 is unexplained and is not a `z_tc` artefact (§1.71, §1.74). The numbers, physics and `S(η)` are unchanged.
+
+1.76 — 11b, the E transfer, TE/EE, the 64-k pilot and the GitHub Actions smoke test (08.12.2026, 04:05). The reduced E transfer is implemented in the CAMB convention: `S_E = (15/8)·g·Π/(kχ)²`, `E_l = ∫S_E j_l dη`; the `sqrt((l+2)!/(l−2)!)` factor enters only when forming `C_l^EE`, and `C_l^TE` carries one such factor; `A_TC = 1/20001`, `BessIntBoost = 10`. An E comparison with CAMB is valid only at the same `q` as the solution: the CAMB `q` grid is logarithmic, and solving at `k = 0,02` while projecting at a neighbouring `q = 0,01998075` gives a phase error in `j_l(kχ)` and corrupts the low `l`.
+
+The E check at fixed `q` (not over the grid `k`):
+
+| `q`, Mpc⁻¹ | `l` band | `A` | rms |
+|---|---:|---:|---:|
+| 0,01998075 | 50–100 | −1,507 | 1,19% |
+| 0,01998075 | 100–200 | −1,499 | 0,98% |
+| 0,01998075 | 200–300 | −1,500 | 0,01% |
+| 0,04995188 | 50–100 | −1,506 | 3,35% |
+| 0,04995188 | 100–200 | −1,500 | 1,73% |
+| 0,04995188 | 200–300 | −1,502 | 1,69% |
+
+`A ≈ −1,50` is the sign/normalization convention of the reduced E transfer, not a fit. At `l ≥ 50` the shape of E agrees with CAMB; at `l = 30–50` the single-k ratio crosses the E zeros and is ill-conditioned, so there is no verdict for that band until the full `C_l`.
+
+The pilot on the 64 points of `grid_step1_planck_kconv64.npy` (`tag = stage1_planck_kconv64_e`, 6 workers, `lmax = 1500`, `n_uniform = 10000`, 1577.3 s) gave: T did not move against the full `ztc20k` — max relative difference `5.2·10⁻⁴` (`l = 2–30`), `1.5·10⁻⁵` (`30–100`), `1.5·10⁻⁵` (`100–300`), `2.7·10⁻⁶` (`300–800`); E is stable. The pilot `C_l` over 64 `k` does not converge: TT/EE medians `0.95–0.99` at `30–300`, IQR `0.73–1.20`. Recomputing the full `ztc20k` TT on the same 64 `k` reproduces this scatter to `10⁻⁷`, so it is grid rarefaction, not E; a verdict on `l < 100` requires the full 1606-k run.
+
+Sharding: a local test of 4 shards × 1 point, the merge of `TH`/`EH` matched the pilot bitwise; in shard mode the driver exits 0 and does not compute `C_l`. GitHub Actions: public repository, 16 shards × 2 workers, a 4 h job, `timeout 12600` (3.5 h of solving), a checkpoint every 5 points, a report every 10, the merge with CAMB 2.0.5; Python 3.14, numpy 2.5.5, scipy 1.18.1. The smoke test on `kconv64` (run 47957467962) passed: 16/16 shards and the merge in 4 min; CI against the phone — `TH` rms ≤ `1.3·10⁻⁷` (max `6.2·10⁻⁷`), `EH` rms ≤ `2.2·10⁻⁷` (max `2.0·10⁻⁶`), `C_l` TT/EE/TE rms ≤ `4.6·10⁻⁷` (max `1.4·10⁻⁵`, TE at high `l`). This is a reproducibility check of x86 against ARM, not a physics verdict.
+
+Data policy: the full E checkpoint and the final `.npz` (≈38.6 and ≈42 MB) are not committed; they stay in GitHub Actions artifacts (90 days) or in a release, while git keeps the code, the grid, the spectra `ls + C_l` and the manifest `Linux/Данные-КМВ/cmb11b_kconv64_e_manifest.json` (pilot md5 `b6336e0c…`/`c5d36241…`). `.gitignore` excludes `cmb11b_checkpoint_*_e.npz` and `cmb11b_cl_*_e.npz`.
+
+The next step is the full E run of 1606 `k` with the tag `stage1_planck_khybrid_lowk_ztc20k_teee`; until its `C_l` there are no verdicts on TE/EE or on `l = 30–50`. The physics, `z_tc = 20000`, `a_tc` and the TT reference of §1.75 are unchanged. Report: `Отчёты-расчётов/report_pilot_kconv64_e_20261208.md`; log: `Чекпоинт/cmb11b_run_stage1_planck_kconv64_e_20261208T030910.md`.
 
 **How to use:** this is the only file where the answer should be looked for, but it does not need to be read in full. Addressed navigation and showing a section:
 
@@ -1184,7 +1207,7 @@ A system of 6 equations (§4.8) solved for three nodes; the coupling sign β = �
 
 **The boundaries.** TT/TE/EE — 11b. The background is the solver one (Ωφ(0) = 0,7, Ωm = 0,2999), not the Planckian fit of §2.13 (Ωm = 0,3002): the numbers do not transfer here.
 
-### 4.9. Protocol: CMB TT/TE/EE (machine 11b) (✅ step 0 on 05.12.2026; ✅ step 1 on 06.12.2026; ✅ step 2 — TT δc=0, criterion 1 — 06.12.2026; step 3 ⏳; the criteria BEFORE the computation)
+### 4.9. Protocol: CMB TT/TE/EE (machine 11b) (✅ step 0 on 05.12.2026; ✅ step 1 on 06.12.2026; ✅ step 2 — TT δc=0, criterion 1 — 06.12.2026; step 3 — E implemented, the pilot and the smoke test on 08.12.2026, the full E run ⏳; the criteria BEFORE the computation)
 
 **The question.** What is the spectrum of the family (δc ≠ 0) in TT/TE/EE, and does the channel change the sign and magnitude of ε versus the background estimate of §2.13.
 
@@ -1222,12 +1245,14 @@ The system python 3.14 is under PEP 668, so install only inside the venv.
 
 **Boundaries.** Without the Planck files χ² is not computed. "CMB untouched" — ⛔, until 11b is closed.
 
-#### The current state (06.12.2026; step 0 closed, the TT δc=0 merged, criterion 1 met; TE/EE ⏳)
+#### The current state (08.12.2026; step 0 closed, the TT δc=0 merged, criterion 1 met; E implemented, the pilot and the smoke test passed; the full E run ⏳)
+
+**Status 08.12.2026 (E).** `E_l_uniform` is implemented; `cmb11b_cl.py` writes `EH`, `Cl_EE`, `Cl_TE` and the CAMB comparison. The 64-k pilot and the GitHub Actions smoke test passed; the numbers, conventions and data policy are in §1.76. There is no full 1606-k E run and no TE/EE verdict yet.
 
 **What was done.**
 - `cmb11b_bg.py` — the background and visibility from CAMB (`x_e`, `opacity`, `visibility`) plus the conformal age η. The working file `Данные-КМВ/cmb_bg_stage1_planck.npz`: z* = 1089,90; r* = 144,450 Mpc; r_drag = 147,110 Mpc; η₀ = 3,242664; η* = 0,064469; Δη = 3,178194 (in units of H₀⁻¹); ∫g dη = 0,999998. In the code k is converted into H₀ units: k_code = k/H₀ = 87,03 at k = 0,02 Mpc⁻¹, so x* = k_code·Δη = 276,574. Substituting k in Mpc⁻¹ directly into η gives 0,064 — that is not x*. χ* = Δη·c/H₀ ≈ 13,83 Gpc — the distance to the last-scattering surface; r* = 144,45 Mpc is the sound horizon, and substituting r* for χ* is forbidden (a spurious x* ≈ 2,9).
 - `cmb11b.py` — the intrinsic hierarchy in the Newtonian gauge: tight coupling up to z = 1200 (the working copy; in the step-0 diagnostics — up to z = 5000), then the full system (photons T/E, baryons, DM, massless neutrinos, lmax = 120), line-of-sight with analytic derivatives.
-- `cmb11b_cl.py` — the TT spectrum by the formula `C_l = (16π/9)·A_s·∫dlnk·(k/k₀)^{n_s−1}·|Θ_l|²` (k in Mpc⁻¹), multiprocess. The formula corresponds to `Θ_l` at `Φ₀ = 1`; the derivation of the prefactor — in the step-0 protocol.
+- `cmb11b_cl.py` — the TT spectrum by the formula `C_l = (16π/9)·A_s·∫dlnk·(k/k₀)^{n_s−1}·|Θ_l|²` (k in Mpc⁻¹), multiprocess. The formula corresponds to `Θ_l` at `Φ₀ = 1`; the derivation of the prefactor — in the step-0 protocol. On 08.12.2026 the driver also computes `EH`, `Cl_EE` and `Cl_TE` (§1.76).
 - `Данные-КМВ/cmb_bg_stage1_planck.npz` exported into `Чекпоинт/cmb_bg_stage1_planck.csv`: 6000 rows × 24 columns; an exact round-trip conversion verified.
 
 **What was established (diagnostics, not a C_l verdict).**
@@ -1245,9 +1270,9 @@ The system python 3.14 is under PEP 668, so install only inside the venv.
 - The full run of 32/32 and its `C_l` — an archive. After the discovery of two errors of the LOS source (the visibility derivatives; E₂), its `Θ_l` and `C_l` are not a measurement of the model and are not quoted in the canon. The files `cmb11b_checkpoint_stage1_planck.npz` and `cmb11b_cl_stage1_planck.npz` remain in `Данные-КМВ` only as an archive.
 - The 32-point grid `k = 10⁻⁵…0,3` is diagnostic, not a basis for a C_l verdict. At `Δlnk = 0,333` the phase of the projection kernel `j_l(kχ*)` changes by `x*·Δlnk` ≈ 92 rad per step at k = 0,02 (about 15 periods) and ≈ 460 rad at k = 0,1; the kernel is unresolved. The acoustic period of the source in `ln k`, `2π/(k r*)`, gives 6,5 points at k = 0,02, 1,3 at k = 0,1 and 0,44 at k = 0,3; above k ≈ 0,05 it is unresolved too. The k-integral is unresolved; the convergence not tested.
 - Criterion 1 on the corrected code **was not tested**. The wording "failed" refers to the invalid run and does not enter the current status.
-- TE/EE were not computed: `cmb11b_cl.py` has only TT. χ² was not computed: there are no Planck TT/TE/EE files in `Первоисточники/`.
+- On 06.12.2026 TE/EE were not computed: `cmb11b_cl.py` had only TT. On 08.12.2026 the E transfer and TE/EE are implemented, and the pilot and the smoke test passed (§1.76); there is no full TE/EE spectrum yet. χ² was not computed: there are no Planck TT/TE/EE files in `Первоисточники/`.
 
-**The final computation of 11b** is a valid TT/TE/EE spectrum for δc = 0 passing criterion 1, plus the family `ΔC_l/C_l` and the first-peak shift for δc ≠ 0; χ² — only with the official Planck files available. Right now this computation does not exist; below is the plan by which it is obtained.
+**The final computation of 11b** is a valid TT/TE/EE spectrum for δc = 0 passing criterion 1, plus the family `ΔC_l/C_l` and the first-peak shift for δc ≠ 0; χ² — only with the official Planck files available. Right now this computation does not exist: the 1606-k E run is being launched (§1.76), and there is no family channel in the hierarchy; below is the plan by which it is obtained.
 
 **Technically.** The old default `--tag stage1_planck` points at an invalid checkpoint. For the `losfix` branch, specify `--tag stage1_planck_losfix --bg-tag stage1_planck` explicitly; for the new steps — a new tag, without overwriting the archive.
 
@@ -1291,6 +1316,7 @@ The system python 3.14 is under PEP 668, so install only inside the venv.
 **Step 3. TE/EE.**
 - Implement the E source and the TE/EE spectra; check the sign, phase and amplitude.
 - **Criterion:** sign and phase match; amplitude ≤5%.
+- **Status 08.12.2026:** E is implemented (`E_l_uniform`, the reduced CAMB transfer), `EH` in the checkpoint, `Cl_EE`/`Cl_TE` in the final `.npz`; the 64-k pilot and the GitHub Actions smoke test passed (§1.76). Only the full 1606-k run will give the TE/EE criterion; at `l = 30–50` the pilot gives no verdict.
 
 **Step 4. The family run δc ≠ 0.**
 - Assemble the coupled system: `cmb11b.py` is currently δc = 0; `perturb.py` gives the field + DM but not the photon hierarchy. The coupling terms are needed in the photon–baryon hierarchy, not a flag switch.
@@ -1416,6 +1442,7 @@ The folder is split by purpose; the folder names are in Russian, the file names 
 | | `report_step1_workers_20261206.md` | step 1 of §4.9: 128 stopped at 70/128, the grid 1511, the free test, 8 workers, the watchdog; the worker decision |
 | | `report_step1_lowk_20261206.md` | step 1 of §4.9: the low end `k < 5·10⁻⁴` — the stop, the restart, the finish, the merge; the Radau measurement, the cost of the block, the calibration of `t(k)` |
 | | `prediction_family_cmb_20261206.md` | the frozen pre-registration of the family CMB spectrum (§2.13-bis); md5 `0063e636…` |
+| | `report_pilot_kconv64_e_20261208.md` | the 64-k E pilot: T against `ztc20k`, E at fixed `q`, the sparse `C_l`, the shards, the GitHub smoke test; not a verdict (§1.76) |
 | **`Расчётные-машины/`** | `solver.py`, `profile_m.py`, `cmb_transfer.py`, `joint_cmb.py`, `joint_cmb_prior.py`, `background_planck*.py` | machines 1–4, 10, 10b; `joint_cmb_prior.py` — the prior of §4.6 |
 | | `grid_mdc.py`, `grid_post.py`, `branch_prior.py` | machine 8 (a grid instead of MCMC) |
 | | `growth*.py`, `fsigma8_data.py` | machine 6 (growth) |
@@ -1424,7 +1451,7 @@ The folder is split by purpose; the folder names are in Russian, the file names 
 | | `isw.py` | **module 7**, ISW: the baseline (EdS 0, ΛCDM 1, matter+Λ 0,610), §4.7, the report `report_isw.md` |
 | | `perturb.py` | **module 11a**, the perturbations of the coupled system: μ, D, f (§4.8, the report `report_perturb.md`) |
 | | `camb_ref.py` | the CAMB 2.0.5 reference for 11b (run by the venv python; ΛCDM spectra) |
-| | `cmb11b_bg.py`, `cmb11b.py`, `cmb11b_cl.py` | **module 11b**, stage 1: step 0 closed on 05.12.2026; the δc = 0 TT control: 1606 points, `z_tc = 20000`, verdict E (§1.71), convergence probe §1.74; no family TT or TE/EE; `cmp_src.py` — the source diagnostics |
+| | `cmb11b_bg.py`, `cmb11b.py`, `cmb11b_cl.py` | **module 11b**, stage 1: step 0 closed on 05.12.2026; the δc = 0 TT control: 1606 points, `z_tc = 20000`, verdict E (§1.71), convergence probe §1.74; the E transfer and TE/EE are implemented, the pilot and the smoke test are in §1.76, the full E run is being launched; no family TT/TE/EE; `cmp_src.py` — the source diagnostics |
 | | `Оптимизация/cmb11b_bg.py`, `Оптимизация/cmb11b.py`, `Оптимизация/cmb11b_cl.py` | separate optimized copies of 11b: the Planck control, checkpoint/resume, a fallback to one worker, a single-point launch and an error log; the originals preserved |
 | | `profile_pulls.py`, `profile_fit.py`, `profile_oldcov.py`, `profile_om314.py`, `log2json.py`, `desi_dr2_check.py`, `err_cost.py` | satellites and controls (each documented in the report of its step) |
 | | `machine.py`, `machine2.py` | the protocol machines; **not duplicates** — `machine.py` computes the ΛCDM growth with radiation, `machine2.py` — the DESI χ² (see §5.1–5.2) |
@@ -1436,6 +1463,8 @@ The folder is split by purpose; the folder names are in Russian, the file names 
 | | `cmb11b_cl_stage1_planck_khybrid_lowk.npz` | the TT δc=0 after the low-end merge: 1606 k × 1499 l, md5 `c6058ea9…` |
 | | `ztc_signature_20261206.npz` | the signature of `z_tc: 5000 → 20000` at `k = 0,09994169155724478`: the `Θ_l` of both variants and the production row, md5 `400ea717…` (1.53) |
 | | `cmb11b_cl_stage1_planck_khybrid_lowk.csv` | the TT with the CAMB reference after the merge, 1499 rows, md5 `1d04cf2e…` |
+| | `cmb11b_checkpoint_stage1_planck_kconv64_e.npz`, `cmb11b_cl_stage1_planck_kconv64_e.npz` | the 64-k E pilot (08.12.2026): the `TH`/`EH` checkpoint and the final TT/EE/TE; md5 `b6336e0c…`, `c5d36241…`; not a verdict |
+| | `cmb11b_kconv64_e_manifest.json` | the pilot E manifest: the grid, the mode, the md5, the sizes |
 | | `cmb11b_checkpoint_stage1_planck_lowk.npz` | the checkpoint of the low end `k < 5·10⁻⁴`: 96/96 (06.12.2026, 19:41) |
 | | `cmb11b_checkpoint_stage1_planck_losfix.npz` | the historical checkpoint of step 0 (3/32); not current |
 | | `cmb11b_checkpoint_stage1_planck.npz`, `cmb11b_cl_stage1_planck.npz` | the archive of the invalid full run; do not quote |
@@ -1505,7 +1534,7 @@ the import of the whole chain (`solver` → `profile_m` → `joint_cmb` → the 
 | **11a** | ✅ The perturbations of the coupled system (`perturb.py`) | the background (m, δc, branch) | μ(k,a), D(k,a), f, QS-ISW | 5/5: δc=0 → `growth.py` 1,9·10⁻⁴; m→∞ μ=1; m→0 μ=1+2δc²; μ≥1 (§4.8) |
 | **11b** | ⏳ CMB TT/TE/EE (an intrinsic hierarchy + the CAMB reference) | the background + the perturbations of 11a | TT/TE/EE, ΔC_l/C_l, χ² if Planck files exist | first steps 0–1 of §4.9 (normalization, k-convergence); then δc=0 → CAMB ≤1% (30≤l≤800), ≤3% up to 1500; TE/EE ≤5%; δc=0 is independent of m; m→30 → ΛCDM |
 
-**11b right now:** the δc = 0 TT control has 1606 points and `z_tc = 20000` accepted (§1.71, §1.74, §1.75), max |ΔC_l/C_l| = 0.77% up to 1500; no family TT, no TE/EE; no χ².
+**11b right now:** the δc = 0 TT control has 1606 points and `z_tc = 20000` accepted (§1.71, §1.74, §1.75), max |ΔC_l/C_l| = 0.77% up to 1500; the E transfer and TE/EE are implemented, the pilot and the smoke test passed (§1.76), and the full 1606-k E run is being launched; no family TT/TE/EE; no χ².
 
 Machines 1–3 are the core: without them nothing from section 4 is computed.
 
@@ -1522,7 +1551,7 @@ Machines 1–3 are the core: without them nothing from section 4 is computed.
 4. **The definition of s** for verifying the Bianchi identity.
 5. ~~**The fσ8 data**~~ — **closed 02.12.2026:** 22 points of Sagredo et al. 2018 with covariance blocks in `fsigma8_data.py`; the growth computed (§2.10). **S8 (DES/KiDS) is still missing** — in the files only a paraphrase.
 6. ~~**The code of the coupled model** — did not survive in any session.~~ **Closed 02.12.2026:** modules 1–4 restored (`solver.py` §5.4, `profile_m.py` §5.5), 6 — `growth.py`, 8 — the grid, 9 — the harness (§5.9), 10 and 10b — Planck and the joint fit (§5.8). **Remaining: 11b (the CMB spectrum).** Module 5 closed on 03.12.2026 (`cpl.py`); module 7 (ISW) closed as the baseline on 03.12.2026 (`isw.py`, §4.7): EdS 0, ΛCDM 1, matter+Λ 0,610; module 11a (perturbations, μ/D/f) closed on 03.12.2026 (`perturb.py`, §4.8). The family ISW and the spectrum — inside 11b.
-7. **The CMB spectrum** (machine 11b): the δc = 0 TT control computed on 06–07.12.2026 on 1606 points (`…_ztc20k`, `z_tc = 20000`, §1.71); max `|ΔC_l/C_l|` = 0.77% up to `l = 1500` (0.769% at 30–800), `l = 2/3/5` — −0.726/−0.314/+0.096%. The §1.74 probe: at 20000 the `z_tc` correction is ≤0.015%; 20000 is accepted (§1.75). The shift against the 5000 run — +0.105/+0.667/+1.173/+1.239% in the bands 30–800/800–1200/1200–1400/1400–1500, **verdict E**: the `l > 1000` zone is closed, the −0.37% residual in 1200–1400 is unexplained. TE/EE not computed. The family spectrum δc ≠ 0 not computed: the transfer of ρc to recombination is implemented only at the background level (`joint_cmb.py`, §2.13), so ε = 5.5% is a Δφ, not a ΔT/T; the growth with the channel computed (11a, §4.8): μ = 1 + 2δc²Ωc/Ωm, +0.6…1.7% to the force, +0.15…0.39% to D at z = 1. Without the family TT/TE/EE the sign and magnitude of ε in the spectrum are unchecked. The operative CMB blocker remains §4.9: step 4 (the channel, TE/EE); the low end and the merge closed on 06.12.2026. The mass profile §4.4 closed on 05.12.2026; the Gaussian-prior interval §4.6 closed by the report `report_joint_cmb_prior_20261205.md` on 05.12.2026.
+7. **The CMB spectrum** (machine 11b): the δc = 0 TT control computed on 06–07.12.2026 on 1606 points (`…_ztc20k`, `z_tc = 20000`, §1.71); max `|ΔC_l/C_l|` = 0.77% up to `l = 1500` (0.769% at 30–800), `l = 2/3/5` — −0.726/−0.314/+0.096%. The §1.74 probe: at 20000 the `z_tc` correction is ≤0.015%; 20000 is accepted (§1.75). The shift against the 5000 run — +0.105/+0.667/+1.173/+1.239% in the bands 30–800/800–1200/1200–1400/1400–1500, **verdict E**: the `l > 1000` zone is closed, the −0.37% residual in 1200–1400 is unexplained. The E transfer and TE/EE are implemented, and the pilot and the smoke test passed (§1.76); there is no full E run yet. The family spectrum δc ≠ 0 not computed: the transfer of ρc to recombination is implemented only at the background level (`joint_cmb.py`, §2.13), so ε = 5.5% is a Δφ, not a ΔT/T; the growth with the channel computed (11a, §4.8): μ = 1 + 2δc²Ωc/Ωm, +0.6…1.7% to the force, +0.15…0.39% to D at z = 1. Without the family TT/TE/EE the sign and magnitude of ε in the spectrum are unchecked. The operative CMB blocker remains §4.9: step 4 (the channel, TE/EE); the low end and the merge closed on 06.12.2026. The mass profile §4.4 closed on 05.12.2026; the Gaussian-prior interval §4.6 closed by the report `report_joint_cmb_prior_20261205.md` on 05.12.2026.
 
 ---
 
@@ -1561,7 +1590,7 @@ By AIC the channel loses 0,67 to the family without the channel and 2,35 to ΛCD
 
 **What is missing for a verdict.** Three things, all stated honestly:
 
-1. **The family CMB spectrum.** ε = 5.5% is an estimate from the background. The δc = 0 TT control has 1606 points and is closed in `z_tc`: 20000 is on the asymptote and accepted (§1.71, §1.74, §1.75), max `|ΔC_l/C_l|` = 0.77% up to 1500. But this is a control, not the family spectrum: there is no δc channel in the hierarchy and TE/EE are not implemented. The modified growth of perturbations and the ISW contribution of the channel were not computed; the sign and the magnitude may change. The plan — §4.9, step 4. Without it, the result of §2.13 is an "indication", not a "measurement".
+1. **The family CMB spectrum.** ε = 5.5% is an estimate from the background. The δc = 0 TT control has 1606 points and is closed in `z_tc`: 20000 is on the asymptote and accepted (§1.71, §1.74, §1.75), max `|ΔC_l/C_l|` = 0.77% up to 1500. But this is a control, not the family spectrum: the E transfer and TE/EE are implemented and the full E run is only being launched (§1.76), while there is no δc channel in the hierarchy. The modified growth of perturbations and the ISW contribution of the channel were not computed; the sign and the magnitude may change. The plan — §4.9, step 4. Without it, the result of §2.13 is an "indication", not a "measurement".
 2. **Localizing δc.** `report_joint_cmb.md` confirms individual nodes of the hard constraint of §4.3; `report_joint_cmb_prior_20261205.md` reproduces the Gaussian-prior profile and the interval of §4.6 (`δc ∈ ≈[0,039; 0,090]`, `Δχ²(δc = 0) = 1,92` → ≈1,4σ). The localization remains weak: an interval, not a detection.
 3. **An independent check.** The entire gain is a single bin, LRG2 at z = 0,706; in the bins z = 0,934 and Lyα the family loses. Until this is confirmed by another survey, it is a trend, not a signal.
 
