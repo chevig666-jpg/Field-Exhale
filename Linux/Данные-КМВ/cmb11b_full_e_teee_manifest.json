@@ -1,0 +1,54 @@
+{
+  "tag": "stage1_planck_khybrid_lowk_ztc20k_teee",
+  "role": "full 1606-k TT/TE/EE control at delta_c = 0; step 3 closed",
+  "run_id": "47959809506",
+  "date_utc": "2026-12-08T04:21:54+00:00",
+  "grid_file": "Linux/Расчётные-машины/Оптимизация/grid_step1_khybrid_lowk_1606.npy",
+  "grid_md5": "51a8b054878f1bc5626746057a7b5c51",
+  "nk": 1606,
+  "lmax": 1500,
+  "kmin": 1e-05,
+  "kmax": 0.2,
+  "ztc": 20000,
+  "a_tc": 4.999750012499375e-05,
+  "n_uniform": 10000,
+  "solver": "LSODA",
+  "shards": 16,
+  "workers_per_shard": 2,
+  "merge_workers": 1,
+  "slowest_shard_s": 8690,
+  "merge_s": 39,
+  "wall_time_s": 11700,
+  "checkpoint": {
+    "file": "Linux/Данные-КМВ/cmb11b_checkpoint_stage1_planck_khybrid_lowk_ztc20k_teee.npz",
+    "bytes": 38535136,
+    "md5": "9ea9d0e84f842354279b76fa4c79782a",
+    "sha256": "9cd5a68e1b9e879ff344306f3de580aef74b766f00c7785873661b91cca1d627",
+    "git": false,
+    "artifact": "shard-* / final-stage1_planck_khybrid_lowk_ztc20k_teee"
+  },
+  "final": {
+    "file": "Linux/Данные-КМВ/cmb11b_cl_stage1_planck_khybrid_lowk_ztc20k_teee.npz",
+    "bytes": 38667836,
+    "md5": "8d02762843717c8ba0782245802941d9",
+    "sha256": "bbae74dd609fa2fc91b1b151ab5134499e6104fa55559cc3796c375914d5ddee",
+    "git": false,
+    "artifact": "final-stage1_planck_khybrid_lowk_ztc20k_teee"
+  },
+  "log": {
+    "file": "Linux/Чекпоинт/cmb11b_run_stage1_planck_khybrid_lowk_ztc20k_teee_20261208T042154.md",
+    "bytes": 9230,
+    "md5": "c825ec838b4efa658b417cae9d580bba",
+    "sha256": "4e85717a8532a30b539c803c6d546bfb72b103cfc7836c92771d27a2a6e0e254",
+    "git": true
+  },
+  "csv": {
+    "file": "Linux/Данные-КМВ/cmb11b_cl_stage1_planck_khybrid_lowk_ztc20k_teee.csv",
+    "bytes": 161511,
+    "md5": "7c96077a2b881eff9c37607b6f535aab",
+    "sha256": "d5996797b2ed24a6a167dfa007356a384f9feb5eca07a1d2ca0a3d0f70430a05",
+    "rows": 1499,
+    "git": true
+  },
+  "note": "The full checkpoint and final npz are not committed; they stay in GitHub Actions artifacts or release assets. Git keeps the log, the compact CSV and this manifest."
+}

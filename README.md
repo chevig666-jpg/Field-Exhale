@@ -5,12 +5,12 @@ conformal coupling to dark matter against DESI DR2 BAO, the Planck-normalised
 background, growth data and — in progress — the CMB.
 
 <!-- СТАТУС:НАЧАЛО -->
-**Status:** work in progress · canon **1.76** · 2026-12-08
+**Status:** work in progress · canon **1.77** · 2026-12-08
 <!-- СТАТУС:КОНЕЦ -->
 
 The family is neither confirmed as a discovery nor excluded. The CMB module has
-a validated δc = 0 TT control but no family spectrum; no TT/TE/EE constraints
-are claimed.
+a validated δc = 0 TT/TE/EE control but no family spectrum; no TT/TE/EE
+constraints are claimed.
 
 Title page: [`ТИТУЛ.md`](ТИТУЛ.md) · How to run: [`REPRODUCING.md`](REPRODUCING.md) ·
 Canon: [English](Linux/Канон/kanon_en.md)
@@ -88,15 +88,15 @@ empty: Δχ² = −1.65 for two extra parameters, p ≈ 0.44; ΔAIC = +2.35 and
   window exceeds the pre-registered +1.0% and no outcome A–D fits, so
   **verdict E**: the numbers are fixed, no verdict is passed, and l > 1000
   stays closed. Against CAMB the new spectrum is closer overall (max |δ| 0.77%
-  vs 1.01%) but undershoots at high l (median δ −0.37% in 1200–1400). TE/EE are
-  not implemented and no CMB χ² is quoted.
+  vs 1.01%) but undershoots at high l (median δ −0.37% in 1200–1400). The
+  TT/TE/EE control at δc = 0 is closed (§1.77); no CMB χ² is quoted.
 
 ## What is not claimed
 
 - No discovery. The family is neither confirmed nor excluded.
 - No measurement of m or δc. The 12-point map does not determine either.
-- No CMB TT/TE/EE constraint. The TT stage 1 is a δc = 0 control against CAMB,
-  not a likelihood; TE/EE and the family spectrum are not implemented.
+- No CMB TT/TE/EE constraint. The stage 1 TT/TE/EE is a δc = 0 control against
+  CAMB, not a likelihood; the family spectrum is not implemented.
   ε = 5.5% is a background estimate, not a spectrum.
 - No σ-level exclusion from the DESI+CMB ellipse.
 - No family ISW on the horizon.
@@ -152,8 +152,8 @@ empty: Δχ² = −1.65 for two extra parameters, p ≈ 0.44; ΔAIC = +2.35 and
 
 ## Disclaimer
 
-Work in progress. The CMB TT control at δc = 0 is computed; the family spectrum
-and TE/EE are not, so no cosmological parameter constraints from this repository
+Work in progress. The CMB TT/TE/EE control at δc = 0 is computed; the family
+spectrum is not, so no cosmological parameter constraints from this repository
 should be cited until §4.9 is closed. This README is a reading aid — the canon
 prevails.
 

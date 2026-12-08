@@ -6,7 +6,7 @@ Model: V(phi) = 0.5 m^2 phi^2, coupled to dark matter only (delta_c).
 Baryons are not coupled.
 
 [СТАТУС:НАЧАЛО]
-Canon version: 1.76, 2026-12-08
+Canon version: 1.77, 2026-12-08
 [СТАТУС:КОНЕЦ]
 
 Status and results:  README.md
@@ -30,6 +30,6 @@ canon.
 Development tool: OmaLauncher, github.com/SimonSchubert/omalauncher
 Device:           IQOO VIVO 15R 12/512, Snapdragon 8 Gen 5 (Adreno 829)
 
-No discovery. m and delta_c are not measured. TT at delta_c = 0 is a
-control; no family TT, no TE/EE and no CMB chi2. A number without a date
+No discovery. m and delta_c are not measured. TT/TE/EE at delta_c = 0 is a
+control; no family TT/TE/EE and no CMB chi2. A number without a date
 and a validating run is not part of the canon.
