@@ -1,6 +1,6 @@
 # PROJECT CANON — summary, statuses, machines
 
-Version 1.79, 08.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 1.80, 08.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -251,7 +251,13 @@ the E section. Physics, `z_tc`, grid and `C_l` unchanged.
 
 The 1400–1500 band is an edge, not interpreted in §1.58, but for opening l > 1000 it is checked separately: if after the addition |1 − A_TT(1400–1500)| > 0.002, only 1000–1400 opens and 1400–1500 stays closed; this is fixed in the verdict, not decided afterwards. EE/TE are not the subject: they are recomputed with the same tail and must stay within the step-3 criterion (§1.77); their failure would mean an addition error, not physics.
 
-**Order.** Run → merge → continuity check → addition → band table → numbers into the canon (§1.80) → verdict. Plots and χ² after the numbers; χ² still requires the Planck files. Physics, z_tc, a_tc and the TT reference of §1.75 are unchanged.
+**Order.** Run → merge → continuity check → addition → band table → numbers into the canon (§1.81) → verdict. Plots and χ² after the numbers; χ² still requires the Planck files. Physics, z_tc, a_tc and the TT reference of §1.75 are unchanged.
+
+1.80 — 11b, clarifications to §1.79 before the tail run (08.12.2026, 10:10).
+- **The k = 0.2 seam.** The quadrature is a trapezoid in ln k, not a constant-dk sum; the node 0.2 enters each of the two integrals with half weight, there is no separate term, and it appears once in the union grid. The §1.79 formula and the …_2267.npy grid are unchanged.
+- **TE/EE are flags, not a criterion.** The tail shift in TE is expected to be about half the TT shift, and EE at most TT/50; this is a guide for checking the addition, not an A–E outcome. EE/TE are recomputed with the same tail and must stay within the step-3 criterion (§1.77); their failure would mean an addition error, not physics.
+- **The 1400–1500 edge.** It remains a non-interpreted §1.58 band and at the same time the §1.79 gate: if |1 − A_TT| > 0.002, only 1000–1400 opens. This is not a new threshold but the condition already written.
+- **The 0.03% and 0.37% estimates** remain separate: 0.03% is the step error, 0.37% the current residual; they do not form an interval and do not replace the 0.2% threshold. No new thresholds.
 
 **How to use:** this is the only file where the answer should be looked for, but it does not need to be read in full. Addressed navigation and showing a section:
 
