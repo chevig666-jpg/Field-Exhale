@@ -375,8 +375,11 @@ by §1.81, the 1400–1500 edge by the §1.79 gate
 (`4.56·10⁻⁴ ≤ 0.002`). An ε-control is introduced (§2.13 background,
 coupling off) to separate ε and μ. Criterion 3 of §4.9 is corrected:
 at `m/H0 = 30` the CMB scales lie inside the radius (`μ = 1 + 2δc²`),
-the screening limit is `m/H0 ≫ 10³`. The numbers, criteria and
-verdicts of §1.81/§1.82 are unchanged.
+the screening limit is `m/H0 ≫ 10³`; at `m = 30` the ISW zone is
+screened (zero is the expectation, not a bug), for `m = 0.9` at
+`l = 2–5` use `μ(k)`, not 1.006; `m = 3000` is regression (a) at a
+fixed background. The numbers, criteria and verdicts of §1.81/§1.82
+are unchanged.
 
 **How to use:** this is the only file where the answer should be looked for, but it does not need to be read in full. Addressed navigation and showing a section:
 
@@ -1079,6 +1082,29 @@ a separate run, not by tuning.
   §4.8 (03.12.2026). The screening limit is `m/H0 ≫ k_max/H0 ≈ 10³`;
   the "channel off" limit is the ε-control. The pilot checks both
   limits; convergence at `m/H0 = 30` would be an error.
+  At `m = 30` the ISW zone (`l ≲ 30`) is screened:
+  `k_ISW ≲ 0.0022 Mpc⁻¹`, `m = 0.0067 Mpc⁻¹`, `k/m ≲ 0.32`, the
+  response `(k/m)²/(1+(k/m)²)` is 1% at `l = 10` and 9% at `l = 30`
+  (3–4% on average); the expected TT effect is of order `10⁻³…10⁻²%`,
+  the zero level. Therefore the `m = 30` pilot checks only the peak
+  zones (there `k/m ≳ 3`, the full `μ = 1.006`), and does not check
+  the ISW prediction of §2.13-bis; that is checked by the family run
+  `m = 0.9` (`k/m ≳ 10` in the ISW zone).
+- The pilot expectation is fixed in advance: zero ISW at `m = 30` is the
+  correct result, not a channel bug. For the family `m = 0.9` the lowest
+  modes are at the boundary: `k/m ≈ 1.8` at `l = 5` and `≈ 0.7` at
+  `l = 2`, the response is 76% and 33% of the full; when checking the
+  family ISW zone, use `μ(k)` from `perturb.py`, not the constant
+  1.006, otherwise the amplitude at `l = 2–5` is overestimated by
+  1.3–3 times.
+- **`m = 3000` in the pilot is regression (a).** The background is fixed
+  to the family's tabulated `w(a)` (`m = 0.9`), `m = 3000` enters only
+  the perturbations; the expected `μ − 1 ≈ 1.2·10⁻⁴` at
+  `k = 0.1 Mpc⁻¹` (and ≤10⁻³ at the worst point `k = 0.3`), the
+  spectrum must coincide with the ε-control within the tail tolerance.
+  Variant (b) — a new cosmology (freezing at `z ≈ 200–300`, a different
+  `ε(m)`, its own background/CAMB/fit) — is separate work, not a
+  regression.
 
 **Order.** First the channel regressions on the family background:
 (a) bitwise `δc = 0` on the stage-1 grid (the `δc = 0` branch does not
