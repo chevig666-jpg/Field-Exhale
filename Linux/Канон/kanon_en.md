@@ -1,6 +1,6 @@
 # PROJECT CANON — summary, statuses, machines
 
-Version 1.83, 08.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 1.84, 08.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -339,6 +339,29 @@ extra weights; `own = A·CAMB` is the model notation, not a formula for
 and must not be compared with the `A` of the tables. The formula and
 the prohibition are added to §1.77 and to the caption of the §1.81
 table. The numbers, criteria and verdicts are unchanged.
+
+1.84 — 11b, independent check of 1.81/1.82 from the combined CSV (08.12.2026, 20:46).
+System B (Alice AI; container reset, the only data file is
+`cmb11b_cl_stage1_planck_khybrid_lowk_k03_ztc20k.csv`, md5 `38fc3c0c…`)
+recomputed `A`, median δ, MAD, max|δ|, rms/max and the signs; the check file is
+`Replication/replication_B_stage1_planck_khybrid_lowk_k03_ztc20k_20261208.csv`
+(4208 bytes, md5 `23662c37…`, phone, not in git). Matched: `A_TT` =
+1.000030 / 0.999797 / 1.000051 / 0.999544 and median δ = −0.0024 /
+−0.0131 / −0.0072 / −0.0405% (bands 30–1000 / 1000–1199 / 1200–1400 /
+1400–1500), the §1.79 criteria and gate: 1200–1400 — 5.13·10⁻⁵,
+ΔA(30–1000) = 3.00·10⁻⁶ (B printed `|1−A| = 3.002·10⁻⁵`, a different
+quantity; the 5·10⁻⁴ threshold passes either way), edge 1400–1500 —
+4.56·10⁻⁴; the first §1.79 outcome (the `l > 1000` zone opens) is
+reproduced; signs EE 1499/1499, TE 1499/1499 with 8 modes below the
+10⁻⁶·max|CAMB| threshold, no above-threshold mismatches. The seam, the
+addition and the TE/EE flags were not recomputed (no `TH`/`EH`) — they
+are taken from §1.81/§1.82.
+Caveat: the rms and max of B's step-3 table use `own − A·CAMB`, while
+§1.77 uses `own − CAMB`; its values 0.2635%/0.3756% (EE 30–49) do not
+replace the table's 0.268%/0.425%, and the 5% criterion passes under
+either definition. "Verdict A" in the CSV is the first §1.79 outcome,
+not the §1.71 verdict E. The numbers, criteria and verdicts are
+unchanged.
 
 **How to use:** this is the only file where the answer should be looked for, but it does not need to be read in full. Addressed navigation and showing a section:
 
