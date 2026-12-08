@@ -65,6 +65,37 @@ tolerance: medians −0.022 / −0.110 / −0.371 / −0.534 % (B) versus
 - `B_recalc.csv` — system B's recount table (both legs of §1.70).
 - `REPLICATION.md` — this document (cross-check log).
 
+## E replication (v1.77, 2026-12-08)
+A second, narrower check: the full TT/TE/EE control at δc = 0
+(`stage1_planck_khybrid_lowk_ztc20k_teee`, 1606-k grid, canon §1.77).
+B's input — the compact CSV exported by A
+`Данные-КМВ/cmb11b_cl_stage1_planck_khybrid_lowk_ztc20k_teee.csv`
+(md5 `7c96077a2b881eff9c37607b6f535aab`, 1499 rows); A's code was not
+available to B.
+
+Reproduced from the CSV under the canon 1.77 conventions:
+- band table EE/TE: `A`, `corr`, rms, max in all six bands and 30–1500 to
+  the last printed digit (EE 30–49 `A = 0.99949`, rms 0.268%, max 0.425%;
+  TE 30–49 `A = 1.00069`, rms 1.161%, max 1.219%; worst `A` deviation
+  0.168%, TE 1200–1500);
+- signs: EE 1499/1499; TE 8 modes below the `10⁻⁶·max|CAMB|` threshold,
+  1491/1491 above it, only `l = 1486` mismatching;
+- TE zeros: all ten crossings and the maximum shift 0.347;
+- TT band `A`, `corr`, rms, max (e.g. 1200–1500 `A = 0.996251`, the
+  −0.375% residual) and the 30–1500 agreement with `ztc20k`
+  (B finds `6.4·10⁻⁷` relative, the canon bound `6·10⁻⁵` is conservative).
+
+One descriptive number did not reproduce: the TE peak "301/300" in §1.77.
+From the same CSV: TE 286/287 (`C_l`), 312/309 (`D_l`); EE 364/364
+(`C_l`), 394/394 (`D_l`). No standard definition gives 301/300; it was a
+drafting error, not a criterion. Canon 1.78 corrects the line; the step-3
+verdict is unchanged.
+
+Artifact: `replication_B_stage1_planck_khybrid_lowk_ztc20k_teee_20261208.csv`
+(md5 `b8d7596a08e3d4aace7663542a582df2`).
+Verdict: **PASS on the step-3 criterion**; the discrepancy is descriptive
+and closed.
+
 ## What this confirms and what it does not
 **Confirms:** numerical reproducibility of the §1.71 verdict table by two
 independent systems; an environment built from scratch reproduces the same

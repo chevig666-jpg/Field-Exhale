@@ -1,6 +1,6 @@
 # PROJECT CANON — summary, statuses, machines
 
-Version 1.77, 08.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 1.78, 08.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -213,13 +213,31 @@ Measurement convention (fixed here, does not change the criterion): `A` is the l
 | 30–1500 | 1.00006 | 0.165% | 0.442% | 0.99949 | 0.392% | 0.991% |
 
 `corr` in the 30–1500 band: EE `0.9999967`, TE `0.999992`.
-Sign convention: the sign is compared on modes with `|CAMB| > 10⁻⁶·max|CAMB|`; below the threshold the sign is undefined. EE: 1499/1499. TE: formally 1498/1499; above the threshold 1491/1491 (8 modes below). The only mismatch over all modes is `l = 1486` (`|CAMB| = 1.2·10⁻⁷` of the maximum, below the threshold): the TE zero lies between 1486 and 1487, the own zero between 1485 and 1486, so the sign is physically undefined. Phase: the first five TE zeros 52.6239/210.7244/398.3653/547.4872/638.4358 against 52.6242/210.7294/398.5810/547.1402/638.5333; the maximum shift over all ten zeros is `0.347` in `l` (547.4872 against 547.1402; rounding to tenths 547.5/547.1 gives 0.4 — an artifact of rounding). Acoustic peaks EE 364/364, TE 301/300. The 30–49 band, where the pilot gave no verdict: EE `A = 0.99949`, rms `0.268%`, max `0.425%`; TE `corr = 0.99963`, `A = 1.00069`, rms `1.161%`, max `1.219%`, sign 100%. The worst `A` deviation over the bands is `0.168%` (TE, 1200–1500), i.e. the margin against the `5%` tolerance is almost 30×.
+Sign convention: the sign is compared on modes with `|CAMB| > 10⁻⁶·max|CAMB|`; below the threshold the sign is undefined. EE: 1499/1499. TE: formally 1498/1499; above the threshold 1491/1491 (8 modes below). The only mismatch over all modes is `l = 1486` (`|CAMB| = 1.2·10⁻⁷` of the maximum, below the threshold): the TE zero lies between 1486 and 1487, the own zero between 1485 and 1486, so the sign is physically undefined. Phase: the first five TE zeros 52.6239/210.7244/398.3653/547.4872/638.4358 against 52.6242/210.7294/398.5810/547.1402/638.5333; the maximum shift over all ten zeros is `0.347` in `l` (547.4872 against 547.1402; rounding to tenths 547.5/547.1 gives 0.4 — an artifact of rounding). Acoustic peaks: EE 364/364 (`C_l`), 394/394 (`D_l`); TE 286/287 (`C_l`), 312/309 (`D_l`). The 30–49 band, where the pilot gave no verdict: EE `A = 0.99949`, rms `0.268%`, max `0.425%`; TE `corr = 0.99963`, `A = 1.00069`, rms `1.161%`, max `1.219%`, sign 100%. The worst `A` deviation over the bands is `0.168%` (TE, 1200–1500), i.e. the margin against the `5%` tolerance is almost 30×.
 
 **Verdict: the step-3 criterion is met, step 3 is closed; the TT/TE/EE control at δc = 0 is complete.** This is not an A–E scale: §1.58/§1.70 applies only to the TT 5000→20000 comparison and is closed by verdict E in §1.71 (§1.72); the canon has no pre-registered outcome set for TE/EE, and none is introduced after the numbers are open. χ² was not computed: there are no Planck files.
 
 TT low-`l` caveat: 30–1500 agrees with the `ztc20k` reference to `6·10⁻⁵`, while at `l = 2–29` there is a shift (`l = 2` +0.69%). 80% of the `l = 2` shift comes from `k = 4.8·10⁻⁵…2.3·10⁻⁴`, where `TH` differs by `1.4%` median (up to `27%` at the very low end); `k > 3·10⁻⁴` contributes 2.5%. The reference low `k` were computed by code `523250a2`, which is not preserved (§1.71); the new TT is closer to CAMB (`l = 2` −0.05% vs −0.73%, `l = 3` −0.06% vs −0.32%), so the control uses the new low end rather than the reference `l = 2–5`. This does not affect the TE/EE criterion. The `l > 1000` zone stays closed for interpretation (the −0.37% residual, §1.71).
 
 Artifacts: `final-stage1_planck_khybrid_lowk_ztc20k_teee` in GitHub Actions (60.0 MB compressed); the full `.npz` do not go into git (§1.76); git keeps the log, a compact CSV `ls + TT/EE/TE + CAMB` and the manifest `Данные-КМВ/cmb11b_full_e_teee_manifest.json`. The physics, `z_tc = 20000`, `a_tc`, the grid and the TT reference of §1.75 are unchanged. Report: `Отчёты-расчётов/report_pilot_kconv64_e_20261208.md`, section 7.
+
+1.78 — 11b, independent check of the full E run and correction of the TE peak (08.12.2026, 09:05).
+System B (Alice AI, independent container) recomputed the §1.77 table from the compact CSV
+`Данные-КМВ/cmb11b_cl_stage1_planck_khybrid_lowk_ztc20k_teee.csv` (md5 `7c96077a…`);
+the file `Replication/replication_B_stage1_planck_khybrid_lowk_ztc20k_teee_20261208.csv`
+(md5 `b8d7596a…`). All step-3 criterion numbers reproduced: EE/TE `A`, rms, max,
+`corr`, signs (EE 1499/1499; TE above the threshold 1491/1491, 8 modes below), TE zeros and
+the maximum shift 0.347; EE 30–49 `A = 0.99949`, rms 0.268%, max 0.425%;
+TE 30–49 `A = 1.00069`, rms 1.161%, max 1.219%.
+
+One descriptive number in §1.77 did not reproduce: "TE 301/300". The reproducible
+values: TE 286/287 (`C_l`), 312/309 (`D_l`); EE 364/364 (`C_l`), 394/394 (`D_l`).
+"301/300" is a drafting error, not a criterion; the §1.77 line and the report are corrected.
+The step-3 verdict is unchanged: the criterion is sign, phase, amplitude ≤ 5%, and it is met.
+The B check is PASS on the criterion; the discrepancy is descriptive and closed. The TT numbers
+in B use a different metric (band max|Δ|/max|CAMB|), not the per-mode 0.77% of §1.71; not a discrepancy.
+Artifact: `Replication/replication_B_…csv`; `Replication/REPLICATION.md` extended with
+the E section. Physics, `z_tc`, grid and `C_l` unchanged.
 
 **How to use:** this is the only file where the answer should be looked for, but it does not need to be read in full. Addressed navigation and showing a section:
 
