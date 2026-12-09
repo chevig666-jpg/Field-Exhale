@@ -1,6 +1,6 @@
 # PROJECT CANON — summary, statuses, machines
 
-Version 1.89, 09.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 1.90, 09.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -444,6 +444,15 @@ k = 1e-4 h/Mpc (QS zone, l ≈ 1): 1,0677 versus 1,0701, difference
 of k = 0,1 h/Mpc, where z = 300 is no longer QS. Control 4 — at
 k = 1e-5…1e-3. Physics unchanged; the sign of χ and the status of
 controls 4/6 changed.
+
+1.90 — 09.12.2026: the family background is measured and entered in
+§2.13-ter: `Ωm = 0.300200`, `ωc(0) = 0.113721`,
+`ωc(rec) = 0.120012`, `ε = +5.5326%`, `z* = 1089.854`,
+`χ* = 13895.4 Mpc`, `u(1) = 2.196975`, `x(1) = −0.219327`,
+closure `3.33·10⁻¹⁶`. The exact closure `Onu = OR0 − Og` gives
+`neff_eff = 2.9827`; recombination stays at the pre-registered
+`2.994` (`0.15%` in `Ωr h²`, `0.38%` in `Ων`, `≤3·10⁻⁴` in `H²` at
+`z = 1100`). Physics, criteria and the verdict unchanged.
 
 **How to use:** this is the only file where the answer should be looked for, but it does not need to be read in full. Addressed navigation and showing a section:
 
@@ -1054,6 +1063,37 @@ with and how.
 **Node.** `m = 0.9`, `δc = 0.06`, branch B, variant A, `a_rec = 1/1100`.
 Background §2.13: `Ωm = 0.3002`, `h = 0.6733`, `ω_b = 0.02237`,
 `ω_c(0) = 0.11371`, `ω_c(rec) = 0.1200`, `ε = +5.53%`.
+
+**Family background: measured numbers (09.12.2026).** The background
+is built by `cmb11b_bg.py::build_family` and saved to
+`Данные-КМВ/cmb_bg_family_m09_dc006.npz` (6001 points in `a`).
+Checked: `Ωm = 0.300200`, `Ωc = 0.250854`, `Ωb = 0.049346`,
+`Ωγ = 5.45493·10⁻⁵`, `Ων = 3.69507·10⁻⁵` (the sum with radiation is
+`0.3002915`); `ωc(0) = 0.113721`, `ωc(rec) = 0.120012` (rounded to
+`0.1200` in the pre-registration), `ε = +5.5326%`;
+`E0 = 0.99999999998`, `R0 = 3.000000`, `closure_drift = 3.33·10⁻¹⁶`;
+`η0 = 3.183840 H0⁻¹`, `z* = 1089.854`, `r* = 144.697 Mpc`,
+`rdrag = 147.359 Mpc`, `∫g dη = 0.999998`; `χ*(z*) = 13895.4 Mpc`
+(at `a_rec = 1/1100` — `13897.2 Mpc`; the difference is `0.013%`).
+The field today: `u(1) = 2.196975`, `x(1) = −0.219327`, `3x² = 0.1443`;
+at `a = 10⁻⁵`, `u = 3.208268`, `x ≈ −1.1·10⁻⁸`;
+`ρc(1) = 0.752563` in units of `3Ωc`, `Hc(1) = 0.99999999998`.
+The `E²` reconstruction from `ρc/3`, `m²u²/6` and `1−x²` closes to
+`≤1.0·10⁻⁶` (spline). The working convention `χ* ≈ 14150 Mpc`
+remains only for `l ↔ k` estimates (§2.13-quater); the spectrum is
+computed on the exact background.
+
+**`N_eff`: closure versus recombination.** The exact closure
+`Onu = OR0 − Og` gives `neff_eff = Onu/(0.2271·Og) = 2.9827`. The
+CAMB recombination in the pre-registration uses `neff = 2.994`, which
+corresponds to `Ωr h² = 4.1544·10⁻⁵`, i.e. `Ωr = 9.164·10⁻⁵` —
+`0.15%` above `9.15·10⁻⁵`. The difference in `Ων` is `0.38%`; the
+effect on `H²` at `z = 1100` is `≤3·10⁻⁴`, below criterion 1. The
+perturbation background takes the exact `Onu = 3.69507·10⁻⁵` from the
+npz; the recombination stays at `2.994` so the pre-registration is not
+changed. This records a `0.15%` inconsistency in `Ωr`, not a
+background fit; a separate run with `2.9827` is made only if the tail
+shows `>1%`.
 
 **Control.** The primary control is `δc = 0` with the same §2.13
 procedure: `Ωm = 0.3165`, `h = 0.6706`, `ω_b = 0.02237`,
