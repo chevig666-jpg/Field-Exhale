@@ -1,6 +1,6 @@
 # PROJECT CANON — summary, statuses, machines
 
-Version 1.94, 09.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 1.95, 09.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -604,6 +604,56 @@ batch.
 
 Status: the canary has not been launched; the full 1606 and the family 2267
 follow it.
+
+1.95 — 09.12.2026: the 66-point canary has run; the global start 10⁻⁴
+and `ztc = 5000` are closed; the full 1606 — archive settings only.
+
+Run `48344830816`: 16/16 shards `success`, 66/66 points, merge 37 s,
+`a_start` in the merged checkpoint. The shard infrastructure is sound;
+the data are intact.
+
+The canary could not test `C_l`, and this is a specification defect, not
+a data defect. Two reasons.
+
+1. 66 points are not enough for the `C_l` integral. Control: the archive
+   `TH` (1606), restricted to the same 66 `k`, recomputed with the same
+   code, gives `l = 2` −52%, `l = 30` +19%, `l = 138` −52%, maximum in
+   `30…800` +97%. The `dln k` integral aliases: 66 points give ~11 points
+   per e-fold, while the period of the `TH` oscillations is ~`1/(kχ)` =
+   0.07 e-fold already at `k = 10⁻³`. The gate `C_l ≤ 0.1%` is
+   unreachable on such a grid for any data; the threshold is not moved,
+   and the canary is declared invalid for `C_l` specifically (valid for
+   `TH` at `k ≤ 3·10⁻³` and for the infrastructure).
+
+2. The start `10⁻⁴` cannot be applied to all `k`. At `a = 10⁻⁴`,
+   `aH = 0.0215 Mpc⁻¹`, so already `k = 0.15` is inside the horizon at
+   the start (`k/(aH) ≈ 7`), and the analytic initial conditions are
+   wrong. The `TH` drift relative to the archive: `10⁻³` at
+   `k = 4.8·10⁻³`, `10⁻²` at `1.3·10⁻²`, `0.14` at `0.035`, `15` at
+   `0.15`. At `k ≤ 2.8·10⁻³` the agreement is ≤ `4·10⁻⁴` (row norm);
+   at `k = 3.9·10⁻⁴` — `1.2·10⁻³`.
+
+`ztc` at `a_start = 10⁻⁶` on the exact archive `k`: `ztc = 20000`
+reproduces the archive — `k = 0.0506` bitwise, `k = 0.00992` `3.1·10⁻⁸`;
+`ztc = 5000` gives `1.8·10⁻⁵`, `3.5·10⁻⁴` and `7.0·10⁻³` at
+`k = 0.15`. The global cheap scheme (`a_start = 10⁻⁴`, `ztc = 5000`)
+is closed: the high `k` are spoiled by both the start and `ztc`.
+
+Decision: the full 1606 grid — archive settings only
+(`a_start = 10⁻⁶`, `ztc = 20000`, `bg_tag = stage1_planck`,
+`physical_bg = false`, grid `grid_step1_khybrid_lowk_1606.npy`,
+tag `stage1_planck_repro1606_ztc20k`). This is a test of the shards and
+of the archive reproduction; the tolerance, fixed before the run:
+`max|ΔTH| ≤ 10⁻⁶` (bitwise/level A is expected; if not bitwise,
+investigate before acceptance), `C_l` relative to the archive `≤ 10⁻⁵`.
+Launch — on command; it is not started before that.
+
+The start `10⁻⁴` remains a diagnostic tool only for `k ≤ 3·10⁻³`
+(the low block of the family), with `ztc = 5000`; it is not carried over
+to the full grid.
+
+Status: the canary is closed; the 1606 awaits the command; the family
+2267 — after F3 (field initial conditions).
 
 **How to use:** this is the only file where the answer should be looked for, but it does not need to be read in full. Addressed navigation and showing a section:
 
