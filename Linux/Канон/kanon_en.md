@@ -1,6 +1,6 @@
 # PROJECT CANON — summary, statuses, machines
 
-Version 1.92, 09.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 1.93, 09.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -539,6 +539,37 @@ not move; the low end `l = 2–29` stays excluded (§1.77); the 95 points will
 be recomputed by the full 2267. In the E-run 1606 the low end was already
 computed by the restored code: `l = 2` gives `−0.05%` against CAMB versus
 `−0.73%` for the archive.
+
+1.93 — 09.12.2026: pilot prepared — 84-point grid, three backgrounds,
+workflow inputs.
+
+Grid: `kconv64` (64 points, `5·10⁻⁴…0.15`) plus 20 low `k` — an evenly
+spaced subset of the 95 canonical points with `k < 5·10⁻⁴` of the full 2267
+grid, indices `round(linspace(0, 94, 20))` = 0, 5, 10, …, 94. All 84 points
+are a subset of 2267. File `grid_step1_khybrid_lowk_pilot84.npy`, md5
+`22a40d0e…`; low end `1·10⁻⁵…4.7983·10⁻⁴`.
+
+Backgrounds (all three by the §2.13 procedure):
+
+| role | file | parameters | md5 |
+|---|---|---|---|
+| family | `cmb_bg_family_m09_dc006.npz` | `dc = 0.06`, `ε = +5.53%` | `90575121…` |
+| ε-control | `cmb_bg_family_m09_eps.npz` | same background, `dc = 0` in perturbations, `ε = +5.53%` | `93803fd7…` |
+| control | `cmb_bg_family_m09_dc000.npz` | `dc = 0`, `Ωm = 0.316500`, `h = 0.6706`, `ε = 0` | `2981a6ab…` |
+
+The control is built by `build_family(dc=0, h=0.6706, om=0.3165,
+neff=2.934)`: `Ωm = 0.316500`, `Ωc = 0.266756`, `Ωb = 0.049744`,
+`ωc = 0.11996`, `ε = 0`, `η0 = 3.15586`, `χ* = 13828.4 Mpc`,
+`∫g = 0.999998`. The ε-control is a copy of the family background with
+`dc = 0`: the background (`u`, `x`, `E`, `ρc`, `ε`) is unchanged, only the
+perturbation coupling is switched off (§2.13-ter).
+
+Workflow: inputs `bg_tag` (default `stage1_planck`) and `physical_bg`
+(boolean, default false) added; shards and merge pass `--bg-tag` and
+`--physical-bg`. Old runs are unaffected: with `physical_bg = false` the
+driver takes the former `bf_bg` path.
+
+Status: the pilot has not been launched.
 
 **How to use:** this is the only file where the answer should be looked for, but it does not need to be read in full. Addressed navigation and showing a section:
 

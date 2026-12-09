@@ -23,6 +23,14 @@ on:
         description: "uniform chi points for T and E"
         required: true
         default: "10000"
+      bg_tag:
+        description: "background tag: Linux/Данные-КМВ/cmb_bg_<bg_tag>.npz"
+        required: true
+        default: "stage1_planck"
+      physical_bg:
+        description: "use M.Bg (needed for the family and its controls)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -66,13 +74,15 @@ jobs:
           ZTC: ${{ inputs.ztc }}
           LMAX: ${{ inputs.lmax }}
           NUNIFORM: ${{ inputs.n_uniform }}
+          BG: ${{ inputs.bg_tag }}
+          PHYS: ${{ inputs.physical_bg && '--physical-bg' || '' }}
           SHARD: ${{ matrix.shard }}
         run: |
           cd "Linux/Расчётные-машины/Оптимизация"
           NK=$(python3 -c "import numpy as np,sys; print(len(np.load(sys.argv[1])))" "$GRID")
           timeout 12600 python3 cmb11b_cl.py \
             --grid-file "$GRID" \
-            --tag "$TAG" --bg-tag stage1_planck \
+            --tag "$TAG" --bg-tag "$BG" $PHYS \
             --lmax "$LMAX" --workers 2 --solver LSODA \
             --n-uniform "$NUNIFORM" --ztc "$ZTC" \
             --index-start "$SHARD" --index-stop "$NK" --index-step "$NSHARDS" \
@@ -119,6 +129,8 @@ jobs:
           ZTC: ${{ inputs.ztc }}
           LMAX: ${{ inputs.lmax }}
           NUNIFORM: ${{ inputs.n_uniform }}
+          BG: ${{ inputs.bg_tag }}
+          PHYS: ${{ inputs.physical_bg && '--physical-bg' || '' }}
         run: |
           python3 tools/merge_checkpoint_shards.py \
             --output "Linux/Данные-КМВ/cmb11b_checkpoint_${TAG}.npz" \
@@ -126,7 +138,7 @@ jobs:
           cd "Linux/Расчётные-машины/Оптимизация"
           python3 cmb11b_cl.py \
             --grid-file "$GRID" \
-            --tag "$TAG" --bg-tag stage1_planck \
+            --tag "$TAG" --bg-tag "$BG" $PHYS \
             --lmax "$LMAX" --workers 1 --solver LSODA \
             --n-uniform "$NUNIFORM" --ztc "$ZTC" --no-sync
 
