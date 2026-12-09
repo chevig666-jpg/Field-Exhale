@@ -1,6 +1,6 @@
 # PROJECT CANON — summary, statuses, machines
 
-Version 1.93, 09.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 1.94, 09.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -570,6 +570,40 @@ Workflow: inputs `bg_tag` (default `stage1_planck`) and `physical_bg`
 driver takes the former `bf_bg` path.
 
 Status: the pilot has not been launched.
+
+1.94 — 09.12.2026: start-time regression moved to shards; 66-point
+canary; F1 removed.
+
+The phone run of 1606 points with `a_start = 10⁻⁴` was stopped at 10/1606;
+the checkpoint `cmb11b_checkpoint_stage1_planck_astart1e4_ztc5k.npz` is
+preserved (`a_start` recorded, no duplicates). At 10 points per ~50 min,
+the full 1606 on the phone would take more than a hundred hours.
+
+Canary: `grid_step1_khybrid_lowk_pilot66.npy`, md5 `35efe52b…`, 66 points
+`3.9054·10⁻⁴…0.15`, two points below `5·10⁻⁴`; a subset of 2267. Launch:
+16 shards, `a_start = 10⁻⁴`, `ztc = 5000`, `bg_tag = stage1_planck`,
+`physical_bg = false`, tag `stage1_planck_astart1e4_ztc5k_pilot66`.
+Comparison — with the archive `stage1_planck_khybrid_lowk_ztc20k` by
+`TH`/`EH` at the same `k`. Canary tolerance: `max |ΔTH/TH|`,
+`|ΔEH/EH| ≤ 10⁻³`; `C_l` — `≤ 0.1%` at `l = 30…800`. This is not level
+A–C: the start differs, so it tests physical convergence, not bitwise
+reproduction. The canary does not cover `k < 3.9·10⁻⁴`; the lowest `k`
+are covered only by the full 1606.
+
+Workflow: input `a_start` (default `10⁻⁶`) added; shards and merge pass
+`--a-start`; `merge_checkpoint_shards.py` carries `a_start` into the merged
+checkpoint (otherwise merge would reject the checkpoints: `load_checkpoint`
+checks `a_start`).
+
+F1 (rewriting the field in synchronous gauge) is removed: 11b is in
+Newtonian gauge (docstring, `dvc = kΨ − Hvc`; `perturb.py` is Newtonian
+too). The "synchronous" test was not a gauge transformation but a different
+theory. The growth at `k < 5·10⁻³` is not a gauge artefact; the next field
+test is F3 (fitting `χ, χ′` to `ζ = const`), F2 (AI boundary) — a separate
+batch.
+
+Status: the canary has not been launched; the full 1606 and the family 2267
+follow it.
 
 **How to use:** this is the only file where the answer should be looked for, but it does not need to be read in full. Addressed navigation and showing a section:
 

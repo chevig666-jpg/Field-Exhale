@@ -121,7 +121,7 @@ def restore_checkpoint(path: Path):
         )
 
 
-def load_checkpoint(path, ks, lmax, tag, *, solver, n_uniform):
+def load_checkpoint(path, ks, lmax, tag, *, solver, n_uniform, a_start):
     TH = np.zeros((len(ks), lmax - 1), dtype=np.float64)
     EH = np.zeros_like(TH)
     done = np.zeros(len(ks), dtype=bool)
@@ -166,6 +166,13 @@ def load_checkpoint(path, ks, lmax, tag, *, solver, n_uniform):
                 f"Checkpoint {path} was made with a_tc={saved_a!r}, "
                 f"this run uses a_tc={M.A_TC!r} (different z_tc); "
                 "choose a new --tag.")
+        saved_as = (float(saved["a_start"])
+                    if "a_start" in saved.files else 1e-6)
+        if not np.isclose(saved_as, a_start, rtol=0.0, atol=1e-18):
+            raise ValueError(
+                f"Checkpoint {path} was made with a_start={saved_as!r}, "
+                f"this run uses a_start={a_start!r}; "
+                "choose a new --tag.")
         TH[:] = saved["TH"]
         EH[:] = saved["EH"]
         done[:] = saved["done"]
@@ -175,11 +182,13 @@ def load_checkpoint(path, ks, lmax, tag, *, solver, n_uniform):
 def save_checkpoint(path, ks, TH, EH, done, lmax, tag, *, solver, n_uniform):
     atomic_save(path, ks=ks, TH=TH, EH=EH, done=done, lmax=np.array(lmax),
                 tag=np.array(tag), solver=np.array(solver),
-                n_uniform=np.array(n_uniform), a_tc=np.array(M.A_TC))
+                n_uniform=np.array(n_uniform), a_tc=np.array(M.A_TC),
+                a_start=np.array(M.A_START))
     sync_to_phone(path)
 
 
-def initialize_worker(bg_tag, N, n_uniform, solver, a_tc, physical_bg):
+def initialize_worker(bg_tag, N, n_uniform, solver, a_tc, physical_bg,
+                      a_start):
     global _WORKER_BG, _WORKER_N, _WORKER_N_UNIFORM
     path = str(Path(M.RUN) / f"cmb_bg_{bg_tag}.npz")
     _WORKER_BG = M.Bg(path) if physical_bg else bf_bg(path)
@@ -188,6 +197,7 @@ def initialize_worker(bg_tag, N, n_uniform, solver, a_tc, physical_bg):
     _WORKER_N = N
     _WORKER_N_UNIFORM = n_uniform
     M.A_TC = a_tc
+    M.A_START = a_start
 
 
 def compute_one(item):
@@ -260,6 +270,8 @@ def main():
                     help="uniform chi points for T and E (E needs >= 20000)")
     ap.add_argument("--ztc", type=float, default=None,
                     help="tight-coupling redshift (default 20000)")
+    ap.add_argument("--a-start", type=float, default=1e-6,
+                    help="initial scale factor (default 1e-6)")
     ap.add_argument("--sync-every", type=int, default=1,
                     help="upload checkpoint every N completed k (0=every k)")
     ap.add_argument("--checkpoint-every", type=int, default=1,
@@ -311,9 +323,12 @@ def main():
             ap.error("--index-step must be >= 1")
     if args.ztc is not None and args.ztc <= 0:
         ap.error("--ztc must be positive")
+    if args.a_start <= 0:
+        ap.error("--a-start must be positive")
     if args.checkpoint_every < 1 or args.report_every < 1:
         ap.error("--checkpoint-every and --report-every must be >= 1")
     a_tc = 1.0 / (1.0 + args.ztc) if args.ztc is not None else DEFAULT_A_TC
+    M.A_START = args.a_start
     M.A_TC = a_tc
     solver_name = args.solver
     bg_tag = args.bg_tag or args.tag
@@ -330,7 +345,8 @@ def main():
         f"Запуск: tag={args.tag}; nk={args.nk}; lmax={args.lmax}; "
         f"bg_tag={bg_tag}; workers={args.workers}; solver={solver_name}; "
         f"n_uniform={args.n_uniform}; grid_file={args.grid_file}; "
-        f"a_tc={a_tc!r}; ztc={args.ztc}; reuse_tag={args.reuse_tag}; "
+        f"a_tc={a_tc!r}; a_start={args.a_start!r}; ztc={args.ztc}; "
+        f"reuse_tag={args.reuse_tag}; "
         f"sync_every={args.sync_every}; kmin={args.kmin}; "
         f"kmax={args.kmax}; only_index={args.only_index}; "
         f"index_start={args.index_start}; index_stop={args.index_stop}; "
@@ -342,7 +358,8 @@ def main():
             restore_checkpoint(checkpoint)
         TH, EH, done = load_checkpoint(
             checkpoint, ks, args.lmax, args.tag,
-            solver=solver_name, n_uniform=args.n_uniform)
+            solver=solver_name, n_uniform=args.n_uniform,
+            a_start=args.a_start)
     except Exception as exc:
         append_run_log(report_path,
                        "Ошибка при восстановлении или чтении checkpoint.",
@@ -355,7 +372,8 @@ def main():
                 restore_checkpoint(other)
             THo, EHo, doneo = load_checkpoint(
                 other, ks, args.lmax, reuse,
-                solver=solver_name, n_uniform=args.n_uniform)
+                solver=solver_name, n_uniform=args.n_uniform,
+                a_start=args.a_start)
         except Exception as exc:
             append_run_log(report_path,
                            f"Reuse {reuse} отброшен: {exc}")
@@ -402,7 +420,7 @@ def main():
                     max_workers=workers,
                     initializer=initialize_worker,
                     initargs=(bg_tag, N, args.n_uniform, solver_name, a_tc,
-                              args.physical_bg)
+                              args.physical_bg, args.a_start)
             ) as pool:
                 futures = {pool.submit(compute_one, item): item
                            for item in pending}
@@ -457,7 +475,8 @@ def main():
                                         tag=np.array(args.tag),
                                         solver=np.array(solver_name),
                                         n_uniform=np.array(args.n_uniform),
-                                        a_tc=np.array(M.A_TC))
+                                        a_tc=np.array(M.A_TC),
+                                        a_start=np.array(M.A_START))
                             completed_since_checkpoint = 0
                         if sync_due:
                             sync_to_phone(checkpoint)
@@ -520,7 +539,7 @@ def main():
                 lmax=np.array(args.lmax), tag=np.array(args.tag),
                 solver=np.array(solver_name),
                 n_uniform=np.array(args.n_uniform),
-                a_tc=np.array(M.A_TC))
+                a_tc=np.array(M.A_TC), a_start=np.array(M.A_START))
     if not args.no_sync:
         sync_to_phone(checkpoint)
 
@@ -607,7 +626,8 @@ def main():
                 Cl_camb_TE_uK2=Clc_TE, ls=ls,
                 nk=np.array(args.nk), lmax=np.array(args.lmax),
                 solver=np.array(solver_name),
-                n_uniform=np.array(args.n_uniform), a_tc=np.array(M.A_TC))
+                n_uniform=np.array(args.n_uniform), a_tc=np.array(M.A_TC),
+                a_start=np.array(M.A_START))
     if not args.no_sync:
         sync_to_phone(final)
     print(f"saved: {final}", flush=True)

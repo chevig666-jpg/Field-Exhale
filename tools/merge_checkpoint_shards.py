@@ -19,6 +19,7 @@ from pathlib import Path
 import numpy as np
 
 META = ("ks", "lmax", "tag", "solver", "n_uniform", "a_tc")
+META_OPT = ("a_start",)
 
 
 def load(path: Path):
@@ -27,6 +28,8 @@ def load(path: Path):
         if missing:
             raise SystemExit(f"{path}: missing keys {missing}")
         meta = {key: d[key] for key in META}
+        for key in META_OPT:
+            meta[key] = d[key] if key in d.files else np.array(1e-6)
         return meta, d["TH"], d["EH"], d["done"].astype(bool)
 
 
@@ -51,7 +54,7 @@ def main():
             out_EH = np.zeros_like(EH)
             out_done = np.zeros_like(done)
         else:
-            for key in META:
+            for key in META + META_OPT:
                 if not np.array_equal(base[key], meta[key]):
                     raise SystemExit(
                         f"{path}: {key} differs from the first shard "
@@ -86,7 +89,7 @@ def main():
         np.savez(stream, TH=out_TH, EH=out_EH, done=out_done,
                  lmax=base["lmax"], tag=base["tag"], solver=base["solver"],
                  n_uniform=base["n_uniform"], a_tc=base["a_tc"],
-                 ks=base["ks"])
+                 a_start=base["a_start"], ks=base["ks"])
         stream.flush()
         os.fsync(stream.fileno())
     os.replace(tmp, out)
