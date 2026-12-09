@@ -1,6 +1,6 @@
 # PROJECT CANON — summary, statuses, machines
 
-Version 1.87, 09.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 1.88, 09.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -410,6 +410,20 @@ and before the full 2267, not on the critical path. §4.8/§8: QS-ISW
 Bianchi-violating background); the number does not enter the verdict.
 §5, machine 8: the ✅ refers to the grid; the `AIC +1,76` conclusion is
 BAO-only and not final (§2.6). Physics, numbers and criteria unchanged.
+
+1.88 — 09.12.2026: pilot P1–P6 registered (§2.13-quater). P1: working
+convention `χ* ≈ 14150 Mpc`, response 43/79/93/98/99%; zero is normal
+only in the `m = 30` ISW zone, for the family a zero is a bug; the
+"deficit >20%" threshold does not apply to `l = 2–5`. P2: `α` tightened
+to `0.05%` (was `0.1%`), on the pilot only the sign. P3: `0.6%` is
+`μ − 1`, the `C_l` residual is of order `0.1–0.3%`, the sign is not
+predicted. P4: `m = 30` is a positive control at 82–99% at the peaks,
+not "indistinguishable" at `l = 200`; `m = 3000` — a zero against the
+ε-control; `m = 10⁻⁴ H0` — a positive control. P5: `0.5625` is `μ`
+only; a separate ε-control is needed for `δc = 0.045`, deferred. P6:
+`30 < l < 200` — full run only; on 64 k IQR 0.73–1.20. Null and
+positive zones are separated; global `assert zero`/`assert nonzero` are
+forbidden. Physics and numbers unchanged, except the tightened `α`.
 
 **How to use:** this is the only file where the answer should be looked for, but it does not need to be read in full. Addressed navigation and showing a section:
 
@@ -1093,9 +1107,11 @@ run, not by tuning.
    without NaN/Inf.
 2. TT: the measured shift `α` in 30–1000 has the sign of `ε` (positive,
    peaks towards larger `l`); the quantitative check is
-   `|α − 0.31%| ≤ 0.1%`. If larger, the difference belongs to the
-   perturbation response of the channel, not the background; this is a
-   result, not a tuning.
+   `|α − 0.31%| ≤ 0.05%` (tightened 09.12.2026: was `0.1%`; before the
+   run, 0.05% is 6 times below the signal and above the numerical floor
+   ~0.01–0.02%). If larger, the difference belongs to the perturbation
+   response of the channel, not the background; this is a result, not a
+   tuning.
 3. After removing `α`, the residual is smooth, without
    alternating-sign oscillations; TE/EE have the same sign of the
    shift, without sign changes above the threshold.
@@ -1185,6 +1201,84 @@ the regressions.
 opened `l > 1000` (`A_TT(1200–1400) = 1.000051`, `|1−A| = 5.1·10⁻⁵`,
 edge `4.56·10⁻⁴`); the frozen file
 `prediction_family_cmb_20261206.md` is not rewritten.
+
+### 2.13-quater. Pilot: criteria P1–P6 (pre-registration, 09.12.2026)
+
+Status: the criteria are written **before** the pilot. The pilot is a
+code and limit check, not a `C_l` verdict: on 64 k `C_l` does not
+converge at 30–300 (medians 0.95–0.99, IQR 0.73–1.20, §1.76), so the
+numbers `α`, amplitudes and ISW come only from the full 2267 run.
+Below, each item says what is checked on the pilot, what on the full
+run, and which outcome is a bug.
+
+1. **P1. ISW, `l ≲ 30`.** Working convention `χ* ≈ 14150 Mpc`,
+   `k = (l + ½)/χ*`; at `m = 0.9` the Yukawa response
+   `k²/(k² + m²)` is 43%
+   (l=2), 79% (5), 93% (10), 98% (20), 99% (30) of the full `μ − 1`.
+   Pilot: 20 low `k` added; check that the response in the ISW zone is
+   not zero and not flat. ⚠️ The direction (below/above the control) —
+   after the §4.8 sign is closed; until then only the presence and the
+   order are checked, not the sign. Full run: sign and amplitude. The
+   anomaly threshold "deficit >20%" does **not** apply to `l = 2–5`:
+   a large response (43–79%) is predicted there, an expectation, not an
+   anomaly; the threshold applies only to the plateau `l = 10–30` or to
+   a sign flip. A zero in the family ISW zone is a bug, not normal.
+2. **P2. Peak positions.** `α` is the measured shift of the peak
+   positions (in units of `l`); the residual after subtracting the
+   predicted `+0.31%` is `|α − 0.31%| ≤ 0.05%` (was `0.1%`; tightened
+   before the run). Justification: 0.05% is 6 times below the 0.31%
+   signal, 2 times stricter than the former 0.1%, and above the
+   numerical floor ~0.01–0.02% (seam/grid). The pilot does not check
+   this: 64 k do not give a precision better than ~0.1–0.2% in the peak
+   position; on the pilot — only the sign of the shift (positive). If
+   the full run gives more — look for an error of the ε procedure or the
+   channel, not a signal.
+3. **P3. Peak amplitudes.** `0.6%` is `μ − 1`, not a `C_l` residual;
+   the expected TT response is of order 0.1–0.3% (order of magnitude),
+   the sign is not predicted. Pilot: does not measure the amplitude;
+   checks that the response is not zero and does not oscillate with
+   alternating sign. Full run: the median in the 200–1000 bands and
+   smoothness; the number — from the run. A zero at the peaks is a bug.
+4. **P4. Mass discrimination.** `m = 30` is a positive control, not
+   "the second ΛCDM": at the peaks the response is 82/91/97/99% of the
+   full `μ − 1` at `l = 200/300/500/1000`, `k/m = 2.1/3.2/5.4/10.8`;
+   at `l = 200` `m = 30` and `m = 0.9` are **not** indistinguishable
+   (82% versus ~100%), "indistinguishable" only at `l ≥ 500` (97–99%).
+   Pilot: `m = 30` is not zero at the peaks; a zero is a units/default
+   bug. `m = 3000` is a zero of the μ-channel within tolerance (≤5% of
+   the full `μ − 1` at `k = 0.15`), compare only with the ε-control:
+   `family − control` is not zero because of `ε`. The light limit
+   `m = 10⁻⁴ H0` is a positive control of the full `μ`, including ISW;
+   it catches a too-heavy `m`.
+5. **P5. Separating `ε` and `μ` at `δc = 0.045` — deferred.** The scale
+   `0.5625 = (0.045/0.06)²` applies only to `μ`; `family − control`
+   includes `ε`, and `ε(0.045) = 3.37%` versus `0.5625·5.53% = 3.11%`.
+   Without a separate ε-control at `δc = 0.045` (background with
+   `ε = 3.37%`, coupling off) the `ε`/`μ` decomposition is mixed. P5 is
+   not in the pilot; the pilot's ε-control is at `δc = 0.06`.
+6. **P6. Structure `30 < l < 200` — full run only.** On 64 k this band
+   is not checked for smoothness: IQR 0.73–1.20 (§1.76), "any
+   structure — stop" would give a false stop. The pilot checks only
+   gross bugs: NaN/Inf, zeros in positive zones, sign changes above the
+   threshold. On the full run, smoothness at 30–200 is a quality
+   criterion (a warning), not an automatic stop; a stop is only NaN/Inf,
+   a bitwise `δc = 0` mismatch and a zero in a positive zone.
+
+**Null and positive zones (for the code).** A global `assert nonzero`
+is forbidden: it fails in the null zones. A global `assert zero` is
+forbidden: it hides a dead channel. The checks are placed by zone:
+- `assert_zero`: `δc = 0` bitwise on 64 `kconv64`; `m = 3000` — the
+  μ-channel within tolerance against the ε-control; `m = 30` — the ISW
+  zone `l ≲ 30`.
+- `assert_nonzero`: `m = 30` — peaks (82–99%); `m = 0.9` — ISW zone
+  (43–99%); `m = 10⁻⁴ H0` — the full `μ`, including ISW; the family —
+  peaks.
+- `assert_ordered`: the ISW response grows towards low `l`; `μ ≥ 1` at
+  `δc > 0`.
+
+**What is not in the pilot.** The numerical `C_l` verdict at `l < 100`
+(no convergence), the 0.6% amplitude, `α` 0.05%, P5. They are the full
+2267 run only.
 
 ---
 
