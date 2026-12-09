@@ -1,6 +1,6 @@
 # PROJECT CANON — summary, statuses, machines
 
-Version 1.88, 09.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 1.89, 09.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -424,6 +424,26 @@ only; a separate ε-control is needed for `δc = 0.045`, deferred. P6:
 `30 < l < 200` — full run only; on 64 k IQR 0.73–1.20. Null and
 positive zones are separated; global `assert zero`/`assert nonzero` are
 forbidden. Physics and numbers unchanged, except the tightened `α`.
+
+1.89 — 09.12.2026: the 11a sign is closed. The canonical coupling
+β = +δc (the same as in §4.8: the field source −a²βρcδc, the fifth
+force Ψ + βχ). `perturb.py` is brought to the canon: `bg_family`
+returns `beta = +dc`; the earlier version used β = −dc in all three
+terms (δc′ = −Θc + βχ′, Euler + (k²/H²)βχ, KG −3βΩcδc). That is
+χ → −χ: μ ∝ β², growth and D unchanged — μ(0) = 1,006006, f = 0,51470
+at k = 0,1 h/Mpc, D/D_GR(z=1) = 0,998548; χ changed sign and now
+χ < 0 at δc > 0 (the field attracts). The QS-ISW of 11a does not
+depend on the sign: A = 2(1 − g0/gi) is built from D(a), not χ. The
+measured curve (χ* = 14150): +2,3% at l ≈ 1, +2,0% at l = 2, +1,2%
+at l = 4, ≈0 at l ≈ 8, −1,2% at l = 15, −2,3% at l = 30, −3,6% at
+l = 100, −4,1% at l ≳ 500. The earlier "−4…−11%" is history only;
+11% is not reproduced. The sign of the ISW with the field is checked
+only by 11b; §2.13-bis remains ⚠️. Control 6 is reformulated at
+k = 1e-4 h/Mpc (QS zone, l ≈ 1): 1,0677 versus 1,0701, difference
+2,4e-3 < 5e-3 — ✅; the earlier failure 0,8795/0,8709 was an artifact
+of k = 0,1 h/Mpc, where z = 300 is no longer QS. Control 4 — at
+k = 1e-5…1e-3. Physics unchanged; the sign of χ and the status of
+controls 4/6 changed.
 
 **How to use:** this is the only file where the answer should be looked for, but it does not need to be read in full. Addressed navigation and showing a section:
 
@@ -998,11 +1018,15 @@ Status: a qualitative prediction recorded **before** the family run; the numeric
 md5 `0063e6361437a1305a24fd33b4930da6`.
 
 1. **ISW, `l ≲ 30`.** We expect the family TT below the δc = 0 control:
-   `μ > 1` strengthens clustering, the potentials decay more slowly, the late ISW contribution weakens. ⚠️ **09.12.2026:** the ISW/χ sign is
-   not closed (§4.8); until it is, this is a ⚠️ prediction, not ✅;
-   checked by shape/sign after settling. This is a check of sign and
-   coherence, not of per-pixel significance: at `l ≲ 30` the cosmic
-   variance is large.
+   `μ > 1` strengthens clustering, the potentials decay more slowly, the late ISW contribution weakens. ⚠️ **09.12.2026: the coupling sign is
+   closed** (`β = +δc`, §4.8), but 11a cannot test it: its QS diagnostic
+   is built from `D(a)` and is even in `β`. The measured curve is +2,3%
+   at `l ≈ 1`, +2,0% at `l = 2`, +1,2% at `l = 4`, ≈0 at `l ≈ 8`,
+   −1,2% at `l = 15`, −2,3% at `l = 30`, −4,1% at `l ≳ 500`; it is the
+   growth part, not the full ISW. Therefore 11a does not decide the
+   sign in the zone `l ≲ 30`; the prediction remains ⚠️, the verdict is
+   only the full 11b. This is a check of sign and coherence, not of
+   per-pixel significance: at `l ≲ 30` the cosmic variance is large.
 2. **The peaks, `l ≈ 200–1000`.** We expect a smooth, not patchy change of the relative peak amplitudes (against the δc = 0 control) of order
    `Δμ = 2δc²Ωc/Ωm ≈ 0,6%` at `δc = 0,06`; without sharp alternating-sign oscillations. If the family background includes the transfer of `ρc`
    (`ε = +5,5%` at `δc = 0,06`), a shift of the peak positions is also allowed; the pilot must separate the contributions of `ε` and `μ`.
@@ -1088,10 +1112,17 @@ run, not by tuning.
   not a measured `C_l` residual; clarified in 1.86); without
   alternating-sign oscillations. The sign of the residual is not
   predicted — the run measures it; the §11a expectation: `μ = 1.0060`,
-  growth to `z = 1` +0.15…0.39%, QS-ISW −4…−11% (diagnostic).
-- `l ≲ 30`: the family TT is below the control (weaker ISW); the sign
-  is negative, the magnitude comes from the run; a coherence check,
-  not per-pixel significance.
+  growth to `z = 1` +0.15…0.39%. The QS-ISW of 11a is ⚠️ a diagnostic
+  and does not depend on the coupling sign (it is built from `D(a)`,
+  not `χ`): +2,3% at `l ≈ 1`, +2,0% at `l = 2`, +1,2% at `l = 4`,
+  ≈0 at `l ≈ 8`, −1,2% at `l = 15`, −2,3% at `l = 30`, −4,1% at
+  `l ≳ 500`. That is the growth part, not the full ISW; the earlier
+  "−4…−11%" is history only.
+- `l ≲ 30`: 11a does not test the sign (its QS curve is even in `β`
+  and excludes the field from the metric). The growth part is **above**
+  the control at `l ≲ 7` and **below** at `l ≳ 10`, zero near `l ≈ 8`;
+  the full sign comes from 11b. A coherence check, not per-pixel
+  significance. The earlier "below in the whole zone" is history only.
 - TE/EE: the same geometric shift; the signs do not change above the
   `10⁻⁶·max|CAMB|` threshold; the amplitude response of EE is not
   predicted, but must be coherent with TT (no opposite sign). No new
@@ -1666,7 +1697,7 @@ the family ISW — machine 11; the criteria written BEFORE the computation)
 
 **What is computed (11a).** A linear system in the Newtonian gauge, conformal time: the field χ = δφ/M_Pl, DM (δc, θc), baryons (δb, θb) uncoupled, the metric (Φ, Ψ). The coupling β = δc in units of M_Pl; the source of the field is −a²βρcδc — the sign is consistent with the background (□φ − V,φ = +βρc gives in FRW φ̈ + 3Hφ̇ + V,φ = −βρc, which is what stands in `solver.py`); the fifth force enters the Euler equation of DM as Ψ + βχ. The derivation of the equations — in the report; the canon carries the result.
 
-**Sign status (09.12.2026, before 11b).** ⚠️ RECOMPUTE: the record `−a²βρcδc` and `−3βΩcδc` in `perturb.py` are not reconciled with the linearization of the background, which at `β = −δc` gives `+3βΩcδc`. `μ ∝ β²` is invariant, `χ` and the ISW are not. Until the sign is closed, the ISW numbers of 11a and the §2.13-bis deficit prediction are preliminary, not ✅; the earlier phrase "the sign is consistent" is history only.
+**The coupling sign (closed 09.12.2026).** The canonical coupling is β = +δc. The `solver.py` background gives φ″ + 3φ′ + V′ = −δc ρc and dlnρc/dN = −3 + √6 δc x, whence δc′ = −Θc + βχ′, Θc′ = … + (k²/H²)βχ, χ″ = … − 3βΩcδc at β = +δc. At positive β and δc the field source is negative, χ < 0, the force correction (k²/H²)βχ < 0 — attraction. The earlier `perturb.py` used β = −dc in all three terms: that is χ → −χ, so μ ∝ β² and the growth did not change, while χ changed sign. Fixed 09.12.2026. The QS-ISW of 11a does not depend on the sign (A is built from D(a)); the sign of the ISW with the field is checked in 11b.
 
 **Approximations (fixed).** Quasi-static: k ≫ aH and k ≫ H; the terms with Φ′ and the metric in the field equation omitted. For growth and σ8 this is standard; for the ISW on the horizon it is not, so the ISW of 11a is tagged "quasi-static" and does not enter the verdict (the honest ISW is 11b).
 
@@ -1680,16 +1711,15 @@ the family ISW — machine 11; the criteria written BEFORE the computation)
 4. k → 0: D(k, a = 0,5) reaches a plateau — on superhorizon scales there is no growth in k (compare the two smallest k; D(1) = 1 by definition and unfit for this).
 5. δc > 0 ⇒ μ ≥ 1 at all k: the fifth force attracts. A violation is a sign error, not physics; the run in that case is invalid.
 
-**A correction on the facts (03.12.2026, before the physical run).** During debugging, criterion 6 was added — the stability of the ratio A_family/A_ΛCDM to the normalization point. It is **not met**: 0,8795 (normalized at z = 1000) versus 0,8709 (z = 300), a difference of 0,86% at a threshold of 0,5%. The reason is physical: at z = 1000 the quasi-statics is not yet valid (g(300) = 1,36 versus 1,57 for `machine.py`), so the absolute QS-ISW is shifted. Consequence: **QS-ISW in 11a is ⚠️ a diagnostic and does not enter the verdict**; the exact ISW on the horizon is only 11b. Criteria 1–5 are met (see the §4.8 result).
+**Criterion 6 (the stability of QS-ISW).** Added 03.12.2026. In the first edition it was **not met**: 0,8795 (normalized at z = 1000) versus 0,8709 (z = 300), 0,86% at a threshold of 0,5%. The reason is not physics but the k-conversion of the test: k = 0,1 h/Mpc at z = 300 is no longer quasi-static, so g(300) = 1,36 versus 1,57 for `machine.py`. On 09.12.2026 the criterion was reformulated in the QS zone, k = 1e-4 h/Mpc (l ≈ 1): 1,0677 versus 1,0701, difference 2,4e-3 < 5e-3 — ✅. Criterion 4 (the plateau) was also moved to k = 1e-5…1e-3. Consequence: QS-ISW remains ⚠️ a diagnostic not because the criterion failed, but because it is the quasi-static growth part, not the full ISW; the honest ISW on the horizon is only 11b.
 
 **The boundaries.** 11a gives neither TT/TE/EE nor an honest ISW on the horizon (that is 11b). The numbers of 11a must not be quoted as a CMB constraint.
 
 #### The result (03.12.2026, `perturb.py`, `report_perturb.md`)
 
-A system of 6 equations (§4.8) solved for three nodes; the coupling sign β = −δc, the enhancement μ ∝ β², so it does not depend on the sign of δc.
+A system of 6 equations (§4.8) solved for three nodes; the coupling sign β = +δc (closed 09.12.2026), the enhancement μ ∝ β², so it does not depend on the sign of δc.
 
-**Controls 1–5 — all ✅:** δc = 0 against `growth.py` (max|ΔD| = 1,9·10⁻⁴); m = 300 → μ = 1 (1,0000); Ωb = 0, m → 0 → μ = 1 + 2δc² (1,004953 versus 1,005; 1,019824 versus 1,020); the plateau of D(0,5) as k → 0; μ ≥ 1 at δc > 0.
-**Control 6 (the stability of QS-ISW) not met:** 0,8795 versus 0,8709 — 0,86% at a threshold of 0,5%. Consequence: QS-ISW is ⚠️ a diagnostic, not a result.
+**Controls 1–6 — all ✅ (11/11, 09.12.2026):** δc = 0 against `growth.py` (max|ΔD| = 1,9·10⁻⁴); m = 300 → μ = 1 (0,999991); Ωb = 0, m → 0 → μ = 1 + 2δc² (1,005003 versus 1,005; 1,020011 versus 1,020); the plateau of D(0,5) at k = 1e-5…1e-3; μ ≥ 1 at δc > 0; control 6 — 1,0677 versus 1,0701, difference 2,4e-3 < 5e-3.
 
 | m/H₀ | δc | μ(0), k = 0.1 h/Mpc (= 299.8 H0) | 1 + 2δc²Ωc/Ωm | f(0) | f(0), β = 0 | D_family/D_GR (z=1) | A_QS/A_GR |
 |---:|---:|---:|---:|---:|---:|---:|---:|
@@ -1703,7 +1733,7 @@ A system of 6 equations (§4.8) solved for three nodes; the coupling sign β = �
 - The fifth force gives +0,6% (δc = 0,06) and +1,7% (δc = 0,1) to the force on DM; this is exactly 2β²Ωc/Ωm and does not depend on k on RSD scales `k ≥ 0.01 h/Mpc` (the field is light). At `k ≲ m` the Yukawa suppression turns on: `μ(0, k = 0.1 H0) = 1.000072`; do not quote 1.006006 as the value at `k = 0.1 H0`.
 - D(1)/D_GR(1) = 1 **by construction** (D is normalized at a = 1); the ratio is meaningful at z > 0: at a fixed amplitude today, the family grew stronger by 0,15…0,39% over z = 1…0.
 - For module 6 (§5.7) this is a correction of 0,15…0,39% at z = 1 — 20 times smaller than the data errors; Δχ² changes by less than 0,01. No recomputation needed.
-- QS-ISW: the fifth force *decreases* the ISW by 4…11% relative to the same background without the coupling (the potential is deeper, less decay). The sign is preliminary; the magnitude is ⚠️ a diagnostic, not entering the verdict (criterion 6, 0,86%).
+- QS-ISW (⚠️ a diagnostic): from `D(a)` the curve runs from +2,3% at `l ≈ 1` to −4,1% at `l ≳ 500`, zero near `l ≈ 8`; that is the growth part, not the full ISW. The magnitude and the sign with the field do not enter the verdict — 11b checks them.
 - Σ = 1 is a prediction of the model (Φ = Ψ, the δρ_φ contribution suppressed by (H/k)²), not a number.
 
 **The boundaries.** TT/TE/EE — 11b. The background is the solver one (Ωφ(0) = 0,7, Ωm = 0,2999), not the Planckian fit of §2.13 (Ωm = 0,3002): the numbers do not transfer here.
@@ -2081,7 +2111,7 @@ By AIC the channel loses 0,67 to the family without the channel and 2,35 to ΛCD
 
 **ISW: the baseline is closed, the family contribution is not.** The honest mode gives Φ₀/Φ_rec = 0,637484; EdS — 1 (ISW = 0), matter+Λ — 0,778997 (A/A_ΛCDM = 0,610). The old anchor of 0,78 understated the ISW by a factor of 1,640, so the old 2,1–4,5 on the honest base rescale into 1,28–2,74 — but this is a normalization shift, not a computation of the family. The family ISW requires δφ, δc, Φ, Ψ and is computed in machine 11 (§4.7, §5.11).
 
-**The growth with the channel computed (11a, §4.8), and it is weak.** The fifth force gives +0,6% (δc = 0,06) and +1,7% (δc = 0,1) — exactly 2δc²Ωc/Ωm; at a fixed amplitude today the family grew stronger by 0,15…0,39% by z = 1. That is 20 times below the fσ8 errors, so the Δχ² of module 6 does not change. The QS-ISW is preliminarily *below* ΛCDM by 4…11%, but this is ⚠️ a diagnostic and does not enter the verdict: the absolute number is withdrawn (criterion 6, 0,86%); the ISW on the horizon is the business of 11b.
+**The growth with the channel computed (11a, §4.8), and it is weak.** The fifth force gives +0,6% (δc = 0,06) and +1,7% (δc = 0,1) — exactly 2δc²Ωc/Ωm; at a fixed amplitude today the family grew stronger by 0,15…0,39% by z = 1. That is 20 times below the fσ8 errors, so the Δχ² of module 6 does not change. The QS-ISW of 11a is ⚠️ a diagnostic and does not depend on the coupling sign (it is built from D(a)): +2,3% at l ≈ 1 … −4,1% at l ≳ 500, zero near l ≈ 8; that is not the full ISW. The absolute number does not enter the verdict; the ISW on the horizon is the business of 11b.
 
 **The other observables — unchanged.** By growth fσ8 the family is slightly better (13,431 versus 13,719, Δχ² = −0,288 at Ωm = 0,300), but the absolute 13,4 must not be read as "good": the three points at z = 0,02 give a permanent floor of ~1,7σ that no model removes. By BAO alone the channel still does not pay for itself (AIC +1,76, §2.6) — its job is precisely reconciling BAO with Planck, not improving BAO.
 

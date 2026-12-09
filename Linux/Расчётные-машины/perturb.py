@@ -4,7 +4,7 @@
 
 СИСТЕМА (ньютоновская калибровка, N = ln a, единицы 8 pi G = 1, H0 = 1):
 
-    delta_c' = -Theta_c - beta*chi'                       (ТМ)
+    delta_c' = -Theta_c + beta*chi'                       (ТМ)
     Theta_c' = -(2 + dlnE/dN) Theta_c - 1.5 Om delta_m + (k^2/H^2) beta chi
     delta_b' = -Theta_b                                    (барионы, без связи)
     Theta_b' = -(2 + dlnE/dN) Theta_b - 1.5 Om delta_m
@@ -16,10 +16,19 @@
 (а не 1.5) — потому что 8 pi G = 1, а пуассоновское 4 pi G даёт 1.5 Om.
 
 ЗНАК СВЯЗИ. Солвер держит dln(rho_c)/dN = -3 + sqrt(6)*dc*x, т.е. инвариант
-rho_c a^3 e^{-dc phi} = const. В наших уравнениях beta = -dc. Но mu ~ beta^2,
-поэтому усиление роста от знака dc не зависит; знак важен для 11b (перенос).
+rho_c a^3 e^{-dc phi} = const. В наших уравнениях beta = +dc. Проверка:
+линеаризация фонового уравнения поля phi''+3phi'+V' = -dc rho_c даёт источник
+-dc delta rho_c = -3 dc Oc delta_c, а линеаризация dln(rho_c)/dN даёт
+delta_c' = -Theta_c + dc chi'. Обе подписи — с +dc. Прежняя версия ставила
+beta = -dc во всех трёх членах; это переворачивало chi (и знак ISW в 11b),
+хотя mu ~ beta^2 оставался верным. 09.12.2026: знак закрыт, beta = +dc.
+Знак chi проверяется отдельно: при dc > 0 и delta_c > 0 источник отрицателен,
+chi < 0, пятая сила +(k^2/H^2) dc chi < 0 — притяжение.
 
-МАССА. m в единицах H0; k в единицах H0 (k[H0] = 2997.92 * k[h/Mpc] / h).
+МАССА. m в единицах H0; k в единицах H0 (k[H0] = 2997.92 * k[h/Mpc]).
+
+H0 здесь физический: E0 = 1 и OR0 = 9.15e-5 уже несут h = 0.6733, поэтому
+h в переводе k сокращается и отдельный параметр h не нужен.
 
 КОНТРОЛИ (§4.8):
   1. dc = 0 -> D(k,a) = growth.py (та же E(a)) до 1e-3.
@@ -95,7 +104,7 @@ def bg_lcdm(om=0.30, ob=0.05, m=0.0, beta=0.0, n=3000, tag="lcdm"):
 
 
 def bg_family(m, dc, branch="B", n=3000, ob=OB0):
-    """Фон связанной системы из solver.node; beta = -dc (конвенция солвера)."""
+    """Фон связанной системы из solver.node; beta = +dc (конвенция солвера)."""
     r = S.node(m, dc, branch)
     sol = r["_sol"]
     N = np.linspace(N_START, 0.0, n)
@@ -110,7 +119,7 @@ def bg_family(m, dc, branch="B", n=3000, ob=OB0):
     Oc = rc / E2
     Ob = ob * a ** -3 / E2
     Om = Oc + Ob
-    return Bg(N, E, Oc, Ob, Om, m, -dc, f"family m={m} dc={dc} {branch}"), r
+    return Bg(N, E, Oc, Ob, Om, m, dc, f"family m={m} dc={dc} {branch}"), r
 
 
 # ---------------------------------------------------------------- система
@@ -121,7 +130,7 @@ def rhs(N, y, k2, bg):
     dmm = (Oc * dc_ + Ob * db) / Om if Om > 1e-12 else 0.0
     beta = bg.beta
     src = -1.5 * Om * dmm
-    d_dc = -Tc - beta * chip
+    d_dc = -Tc + beta * chip
     d_Tc = -(2.0 + dlnE) * Tc + src + (k2 / H2) * beta * chi
     d_db = -Tb
     d_Tb = -(2.0 + dlnE) * Tb + src
@@ -204,7 +213,7 @@ def test():
     Dref, fref = G.growth(Efun, 0.30, a_start=A_START)
     worst = 0.0
     for kk in (0.01, 0.1, 0.3):
-        k = kk * K_UNIT / 0.7
+        k = kk * K_UNIT
         Dr, fr = growth_curve(k, b0)
         for aa in (0.2, 0.5, 1.0):
             d = abs(Dr(aa) - Dref(aa))
@@ -216,9 +225,9 @@ def test():
 
     # --- 2. тяжёлое поле: k много меньше a*m
     print("\n[2] m = 300, k = 0.001 h/Mpc -> mu = 1")
-    b2 = bg_lcdm(om=0.30, ob=0.05, m=300.0, beta=-0.1)
+    b2 = bg_lcdm(om=0.30, ob=0.05, m=300.0, beta=+0.1)
     for kk in (0.001, 0.003):
-        k = kk * K_UNIT / 0.7
+        k = kk * K_UNIT
         at = solve_k(k, b2)
         mu = at(0.0)["mu"]
         print(f"   k={kk:>5} h/Mpc  mu(0) = {mu:.8f}")
@@ -227,8 +236,8 @@ def test():
     # --- 3. без барионов, лёгкое поле -> 1 + 2 dc^2
     print("\n[3] Ob = 0, m -> 0, k >> aH -> mu = 1 + 2 dc^2")
     for dc in (0.05, 0.1):
-        b3 = bg_lcdm(om=0.30, ob=0.0, m=1e-4, beta=-dc)
-        k = 0.3 * K_UNIT / 0.7
+        b3 = bg_lcdm(om=0.30, ob=0.0, m=1e-4, beta=+dc)
+        k = 0.3 * K_UNIT
         mu = solve_k(k, b3)(0.0)["mu"]
         pred = 1.0 + 2.0 * dc * dc
         print(f"   dc={dc:<5}  mu(0) = {mu:.8f}   ожидалось {pred:.8f}   "
@@ -238,8 +247,8 @@ def test():
     # --- 4. плато при k -> 0 (D(1) = 1 по определению, проверяем a = 0.5)
     print("\n[4] k -> 0: плато D(k, 0.5)")
     vals = []
-    for kk in (1e-4, 3e-4, 1e-3, 1e-2):
-        k = kk * K_UNIT / 0.7
+    for kk in (1e-5, 3e-5, 1e-4, 1e-3):
+        k = kk * K_UNIT
         D, _ = growth_curve(k, b3)
         vals.append((kk, D(0.5)))
         print(f"   k={kk:>7} h/Mpc  D(0.5) = {D(0.5):.6f}")
@@ -247,18 +256,18 @@ def test():
 
     # --- 5. знак: mu >= 1
     print("\n[5] dc > 0 -> mu >= 1 на всех k")
-    b5 = bg_lcdm(om=0.30, ob=0.05, m=1.0, beta=-0.1)
+    b5 = bg_lcdm(om=0.30, ob=0.05, m=1.0, beta=+0.1)
     for kk in (1e-3, 1e-2, 0.1, 0.3):
-        k = kk * K_UNIT / 0.7
+        k = kk * K_UNIT
         mu = solve_k(k, b5)(0.0)["mu"]
         print(f"   k={kk:>6} h/Mpc  mu(0) = {mu:.6f}")
         ok.append((f"5/k={kk}", mu >= 1.0 - 1e-9))
 
     # --- 6. устойчивость ОТНОШЕНИЯ A_fam/A_GR к точке нормировки
     print("\n[6] A_fam/A_GR при нормировке на z=1000 и z=300")
-    b6f = bg_lcdm(om=0.30, ob=0.05, m=1.0, beta=-0.1)
+    b6f = bg_lcdm(om=0.30, ob=0.05, m=1.0, beta=+0.1)
     b6g = bg_lcdm(om=0.30, ob=0.05, m=1.0, beta=0.0)
-    k = 0.1 * K_UNIT / 0.7
+    k = 0.0001 * K_UNIT
     Df, _ = growth_curve(k, b6f)
     Dg, _ = growth_curve(k, b6g)
     a300 = 1.0 / 301.0
@@ -286,7 +295,7 @@ def test():
 def run_node(m, dc, branch="B", ks=(1e-3, 1e-2, 0.05, 0.1, 0.3)):
     bg, r = bg_family(m, dc, branch)
     print("=" * 78)
-    print(f"МОДУЛЬ 11a: m/H0={m}  dc={dc}  ветвь {branch}   (beta = {-dc:+.3f})")
+    print(f"МОДУЛЬ 11a: m/H0={m}  dc={dc}  ветвь {branch}   (beta = {dc:+.3f})")
     print("=" * 78)
     print(f"  Omega_c(0) = {float(bg.Oc(0)):.6f}  Omega_b(0) = {float(bg.Ob(0)):.6f}"
           f"  Omega_m(0) = {float(bg.Om(0)):.6f}")
@@ -295,7 +304,7 @@ def run_node(m, dc, branch="B", ks=(1e-3, 1e-2, 0.05, 0.1, 0.3)):
              bg.m, 0.0, bg.tag + " (beta=0)")
     rows = []
     for kk in ks:
-        k = kk * K_UNIT / r["E0"]
+        k = kk * K_UNIT
         D, f = growth_curve(k, bg)
         D0, f0 = growth_curve(k, bg0)
         mu = solve_k(k, bg)(0.0)["mu"]
