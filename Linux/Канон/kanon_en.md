@@ -1,6 +1,6 @@
 # PROJECT CANON — summary, statuses, machines
 
-Version 1.91, 09.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 1.92, 09.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -504,6 +504,41 @@ difference comes from the dead code `523250a2`, §1.59). Artifacts: three
 `regress_head_kconv64_20261209`, `regress_head2_kconv64_20261209`,
 `regress_family_kconv64_20261209`). Physics, grids, `z_tc`, `a_tc`,
 `S(η)` and the criteria of §1.79–§1.81 unchanged.
+
+1.92 — 09.12.2026: the bitwise regression on the phone passed; the seam of
+the `ztc20k` archive is localized to 95 points, not 490.
+
+64 `kconv64` points, `δc = 0`, phone, current file with the family off
+(`family = False`), against `kconv64_e`: `TH` 95,936/95,936, `EH`
+95,936/95,936, `max|Δ| = 0` — **level A PASS** (§3.2). Time 1946 s,
+4 workers. The first attempt (6 workers, 62/64) died together with
+`/tmp/opencode` when the server restarted; the checkpoint was moved to
+`/root/regress`, the run was repeated in full and finished; the result is
+`/root/regress/bitwise_result.txt`. Consequence: the old path at
+`k ≥ 5·10⁻⁴` did not move by a single bit — the family additions execute
+only when `family = True`. The tail `k < 5·10⁻⁴` is not covered by this
+test.
+
+**Archive provenance.** `ztc20k` is stitched at row 489 (0–489 —
+`523250a2`, 490+ — `08fa3f77`), but the seam does not coincide with the
+defect. Comparison with the earlier archives `khybrid` (1511 points) and
+`lowk` (96) on the same `k` list (shared point `k = 5·10⁻⁴`,
+1511 + 96 − 1 = 1606):
+
+| rows | n | median `\|ΔTH\|/max` | maximum |
+|---|---:|---:|---:|
+| 490+ (restored code) | 1116 | `1.6·10⁻⁵` | `5.9·10⁻⁵` |
+| 95–489 (dead code, `k ≥ 5·10⁻⁴`) | 395 | `5.6·10⁻⁶` | `2.9·10⁻⁴` |
+| tail `k < 5·10⁻⁴` | 95 | `4.8·10⁻³` | `2.6·10⁻²` |
+
+Exactly 95 points with `k < 5·10⁻⁴` are crooked; everything above agrees
+at the `z_tc` background level (`10⁻⁵…3·10⁻⁴`). The boundary 489 is an
+artifact of the crash, not physical. This is consistent with §1.77: 80% of
+the `l = 2` shift comes from `k = 4.8·10⁻⁵…2.3·10⁻⁴`. The tag and §1.75 do
+not move; the low end `l = 2–29` stays excluded (§1.77); the 95 points will
+be recomputed by the full 2267. In the E-run 1606 the low end was already
+computed by the restored code: `l = 2` gives `−0.05%` against CAMB versus
+`−0.73%` for the archive.
 
 **How to use:** this is the only file where the answer should be looked for, but it does not need to be read in full. Addressed navigation and showing a section:
 
