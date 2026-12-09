@@ -44,6 +44,11 @@ _WORKER_N = None
 _WORKER_N_UNIFORM = None
 
 
+def bg_h(bg):
+    """h from the npz; the stage-1 Planck background predates the h key."""
+    return float(bg.d["h"]) if "h" in bg.d.files else 0.6890
+
+
 def atomic_save(path: Path, **arrays):
     temp = path.with_name(path.name + ".tmp")
     with temp.open("wb") as stream:
@@ -174,9 +179,12 @@ def save_checkpoint(path, ks, TH, EH, done, lmax, tag, *, solver, n_uniform):
     sync_to_phone(path)
 
 
-def initialize_worker(bg_tag, N, n_uniform, solver, a_tc):
+def initialize_worker(bg_tag, N, n_uniform, solver, a_tc, physical_bg):
     global _WORKER_BG, _WORKER_N, _WORKER_N_UNIFORM
-    _WORKER_BG = bf_bg(str(Path(M.RUN) / f"cmb_bg_{bg_tag}.npz"))
+    path = str(Path(M.RUN) / f"cmb_bg_{bg_tag}.npz")
+    _WORKER_BG = M.Bg(path) if physical_bg else bf_bg(path)
+    h = bg_h(_WORKER_BG)
+    M.H0_MPC = 100.0*h/299792.458
     _WORKER_N = N
     _WORKER_N_UNIFORM = n_uniform
     M.A_TC = a_tc
@@ -195,12 +203,29 @@ def compute_one(item):
     return i, theta, e_red, time.monotonic() - start
 
 
-def camb_cl(lmax):
+def camb_cl(lmax, bg=None):
     import camb
     p = camb.CAMBparams()
-    p.set_cosmology(H0=68.90, ombh2=0.02237, omch2=0.1200,
-                    omk=0.0, tau=0.054, mnu=0.0,
-                    num_massive_neutrinos=0)
+    if bg is None or "h" not in bg.d.files:
+        h = 0.6890
+        ombh2 = 0.02237
+        omch2 = 0.1200
+        nnu = None
+    else:
+        h = bg_h(bg)
+        ombh2 = float(bg.Ob)*h*h
+        omch2 = float(bg.Oc)*h*h
+        if getattr(bg, "family", False):
+            omch2 *= 1.0 + float(bg.eps)
+            nnu = float(bg.neff)
+        else:
+            nnu = None
+    kw = dict(H0=100.0*h, ombh2=ombh2, omch2=omch2,
+              omk=0.0, tau=0.054, mnu=0.0,
+              num_massive_neutrinos=0)
+    if nnu is not None:
+        kw["nnu"] = nnu
+    p.set_cosmology(**kw)
     p.set_for_lmax(lmax, lens_potential_accuracy=0)
     p.DoLensing = False
     p.set_accuracy(AccuracyBoost=2.0)
@@ -221,6 +246,9 @@ def main():
     ap.add_argument("--tag", default="stage1_planck")
     ap.add_argument("--bg-tag", default=None,
                     help="background tag (defaults to --tag)")
+    ap.add_argument("--physical-bg", action="store_true",
+                    help="use the physical H(a) from the background npz "
+                         "(required for the family and its controls)")
     ap.add_argument("--grid-file", default=None,
                     help="optional .npy with the k grid (Mpc^-1)")
     ap.add_argument("--kmin", type=float, default=1e-5)
@@ -289,6 +317,9 @@ def main():
     M.A_TC = a_tc
     solver_name = args.solver
     bg_tag = args.bg_tag or args.tag
+    bg_path = Path(M.RUN) / f"cmb_bg_{bg_tag}.npz"
+    bg_main = M.Bg(str(bg_path)) if args.physical_bg else bf_bg(str(bg_path))
+    M.H0_MPC = 100.0*bg_h(bg_main)/299792.458
     checkpoint = Path(M.RUN) / f"cmb11b_checkpoint_{args.tag}.npz"
     final = Path(M.RUN) / f"cmb11b_cl_{args.tag}.npz"
     report_id = datetime.now().astimezone().strftime("%Y%m%dT%H%M%S")
@@ -370,7 +401,8 @@ def main():
             with ProcessPoolExecutor(
                     max_workers=workers,
                     initializer=initialize_worker,
-                    initargs=(bg_tag, N, args.n_uniform, solver_name, a_tc)
+                    initargs=(bg_tag, N, args.n_uniform, solver_name, a_tc,
+                              args.physical_bg)
             ) as pool:
                 futures = {pool.submit(compute_one, item): item
                            for item in pending}
@@ -540,7 +572,7 @@ def main():
     Cl_TT_uK2 = Cl_TT_dimless * T_CMB_UK**2
     Cl_EE_uK2 = Cl_EE_dimless * T_CMB_UK**2
     Cl_TE_uK2 = Cl_TE_dimless * T_CMB_UK**2
-    Clc_TT, Clc_EE, Clc_TE = camb_cl(args.lmax)
+    Clc_TT, Clc_EE, Clc_TE = camb_cl(args.lmax, bg_main)
     hi = min(1500, args.lmax)
     sel = (ls >= 30) & (ls <= hi)
     print(f"TT 30-{hi}: max |Δ/T| = "

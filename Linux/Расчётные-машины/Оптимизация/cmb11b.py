@@ -10,7 +10,7 @@
     E_l — поляризация; Phi, Psi — метрические потенциалы.
 """
 from __future__ import annotations
-import argparse, os, sys, time
+import argparse, math, os, sys, time
 import numpy as np
 from scipy.integrate import solve_ivp
 from scipy.interpolate import CubicSpline
@@ -45,6 +45,18 @@ class Bg:
         self.Om = float(d["Om"]); self.Ob = float(d["Ob"])
         self.Og = float(d["Og"]); self.Onu = float(d["Onu"])
         self.Oc = float(d["Oc"])
+        self.family = bool(int(d["family"])) if "family" in d.files else False
+        self.dc = float(d["dc"]) if "dc" in d.files else 0.0
+        self.m_bg = float(d["m_bg"]) if "m_bg" in d.files else 0.0
+        self.m_pert = float(d["m_pert"]) if "m_pert" in d.files else self.m_bg
+        if self.family:
+            self.u = CubicSpline(N, d["u"])
+            self.x = CubicSpline(N, d["x"])
+            self.dlnE = CubicSpline(N, d["dlnE"])
+            self.neff = float(d["neff"]) if "neff" in d.files else np.nan
+            self.neff_eff = (float(d["neff_eff"]) if "neff_eff" in d.files
+                             else np.nan)
+            self.eps = float(d["eps"]) if "eps" in d.files else np.nan
         self.zstar = float(d["zstar"]); self.rstar = float(d["rstar"])
         self.rdrag = float(d["rdrag"])
         self.eta0 = float(self.eta(0.0))
@@ -196,6 +208,209 @@ def rhs_full(N, y, k, b):
                            [dDr, dqr, dPr], dG, dE])/Hc
 
 
+SQ6 = math.sqrt(6.0)
+
+
+def unpack_tc_fam(y, k, b):
+    Dg, qg, Dc, vc, Dr, qr, Pr = y[:7]
+    n = 7 + (LMAX - 2)
+    G = y[7:n]
+    chi, chip = y[n], y[n+1]
+    Db = 0.75*Dg
+    vb = 0.75*qg
+    return Dg, qg, Dc, vc, Db, vb, Dr, qr, Pr, G, chi, chip
+
+
+def unpack_full_fam(y, k):
+    Dg, qg, Pg, J, Dc, vc, Db, vb, Dr, qr, Pr, G, E = unpack_full(y, k)
+    chi, chip = y[-2], y[-1]
+    return (Dg, qg, Pg, J, Dc, vc, Db, vb, Dr, qr, Pr, G, E, chi, chip)
+
+
+def metric_fam(Dg, qg, Dc, vc, Db, vb, Dr, qr, Pg, Pr, k, a, Hc,
+               rc, rb, rg, rn, chi, chip, u, x, E, m_bg, dc):
+    """Метрика семейного фона с полем: delta_phi и q_phi учтены явно.
+
+    delta_phi = sqrt(6) E^2 x chi_N + m^2 u chi - 6 E^2 x^2 Psi,
+    q_phi     = phi' chi / a = E sqrt(6) x chi / a.
+    Член -6 E^2 x^2 Psi решается неявно вместе с уравнением Пуассона.
+    """
+    delta_f = rg*Dg + rn*Dr + rb*Db + rc*Dc
+    q_f = rg*qg + rn*qr + rb*vb + rc*vc
+    Pi = rg*Pg + rn*Pr
+    drho0 = SQ6*E*E*x*chip + m_bg*m_bg*u*chi
+    q_phi = E*SQ6*x*chi/a
+    denom = 2.0*(k*k - 3.0*a*a*E*E*x*x)
+    A = (delta_f + drho0 + 3.0*Hc*(q_f + q_phi)/k
+         + 6.0*E*E*x*x*a*a*Pi/(k*k))
+    Phi = -a*a*A/denom
+    Psi = Phi - a*a*Pi/(k*k)
+    Phi_p = a*a*(q_f + q_phi)/(2.0*k) - Hc*Psi
+    delta = delta_f + drho0 - 6.0*E*E*x*x*Psi
+    q = q_f + q_phi
+    return Phi, Psi, Phi_p, delta, q, Pi
+
+
+def field_rhs(chi, chip, Dc, k, a, Hc, E, dlnE, u, x, m_bg, m_pert, dc,
+              Oc, Psi, Phi_p, Psi_p):
+    """d chi/dN и d chip/dN для связанного поля.
+
+    chi'' + 2H chi' + (k^2 + a^2 m^2) chi =
+        phi'(Psi' + 3Phi') - 2 a^2 V' Psi - 2 dc a^2 rho_c Psi
+        - dc a^2 rho_c delta_c.
+    """
+    S = (SQ6*x*(Psi_p + 3.0*Phi_p)/Hc
+         - 2.0*m_bg*m_bg*u*Psi/(E*E)
+         - 6.0*dc*Oc*Psi - 3.0*dc*Oc*Dc)
+    dchi = chip
+    dchip = (-(3.0 + dlnE)*chip
+             - ((k*k + a*a*m_pert*m_pert)/(Hc*Hc))*chi
+             + S)
+    return dchi, dchip
+
+
+def rhs_tc_fam(N, y, k, b):
+    a = np.exp(N); Hc = float(b.Hc(N)); op = float(b.op(N))
+    E = Hc/a
+    rc = float(b.rc(N)); rb = 3.0*b.Ob*a**-3
+    rg = 3.0*b.Og*a**-4; rn = 3.0*b.Onu*a**-4
+    u = float(b.u(N)); x = float(b.x(N)); dlnE = float(b.dlnE(N))
+    Oc = rc/(3.0*E*E)
+    Dg, qg, Dc, vc, Db, vb, Dr, qr, Pr, G, chi, chip = unpack_tc_fam(y, k, b)
+    Pg = 0.0
+    dPr = -k*(3.0*G[0] - 2.0*qr)/5.0
+    Pi = rg*Pg + rn*Pr
+    Pi_p = -4.0*Hc*Pi + rn*dPr
+    Phi, Psi, Phi_p, delta, q, Pi = metric_fam(
+        Dg, qg, Dc, vc, Db, vb, Dr, qr, Pg, Pr, k, a, Hc,
+        rc, rb, rg, rn, chi, chip, u, x, E, b.m_bg, b.dc)
+    Psi_p = Phi_p - (2.0*a*a*Hc*Pi + a*a*Pi_p)/(k*k)
+    dchi, dchip = field_rhs(
+        chi, chip, Dc, k, a, Hc, E, dlnE, u, x, b.m_bg, b.m_pert,
+        b.dc, Oc, Psi, Phi_p, Psi_p)
+    R = 3.0*rb/(4.0*rg)
+    dDg = -k*qg + 4*Phi_p
+    dqg = k*Dg/(3.0*(1.0+R)) + 4.0*k*Psi/3.0 - R/(1.0+R)*Hc*qg
+    dDc = -k*vc + 3*Phi_p + b.dc*Hc*chip
+    dvc = k*Psi - Hc*vc + b.dc*k*chi
+    dDr = -k*qr + 4*Phi_p
+    dqr = -2*k*Pr/3.0 + k*Dr/3.0 + 4*k*Psi/3.0
+    lG = 3 + np.arange(len(G))
+    Gm = np.concatenate([[Pr], G[:-1]])
+    Gp = np.concatenate([G[1:], [0.0]])
+    dG = -k/(2*lG+1.0)*((lG+1.0)*Gp - lG*Gm)
+    return np.concatenate([[dDg, dqg, dDc, dvc, dDr, dqr, dPr], dG,
+                           [Hc*dchi, Hc*dchip]])/Hc
+
+
+def initial_tc_fam(k, b):
+    a = A_START; Hc = float(b.Hc(np.log(a)))
+    rc = float(b.rc(np.log(a)))
+    rb = 3.0*b.Ob*a**-3
+    rg = 3.0*b.Og*a**-4; rn = 3.0*b.Onu*a**-4
+    Phi0 = 1.0
+    Sig = (4.0/3.0)*(rg+rn) + rb + rc
+    v0 = 2.0*k*Phi0*(rg + rn + 0.75*(rb + rc) - k*k/(a*a))/(3.0*Hc*Sig)
+    y = np.zeros(7 + (LMAX-2) + 2)
+    y[0] = -2*Phi0; y[1] = (4.0/3.0)*v0
+    y[2] = -1.5*Phi0; y[3] = v0
+    y[4] = -2*Phi0; y[5] = (4.0/3.0)*v0
+    y[6] = 0.0
+    return y
+
+
+def state_full_from_tc_fam(y, k, b):
+    Dg, qg, Dc, vc, Db, vb, Dr, qr, Pr, G, chi, chip = unpack_tc_fam(y, k, b)
+    J = np.zeros(LMAX-2)
+    E = np.zeros(LMAX-1)
+    return np.concatenate([[Dg, qg, 0.0], J, [Dc, vc, Db, vb],
+                           [Dr, qr, Pr], G, E, [chi, chip]])
+
+
+def rhs_full_fam(N, y, k, b):
+    a = np.exp(N); Hc = float(b.Hc(N)); op = float(b.op(N))
+    E = Hc/a
+    rc = float(b.rc(N)); rb = 3.0*b.Ob*a**-3
+    rg = 3.0*b.Og*a**-4; rn = 3.0*b.Onu*a**-4
+    u = float(b.u(N)); x = float(b.x(N)); dlnE = float(b.dlnE(N))
+    Oc = rc/(3.0*E*E)
+    (Dg, qg, Pg, J, Dc, vc, Db, vb, Dr, qr, Pr, G, E_pol,
+     chi, chip) = unpack_full_fam(y, k)
+    polter = 0.1*Pg + 0.6*E_pol[0]
+    dPg = -k*(3*J[0] - 2*qg)/5.0 - op*Pg + op*polter
+    dPr = -k*(3*G[0] - 2*qr)/5.0
+    Pi = rg*Pg + rn*Pr
+    Pi_p = -4.0*Hc*Pi + rg*dPg + rn*dPr
+    Phi, Psi, Phi_p, delta, q, Pi = metric_fam(
+        Dg, qg, Dc, vc, Db, vb, Dr, qr, Pg, Pr, k, a, Hc,
+        rc, rb, rg, rn, chi, chip, u, x, E, b.m_bg, b.dc)
+    Psi_p = Phi_p - (2.0*a*a*Hc*Pi + a*a*Pi_p)/(k*k)
+    dchi, dchip = field_rhs(
+        chi, chip, Dc, k, a, Hc, E, dlnE, u, x, b.m_bg, b.m_pert,
+        b.dc, Oc, Psi, Phi_p, Psi_p)
+    dDg = -k*qg + 4*Phi_p
+    dqg = -2*k*Pg/3.0 + k*Dg/3.0 + 4*k*Psi/3.0 + op*(4*vb/3.0 - qg)
+    lJ = 3 + np.arange(LMAX-2)
+    Jm = np.concatenate([[Pg], J[:-1]])
+    Jp = np.concatenate([J[1:], [0.0]])
+    dJ = -k/(2*lJ+1.0)*((lJ+1.0)*Jp - lJ*Jm) - op*J
+    dDc = -k*vc + 3*Phi_p + b.dc*Hc*chip
+    dvc = k*Psi - Hc*vc + b.dc*k*chi
+    dDb = -k*vb + 3*Phi_p
+    dvb = k*Psi + op*(qg - 4*vb/3.0)*rg/rb - Hc*vb
+    dDr = -k*qr + 4*Phi_p
+    dqr = -2*k*Pr/3.0 + k*Dr/3.0 + 4*k*Psi/3.0
+    lG = 3 + np.arange(LMAX-2)
+    Gm = np.concatenate([[Pr], G[:-1]])
+    Gp = np.concatenate([G[1:], [0.0]])
+    dG = -k/(2*lG+1.0)*((lG+1.0)*Gp - lG*Gm)
+    lE = 2 + np.arange(LMAX-1)
+    Em = np.concatenate([[0.0], E_pol[:-1]])
+    Ep = np.concatenate([E_pol[1:], [0.0]])
+    src = np.zeros(LMAX-1); src[0] = op*polter
+    dE = -k/(2*lE+1.0)*((lE+3.0)*(lE-1.0)/(lE+1.0)*Ep - lE*Em) - op*E_pol + src
+    dE[0] = polarization_ell2_rhs(k, op, E_pol[0], E_pol[1], polter)
+    return np.concatenate([[dDg, dqg, dPg], dJ, [dDc, dvc, dDb, dvb],
+                           [dDr, dqr, dPr], dG, dE,
+                           [Hc*dchi, Hc*dchip]])/Hc
+
+
+def solve_k_fam(k, b, N=None, verbose=False):
+    if N is None:
+        N = make_grid()
+    N = np.asarray(N, dtype=float)
+    N0 = np.log(A_START); Ntc = np.log(A_TC)
+    y0 = initial_tc_fam(k, b)
+    t0 = time.time()
+    eval_tc = np.unique(np.concatenate(
+        ([N0], N[(N > N0) & (N < Ntc)], [Ntc])))
+    s1 = solve_ivp(rhs_tc_fam, (N0, Ntc), y0, method="DOP853",
+                   rtol=1e-10, atol=1e-14, t_eval=eval_tc, args=(k, b))
+    if not s1.success:
+        raise RuntimeError("tc: " + s1.message)
+    y1 = state_full_from_tc_fam(s1.y[:, -1], k, b)
+    eval_full = np.unique(np.concatenate(
+        ([Ntc], N[(N > Ntc) & (N < 0.0)], [0.0])))
+    s2 = solve_ivp(rhs_full_fam, (Ntc, 0.0), y1, method="Radau",
+                   rtol=1e-8, atol=1e-12, t_eval=eval_full, args=(k, b))
+    if not s2.success:
+        raise RuntimeError("full: " + s2.message)
+    Nsol = np.concatenate([s1.t, s2.t[1:]])
+    Ytc = np.column_stack([
+        state_full_from_tc_fam(s1.y[:, i], k, b) for i in range(s1.y.shape[1])
+    ])
+    Ysol = np.concatenate([Ytc, s2.y[:, 1:]], axis=1)
+    idx = np.searchsorted(Nsol, N)
+    if np.any(idx >= len(Nsol)) or not np.allclose(
+            Nsol[idx], N, rtol=0.0, atol=2e-13):
+        raise RuntimeError("ODE output grid does not match source grid")
+    Y = Ysol[:, idx]
+    if verbose:
+        print(f"  k={k:.5f} H0: tc {s1.nfev} f, full {s2.nfev} f, "
+              f"{time.time()-t0:.2f} s")
+    return Y
+
+
 def state_full_from_tc(y, k, b):
     Dg, qg, Dc, vc, Db, vb, Dr, qr, Pr, G = unpack_tc(y, k, b)
     J = np.zeros(LMAX-2)
@@ -205,6 +420,8 @@ def state_full_from_tc(y, k, b):
 
 
 def solve_k(k, b, N=None, verbose=False):
+    if getattr(b, "family", False):
+        return solve_k_fam(k, b, N, verbose)
     if N is None:
         N = make_grid()
     N = np.asarray(N, dtype=float)
@@ -250,8 +467,68 @@ def make_grid(nrec=2200):
     return N
 
 
+def source_grid_fam(k, Y, b, N):
+    """S_T(k, eta) на семейной сетке с полем (N=ln a по возрастанию)."""
+    a = np.exp(N)
+    Hc = np.array([b.Hc(n) for n in N])
+    eta = np.array([b.eta(n) for n in N])
+    tau = np.array([b.tau(n) for n in N])
+    op = np.array([b.op(n) for n in N])
+    g = np.empty_like(N); g1 = np.empty_like(N); g2 = np.empty_like(N)
+    for i, t in enumerate(tau):
+        g[i], g1[i], g2[i] = b.vis(t)
+    Dg = Y[0]; qg = Y[1]; Pg = Y[2]
+    i = 3
+    J0 = Y[i]; i += LMAX-2
+    Dc = Y[i]; vc = Y[i+1]; Db = Y[i+2]; vb = Y[i+3]; i += 4
+    Dr = Y[i]; qr = Y[i+1]; Pr = Y[i+2]; i += 3
+    G0 = Y[i]; i += LMAX-2
+    E0 = Y[i]; E1 = Y[i+1]; E2 = Y[i+2]
+    chi = Y[-2]; chip = Y[-1]
+    E = Hc/a
+    rc = np.array([b.rc(n) for n in N])
+    rb = 3.0*b.Ob*a**-3
+    rg = 3.0*b.Og*a**-4; rn = 3.0*b.Onu*a**-4
+    u = np.array([b.u(n) for n in N])
+    x = np.array([b.x(n) for n in N])
+    delta_f = rg*Dg + rn*Dr + rb*Db + rc*Dc
+    q_f = rg*qg + rn*qr + rb*vb + rc*vc
+    Pi = rg*Pg + rn*Pr
+    drho0 = SQ6*E*E*x*chip + b.m_bg*b.m_bg*u*chi
+    q_phi = E*SQ6*x*chi/a
+    denom = 2.0*(k*k - 3.0*a*a*E*E*x*x)
+    A = (delta_f + drho0 + 3.0*Hc*(q_f+q_phi)/k
+         + 6.0*E*E*x*x*a*a*Pi/(k*k))
+    Phi = -a*a*A/denom
+    Psi = Phi - a*a*Pi/(k*k)
+    Phi_p = a*a*(q_f+q_phi)/(2.0*k) - Hc*Psi
+    delta = delta_f + drho0 - 6.0*E*E*x*x*Psi
+    q = q_f + q_phi
+    polter = 0.1*Pg + 0.6*E0
+    dPg = -k*(3*J0 - 2*qg)/5.0 - op*Pg + op*polter
+    dPr = -k*(3*G0 - 2*qr)/5.0
+    dE0 = polarization_ell2_rhs(k, op, E0, E1, polter)
+    dvb = k*Psi + op*(qg - 4*vb/3.0)*rg/rb - Hc*vb
+    Pi_p = -4*Hc*Pi + rg*dPg + rn*dPr
+    Psi_p = Phi_p - (2*a*a*Hc*Pi + a*a*Pi_p)/k**2
+    polter_p = 0.1*dPg + 0.6*dE0
+    polter_pp = np.gradient(polter_p, eta)
+    monopole = g*(Dg/4.0 + Psi)
+    isw = np.exp(-tau)*(Phi_p + Psi_p)
+    doppler = (g1*vb + g*dvb)/k
+    quad = (5.0/8.0)*(g*polter + 3.0*(g2*polter + 2*g1*polter_p
+                                        + g*polter_pp)/k**2)
+    return dict(N=N, eta=eta, eta0=b.eta0, tau=tau, g=g,
+                S=monopole+isw+doppler+quad,
+                mono=monopole, isw=isw, dop=doppler, quad=quad,
+                Dg=Dg, qg=qg, Pg=Pg, Phi=Phi, Psi=Psi, polter=polter,
+                delta=delta, q=q, chi=chi)
+
+
 def source_grid(k, Y, b, N):
     """S_T(k, eta) на сетке N=ln a (по возрастанию)."""
+    if getattr(b, "family", False):
+        return source_grid_fam(k, Y, b, N)
     a = np.exp(N)
     Hc = np.array([b.Hc(n) for n in N])
     eta = np.array([b.eta(n) for n in N])
