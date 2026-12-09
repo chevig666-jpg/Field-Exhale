@@ -1,6 +1,6 @@
 # PROJECT CANON — summary, statuses, machines
 
-Version 1.85, 08.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 1.87, 09.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -384,6 +384,32 @@ screened (zero is the expectation, not a bug), for `m = 0.9` at
 fixed background. The pilot is `kconv64` + 20 low-`k` points; the
 bitwise `δc = 0` is only 64 k (the full-grid reference already exists).
 The numbers, criteria and verdicts of §1.81/§1.82 are unchanged.
+
+1.86 — 09.12.2026: §2.13-bis/§4.8, preparation for the pilot. The
+`μ(0)` table got a unit: `k = 0.1 h/Mpc = 299.8 H0`; at `k = 0.1 H0`
+`μ = 1.000072` — the earlier unitless header is history only. The
+pilot regimes are separated: zero is normal only in the `m = 30` ISW
+zone; at the peaks `m = 30` is a positive control at 82–99% of the full
+`μ − 1` (82% at `l = 200`, 91% at 300, 97–99% at `l ≥ 500`), a zero
+there is a units/default bug. The old `k/m ≳ 3`, `k/m ≳ 10` and
+76%/33% are marked "history only"; the working numbers are
+`χ* ≈ 14150 Mpc`, `k = (l + ½)/χ*`: 43/79/93/98/99% at
+`l = 2/5/10/20/30`. `m = 3000` is a zero of the μ-channel within
+tolerance, compare with the ε-control; a too-heavy `m` is caught only
+by the `m = 30` positive control. `0.6%` is separated from the `C_l`
+residual; the ISW/χ sign is marked ⚠️ until settled. Physics and
+criteria unchanged.
+
+1.87 — 09.12.2026: hygiene after the audit of "live" references. §4.6:
+the bracket `[0,039; 0,090]`, its upper edge `0,090` and the crossing
+`0,085` rest on the archived estimate `10,469`; the `≈1,4σ` conclusion
+does not depend on it (`Δχ² = 1,92` from the measured `0` and `0,06`);
+re-measuring `0,030`/`0,090` is a separate run, after the background
+and before the full 2267, not on the critical path. §4.8/§8: QS-ISW
+`4…11%` is ⚠️ a diagnostic, not ⛔ (the ⛔ legend is only for a
+Bianchi-violating background); the number does not enter the verdict.
+§5, machine 8: the ✅ refers to the grid; the `AIC +1,76` conclusion is
+BAO-only and not final (§2.6). Physics, numbers and criteria unchanged.
 
 **How to use:** this is the only file where the answer should be looked for, but it does not need to be read in full. Addressed navigation and showing a section:
 
@@ -958,7 +984,11 @@ Status: a qualitative prediction recorded **before** the family run; the numeric
 md5 `0063e6361437a1305a24fd33b4930da6`.
 
 1. **ISW, `l ≲ 30`.** We expect the family TT below the δc = 0 control:
-   `μ > 1` strengthens clustering, the potentials decay more slowly, the late ISW contribution weakens. This is a check of sign and coherence, not of per-pixel significance: at `l ≲ 30` the cosmic variance is large.
+   `μ > 1` strengthens clustering, the potentials decay more slowly, the late ISW contribution weakens. ⚠️ **09.12.2026:** the ISW/χ sign is
+   not closed (§4.8); until it is, this is a ⚠️ prediction, not ✅;
+   checked by shape/sign after settling. This is a check of sign and
+   coherence, not of per-pixel significance: at `l ≲ 30` the cosmic
+   variance is large.
 2. **The peaks, `l ≈ 200–1000`.** We expect a smooth, not patchy change of the relative peak amplitudes (against the δc = 0 control) of order
    `Δμ = 2δc²Ωc/Ωm ≈ 0,6%` at `δc = 0,06`; without sharp alternating-sign oscillations. If the family background includes the transfer of `ρc`
    (`ε = +5,5%` at `δc = 0,06`), a shift of the peak positions is also allowed; the pilot must separate the contributions of `ε` and `μ`.
@@ -969,6 +999,7 @@ md5 `0063e6361437a1305a24fd33b4930da6`.
 **Caveats, recorded together with the prediction.**
 - The `μ` of 11a is the force felt by dark matter; for the CMB one needs the contribution of the field to the metric, not a ready-made `μ` substitution. So the "μ-toy" cannot be considered a test of this prediction.
 - `Δμ ≈ 0,6%` is an order of magnitude; the response coefficient of `C_l` is unknown and is checked by the pilot.
+  ⚠️ **09.12.2026:** `0.6%` is `μ − 1` (the growth enhancement), not a measured `C_l` residual; the `C_l` response coefficient is unknown (see §2.13-bis) and is checked by the run. Do not quote 0.6% as the expected `C_l` residual.
 - The transfer of `ρc` changes the background, so the δc = 0 control and the family run may have different `S(η)`; that is part of the signal, not an error.
 - The residual drift of `+0,8%` at `l = 1200–1400` is probably numerical (the `z_tc` test); zone 3 will open after its resolution, not at will.
 
@@ -1039,7 +1070,8 @@ run, not by tuning.
   response to `ε = +5.53%` with a single fit procedure; the sign is
   positive.
 - Amplitude: after removing the shift, a smooth change of the relative
-  amplitudes of order `Δμ = 2δc²Ωc/Ωm ≈ 0.6%` remains; without
+  amplitudes of order `Δμ = 2δc²Ωc/Ωm ≈ 0.6%` remains (this is `μ − 1`,
+  not a measured `C_l` residual; clarified in 1.86); without
   alternating-sign oscillations. The sign of the residual is not
   predicted — the run measures it; the §11a expectation: `μ = 1.0060`,
   growth to `z = 1` +0.15…0.39%, QS-ISW −4…−11% (diagnostic).
@@ -1100,24 +1132,36 @@ run, not by tuning.
   response `(k/m)²/(1+(k/m)²)` is 1% at `l = 10` and 9% at `l = 30`
   (3–4% on average); the expected TT effect is of order `10⁻³…10⁻²%`,
   the zero level. Therefore the `m = 30` pilot checks only the peak
-  zones (there `k/m ≳ 3`, the full `μ = 1.006`), and does not check
-  the ISW prediction of §2.13-bis; that is checked by the family run
-  `m = 0.9` (`k/m ≳ 10` in the ISW zone).
+  zones; there `k/m = 2.1` at `l = 200`, `3.2` at `l = 300`, `5.4` at
+  `l = 500`, `10.8` at `l = 1000`, the response is 82/91/97/99% of the
+  full `μ − 1 = 0.006` (**not** "the full μ" at `l = 200`). Positive
+  control: a zero at the peaks at `m = 30` is a units/default bug, not
+  normal. This run does not check the ISW prediction of §2.13-bis; that
+  is checked by the family run `m = 0.9`, where `k/m = 0.9 (l = 2) …
+  11 (l = 30)`, and one must use `μ(k)`, not the constant 1.006.
 - The pilot expectation is fixed in advance: zero ISW at `m = 30` is the
-  correct result, not a channel bug. For the family `m = 0.9` the lowest
-  modes are at the boundary: `k/m ≈ 1.8` at `l = 5` and `≈ 0.7` at
-  `l = 2`, the response is 76% and 33% of the full; when checking the
-  family ISW zone, use `μ(k)` from `perturb.py`, not the constant
-  1.006, otherwise the amplitude at `l = 2–5` is overestimated by
-  1.3–3 times.
+  correct result **only in the ISW zone** `l ≲ 30`; a zero at the peaks
+  at `m = 30` is a units/default bug, not normal. For the family
+  `m = 0.9` the lowest modes are at the boundary: in the working
+  convention `χ* ≈ 14150 Mpc`, `k = (l + ½)/χ*` —
+  `k/m = 0.9 (l = 2)`, `2.0 (l = 5)`, `3.8 (l = 10)`, `11.0 (l = 30)`,
+  the response 43/79/93/99% of the full. The earlier `k/m ≈ 1.8` at
+  `l = 5` and `≈ 0.7` at `l = 2`, response 76% and 33%, were obtained
+  at `k = l/χ*`, `χ* = 13833 Mpc` (`h = 0.689`) — **history only**;
+  when checking the family ISW zone, use `μ(k)` from `perturb.py`, not
+  the constant 1.006, otherwise the amplitude at `l = 2–5` is
+  overestimated by 1.3–3 times.
 - **`m = 3000` in the pilot is regression (a).** The background is fixed
   to the family's tabulated `w(a)` (`m = 0.9`), `m = 3000` enters only
   the perturbations; the expected `μ − 1 ≈ 1.2·10⁻⁴` at
   `k = 0.1 Mpc⁻¹` (and ≤10⁻³ at the worst point `k = 0.3`), the
   spectrum must coincide with the ε-control within the tail tolerance.
-  Variant (b) — a new cosmology (freezing at `z ≈ 200–300`, a different
-  `ε(m)`, its own background/CAMB/fit) — is separate work, not a
-  regression.
+  The `μ`-channel at `m = 3000` is zero within tolerance (≤5% of the
+  full `μ − 1` at `k = 0.15`); `family − control` is not zero because
+  of `ε`, so compare with the ε-control only. This zero does not catch
+  a too-heavy `m`; the `m = 30` peak positive control does. Variant (b) —
+  a new cosmology (freezing at `z ≈ 200–300`, a different `ε(m)`, its
+  own background/CAMB/fit) — is separate work, not a regression.
 
 **Order.** First the channel regressions:
 (a) bitwise `δc = 0` on the stage-1 background, grid `kconv64`
@@ -1382,6 +1426,8 @@ Until 05.12.2026 there was no report on the full profile, so the values below we
 
 The 1σ interval: conservative edges over the grid **δc ∈ ≈[0,039; 0,090]**; exact crossings of Δχ² = 1 — ≈[0,037; 0,085]. The edges are interpolated between the points; at 0,045/0,060/0,075 the prior minima were computed by `joint_cmb_prior.py`, at 0,030/0,090 — archived estimates.
 
+**Edge hygiene (09.12.2026).** The upper edge `[0,039; 0,090]` and the crossing `0,085` rest on the archived estimate `10,469` at `δc = 0,090`; the hard grid of §2.13 has no `0,090` node (it has `0,100`). The `≈1,4σ` conclusion **does not depend** on the edge: it follows from the measured `χ²(0) = 10,596` and `χ²(0,06) = 8,678`, `Δχ² = 1,92`. The interval is therefore quoted as a **bracket**, not as a closed result. Re-measuring `0,030`/`0,090` is a separate run (`joint_cmb.py` for the hard centres + `joint_cmb_prior.py`), in a separate directory, so as not to overwrite the §2.13 hard grid on which the family run stands. The window is after the background and before the full 2267 run; the re-measurement is not put on the critical path.
+
 **The substantive conclusion.** δc = 0 is not a "lower bound outside the interval" in any grand sense but at a distance of ~0,05 (≈0,9χ²) from the best. "The channel is needed" is a ≈1,4σ statement, not a major win. The interval [0,039; 0,090] is wider than the expected 0,05–0,06; the upper edge is derived from the profiled prior, not from the single point δc = 0,06. For m = 0,60 the interval is wider still — δc = 0 there gives Δχ² = 0,78 < 1, i.e. the light field with the transfer is not "justified" even at 1σ.
 
 **What this changes in §2.13.** The conclusion "the channel flips the mass preference upward" is confirmed by the profile; the conclusion "δc = 0,06" remains "δc = 0,045…0,06 depending on m". The step in δc (0,015) is sufficient to see the shift of the vertex; the 1σ interval was obtained by a linear/quadratic interpolation of χ²(δc) at fixed m.
@@ -1526,6 +1572,8 @@ the family ISW — machine 11; the criteria written BEFORE the computation)
 
 **What is computed (11a).** A linear system in the Newtonian gauge, conformal time: the field χ = δφ/M_Pl, DM (δc, θc), baryons (δb, θb) uncoupled, the metric (Φ, Ψ). The coupling β = δc in units of M_Pl; the source of the field is −a²βρcδc — the sign is consistent with the background (□φ − V,φ = +βρc gives in FRW φ̈ + 3Hφ̇ + V,φ = −βρc, which is what stands in `solver.py`); the fifth force enters the Euler equation of DM as Ψ + βχ. The derivation of the equations — in the report; the canon carries the result.
 
+**Sign status (09.12.2026, before 11b).** ⚠️ RECOMPUTE: the record `−a²βρcδc` and `−3βΩcδc` in `perturb.py` are not reconciled with the linearization of the background, which at `β = −δc` gives `+3βΩcδc`. `μ ∝ β²` is invariant, `χ` and the ISW are not. Until the sign is closed, the ISW numbers of 11a and the §2.13-bis deficit prediction are preliminary, not ✅; the earlier phrase "the sign is consistent" is history only.
+
 **Approximations (fixed).** Quasi-static: k ≫ aH and k ≫ H; the terms with Φ′ and the metric in the field equation omitted. For growth and σ8 this is standard; for the ISW on the horizon it is not, so the ISW of 11a is tagged "quasi-static" and does not enter the verdict (the honest ISW is 11b).
 
 **The output.** μ(k,a) = G_eff/G, Σ(k,a) (lensing), D(k,a), f(k,a), the ratio of σ8 to ΛCDM, QS-ISW.
@@ -1549,17 +1597,19 @@ A system of 6 equations (§4.8) solved for three nodes; the coupling sign β = �
 **Controls 1–5 — all ✅:** δc = 0 against `growth.py` (max|ΔD| = 1,9·10⁻⁴); m = 300 → μ = 1 (1,0000); Ωb = 0, m → 0 → μ = 1 + 2δc² (1,004953 versus 1,005; 1,019824 versus 1,020); the plateau of D(0,5) as k → 0; μ ≥ 1 at δc > 0.
 **Control 6 (the stability of QS-ISW) not met:** 0,8795 versus 0,8709 — 0,86% at a threshold of 0,5%. Consequence: QS-ISW is ⚠️ a diagnostic, not a result.
 
-| m/H₀ | δc | μ(0), k = 0,1 | 1 + 2δc²Ωc/Ωm | f(0) | f(0), β = 0 | D_family/D_GR (z=1) | A_QS/A_GR |
+| m/H₀ | δc | μ(0), k = 0.1 h/Mpc (= 299.8 H0) | 1 + 2δc²Ωc/Ωm | f(0) | f(0), β = 0 | D_family/D_GR (z=1) | A_QS/A_GR |
 |---:|---:|---:|---:|---:|---:|---:|---:|
 | 0,6 | 0,06 | 1,006012 | 1,00600 | 0,51505 | 0,51349 | 0,99853 | 0,958 |
 | 0,9 | 0,06 | 1,006006 | 1,00600 | 0,51470 | 0,51315 | 0,99855 | 0,959 |
 | 1,5 | 0,10 | 1,016684 | 1,01667 | 0,51827 | 0,51405 | 0,99614 | 0,893 |
 
+**The unit of k (09.12.2026).** The earlier header `μ(0), k = 0.1` without units is history only; the numbers above are at `k = 0.1 h/Mpc = 299.8 H0`. At `k = 0.1 H0` (2998 times smaller) `μ(0) = 1.000072`, the Yukawa factor `k²/(k²+m²) = 0.0122`; the table does not imply `k`-independence at `k ≲ m`.
+
 **What this means.**
-- The fifth force gives +0,6% (δc = 0,06) and +1,7% (δc = 0,1) to the force on DM; this is exactly 2β²Ωc/Ωm and does not depend on k on all RSD scales (the field is light).
+- The fifth force gives +0,6% (δc = 0,06) and +1,7% (δc = 0,1) to the force on DM; this is exactly 2β²Ωc/Ωm and does not depend on k on RSD scales `k ≥ 0.01 h/Mpc` (the field is light). At `k ≲ m` the Yukawa suppression turns on: `μ(0, k = 0.1 H0) = 1.000072`; do not quote 1.006006 as the value at `k = 0.1 H0`.
 - D(1)/D_GR(1) = 1 **by construction** (D is normalized at a = 1); the ratio is meaningful at z > 0: at a fixed amplitude today, the family grew stronger by 0,15…0,39% over z = 1…0.
 - For module 6 (§5.7) this is a correction of 0,15…0,39% at z = 1 — 20 times smaller than the data errors; Δχ² changes by less than 0,01. No recomputation needed.
-- QS-ISW: the fifth force *decreases* the ISW by 4…11% relative to the same background without the coupling (the potential is deeper, less decay). The sign is preliminary; the magnitude ⛔.
+- QS-ISW: the fifth force *decreases* the ISW by 4…11% relative to the same background without the coupling (the potential is deeper, less decay). The sign is preliminary; the magnitude is ⚠️ a diagnostic, not entering the verdict (criterion 6, 0,86%).
 - Σ = 1 is a prediction of the model (Φ = Ψ, the δρ_φ contribution suppressed by (H/k)²), not a number.
 
 **The boundaries.** TT/TE/EE — 11b. The background is the solver one (Ωφ(0) = 0,7, Ωm = 0,2999), not the Planckian fit of §2.13 (Ωm = 0,3002): the numbers do not transfer here.
@@ -1884,7 +1934,7 @@ the import of the whole chain (`solver` → `profile_m` → `joint_cmb` → the 
 | 5 | ✅ The CPL projection + the valley (`cpl.py`) | the w of the field from the node | w0, wa, rms, distance, the valley over Ωm | the ΛCDM control → 10,27106 at (−1,0); the track w0+wa = −1,02…−1,05; the ellipse of §2.3 ⛔ (§4.5) |
 | 6 | ✅ The fσ8 growth (`growth.py`, `growth_scan.py`, `fsigma8_data.py`) | the background + 22 points | D, f, fσ8, σ8 | the ΛCDM control: χ²=13,72, σ8=0,750; the family Δχ²=−0,288 |
 | 7 | ✅ ISW (the baseline) | the background, Φ(a) from linear growth | ISW/ΛCDM | EdS 0, ΛCDM 1, matter+Λ 0,610; the family ISW — machine 11 |
-| 8 | ✅ A grid (M, δc, branch) instead of MCMC (`grid_mdc.py`, `grid_post.py`) | all likelihoods | profiles, the map, AIC/BIC | 28 nodes in 17,6 min; δc≠0 does not pay for itself (AIC +1,76) |
+| 8 | ✅ A grid (M, δc, branch) instead of MCMC (`grid_mdc.py`, `grid_post.py`) | all likelihoods | profiles, the map, AIC/BIC | 28 nodes in 17,6 min; by BAO alone δc≠0 does not pay for itself (AIC +1,76; §2.6 — the conclusion is not final) |
 | 9 | ✅ The validation harness (`harness.py`) | — | a test report + `run/harness.json` | 11/11: R(0)=3,000000 at three nodes, the closure 3,3·10⁻¹⁶, synthetic data, the joint_cmb control (§5.9) |
 | 10 | ✅ The renormalization of the background to Planck (`background_planck.py`, `background_planck_scan.py`) | ω_b = 0,02237, ω_c = 0,1200, r_d = 147,09 | Ωm, h, χ² at the Planck normalization | the ΛCDM control: Ωm=0,2999, h=0,6890, a price of +0,077; the family: m=0,60, Δχ²=−0,313 |
 | 10b | ✅ The joint fit BAO+Planck with the transfer ε (`joint_cmb.py`) | ω_b, ω_c(rec), ε(δc) | Ωm, h, χ² at δc ≠ 0 | the control δc=0 → §2.12; δc=0,06 → Ωm=0,3002, χ²=8,700 |
@@ -1937,7 +1987,7 @@ By AIC the channel loses 0,67 to the family without the channel and 2,35 to ΛCD
 
 **ISW: the baseline is closed, the family contribution is not.** The honest mode gives Φ₀/Φ_rec = 0,637484; EdS — 1 (ISW = 0), matter+Λ — 0,778997 (A/A_ΛCDM = 0,610). The old anchor of 0,78 understated the ISW by a factor of 1,640, so the old 2,1–4,5 on the honest base rescale into 1,28–2,74 — but this is a normalization shift, not a computation of the family. The family ISW requires δφ, δc, Φ, Ψ and is computed in machine 11 (§4.7, §5.11).
 
-**The growth with the channel computed (11a, §4.8), and it is weak.** The fifth force gives +0,6% (δc = 0,06) and +1,7% (δc = 0,1) — exactly 2δc²Ωc/Ωm; at a fixed amplitude today the family grew stronger by 0,15…0,39% by z = 1. That is 20 times below the fσ8 errors, so the Δχ² of module 6 does not change. The QS-ISW is preliminarily *below* ΛCDM by 4…11%, but the absolute number is withdrawn (criterion 6, 0,86%): the ISW on the horizon is the business of 11b.
+**The growth with the channel computed (11a, §4.8), and it is weak.** The fifth force gives +0,6% (δc = 0,06) and +1,7% (δc = 0,1) — exactly 2δc²Ωc/Ωm; at a fixed amplitude today the family grew stronger by 0,15…0,39% by z = 1. That is 20 times below the fσ8 errors, so the Δχ² of module 6 does not change. The QS-ISW is preliminarily *below* ΛCDM by 4…11%, but this is ⚠️ a diagnostic and does not enter the verdict: the absolute number is withdrawn (criterion 6, 0,86%); the ISW on the horizon is the business of 11b.
 
 **The other observables — unchanged.** By growth fσ8 the family is slightly better (13,431 versus 13,719, Δχ² = −0,288 at Ωm = 0,300), but the absolute 13,4 must not be read as "good": the three points at z = 0,02 give a permanent floor of ~1,7σ that no model removes. By BAO alone the channel still does not pay for itself (AIC +1,76, §2.6) — its job is precisely reconciling BAO with Planck, not improving BAO.
 
@@ -1948,7 +1998,7 @@ By AIC the channel loses 0,67 to the family without the channel and 2,35 to ΛCD
 **What is missing for a verdict.** Three things, all stated honestly:
 
 1. **The family CMB spectrum.** ε = 5.5% is an estimate from the background. The δc = 0 TT control has 1606 points and is closed in `z_tc`: 20000 is on the asymptote and accepted (§1.71, §1.74, §1.75), max `|ΔC_l/C_l|` = 0.77% up to 1500. But this is a control, not the family spectrum: the E transfer and TE/EE are implemented and the full E run is closed (§1.77), while there is no δc channel in the hierarchy. The modified growth of perturbations and the ISW contribution of the channel were not computed; the sign and the magnitude may change. The plan — §4.9, step 4. Without it, the result of §2.13 is an "indication", not a "measurement".
-2. **Localizing δc.** `report_joint_cmb.md` confirms individual nodes of the hard constraint of §4.3; `report_joint_cmb_prior_20261205.md` reproduces the Gaussian-prior profile and the interval of §4.6 (`δc ∈ ≈[0,039; 0,090]`, `Δχ²(δc = 0) = 1,92` → ≈1,4σ). The localization remains weak: an interval, not a detection.
+2. **Localizing δc.** `report_joint_cmb.md` confirms individual nodes of the hard constraint of §4.3; `report_joint_cmb_prior_20261205.md` reproduces the Gaussian-prior profile and the interval bracket of §4.6 (`δc ∈ ≈[0,039; 0,090]`, `Δχ²(δc = 0) = 1,92` → ≈1,4σ). The localization remains weak: an interval, not a detection.
 3. **An independent check.** The entire gain is a single bin, LRG2 at z = 0,706; in the bins z = 0,934 and Lyα the family loses. Until this is confirmed by another survey, it is a trend, not a signal.
 
 **The former "M\* = 1,11 ± 0,21, Δχ² = −3,4" is not reproduced:** −3,4 was measured relative to a ΛCDM with a fixed Ωm = 0,314 and means a return to the ΛCDM optimum, not a gain (contradictions 10–11).
