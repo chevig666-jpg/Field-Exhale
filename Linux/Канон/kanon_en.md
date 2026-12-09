@@ -1,6 +1,6 @@
 # PROJECT CANON — summary, statuses, machines
 
-Version 1.90, 09.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 1.92, 09.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -453,6 +453,92 @@ closure `3.33·10⁻¹⁶`. The exact closure `Onu = OR0 − Og` gives
 `neff_eff = 2.9827`; recombination stays at the pre-registered
 `2.994` (`0.15%` in `Ωr h²`, `0.38%` in `Ων`, `≤3·10⁻⁴` in `H²` at
 `z = 1100`). Physics, criteria and the verdict unchanged.
+
+1.91 — 09.12.2026: reproducibility is split into three levels; bitwise
+comparison between different GitHub hosts is declared impossible (measured).
+The same code was run twice on the `kconv64` grid (16 shards,
+`ztc = 20000`, `lmax = 1500`, `n_uniform = 10000`): runs 48230926664 and
+48231866942; the third run is the family branch `08918ba`
+(run 48230933055), differing from `HEAD` only by the field path.
+`cmb11b.py`/`cmb11b_cl.py` did not change between canon 1.89 and 1.90,
+so the branches differ only by the family code.
+
+| pair | `TH` | `EH` | TT | EE | TE |
+|---|---:|---:|---:|---:|---:|
+| same code, different runners | `2.4·10⁻⁷` | `2.3·10⁻⁷` | `2.0·10⁻⁸` | `2.5·10⁻⁷` | `1.9·10⁻⁷` |
+| `HEAD` vs family | `2.4·10⁻⁷` | `2.3·10⁻⁷` | `1.6·10⁻⁸` | `2.5·10⁻⁷` | `1.9·10⁻⁷` |
+| second `HEAD` vs family | `5.0·10⁻⁸` | `1.2·10⁻⁸` | `4.8·10⁻⁹` | `1.1·10⁻⁸` | `2.4·10⁻⁸` |
+
+The numbers are `max|Δ| / max|ref|` (§3.1). At the zeros of `Θ_l` the raw
+relative measure gives `5.786·10⁻⁶` on an element with
+`|TH| = 1.5·10⁻⁹` (`2·10⁻⁸` of the maximum) and does not enter the gate.
+
+A platform signature, not a code one: in the "same code" pair 40 of 64
+points differ, in the "`HEAD` vs family" pair 20 of 64; the absolute
+maxima of `TH`/`EH` in these two pairs agree to the last digit
+(`1.806·10⁻⁸` and `1.397·10⁻¹¹`) and sit on the same elements
+(`k = 5·10⁻⁴`, `l = 2`); 69.2% of elements are bitwise equal in the
+first pair and 84.4% in the second.
+The family branch is closer to `HEAD` than a repeat run of the same `HEAD`
+on another runner. Reason: hosted runners are different physical CPUs,
+glibc selects the `libm` implementation by CPUID (FMA/AVX2/AVX512),
+`exp/sin/cos` differ in the last bit, and the adaptive LSODA step switches
+to a neighbouring branch at points near the threshold, amplifying `10⁻¹⁶`
+to `10⁻⁸`. 44 of 64 points agree exactly.
+
+The old path is textually unchanged (AST, both commits): 16 functions are
+identical character for character; `solve_k` and `source_grid` gained only
+an early return under `if getattr(b, "family", False)`; `Bg.__init__` only
+reads new keys under `if "family" in d.files`; 10 new functions are
+family-only. The δc = 0 background has no `family` key, so the same text
+executes. The gate "family edits did not touch the old path" is closed by
+textual identity, not by a number.
+
+Levels and bounds — §3.2. Consequences: the criterion "shards vs shards
+bitwise" is unachievable on hosted runners and is replaced by level B;
+merge within one run remains level A; the full 2267 run is not recomputed,
+its numbers remain canonical, and `ztc20k` is a level-C cross-check on the
+common part of the grid at `l ≥ 30` (low `l` excluded: there the
+difference comes from the dead code `523250a2`, §1.59). Artifacts: three
+`kconv64` runs in GitHub artifacts (tags
+`regress_head_kconv64_20261209`, `regress_head2_kconv64_20261209`,
+`regress_family_kconv64_20261209`). Physics, grids, `z_tc`, `a_tc`,
+`S(η)` and the criteria of §1.79–§1.81 unchanged.
+
+1.92 — 09.12.2026: the bitwise regression on the phone passed; the seam of
+the `ztc20k` archive is localized to 95 points, not 490.
+
+64 `kconv64` points, `δc = 0`, phone, current file with the family off
+(`family = False`), against `kconv64_e`: `TH` 95,936/95,936, `EH`
+95,936/95,936, `max|Δ| = 0` — **level A PASS** (§3.2). Time 1946 s,
+4 workers. The first attempt (6 workers, 62/64) died together with
+`/tmp/opencode` when the server restarted; the checkpoint was moved to
+`/root/regress`, the run was repeated in full and finished; the result is
+`/root/regress/bitwise_result.txt`. Consequence: the old path at
+`k ≥ 5·10⁻⁴` did not move by a single bit — the family additions execute
+only when `family = True`. The tail `k < 5·10⁻⁴` is not covered by this
+test.
+
+**Archive provenance.** `ztc20k` is stitched at row 489 (0–489 —
+`523250a2`, 490+ — `08fa3f77`), but the seam does not coincide with the
+defect. Comparison with the earlier archives `khybrid` (1511 points) and
+`lowk` (96) on the same `k` list (shared point `k = 5·10⁻⁴`,
+1511 + 96 − 1 = 1606):
+
+| rows | n | median `\|ΔTH\|/max` | maximum |
+|---|---:|---:|---:|
+| 490+ (restored code) | 1116 | `1.6·10⁻⁵` | `5.9·10⁻⁵` |
+| 95–489 (dead code, `k ≥ 5·10⁻⁴`) | 395 | `5.6·10⁻⁶` | `2.9·10⁻⁴` |
+| tail `k < 5·10⁻⁴` | 95 | `4.8·10⁻³` | `2.6·10⁻²` |
+
+Exactly 95 points with `k < 5·10⁻⁴` are crooked; everything above agrees
+at the `z_tc` background level (`10⁻⁵…3·10⁻⁴`). The boundary 489 is an
+artifact of the crash, not physical. This is consistent with §1.77: 80% of
+the `l = 2` shift comes from `k = 4.8·10⁻⁵…2.3·10⁻⁴`. The tag and §1.75 do
+not move; the low end `l = 2–29` stays excluded (§1.77); the 95 points will
+be recomputed by the full 2267. In the E-run 1606 the low end was already
+computed by the restored code: `l = 2` gives `−0.05%` against CAMB versus
+`−0.73%` for the archive.
 
 **How to use:** this is the only file where the answer should be looked for, but it does not need to be read in full. Addressed navigation and showing a section:
 
@@ -1379,6 +1465,42 @@ forbidden: it hides a dead channel. The checks are placed by zone:
 **How to check.** Compare against a dense reference grid by the absolute error normalized to the global maximum of the function, not only by the relative error at the nodes: near the zeros of `Θ_l` the relative error is meaningless. Agreement of two runs with each other only confirms the absence of step noise; it does not verify the correctness of the source `S(χ)`.
 
 **The special case of §4.9.** At `k = 0,02` and `n = 10000` PCHIP gives a relative error of max 5,9 (at a node near a zero of `Θ_l`), an rms of 0,15 and an absolute error of 5·10⁻⁴ of the global maximum; `CubicSpline` — 1,2·10⁻², 4,5·10⁻⁴ and 5·10⁻⁶ respectively. Therefore `CubicSpline` is used in the projection: this is a consequence of the rule, not a separate choice of 11b.
+
+### 3.2. Reproducibility: three tolerance levels
+
+**The rule.** "Bitwise" and "within tolerance" are different checks, and
+the level is chosen by the pair of runs, not by convenience.
+
+| Level | Pair of runs | Criterion |
+|---|---|---|
+| A | one machine, one binary: repeat, merge versus one process, phone versus phone | `array_equal`, exactly 0 |
+| B | one architecture, different hosts: x86 shard versus x86 shard | `max\|Δ\| / max\|ref\| ≤ 1·10⁻⁵` |
+| C | different architectures: ARM (phone) versus x86 (shards) | `max\|Δ\| / max\|ref\| ≤ 1·10⁻⁴` |
+
+The measure is the absolute difference normalized to the global maximum of
+the array (§3.1): `Θ_l` and `C_l^TE` cross zero, and a relative measure
+there is meaningless. `C_l^TE` at `l > 800` is diagnostic only; the gate
+for TE is `l = 30–800`.
+
+**Basis (measured, §1.91).** The same code on two hosted runners gives
+`2.4·10⁻⁷` in `TH` and `1.9·10⁻⁷` in `TE`; the same code on the same host
+gives exactly 0. The reason is different CPUs and different `libm`
+implementations selected by glibc via CPUID; the adaptive LSODA step
+amplifies the last-bit difference to `10⁻⁸`. So level B is the physical
+limit of the platform, not a relaxation for convenience: it is 42 times
+above the measured noise and 10 times below the numerical floor `10⁻⁴`.
+Level C rests on the lower bound of the floor, `0.01%`: it cannot be
+relaxed further — `2·10⁻⁴` is already the upper bound of the floor, and
+`10⁻³` (0.1%) would not distinguish a real shift from noise.
+
+**Scope.** The tolerance is an execution-equivalence criterion, not a
+physical one: numbers enter the canon from the run itself, and carrying
+`C_l` between runs "by tolerance" is forbidden. The word "bitwise" applies
+only to level A. Exceeding the tolerance means stop and diagnose the cause,
+not raise the threshold. The cross-check against `ztc20k` uses level C and
+only at `l ≥ 30`: low `l` is determined by the dead code (§1.59), not by
+the platform. The gate is executed by `tools/compare_runs.py --level A|B|C`:
+it prints `max|Δ|/max|ref|` per `l` band and returns 1 on excess.
 
 ---
 
