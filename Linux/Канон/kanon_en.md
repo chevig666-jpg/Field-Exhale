@@ -1,4 +1,4 @@
-# PROJECT CANON — summary, statuses, machines
+# FIELD-EXHALE CANON — summary, statuses, machines
 
 Version 1.95, 09.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1

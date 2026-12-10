@@ -25,7 +25,7 @@ C_KMS = 299792.458
 
 def build_family(tag="family_m09_dc006", m_bg=0.9, dc=0.06, branch="B",
                  m_pert=None, h=0.6733, ombh2=0.02237, omch2=None,
-                 tau=0.054, neff=2.994, om=0.3002):
+                 tau=0.054, neff=2.994, om=0.3002, ai=None):
     """Семейный фон §2.13: H(a) и rho_c(a) из solver.node.
 
     CAMB даёт только рекомбинацию (opacity, x_e, z*, r*, rdrag) при
@@ -38,11 +38,13 @@ def build_family(tag="family_m09_dc006", m_bg=0.9, dc=0.06, branch="B",
 
     if m_pert is None:
         m_pert = m_bg
+    if ai is None:
+        ai = S.AI
     old_ophi, old_ob = S.OPHI0, S.OB0
     try:
         S.OPHI0 = 1.0 - om - S.OR0
         S.OB0 = ombh2 / h**2
-        r = S.node(m_bg, dc, branch)
+        r = S.node(m_bg, dc, branch, ai=ai)
     finally:
         S.OPHI0, S.OB0 = old_ophi, old_ob
     sol = r["_sol"]
@@ -68,7 +70,7 @@ def build_family(tag="family_m09_dc006", m_bg=0.9, dc=0.06, branch="B",
     z, a = z[order], a[order]
 
     # ---- состояние солвера; ниже AI — радиационная экстраполяция
-    AI = S.AI
+    AI = ai
     u = np.empty_like(a); x = np.empty_like(a); rc = np.empty_like(a)
     msk = a >= AI
     st = sol.sol(np.log(a[msk]))

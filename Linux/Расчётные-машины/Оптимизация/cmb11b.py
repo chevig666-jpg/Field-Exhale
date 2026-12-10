@@ -232,14 +232,15 @@ def metric_fam(Dg, qg, Dc, vc, Db, vb, Dr, qr, Pg, Pr, k, a, Hc,
     """Метрика семейного фона с полем: delta_phi и q_phi учтены явно.
 
     delta_phi = sqrt(6) E^2 x chi_N + m^2 u chi - 6 E^2 x^2 Psi,
-    q_phi     = phi' chi / a = E sqrt(6) x chi / a.
+    q_phi     = k phi' chi / a = k E sqrt(6) x chi / a.
+    Множитель k обязателен: q в коде — (rho+p) theta/k, а не T^0_i/(i k).
     Член -6 E^2 x^2 Psi решается неявно вместе с уравнением Пуассона.
     """
     delta_f = rg*Dg + rn*Dr + rb*Db + rc*Dc
     q_f = rg*qg + rn*qr + rb*vb + rc*vc
     Pi = rg*Pg + rn*Pr
     drho0 = SQ6*E*E*x*chip + m_bg*m_bg*u*chi
-    q_phi = E*SQ6*x*chi/a
+    q_phi = k*E*SQ6*x*chi/a
     denom = 2.0*(k*k - 3.0*a*a*E*E*x*x)
     A = (delta_f + drho0 + 3.0*Hc*(q_f + q_phi)/k
          + 6.0*E*E*x*x*a*a*Pi/(k*k))
@@ -256,12 +257,13 @@ def field_rhs(chi, chip, Dc, k, a, Hc, E, dlnE, u, x, m_bg, m_pert, dc,
     """d chi/dN и d chip/dN для связанного поля.
 
     chi'' + 2H chi' + (k^2 + a^2 m^2) chi =
-        phi'(Psi' + 3Phi') - 2 a^2 V' Psi - 2 dc a^2 rho_c Psi
-        - dc a^2 rho_c delta_c.
+        phi'(Psi' + 3Phi') - 2 a^2 V' Psi
+        - 2 a^2 dc rho_c Psi - dc a^2 rho_c delta_c.
     """
     S = (SQ6*x*(Psi_p + 3.0*Phi_p)/Hc
          - 2.0*m_bg*m_bg*u*Psi/(E*E)
-         - 6.0*dc*Oc*Psi - 3.0*dc*Oc*Dc)
+         - 3.0*dc*Oc*Dc
+         - 6.0*dc*Oc*Psi)
     dchi = chip
     dchip = (-(3.0 + dlnE)*chip
              - ((k*k + a*a*m_pert*m_pert)/(Hc*Hc))*chi
@@ -292,7 +294,7 @@ def rhs_tc_fam(N, y, k, b):
     dDg = -k*qg + 4*Phi_p
     dqg = k*Dg/(3.0*(1.0+R)) + 4.0*k*Psi/3.0 - R/(1.0+R)*Hc*qg
     dDc = -k*vc + 3*Phi_p + b.dc*Hc*chip
-    dvc = k*Psi - Hc*vc + b.dc*k*chi
+    dvc = k*Psi - Hc*vc + b.dc*k*chi - b.dc*Hc*SQ6*x*vc
     dDr = -k*qr + 4*Phi_p
     dqr = -2*k*Pr/3.0 + k*Dr/3.0 + 4*k*Psi/3.0
     lG = 3 + np.arange(len(G))
@@ -304,13 +306,19 @@ def rhs_tc_fam(N, y, k, b):
 
 
 def initial_tc_fam(k, b):
-    a = A_START; Hc = float(b.Hc(np.log(a)))
-    rc = float(b.rc(np.log(a)))
+    a = A_START; N0 = np.log(a); Hc = float(b.Hc(N0))
+    rc = float(b.rc(N0))
     rb = 3.0*b.Ob*a**-3
     rg = 3.0*b.Og*a**-4; rn = 3.0*b.Onu*a**-4
+    E = Hc/a
+    x = float(b.x(N0))
     Phi0 = 1.0
     Sig = (4.0/3.0)*(rg+rn) + rb + rc
-    v0 = 2.0*k*Phi0*(rg + rn + 0.75*(rb + rc) - k*k/(a*a))/(3.0*Hc*Sig)
+    # +3E^2 x^2: the family Poisson denominator is k^2 - 3a^2E^2x^2
+    # (metric_fam); without this term v0 targets the base denominator
+    # and gives Phi_i = 1.188 at k = 1e-3, a = 1e-6.
+    v0 = 2.0*k*Phi0*(rg + rn + 0.75*(rb + rc) - k*k/(a*a)
+                     + 3.0*E*E*x*x)/(3.0*Hc*Sig)
     y = np.zeros(7 + (LMAX-2) + 2)
     y[0] = -2*Phi0; y[1] = (4.0/3.0)*v0
     y[2] = -1.5*Phi0; y[3] = v0
@@ -355,7 +363,7 @@ def rhs_full_fam(N, y, k, b):
     Jp = np.concatenate([J[1:], [0.0]])
     dJ = -k/(2*lJ+1.0)*((lJ+1.0)*Jp - lJ*Jm) - op*J
     dDc = -k*vc + 3*Phi_p + b.dc*Hc*chip
-    dvc = k*Psi - Hc*vc + b.dc*k*chi
+    dvc = k*Psi - Hc*vc + b.dc*k*chi - b.dc*Hc*SQ6*x*vc
     dDb = -k*vb + 3*Phi_p
     dvb = k*Psi + op*(qg - 4*vb/3.0)*rg/rb - Hc*vb
     dDr = -k*qr + 4*Phi_p
@@ -495,7 +503,7 @@ def source_grid_fam(k, Y, b, N):
     q_f = rg*qg + rn*qr + rb*vb + rc*vc
     Pi = rg*Pg + rn*Pr
     drho0 = SQ6*E*E*x*chip + b.m_bg*b.m_bg*u*chi
-    q_phi = E*SQ6*x*chi/a
+    q_phi = k*E*SQ6*x*chi/a
     denom = 2.0*(k*k - 3.0*a*a*E*E*x*x)
     A = (delta_f + drho0 + 3.0*Hc*(q_f+q_phi)/k
          + 6.0*E*E*x*x*a*a*Pi/(k*k))
