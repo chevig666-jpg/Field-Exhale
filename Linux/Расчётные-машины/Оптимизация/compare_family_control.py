@@ -50,7 +50,9 @@ def load_cl(path: Path):
             "EE": np.asarray(d["Cl_EE_uK2"], dtype=float),
             "TE": np.asarray(d["Cl_TE_uK2"], dtype=float),
         }
-    return ls, out
+        excluded = (np.asarray(d["excluded"], dtype=int).tolist()
+                    if "excluded" in d.files else None)
+    return ls, out, excluded
 
 
 def d_l(ls: np.ndarray, cl: np.ndarray) -> np.ndarray:
@@ -136,7 +138,8 @@ def ratio_stats(ls: np.ndarray, fam: np.ndarray, ctl: np.ndarray,
 
 def machine_rows(ckpt: Path, n_expected: int,
                  ref_a_start: float | None = None,
-                 ref_a_tc: float | None = None) -> dict:
+                 ref_a_tc: float | None = None,
+                 excluded: list[int] | None = None) -> dict:
     with np.load(ckpt) as d:
         done = np.asarray(d["done"], dtype=bool)
         th = np.asarray(d["TH"], dtype=float)
@@ -171,7 +174,10 @@ def machine_rows(ckpt: Path, n_expected: int,
         settings &= a_tc is not None and np.isclose(
             a_tc, ref_a_tc, rtol=0.0, atol=1e-18)
     out["settings_match"] = bool(settings)
-    out["M4_pass"] = out["all_done"] and out["finite"] and out["settings_match"]
+    out["excluded"] = excluded
+    out["no_exclusions"] = excluded is None or len(excluded) == 0
+    out["M4_pass"] = (out["all_done"] and out["finite"]
+                      and out["settings_match"] and out["no_exclusions"])
     out["M5_pass"] = (bool(done[87:90].all())
                       and out["rows_87_89"]["finite"]
                       and out["rows_87_89"]["nonzero"])
@@ -183,11 +189,12 @@ def main() -> int:
     ap.add_argument("--family", type=Path, required=True)
     ap.add_argument("--control", type=Path, required=True)
     ap.add_argument("--control-checkpoint", type=Path, default=None)
+    ap.add_argument("--control-bg", type=Path, default=None)
     ap.add_argument("--json", type=Path, default=None)
     args = ap.parse_args()
 
-    ls, fam = load_cl(args.family)
-    lc, ctl = load_cl(args.control)
+    ls, fam, _ = load_cl(args.family)
+    lc, ctl, ctl_excluded = load_cl(args.control)
     if not np.array_equal(ls, lc):
         raise SystemExit("family and control multipoles differ")
     ls = ls.astype(float)
@@ -201,7 +208,24 @@ def main() -> int:
             ref_a_tc = float(fd["a_tc"]) if "a_tc" in fd.files else None
             n_expected = int(fd["nk"]) if "nk" in fd.files else len(ls)
         rep["machine"] = machine_rows(args.control_checkpoint, n_expected,
-                                      ref_a_start, ref_a_tc)
+                                      ref_a_start, ref_a_tc, ctl_excluded)
+    elif ctl_excluded is not None:
+        rep["machine"] = {"excluded": ctl_excluded,
+                          "no_exclusions": len(ctl_excluded) == 0}
+
+    if args.control_bg is not None:
+        with np.load(args.control_bg) as bg:
+            dc = float(bg["dc"])
+            x = np.asarray(bg["x"], dtype=float)
+            om = float(bg["Om"])
+            h = float(bg["h"])
+        rep["control_bg"] = {
+            "dc": dc, "x_min": float(x.min()), "x_max": float(x.max()),
+            "Om": om, "h": h,
+            "dc_zero": dc == 0.0,
+            "x_negative": bool(np.all(x < 0.0)),
+            "finite": bool(np.all(np.isfinite(x))),
+        }
 
     for name in ("TT", "EE"):
         if np.any(fam[name] <= 0.0) or np.any(ctl[name] <= 0.0):
