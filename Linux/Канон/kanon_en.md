@@ -1294,22 +1294,40 @@ md5 `0063e6361437a1305a24fd33b4930da6`.
 
 **After the pre-registration (06.12.2026, 21:00).** The `z_tc` test at the exact point `k = 0,0999417` produced a signature: `z_tc = 20000` lowers the smoothed `Θ_l²` by about 1% in the broad band `l = 300–1200` (1,04% at 1300, 1,36% at 1400), which agrees with the `+0,8%` drift in sign and order but is not a confirmation: `C_l` is an integral over `k`. Item 3 unchanged: the zone is closed until the run with `z_tc = 20000`; the numerical profile of `ΔC_l` — after the pilot; the comparison criterion — 1.53.
 
-**Addendum 11.12.2026, 07:30 MSK; r3 — 11:15 MSK (before the numbers of the corrected `δc = 0` control were opened).**
+**Addendum 11.12.2026, 07:30 MSK; r3 — 11:15 MSK; control stop —
+12:05 MSK (the control numbers were not opened).**
 The r2 control `family_dc000_k03_20261211` (run 48711712876, 2267 points,
-background `family_m09_dc000`) is rejected by the pole: `k_pole = √3H|x|`
-runs from `7,7·10⁻¹¹` to `0,3444` and crosses the whole grid, `C_l` is
-`4,2·10⁵³` at `l = 2`; this violates M4 of r2 — a stop, not a signal
-(report `report_control_dc000_failure_20261211.md`). The corrected control
-`family_dcpert0_k03_20261211` uses the family background
-`family_m09_dc006_ai1e8` with the perturbation coupling switched off and
-the common exclusions `[87, 88, 89]`; its `C_l` has not been opened.
+background `family_m09_dc000`) is rejected by the pole. In `metric_fam`
+the denominator is `2(k² − 3H_conf²x²)`, `H_conf = aH_phys`, so
+`k_pole = √3·H_conf·|x|`: for r2 it runs `7,65·10⁻¹⁵ → 0,3444` (code
+units) and crosses the low block `k/H₀ < 0,3444` — 51 rows,
+`k < 7,91·10⁻⁵` Mpc⁻¹, not the whole grid; `C_l` is `4,2·10⁵³` at
+`l = 2`. This violates M4 of r2 — a stop, not a signal. Correction to the
+earlier "whole grid" wording: the early values were taken with `H_phys`
+and were too large by `1/a`; the verdict is unchanged, the low rows
+dominate `l = 2` (report `report_control_dc000_failure_20261211.md`, §6).
+
+The r3 control `family_dcpert0_k03_20261211` (family background, `dc = 0`
+in the perturbations) is rejected by the sanity points: point 64
+(`k = 1,395·10⁻⁴`) gives `max|TH| = 6,87·10³¹` at `l = 2` with `LSODA`
+and `Radau` bit for bit — inconsistent linearisation (background solved
+with `dc = 0,06`, perturbations with `dc = 0`), a zero mode grows. The r4
+control (a `dc = 0` background with `x(a_start) ≠ 0`) is also rejected:
+without the coupling `x` decays as `a⁻¹`, and the pole
+`√3·H_conf·|x|` falls as `a⁻²`, sweeping the low block from above.
+**Criterion 4 is structurally blocked** until the pole is regularised or
+the gauge is changed; T1–T6 were not computed and the thresholds did not
+move. Report:
+`Отчёты-расчётов/report_control_dcpert0_failure_20261211.md`.
+
 Frozen snapshot:
 `Отчёты-расчётов/prediction_family_cmb_20261211_addendum_r3.md`,
 md5 `93ee3f312290dd89df0a5b83074ba47b`; r1/r2 remain history. The file of
 06.12 (`0063e636…`) is not touched. r2 corrects T2 (the plateau, not all
 `l ≲ 30`), T3 (this is P1, not the μ-toy) and T5 (a minimum/sign change,
-not an exact zero); r3 corrects the control definition and M4/M5, and
-leaves T1–T6 unchanged.
+not an exact zero); r3 corrected the control definition and M4/M5, and
+left T1–T6 unchanged, but the r3 control itself was rejected before the
+numbers.
 
 The canon version stays 1.96: this is a pre-registration; it enters
 1.97 after criterion 4 is closed.

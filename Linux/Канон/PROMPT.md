@@ -26,14 +26,19 @@ closed, the `C_l` numbers are not a verdict, and the archived draft is not
 canon.
 2.10: the prediction register of 11.12.2026 (M1-M6 machine, T1-T6 theory,
 `Sigma = 1` long knowledge) is an addendum to `2.13-bis`, frozen before the
-corrected `dc = 0` control numbers were opened; the current snapshot is
+control numbers were opened; the current snapshot is
 `Отчёты-расчётов/prediction_family_cmb_20261211_addendum_r3.md`, md5
 `93ee3f31…`; r1/r2 remain history and record the corrected rows (T2 plateau,
-T3 is P1, T5 minimum) and the r3 control correction (the r2 control
-`family_m09_dc000` is rejected by the pole sweep; the corrected control uses
-the family background with the perturbation coupling off, common exclusions
-87-89). An M-row violation is a bug or a stop, a T-row violation means the
-theory loses; the 06.12 file is not edited. The addendum enters 1.97.
+T3 is P1, T5 minimum). The r2 control `family_m09_dc000` is rejected by the
+pole; the r3 control (family background, perturbation coupling off) is
+rejected by inconsistent linearisation (point 64: `6,87·10³¹` on both LSODA
+and Radau); the r4 background with `x(a_start) ≠ 0` is rejected because
+without the coupling `x` decays as `a⁻¹` and the pole sweeps the low block.
+Criterion 4 is structurally blocked until the pole is regularised or the
+gauge is changed; T1-T6 were not measured and 1.97 waits for a decision. An
+M-row violation is a bug or a stop, a T-row violation means the theory
+loses; the 06.12 file is not edited. The addendum enters 1.97 only after
+criterion 4 is closed.
 
 This is an operating prompt: procedure, routing, environment. It is not a source
 of numbers, criteria, statuses or verdicts. `Канон/KANON.md` is the only source
