@@ -1294,6 +1294,93 @@ md5 `0063e6361437a1305a24fd33b4930da6`.
 
 **After the pre-registration (06.12.2026, 21:00).** The `z_tc` test at the exact point `k = 0,0999417` produced a signature: `z_tc = 20000` lowers the smoothed `Θ_l²` by about 1% in the broad band `l = 300–1200` (1,04% at 1300, 1,36% at 1400), which agrees with the `+0,8%` drift in sign and order but is not a confirmation: `C_l` is an integral over `k`. Item 3 unchanged: the zone is closed until the run with `z_tc = 20000`; the numerical profile of `ΔC_l` — after the pilot; the comparison criterion — 1.53.
 
+**Addendum 11.12.2026, 07:30 MSK (before the numbers of the `δc = 0` control were opened).**
+The control `family_dc000_k03_20261211` (run 48711712876, 2267 points,
+background `family_m09_dc000`) is running; its `C_l` has not been opened.
+The register below is fixed before the numbers. Frozen snapshot:
+`Отчёты-расчётов/prediction_family_cmb_20261211_addendum.md`,
+md5 `1fb47fef2930a0c57e8e8dd75da9ec68`. The file of 06.12
+(`0063e636…`) is not touched.
+
+The canon version stays 1.96: this is a pre-registration; it enters
+1.97 after criterion 4 is closed.
+
+Labels: **M** — machine (violation = bug/stop), **T** — theoretical
+(violation = the theory loses), **Σ** — long knowledge. This is not the
+global legend ✅/⚠️/⛔.
+
+**Assessment of the six submitted.**
+- **M1** — an invariant already passed, not a prediction: regression (a),
+  `δc = 0` on 64 `kconv64`, `max|Δ| = 0`, level A (09.12.2026,
+  §1.92); cross-platform — the §1.76 thresholds (`TH` rms ≤ `1,3·10⁻⁷`,
+  `C_l` rms ≤ `4,6·10⁻⁷`). The error: it compares the `δc = 0` reference
+  on `kconv64`, not the family spectrum of 2267; bitwise equality holds
+  only on one platform.
+- **M2** — this is P4. The error: the tolerance is not "of the tail" but
+  ≤5% of the full `μ − 1` at `k = 0,15`; the comparison is with the
+  ε-control at `δc = 0,06`. A zero on the peaks at `m = 30` is a bug,
+  the response is 82/91/97/99%.
+- **M3** — this is P1/P6. The error: `m = 30` in the ISW zone is a
+  **null** control, not a 1–9% response; 1–9% is the residual of
+  `m = 30` at `l = 10–30` (0,07% at `l = 2`, 9,3% at `l = 30` of the
+  full `μ − 1`), not the family response.
+- **T1** — P2 plus something new: the uniformity of the shift of the
+  first/third peaks and of the TE zeros, ±0,05% between them. The
+  absolute P2 is not "the theory loses" directly: at
+  `|α − 0,31%| > 0,05%` one first looks for an error of the
+  ε-procedure/channel. On the current `D_l` the threshold is
+  unreachable (`α` from −0,27% to 0,00%, jitter 0,12–0,16% rms); the
+  check is on the family/control ratio, otherwise "not measured".
+- **T2** — a bet, not a conclusion: `β = +δc` closes the sign of the
+  coupling, but the sign of the full ISW is not determined (§2.13,
+  §4.3); the QS curve is even in `β` and does not include the field in
+  the metric. The bet: in the plateau `l = 10–30` the family is below
+  the control; a loss breaks the naive chain, not the coupling sign.
+- **T3** — a prediction of the μ-toy, a separate hypothesis, not of
+  the family channel; the ladder 43/79/93/98/99% is P1, a flat
+  residual refutes it. For the family channel — T5.
+
+**New machine ones (violation = bug/stop).**
+- **M4.** Control 2267/2267, `excluded = []`, `TH`/`EH` finite;
+  `x ≈ −4,6·10⁻¹⁹`, `dc = 0`, no pole. A red point/exclusion is a
+  bug, not physics.
+- **M5.** Indices 87–89 (`k = 3,5966555/3,7478547/3,90541·10⁻⁴`) are
+  real in the control, not zeros; in the family run they were stubs.
+  A zero there is a stub leak, a bug.
+- **M6.** A repeat of point 1133 (`k = 0,12885999285920263`) on the
+  phone: `max|ΔTH| = max|ΔEH| = 0` on one platform; cross-platform —
+  the §1.76 thresholds for `TH`/`EH` (`C_l` is not built from one
+  point).
+
+**New theoretical ones (violation = the theory loses).**
+- **T4.** After removing the `+0,31%` shift the TT family/control
+  ratio in the bins 200–300, 300–500, 500–800 is >1, amplitude
+  0,1–0,3%; EE of the same sign, TE follows `C_TE`. A bet: P3 does not
+  predict the sign, the different `Ωm` of the background may give the
+  other sign.
+- **T5.** The family/control ratio at `l = 2–30` follows the QS shape:
+  positive at `l ≲ 7`, ≈0 near `l ≈ 8`, negative at `l ≳ 10`; the
+  magnitude — the §2.13-ter curve (`+2,0%` at `l = 2`, `−2,3%` at
+  `l = 30`). What is checked is the sign and the zero, not the
+  absolute.
+- **T6.** At `l = 1201–1500` the ratio is smooth, with no new
+  oscillations >`0,5%` peak-to-peak; the threshold is tied to the
+  current TT residual `0,453%` and marked ⚠️: if the control noise is
+  larger — "not measured".
+
+**Long knowledge.** **Σ = 1** at `μ > 1` — already §4.8 (`Φ = Ψ`, the
+`δρ_φ` contribution is suppressed by `(H/k)²`). Future CMB lensing
+against growth: lensing as in ΛCDM with enhanced growth;
+desynchronisation — a signal. There is no number now, it does not enter
+the verdict.
+
+**Rules.** M-rows: a violation is a bug/stop, not a signal; do not
+average or silently exclude. T-rows: a violation means the theory
+loses; record it, do not tune. The thresholds are pre-registered and do
+not change post hoc; if a threshold is unmeasurable — "not measured".
+`camb_cl` is a proxy, not a control; the real comparison is with the
+`δc = 0` control (run 48711712876).
+
 ### 2.13-ter. The family run: control, recombination and prediction (pre-registration, 08.12.2026)
 
 Status: the comparison is fixed **before** the implementation of the

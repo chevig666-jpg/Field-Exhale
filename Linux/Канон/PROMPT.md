@@ -1,6 +1,6 @@
 # PROJECT PROMPT: KANON AND MACHINES
 
-Version 2.9 - 2026-12-11 - written against canon 1.96
+Version 2.10 - 2026-12-11 - written against canon 1.96
 
 2.1: the sections that repeated canon content (machines, 11b commands, units,
 grid, physics traps) are reduced to addresses. This file is an orientation
@@ -24,6 +24,12 @@ checks the mirror.
 2.9: the family CMB first pass is entered as `2.13-квинта`; criterion 4 is not
 closed, the `C_l` numbers are not a verdict, and the archived draft is not
 canon.
+2.10: the prediction register of 11.12.2026 (M1-M6 machine, T1-T6 theory,
+`Sigma = 1` long knowledge) is an addendum to `2.13-bis`, frozen before the
+`dc = 0` control numbers were opened; the snapshot is
+`Отчёты-расчётов/prediction_family_cmb_20261211_addendum.md`, md5
+`1fb47fef…`. An M-row violation is a bug or a stop, a T-row violation means the
+theory loses; the 06.12 file is not edited. The addendum enters 1.97.
 
 This is an operating prompt: procedure, routing, environment. It is not a source
 of numbers, criteria, statuses or verdicts. `Канон/KANON.md` is the only source
@@ -95,7 +101,7 @@ searches headings and lines.
 |---|---|
 | Any number | the `2.x` section that defines it; `8`; `3` and `10` only if it is disputed or historical |
 | New calculation | `4.x` protocol; `5` machine; `6` if a new machine is needed; `7` blockers; `2.x` inputs |
-| CMB 11b | `2.11`; `2.13-бис`; `2.13-тер`; `2.13-кватер`; `2.13-квинта`; `4.9`; `5.10`; `7`; `8` |
+| CMB 11b | `2.11`; `2.13-бис` (with the 11.12 addendum); `2.13-тер`; `2.13-кватер`; `2.13-квинта`; `4.9`; `5.10`; `7`; `8` |
 | Family `dc != 0` | `2.6`; `2.12`; `2.13`; `4.3`; `4.4`; `5.4`-`5.8`; `8` |
 | Growth and ISW | `2.10`; `4.7`; `4.8`; `5.7`; `5.11`; `5.12`; `8` |
 | Normalization | `2.12`; `2.13`; `4.1`; `4.3`; `7`; `8` |
@@ -319,8 +325,9 @@ it.
 ## 9. CMB 11b
 
 The protocol, the step criteria, the run rules and the current status are in
-`4.9`; the family pre-registration is in `2.13-бис`–`2.13-кватер`, and the
-first-pass result is in `2.13-квинта`; the file map is `5.10`. Read them before touching 11b. Nothing below
+`4.9`; the family pre-registration is in `2.13-бис`–`2.13-кватер` (with the
+11.12 addendum), and the first-pass result is in `2.13-квинта`; the file map is
+`5.10`. Read them before touching 11b. Nothing below
 repeats their numbers.
 
 Working copies: run only `Расчётные-машины/Оптимизация/cmb11b*.py`; the copies in
