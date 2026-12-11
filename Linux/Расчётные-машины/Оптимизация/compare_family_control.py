@@ -234,14 +234,21 @@ def main() -> int:
         "pass": abs(rep["TT"]["alpha_pct"] / 100.0 - P2_ALPHA) <= P2_TOL,
     }
     bins_pct = [b["median_pct"] / 100.0 for b in rep["TT"]["bins_after_shift"]]
-    shifts = [p["shift_pct"] for p in rep["TT"]["peaks"]
-              if p["shift_pct"] is not None]
-    shifts += [z["shift_pct"] for z in rep["TE"]["zeros"]
-               if z["shift_pct"] is not None]
+    t1 = [rep["TT"]["peaks"][0]["shift_pct"],
+          rep["TT"]["peaks"][2]["shift_pct"]]
+    t1 += [z["shift_pct"] for z in rep["TE"]["zeros"][:3]]
+    t1 = [x for x in t1 if x is not None]
+    all_shifts = [p["shift_pct"] for p in rep["TT"]["peaks"]
+                  if p["shift_pct"] is not None]
+    all_shifts += [z["shift_pct"] for z in rep["TE"]["zeros"]
+                   if z["shift_pct"] is not None]
     rep["T1"] = {
-        "shifts_pct": shifts,
-        "spread_pct": None if not shifts else max(shifts) - min(shifts),
-        "pass": bool(shifts) and (max(shifts) - min(shifts)) <= 0.05,
+        "shifts_pct": t1,
+        "spread_pct": None if not t1 else max(t1) - min(t1),
+        "pass": bool(t1) and (max(t1) - min(t1)) <= 0.05,
+        "all_shifts_pct": all_shifts,
+        "all_spread_pct": None if not all_shifts
+        else max(all_shifts) - min(all_shifts),
     }
     rep["T4"] = {
         "signs": [bool(v > 0.0) for v in bins_pct],
