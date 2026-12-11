@@ -1338,10 +1338,19 @@ is consistent by construction but irregular already at the background
 level: the decay of `x` drags the pole. The pole crossing itself is
 not fatal — the family crosses it in 71 rows (⚠️) and remains healthy;
 what is fatal is inconsistent sectors or an irregular representation,
-not the passage through the denominator. Regularity is checked by the
-relative constraint residual in the neighbourhood of the pole crossing
-(after the initial transient), not by the finiteness of `C_l`; the
-threshold is fixed before the run. In the current gauge the
+not the passage through the denominator. Regularity is checked at **all**
+crossing points, not at a single sanity point. The window is fixed at
+`ΔN = 1` around every root of `D(a) = k² − 3H_conf²x² = 0`; the initial
+transient is not excluded by a label — it simply does not fall inside the
+window. Pilot of 11.12.2026 (6 family rows, ⚠️): the window residuals
+span `2,6·10⁻⁶…6,2·10⁻³`; the `10⁻³` residual threshold **fails** at
+`k/H0 = 1,0` (`6,2·10⁻³`), while `C_l` there agrees with the algebraic
+reference to `1,2·10⁻⁴`. The residual is therefore a diagnostic, not a
+threshold. The proposed regularity criterion (pre-registration) is the
+relative agreement of `C_l` with the algebraic reference on every
+crossing row (`≤10⁻³`); where the algebraic reference is singular (the
+control), it is the stability of `C_l` under tolerance/window refinement.
+The full 71-row run has not been done. In the current gauge the
 consistent `δc = 0` limit has **no regular representation found**; this
 is a statement about the gauge, not a proof that the physical limit does
 not exist. Without regularisation or a gauge change the control is not

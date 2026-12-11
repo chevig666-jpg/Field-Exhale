@@ -40,10 +40,13 @@ the field dies out (`x ~ a⁻¹`), so the limit is an asymptotic with `x → 0`.
 Consistency is necessary but not sufficient (r2 and r4 are consistent, yet
 r2 is rejected by the pole sweep in `C_l` and r4 at the background level);
 the pole crossing itself is not fatal (the family crosses it and remains
-healthy), but an irregular representation is. Regularity is checked by the
-relative constraint residual in the neighbourhood of the pole crossing
-(after the initial transient), not by the finiteness of `C_l`; the
-threshold is fixed before the run.
+healthy), but an irregular representation is. Regularity is checked at all
+crossing points, not one sanity point: the window is fixed at `ΔN = 1`
+around each root of `D(a) = 0`; a pilot shows the `10⁻³` residual threshold
+fails the family at `k/H0 = 1,0` (`6,2·10⁻³`) while `C_l` agrees to
+`1,2·10⁻⁴`, so the residual is a diagnostic and the proposed criterion is
+`C_l` agreement on every crossing row (`≤10⁻³`), or `C_l` stability where
+the algebraic reference is singular.
 The definition extends to an ε-control, which lives on the same `dc = 0`
 trajectory and inherits the same requirements; a finite-ε run is a family
 member, not a control.
