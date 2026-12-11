@@ -165,7 +165,8 @@ def m6_rows(control_ckpt: Path, phone_ckpt: Path, index: int) -> dict:
 def machine_rows(ckpt: Path, n_expected: int,
                  ref_a_start: float | None = None,
                  ref_a_tc: float | None = None,
-                 excluded: list[int] | None = None) -> dict:
+                 excluded: list[int] | None = None,
+                 ref_excluded: list[int] | None = None) -> dict:
     with np.load(ckpt) as d:
         done = np.asarray(d["done"], dtype=bool)
         th = np.asarray(d["TH"], dtype=float)
@@ -201,12 +202,19 @@ def machine_rows(ckpt: Path, n_expected: int,
             a_tc, ref_a_tc, rtol=0.0, atol=1e-18)
     out["settings_match"] = bool(settings)
     out["excluded"] = excluded
-    out["no_exclusions"] = excluded is None or len(excluded) == 0
+    out["ref_excluded"] = ref_excluded
+    excluded_match = True
+    if ref_excluded is not None:
+        excluded_match = excluded == ref_excluded
+    out["excluded_match"] = bool(excluded_match)
+    skip = set(ref_excluded or [])
+    outside = [i for i in range(len(done)) if i not in skip]
+    out["outside_nonzero"] = all(
+        bool(np.any(th[i] != 0.0)) and bool(np.any(eh[i] != 0.0))
+        for i in outside)
     out["M4_pass"] = (out["all_done"] and out["finite"]
-                      and out["settings_match"] and out["no_exclusions"])
-    out["M5_pass"] = (bool(done[87:90].all())
-                      and out["rows_87_89"]["finite"]
-                      and out["rows_87_89"]["nonzero"])
+                      and out["settings_match"] and out["excluded_match"])
+    out["M5_pass"] = out["outside_nonzero"]
     return out
 
 
@@ -222,7 +230,7 @@ def main() -> int:
     ap.add_argument("--json", type=Path, default=None)
     args = ap.parse_args()
 
-    ls, fam, _ = load_cl(args.family)
+    ls, fam, fam_excluded = load_cl(args.family)
     lc, ctl, ctl_excluded = load_cl(args.control)
     if not np.array_equal(ls, lc):
         raise SystemExit("family and control multipoles differ")
@@ -241,10 +249,12 @@ def main() -> int:
             ref_a_tc = float(fd["a_tc"]) if "a_tc" in fd.files else None
             n_expected = int(fd["nk"]) if "nk" in fd.files else len(ls)
         rep["machine"] = machine_rows(args.control_checkpoint, n_expected,
-                                      ref_a_start, ref_a_tc, ctl_excluded)
+                                      ref_a_start, ref_a_tc, ctl_excluded,
+                                      fam_excluded)
     elif ctl_excluded is not None:
         rep["machine"] = {"excluded": ctl_excluded,
-                          "no_exclusions": len(ctl_excluded) == 0}
+                          "ref_excluded": fam_excluded,
+                          "excluded_match": ctl_excluded == fam_excluded}
 
     if args.control_bg is not None:
         with np.load(args.control_bg) as bg:

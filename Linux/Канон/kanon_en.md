@@ -1294,16 +1294,22 @@ md5 `0063e6361437a1305a24fd33b4930da6`.
 
 **After the pre-registration (06.12.2026, 21:00).** The `z_tc` test at the exact point `k = 0,0999417` produced a signature: `z_tc = 20000` lowers the smoothed `Θ_l²` by about 1% in the broad band `l = 300–1200` (1,04% at 1300, 1,36% at 1400), which agrees with the `+0,8%` drift in sign and order but is not a confirmation: `C_l` is an integral over `k`. Item 3 unchanged: the zone is closed until the run with `z_tc = 20000`; the numerical profile of `ΔC_l` — after the pilot; the comparison criterion — 1.53.
 
-**Addendum 11.12.2026, 07:30 MSK (before the numbers of the `δc = 0` control were opened).**
-The control `family_dc000_k03_20261211` (run 48711712876, 2267 points,
-background `family_m09_dc000`) is running; its `C_l` has not been opened.
-The register below is fixed before the numbers. Frozen snapshot:
-`Отчёты-расчётов/prediction_family_cmb_20261211_addendum_r2.md`,
-md5 `198a4088b077fa27e3b55c34152dabf5`; r1
-(`prediction_family_cmb_20261211_addendum.md`, md5 `1fb47fef…`) remains
-history. The file of 06.12 (`0063e636…`) is not touched. r2 corrects T2
-(the plateau, not all `l ≲ 30`), T3 (this is P1, not the μ-toy) and T5
-(a minimum/sign change, not an exact zero) before the numbers.
+**Addendum 11.12.2026, 07:30 MSK; r3 — 11:15 MSK (before the numbers of the corrected `δc = 0` control were opened).**
+The r2 control `family_dc000_k03_20261211` (run 48711712876, 2267 points,
+background `family_m09_dc000`) is rejected by the pole: `k_pole = √3H|x|`
+runs from `7,7·10⁻¹¹` to `0,3444` and crosses the whole grid, `C_l` is
+`4,2·10⁵³` at `l = 2`; this violates M4 of r2 — a stop, not a signal
+(report `report_control_dc000_failure_20261211.md`). The corrected control
+`family_dcpert0_k03_20261211` uses the family background
+`family_m09_dc006_ai1e8` with the perturbation coupling switched off and
+the common exclusions `[87, 88, 89]`; its `C_l` has not been opened.
+Frozen snapshot:
+`Отчёты-расчётов/prediction_family_cmb_20261211_addendum_r3.md`,
+md5 `93ee3f312290dd89df0a5b83074ba47b`; r1/r2 remain history. The file of
+06.12 (`0063e636…`) is not touched. r2 corrects T2 (the plateau, not all
+`l ≲ 30`), T3 (this is P1, not the μ-toy) and T5 (a minimum/sign change,
+not an exact zero); r3 corrects the control definition and M4/M5, and
+leaves T1–T6 unchanged.
 
 The canon version stays 1.96: this is a pre-registration; it enters
 1.97 after criterion 4 is closed.

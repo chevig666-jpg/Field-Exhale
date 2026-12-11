@@ -35,6 +35,10 @@ on:
         description: "use M.Bg (needed for the family and its controls)"
         type: boolean
         default: false
+      exclude_indices:
+        description: "comma-separated k-grid indices excluded from C_l (optional)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -81,10 +85,15 @@ jobs:
           NUNIFORM: ${{ inputs.n_uniform }}
           BG: ${{ inputs.bg_tag }}
           PHYS: ${{ inputs.physical_bg && '--physical-bg' || '' }}
+          EXCLUDE: ${{ inputs.exclude_indices }}
           SHARD: ${{ matrix.shard }}
         run: |
           cd "Linux/Расчётные-машины/Оптимизация"
           NK=$(python3 -c "import numpy as np,sys; print(len(np.load(sys.argv[1])))" "$GRID")
+          EXCL=""
+          if [ -n "$EXCLUDE" ]; then
+            for i in ${EXCLUDE//,/ }; do EXCL="$EXCL --exclude-index $i"; done
+          fi
           timeout 12600 python3 cmb11b_cl.py \
             --grid-file "$GRID" \
             --tag "$TAG" --bg-tag "$BG" $PHYS \
@@ -92,7 +101,7 @@ jobs:
             --n-uniform "$NUNIFORM" --ztc "$ZTC" --a-start "$ASTART" \
             --index-start "$SHARD" --index-stop "$NK" --index-step "$NSHARDS" \
             --checkpoint-every 5 --report-every 10 \
-            --no-sync --stall-timeout 3600 || test $? -eq 124
+            --no-sync --stall-timeout 3600 $EXCL || test $? -eq 124
 
       - name: Upload shard checkpoint
         if: always()
@@ -137,16 +146,21 @@ jobs:
           NUNIFORM: ${{ inputs.n_uniform }}
           BG: ${{ inputs.bg_tag }}
           PHYS: ${{ inputs.physical_bg && '--physical-bg' || '' }}
+          EXCLUDE: ${{ inputs.exclude_indices }}
         run: |
           python3 tools/merge_checkpoint_shards.py \
             --output "Linux/Данные-КМВ/cmb11b_checkpoint_${TAG}.npz" \
             --expect-tag "$TAG" shards/shard-*/*.npz
           cd "Linux/Расчётные-машины/Оптимизация"
+          EXCL=""
+          if [ -n "$EXCLUDE" ]; then
+            for i in ${EXCLUDE//,/ }; do EXCL="$EXCL --exclude-index $i"; done
+          fi
           python3 cmb11b_cl.py \
             --grid-file "$GRID" \
             --tag "$TAG" --bg-tag "$BG" $PHYS \
             --lmax "$LMAX" --workers 1 --solver LSODA \
-            --n-uniform "$NUNIFORM" --ztc "$ZTC" --a-start "$ASTART" --no-sync
+            --n-uniform "$NUNIFORM" --ztc "$ZTC" --a-start "$ASTART" --no-sync $EXCL
 
       - name: Upload final products
         if: always()
