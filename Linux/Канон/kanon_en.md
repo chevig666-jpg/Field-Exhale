@@ -1339,8 +1339,9 @@ level: the decay of `x` drags the pole. The pole crossing itself is
 not fatal — the family crosses it in 71 rows (⚠️) and remains healthy;
 what is fatal is inconsistent sectors or an irregular representation,
 not the passage through the denominator. Regularity is checked by the
-constraint residual along the trajectory, not by the finiteness of `C_l`;
-the threshold is fixed before the run. In the current gauge the
+relative constraint residual in the neighbourhood of the pole crossing
+(after the initial transient), not by the finiteness of `C_l`; the
+threshold is fixed before the run. In the current gauge the
 consistent `δc = 0` limit has **no regular representation found**; this
 is a statement about the gauge, not a proof that the physical limit does
 not exist. Without regularisation or a gauge change the control is not

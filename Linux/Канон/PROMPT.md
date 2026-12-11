@@ -41,8 +41,9 @@ Consistency is necessary but not sufficient (r2 and r4 are consistent, yet
 r2 is rejected by the pole sweep in `C_l` and r4 at the background level);
 the pole crossing itself is not fatal (the family crosses it and remains
 healthy), but an irregular representation is. Regularity is checked by the
-constraint residual along the trajectory, not by the finiteness of `C_l`;
-the threshold is fixed before the run.
+relative constraint residual in the neighbourhood of the pole crossing
+(after the initial transient), not by the finiteness of `C_l`; the
+threshold is fixed before the run.
 The definition extends to an ε-control, which lives on the same `dc = 0`
 trajectory and inherits the same requirements; a finite-ε run is a family
 member, not a control.
