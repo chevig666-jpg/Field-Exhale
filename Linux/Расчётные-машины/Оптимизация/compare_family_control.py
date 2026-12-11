@@ -136,6 +136,32 @@ def ratio_stats(ls: np.ndarray, fam: np.ndarray, ctl: np.ndarray,
     }
 
 
+M6_RMS_TH = 1.3e-7
+M6_RMS_EH = 2.2e-7
+
+
+def m6_rows(control_ckpt: Path, phone_ckpt: Path, index: int) -> dict:
+    with np.load(control_ckpt) as c, np.load(phone_ckpt) as p:
+        th_c = np.asarray(c["TH"][index], dtype=float)
+        eh_c = np.asarray(c["EH"][index], dtype=float)
+        th_p = np.asarray(p["TH"][index], dtype=float)
+        eh_p = np.asarray(p["EH"][index], dtype=float)
+    dth = th_p - th_c
+    deh = eh_p - eh_c
+    rms_th = float(np.sqrt(np.mean(dth ** 2)))
+    rms_eh = float(np.sqrt(np.mean(deh ** 2)))
+    return {
+        "index": index,
+        "max_abs_TH": float(np.max(np.abs(dth))),
+        "max_abs_EH": float(np.max(np.abs(deh))),
+        "rms_TH": rms_th,
+        "rms_EH": rms_eh,
+        "bitwise": bool(np.array_equal(th_c, th_p)
+                        and np.array_equal(eh_c, eh_p)),
+        "pass": rms_th <= M6_RMS_TH and rms_eh <= M6_RMS_EH,
+    }
+
+
 def machine_rows(ckpt: Path, n_expected: int,
                  ref_a_start: float | None = None,
                  ref_a_tc: float | None = None,
@@ -190,6 +216,9 @@ def main() -> int:
     ap.add_argument("--control", type=Path, required=True)
     ap.add_argument("--control-checkpoint", type=Path, default=None)
     ap.add_argument("--control-bg", type=Path, default=None)
+    ap.add_argument("--phone-checkpoint", type=Path, default=None,
+                    help="phone repeat for M6")
+    ap.add_argument("--phone-index", type=int, default=1133)
     ap.add_argument("--json", type=Path, default=None)
     args = ap.parse_args()
 
@@ -200,6 +229,10 @@ def main() -> int:
     ls = ls.astype(float)
 
     rep: dict = {"family": str(args.family), "control": str(args.control)}
+
+    if args.phone_checkpoint is not None and args.control_checkpoint is not None:
+        rep["M6"] = m6_rows(args.control_checkpoint, args.phone_checkpoint,
+                            args.phone_index)
 
     if args.control_checkpoint is not None:
         with np.load(args.family) as fd:
