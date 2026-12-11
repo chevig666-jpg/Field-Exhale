@@ -1,6 +1,6 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 1.97, 12.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 1.97.1, 12.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -704,12 +704,15 @@ The merge at `k = 0.2` was done on 11.12; the product
 `cmb11b_cl_recover_k03_20261211.npz` has 2267 points, `k = 10⁻⁵…0.3`,
 `excluded = [87, 88, 89]`. It was not part of 1.96.
 
-**Criterion 4.** No admissible `δc = 0` control exists in the current gauge:
-r2 is a forcing `∝ 1/k²` (`max|C|·k² = 2.773·10⁻⁵` on all 71 rows, `x` no
-longer protects the Poisson denominator), r3 is an inconsistent
-linearisation, r4 has decaying `x`. This is a statement about the gauge, not
-about physical non-existence of the limit. T1–T6 were not measured and no
-threshold was moved.
+**Criterion 4 is not met.** No admissible `δc = 0` control exists in the
+current gauge: r2 is a forcing `∝ 1/k²` (`max|C|·k² = 2.773·10⁻⁵` on all
+71 rows, `x` no longer protects the Poisson denominator), r3 is an
+inconsistent linearisation, r4 has decaying `x`. This is a statement about
+the gauge, not about physical non-existence of the limit. T1–T6 were not
+measured and no threshold was moved. The regularity test passed below is
+**separate**: it compares the `δc = 0.06` branch with the same branch
+computed algebraically and says nothing about the magnitude of `ε` in the
+CMB.
 
 **Family freeze on 71 rows** (`idx 19–89`, `k = 2.187·10⁻⁵…3.905·10⁻⁴`
 Mpc⁻¹). Free evolution of `Φ` with the exact projection `C_0 = 0` against the
@@ -742,6 +745,18 @@ same low end (spread `≤0.21` percentage points). Hence: **low `l` is fixed by
 filling, high `l` depends neither on the choice of the fill nor on the fill
 itself**; the `21–52%` is the price of the cut window, not a property of the
 model. The merge reproduces the canonical product bitwise on untouched rows.
+
+1.97.1 — 12.12.2026: the χ² caption is fixed before the calculation, the
+wording of criterion 4 is corrected.
+
+Criterion 4 is **not met**, not "passed": the family regularity test
+compares the `δc = 0.06` branch with itself and says nothing about `ε` in
+the CMB. Therefore the Planck χ² is a comparison of **model with data**,
+not "prediction against control": there is no `δc = 0` control, and χ²
+cannot close criterion 4, replace it, or change its status. Any χ² verdict
+is worded as "model against data" with an explicit note that the null
+branch is not tested. This is a caption under the plot, not a threshold;
+no threshold was moved.
 
 Open: Planck χ² (no TT/TE/EE files), the ARM/x86 platform audit, the 16 r3/r4
 shards are forbidden (both configurations rejected), the nature of the pole
@@ -1829,7 +1844,7 @@ mean the "recompute" of the legend), ⛔ — not a canon number (rejected or not
 | Pole `k = √3·ℋ·|x|`, `k_max(a_start)` | ✅ | analytics and the flip test; the question beyond the pole is open |
 | `C_l` against the CAMB proxy | ⚠️ | not the same background; not the pre-registered control |
 | Peak shift `α` | ⛔ | the fit is unstable, the `0.05%` threshold is unreachable |
-| χ² | ⛔ | no official Planck files |
+| χ² | ⛔ | no official Planck files; model against data, not against a control (1.97.1) |
 | Tail 662 (`k = 0.2–0.3`) | ✅ | merged on 11.12; 2267-point product, 1.97 |
 | Pilot percentages | ⛔ | "rejected variant versus new" |
 
@@ -2644,6 +2659,7 @@ The system python 3.14 is under PEP 668, so install only inside the venv.
 **Step 5. χ².**
 - Only by the official Planck TT/TE/EE files in `Первоисточники/planck/`.
 - **Criterion 5:** χ² with the dof and covariance stated; without the files — only `ΔC_l/C_l`, without substituting χ².
+- **Caption (1.97.1, before the calculation):** χ² is a comparison of **model with data**, not "prediction against control": there is no `δc = 0` control (criterion 4 is not met), so χ² does not close criterion 4, does not replace it and does not change its status. The verdict is worded as "model against data" with an explicit note that the null branch is not tested.
 
 **The order is rigid:** 0 → 1 → 2 → 3 → 4 → 5. Steps 1–2 must not be swapped: without a k-convergence criterion 1 is meaningless. Step 4 must not start before step 2: the family spectrum is compared against an already valid control.
 
