@@ -63,6 +63,12 @@ def resample(ls: np.ndarray, cl: np.ndarray, alpha: float) -> np.ndarray:
     return np.exp(spl(np.log(ls / (1.0 + alpha))))
 
 
+def resample_signed(ls: np.ndarray, cl: np.ndarray,
+                    alpha: float) -> np.ndarray:
+    """Sign-changing C_l at l / (1 + alpha), linear in l."""
+    return np.interp(ls / (1.0 + alpha), ls, cl)
+
+
 def alpha_from_residual(ls: np.ndarray, fam: np.ndarray, ctl: np.ndarray,
                         lo: float, hi: float, deg: int) -> tuple[float, float]:
     m = (ls >= lo) & (ls <= hi)
@@ -166,7 +172,9 @@ def machine_rows(ckpt: Path, n_expected: int,
             a_tc, ref_a_tc, rtol=0.0, atol=1e-18)
     out["settings_match"] = bool(settings)
     out["M4_pass"] = out["all_done"] and out["finite"] and out["settings_match"]
-    out["M5_pass"] = out["rows_87_89"]["finite"] and out["rows_87_89"]["nonzero"]
+    out["M5_pass"] = (bool(done[87:90].all())
+                      and out["rows_87_89"]["finite"]
+                      and out["rows_87_89"]["nonzero"])
     return out
 
 
@@ -234,9 +242,9 @@ def main() -> int:
     ctl_shift = resample(ls, ctl["TT"], alpha_tt)
     rep["TT"]["bins_after_shift"] = [
         ratio_stats(ls, fam["TT"], ctl_shift, *b) for b in BINS]
+    raw_ratio = fam["TT"] / ctl["TT"]
     rep["TT"]["low_l"] = {
-        str(int(l)): 100.0 * (float(fam["TT"][int(l) - int(ls[0])])
-                              / float(ctl["TT"][int(l) - int(ls[0])]) - 1.0)
+        str(int(l)): 100.0 * (float(np.interp(l, ls, raw_ratio)) - 1.0)
         for l in (2, 4, 8, 15, 30)
     }
     m = (ls >= 1201) & (ls <= 1500)
@@ -272,11 +280,44 @@ def main() -> int:
         "all_spread_pct": None if not all_shifts
         else max(all_shifts) - min(all_shifts),
     }
+    m5 = (ls >= 2) & (ls <= 30)
+    l5 = ls[m5]
+    r5 = savgol_filter(raw_ratio[m5], 7, 2)
+    i5 = int(np.argmin(r5))
+    zc = None
+    for i in range(len(l5) - 1):
+        if (r5[i] - 1.0) * (r5[i + 1] - 1.0) < 0.0:
+            zc = float(l5[i] + (1.0 - r5[i]) * (l5[i + 1] - l5[i])
+                       / (r5[i + 1] - r5[i]))
+            break
+    pos = float(np.median(raw_ratio[(ls >= 2) & (ls <= 5)]))
+    neg = float(np.median(raw_ratio[(ls >= 15) & (ls <= 30)]))
+    t5_pass = (pos > 1.0 and neg < 1.0 and zc is not None
+               and 5.0 <= float(l5[i5]) <= 12.0
+               and abs(float(r5[i5]) - 1.0) <= 0.005)
+    rep["T5"] = {
+        "median_pct_2_5": 100.0 * (pos - 1.0),
+        "median_pct_15_30": 100.0 * (neg - 1.0),
+        "min_l": float(l5[i5]),
+        "min_pct": 100.0 * (float(r5[i5]) - 1.0),
+        "zero_crossing_l": zc,
+        "pass": bool(t5_pass),
+        "note": "raw ratio; geometric alpha kept",
+    }
     rep["T4"] = {
         "signs": [bool(v > 0.0) for v in bins_pct],
         "pass_sign": all(v > 0.0 for v in bins_pct),
         "in_amplitude": all(T4_LO <= abs(v) <= T4_HI for v in bins_pct),
     }
+    rep["TE"]["bins_after_shift"] = []
+    for b in BINS:
+        rb = ratio_stats(ls, fam["TE"], resample_signed(ls, ctl["TE"], alpha_tt), *b)
+        mc = (ls >= b[0]) & (ls <= b[1])
+        med_c = float(np.median(ctl["TE"][mc]))
+        rb["control_sign"] = 0 if med_c == 0.0 else int(np.sign(med_c))
+        rb["same_sign"] = bool(np.sign(rb["median_ratio"] - 1.0)
+                               == np.sign(med_c))
+        rep["TE"]["bins_after_shift"].append(rb)
     rep["T6"] = {
         "peak_to_peak_pct": rep["TT"]["high_l"]["peak_to_peak_pct"],
         "pass": rep["TT"]["high_l"]["peak_to_peak_pct"] <= 100.0 * T6_MAX_P2P,
