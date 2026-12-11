@@ -1,0 +1,226 @@
+"""Family C_l against the δc = 0 control: criterion 4 of §4.9.
+
+Reads the two spectra written by ``cmb11b_cl.py`` (family and control),
+checks the machine rows M4/M5 of the 11.12.2026 addendum on the control
+checkpoint, estimates the peak shift ``alpha`` and the binned ratios of
+the addendum's T4-T6.  Prints a report and optionally writes JSON.
+
+    python3 compare_family_control.py \
+        --family ../../Данные-КМВ/cmb11b_cl_recover_k03_20261211.npz \
+        --control ../../Данные-КМВ/cmb11b_cl_family_dc000_k03_20261211.npz \
+        --control-checkpoint ../../Данные-КМВ/cmb11b_checkpoint_family_dc000_k03_20261211.npz
+
+The estimator is a shift-and-smooth: control is resampled at
+``l / (1 + alpha)``, the log ratio is detrended by a polynomial in
+``log l``, and ``alpha`` minimises the residual rms.  The acoustic
+oscillations are the signal, the polynomial only removes the smooth
+amplitude difference.  Thresholds are the pre-registered ones; the
+script never tunes them.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+from scipy.interpolate import CubicSpline
+from scipy.signal import savgol_filter
+
+ALPHA_RANGE = 0.01
+ALPHA_GRID = 401
+FIT_RANGE = (150.0, 1000.0)
+LOCAL_WINDOWS = ((150.0, 320.0), (380.0, 650.0), (700.0, 1000.0))
+PEAK_WINDOWS = ((180.0, 260.0), (480.0, 600.0), (750.0, 870.0))
+BINS = ((200.0, 300.0), (300.0, 500.0), (500.0, 800.0))
+P2_ALPHA = 0.0031
+P2_TOL = 0.0005
+T4_LO, T4_HI = 0.0010, 0.0030
+T6_MAX_P2P = 0.0050
+
+
+def load_cl(path: Path):
+    with np.load(path) as d:
+        ls = np.asarray(d["ls"], dtype=float)
+        out = {
+            "TT": np.asarray(d["Cl_uK2"], dtype=float),
+            "EE": np.asarray(d["Cl_EE_uK2"], dtype=float),
+            "TE": np.asarray(d["Cl_TE_uK2"], dtype=float),
+        }
+    return ls, out
+
+
+def d_l(ls: np.ndarray, cl: np.ndarray) -> np.ndarray:
+    return ls * (ls + 1.0) * cl / (2.0 * np.pi)
+
+
+def resample(ls: np.ndarray, cl: np.ndarray, alpha: float) -> np.ndarray:
+    """Control C_l at the multipoles l / (1 + alpha), log-log cubic."""
+    spl = CubicSpline(np.log(ls), np.log(cl), extrapolate=True)
+    return np.exp(spl(np.log(ls / (1.0 + alpha))))
+
+
+def alpha_from_residual(ls: np.ndarray, fam: np.ndarray, ctl: np.ndarray,
+                        lo: float, hi: float, deg: int) -> tuple[float, float]:
+    m = (ls >= lo) & (ls <= hi)
+    x = np.log(ls[m])
+    y = np.log(fam[m])
+
+    def rms(a: float) -> float:
+        r = y - np.log(resample(ls[m], ctl[m], a))
+        coef = np.polyfit(x, r, deg)
+        return float(np.sqrt(np.mean((r - np.polyval(coef, x)) ** 2)))
+
+    grid = np.linspace(-ALPHA_RANGE, ALPHA_RANGE, ALPHA_GRID)
+    vals = np.array([rms(a) for a in grid])
+    i = int(np.argmin(vals))
+    a0 = grid[i]
+    if 0 < i < len(grid) - 1:
+        y0, y1, y2 = vals[i - 1], vals[i], vals[i + 1]
+        den = y0 - 2.0 * y1 + y2
+        if den != 0.0:
+            a0 += 0.5 * (y0 - y2) / den * (grid[1] - grid[0])
+    return float(a0), float(vals[i])
+
+
+def peak_position(ls: np.ndarray, dl: np.ndarray,
+                  lo: float, hi: float) -> float | None:
+    m = (ls >= lo) & (ls <= hi)
+    if m.sum() < 9:
+        return None
+    y = savgol_filter(dl[m], 15, 2)
+    i = int(np.argmax(y))
+    if i == 0 or i == len(y) - 1:
+        return None
+    x = ls[m]
+    y0, y1, y2 = y[i - 1], y[i], y[i + 1]
+    den = y0 - 2.0 * y1 + y2
+    shift = 0.0 if den == 0.0 else 0.5 * (y0 - y2) / den
+    return float(x[i] + shift * (x[i + 1] - x[i]))
+
+
+def ratio_stats(ls: np.ndarray, fam: np.ndarray, ctl: np.ndarray,
+                lo: float, hi: float) -> dict:
+    m = (ls >= lo) & (ls <= hi)
+    r = fam[m] / ctl[m]
+    med = float(np.median(r))
+    return {
+        "lo": lo, "hi": hi, "median_ratio": med,
+        "median_pct": 100.0 * (med - 1.0),
+        "min_pct": 100.0 * float(np.min(r) - 1.0),
+        "max_pct": 100.0 * float(np.max(r) - 1.0),
+    }
+
+
+def machine_rows(ckpt: Path, n_expected: int) -> dict:
+    with np.load(ckpt) as d:
+        done = np.asarray(d["done"], dtype=bool)
+        th = np.asarray(d["TH"], dtype=float)
+        eh = np.asarray(d["EH"], dtype=float)
+    out = {
+        "path": str(ckpt),
+        "n": int(len(done)),
+        "done": int(done.sum()),
+        "expected": n_expected,
+        "all_done": bool(len(done) == n_expected and done.all()),
+        "finite": bool(np.all(np.isfinite(th)) and np.all(np.isfinite(eh))),
+        "rows_87_89": {
+            "TH": th[87:90].tolist(),
+            "EH": eh[87:90].tolist(),
+            "finite": bool(np.all(np.isfinite(th[87:90]))
+                           and np.all(np.isfinite(eh[87:90]))),
+            "nonzero": bool(np.all(th[87:90] != 0.0)
+                            and np.all(eh[87:90] != 0.0)),
+        },
+    }
+    out["M4_pass"] = out["all_done"] and out["finite"]
+    out["M5_pass"] = out["rows_87_89"]["finite"] and out["rows_87_89"]["nonzero"]
+    return out
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--family", type=Path, required=True)
+    ap.add_argument("--control", type=Path, required=True)
+    ap.add_argument("--control-checkpoint", type=Path, default=None)
+    ap.add_argument("--json", type=Path, default=None)
+    args = ap.parse_args()
+
+    ls, fam = load_cl(args.family)
+    lc, ctl = load_cl(args.control)
+    if not np.array_equal(ls, lc):
+        raise SystemExit("family and control multipoles differ")
+    ls = ls.astype(float)
+
+    rep: dict = {"family": str(args.family), "control": str(args.control)}
+
+    if args.control_checkpoint is not None:
+        rep["machine"] = machine_rows(args.control_checkpoint, len(ls))
+
+    for name in ("TT", "EE", "TE"):
+        a, rms = alpha_from_residual(ls, fam[name], ctl[name],
+                                     FIT_RANGE[0], FIT_RANGE[1], 4)
+        local = [
+            {"window": list(w),
+             "alpha_pct": 100.0 * alpha_from_residual(
+                 ls, fam[name], ctl[name], w[0], w[1], 2)[0]}
+            for w in LOCAL_WINDOWS
+        ]
+        rep[name] = {"alpha_pct": 100.0 * a, "residual_rms": rms,
+                     "local": local}
+
+    rep["TT"]["peaks"] = []
+    for w in PEAK_WINDOWS:
+        pf = peak_position(ls, d_l(ls, fam["TT"]), *w)
+        pc = peak_position(ls, d_l(ls, ctl["TT"]), *w)
+        rep["TT"]["peaks"].append({
+            "window": list(w), "family": pf, "control": pc,
+            "shift_pct": None if pf is None or pc is None
+            else 100.0 * (pf / pc - 1.0),
+        })
+
+    alpha_tt = rep["TT"]["alpha_pct"] / 100.0
+    ctl_shift = resample(ls, ctl["TT"], alpha_tt)
+    rep["TT"]["bins_after_shift"] = [
+        ratio_stats(ls, fam["TT"], ctl_shift, *b) for b in BINS]
+    rep["TT"]["low_l"] = {
+        str(int(l)): 100.0 * (float(fam["TT"][int(l) - int(ls[0])])
+                              / float(ctl["TT"][int(l) - int(ls[0])]) - 1.0)
+        for l in (2, 4, 8, 15, 30)
+    }
+    m = (ls >= 1201) & (ls <= 1500)
+    r = fam["TT"][m] / ctl_shift[m]
+    coef = np.polyfit(ls[m], r, 1)
+    resid = r - np.polyval(coef, ls[m])
+    rep["TT"]["high_l"] = {
+        "slope_per_l": float(coef[0]),
+        "median_pct": 100.0 * float(np.median(r) - 1.0),
+        "peak_to_peak_pct": 100.0 * float(resid.max() - resid.min()),
+    }
+
+    rep["P2"] = {
+        "alpha_pct": rep["TT"]["alpha_pct"],
+        "target_pct": 100.0 * P2_ALPHA,
+        "residual_pct": 100.0 * (rep["TT"]["alpha_pct"] / 100.0 - P2_ALPHA),
+        "pass": abs(rep["TT"]["alpha_pct"] / 100.0 - P2_ALPHA) <= P2_TOL,
+    }
+    bins_pct = [b["median_pct"] / 100.0 for b in rep["TT"]["bins_after_shift"]]
+    rep["T4"] = {
+        "signs": [bool(v > 0.0) for v in bins_pct],
+        "pass_sign": all(v > 0.0 for v in bins_pct),
+        "in_amplitude": all(T4_LO <= abs(v) <= T4_HI for v in bins_pct),
+    }
+    rep["T6"] = {
+        "peak_to_peak_pct": rep["TT"]["high_l"]["peak_to_peak_pct"],
+        "pass": rep["TT"]["high_l"]["peak_to_peak_pct"] <= 100.0 * T6_MAX_P2P,
+    }
+
+    print(json.dumps(rep, indent=2, ensure_ascii=False))
+    if args.json is not None:
+        args.json.write_text(json.dumps(rep, indent=2, ensure_ascii=False),
+                             encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

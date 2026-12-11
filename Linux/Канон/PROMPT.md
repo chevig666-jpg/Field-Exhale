@@ -26,10 +26,12 @@ closed, the `C_l` numbers are not a verdict, and the archived draft is not
 canon.
 2.10: the prediction register of 11.12.2026 (M1-M6 machine, T1-T6 theory,
 `Sigma = 1` long knowledge) is an addendum to `2.13-bis`, frozen before the
-`dc = 0` control numbers were opened; the snapshot is
-`Отчёты-расчётов/prediction_family_cmb_20261211_addendum.md`, md5
-`1fb47fef…`. An M-row violation is a bug or a stop, a T-row violation means the
-theory loses; the 06.12 file is not edited. The addendum enters 1.97.
+`dc = 0` control numbers were opened; the current snapshot is
+`Отчёты-расчётов/prediction_family_cmb_20261211_addendum_r2.md`, md5
+`3498b2e3…`; r1 (`1fb47fef…`) remains history and records the three corrected
+rows (T2 plateau, T3 is P1, T5 minimum). An M-row violation is a bug or a stop,
+a T-row violation means the theory loses; the 06.12 file is not edited. The
+addendum enters 1.97.
 
 This is an operating prompt: procedure, routing, environment. It is not a source
 of numbers, criteria, statuses or verdicts. `Канон/KANON.md` is the only source
