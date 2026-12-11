@@ -1320,22 +1320,35 @@ the gauge is changed; T1–T6 were not computed and the thresholds did not
 move. Report:
 `Отчёты-расчётов/report_control_dcpert0_failure_20261211.md`.
 
-**Definition of the `δc = 0` control (11.12.2026).** In this model the
-limit `δc → 0` is not "the same theory with the coupling term switched
-off" and not a branch replacement in one sector. Without the coupling `x`
-is not held up: in the radiation era it decays as `a⁻¹` (⚠️ diagnostic:
-`x(10⁻⁶) = −1,067·10⁻⁴`, `x(10⁻³) = −5,1·10⁻⁸`), so the field dies out,
-and the limit is an asymptotic with `x → 0`, not a neighbouring branch
-with the same `x(a)`. The control must be a **consistent limit**:
-background and perturbations solved with the same `δc` (in the limit
-`δc = 0`), or a correct limit in which both sectors are consistent. r3
-(family background, `δc = 0` only in the perturbations) violated this
-from above; r4 (a `δc = 0` background with `x(a_start) ≠ 0`) from the
-side: the decay of `x` still drags the pole. The wording "control =
-consistent limit" closes future attempts to substitute a branch.
-Consequence for criterion 4: in the current gauge the consistent
-`δc = 0` limit gives a pole sweep; without regularisation or a gauge
-change the control is not computed.
+**Definition of the `δc = 0` control (11.12.2026; refined).** In this
+model the limit `δc → 0` is not "the same theory with the coupling term
+switched off" and not a branch replacement in one sector. Without the
+coupling `x` is not held up: in the radiation era it decays as `a⁻¹`
+(⚠️ diagnostic: `x(10⁻⁶) = −1,067·10⁻⁴`, `x(10⁻³) = −5,1·10⁻⁸`), so the
+field dies out, and the limit is an asymptotic with `x → 0`, not a
+neighbouring branch with the same `x(a)`. Consistency is **necessary but
+not sufficient**: r2 (a full run) and r4 (by construction) are consistent,
+but r2 is rejected by the pole sweep in `C_l` and r4 by the same sweep at
+the background level before the perturbation run. The control must be a
+**consistent and regular limit**: background and perturbations solved with
+the same `δc`, and the limit must admit a regular representation. r3
+(family background, `δc = 0` only in the perturbations) violated
+consistency from above; r4 (a `δc = 0` background with `x(a_start) ≠ 0`)
+is consistent by construction but irregular already at the background
+level: the decay of `x` drags the pole. The pole crossing itself is
+not fatal — the family crosses it in 71 rows (⚠️) and remains healthy;
+what is fatal is inconsistent sectors or an irregular representation,
+not the passage through the denominator. Regularity is checked by the
+constraint residual along the trajectory, not by the finiteness of `C_l`;
+the threshold is fixed before the run. In the current gauge the
+consistent `δc = 0` limit has **no regular representation found**; this
+is a statement about the gauge, not a proof that the physical limit does
+not exist. Without regularisation or a gauge change the control is not
+computed. The definition extends to an **ε-control**: it lives on the
+same `δc = 0` trajectory and inherits the same requirements; an
+ε-control with finite `ε` is a family member, not a control, and only
+`ε → 0` tests the limit. A separate attempt to introduce it by the old
+logic is closed by this rule in advance.
 
 Frozen snapshot:
 `Отчёты-расчётов/prediction_family_cmb_20261211_addendum_r3.md`,
