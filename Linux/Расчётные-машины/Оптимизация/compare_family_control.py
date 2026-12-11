@@ -32,6 +32,9 @@ ALPHA_GRID = 401
 FIT_RANGE = (150.0, 1000.0)
 LOCAL_WINDOWS = ((150.0, 320.0), (380.0, 650.0), (700.0, 1000.0))
 PEAK_WINDOWS = ((180.0, 260.0), (480.0, 600.0), (750.0, 870.0))
+TE_ZERO_WINDOWS = ((40.0, 70.0), (190.0, 230.0), (380.0, 420.0),
+                   (530.0, 570.0), (620.0, 660.0), (830.0, 870.0),
+                   (960.0, 1000.0))
 BINS = ((200.0, 300.0), (300.0, 500.0), (500.0, 800.0))
 P2_ALPHA = 0.0031
 P2_TOL = 0.0005
@@ -97,6 +100,19 @@ def peak_position(ls: np.ndarray, dl: np.ndarray,
     den = y0 - 2.0 * y1 + y2
     shift = 0.0 if den == 0.0 else 0.5 * (y0 - y2) / den
     return float(x[i] + shift * (x[i + 1] - x[i]))
+
+
+def zero_position(ls: np.ndarray, cl: np.ndarray,
+                  lo: float, hi: float) -> float | None:
+    m = (ls >= lo) & (ls <= hi)
+    x = ls[m]
+    y = cl[m]
+    for i in range(len(y) - 1):
+        if y[i] == 0.0:
+            return float(x[i])
+        if y[i] * y[i + 1] < 0.0:
+            return float(x[i] - y[i] * (x[i + 1] - x[i]) / (y[i + 1] - y[i]))
+    return None
 
 
 def ratio_stats(ls: np.ndarray, fam: np.ndarray, ctl: np.ndarray,
@@ -182,6 +198,16 @@ def main() -> int:
             else 100.0 * (pf / pc - 1.0),
         })
 
+    rep["TE"]["zeros"] = []
+    for w in TE_ZERO_WINDOWS:
+        zf = zero_position(ls, fam["TE"], *w)
+        zc = zero_position(ls, ctl["TE"], *w)
+        rep["TE"]["zeros"].append({
+            "window": list(w), "family": zf, "control": zc,
+            "shift_pct": None if zf is None or zc is None
+            else 100.0 * (zf / zc - 1.0),
+        })
+
     alpha_tt = rep["TT"]["alpha_pct"] / 100.0
     ctl_shift = resample(ls, ctl["TT"], alpha_tt)
     rep["TT"]["bins_after_shift"] = [
@@ -208,6 +234,15 @@ def main() -> int:
         "pass": abs(rep["TT"]["alpha_pct"] / 100.0 - P2_ALPHA) <= P2_TOL,
     }
     bins_pct = [b["median_pct"] / 100.0 for b in rep["TT"]["bins_after_shift"]]
+    shifts = [p["shift_pct"] for p in rep["TT"]["peaks"]
+              if p["shift_pct"] is not None]
+    shifts += [z["shift_pct"] for z in rep["TE"]["zeros"]
+               if z["shift_pct"] is not None]
+    rep["T1"] = {
+        "shifts_pct": shifts,
+        "spread_pct": None if not shifts else max(shifts) - min(shifts),
+        "pass": bool(shifts) and (max(shifts) - min(shifts)) <= 0.05,
+    }
     rep["T4"] = {
         "signs": [bool(v > 0.0) for v in bins_pct],
         "pass_sign": all(v > 0.0 for v in bins_pct),
