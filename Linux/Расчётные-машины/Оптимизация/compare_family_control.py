@@ -157,7 +157,9 @@ def main() -> int:
     if args.control_checkpoint is not None:
         rep["machine"] = machine_rows(args.control_checkpoint, len(ls))
 
-    for name in ("TT", "EE", "TE"):
+    for name in ("TT", "EE"):
+        if np.any(fam[name] <= 0.0) or np.any(ctl[name] <= 0.0):
+            raise SystemExit(f"{name}: non-positive C_l, alpha undefined")
         a, rms = alpha_from_residual(ls, fam[name], ctl[name],
                                      FIT_RANGE[0], FIT_RANGE[1], 4)
         local = [
@@ -168,6 +170,7 @@ def main() -> int:
         ]
         rep[name] = {"alpha_pct": 100.0 * a, "residual_rms": rms,
                      "local": local}
+    rep["TE"] = {"note": "sign-changing; alpha not estimated"}
 
     rep["TT"]["peaks"] = []
     for w in PEAK_WINDOWS:
