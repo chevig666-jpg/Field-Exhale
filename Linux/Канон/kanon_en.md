@@ -1,6 +1,6 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 1.95, 09.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 1.96, 11.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -654,6 +654,47 @@ to the full grid.
 
 Status: the canary is closed; the 1606 awaits the command; the family
 2267 — after F3 (field initial conditions).
+
+1.96 — 11.12.2026: the family CMB run is assembled on 1603 points;
+criterion 4 is not closed, the `C_l` numbers are a first pass against a
+CAMB proxy.
+
+Three code fixes against 1.95: `q_φ` received the factor `k` (the omission
+broke the identity), the friction `−dc·H√6x·v_c` was added to `dv_c`, and
+the term `+3E²x²` was added to the IC `v₀` (`Φ_i` 1.188 → 1). The
+`family=False` base is untouched: `max|dY| = 0` at `k/H₀ = 4.35` and `43.5`.
+
+Assembly: 1265 points from the shards (12/16 successful; red 5, 7, 8, 9),
+point 85 separately (217 s, bitwise), 337 on the phone; 1603 real in total.
+87–89 are not computed: 87/88 — `full: Radau`, 89 — `tc: DOP853`, the
+refusal is deterministic. 85 (`l ≈ 4.64`) is reproduced bitwise.
+
+Identity `dΦ/dN = Φ_p/ℋ`: residuals `10⁻⁷…10⁻¹⁰`, the methods RK45 /
+DOP853 / LSODA / Radau agree to 4 digits; the naive `ζ` is a subhorizon
+gauge effect, not a coupling artefact. Boundary `l* = 6`: at `l = 6` the
+residual `−8.049·10⁻⁶` does not change with `h` and `rtol` (one point);
+below `l = 6` the channel is not falsifiable.
+
+The pole is the line `k = √3·ℋ·|x|`, not the point `√3·H₀`; `k_max` falls
+as `a_start` grows (`3.979·10⁻⁴` at `10⁻⁶`, `3.939·10⁻⁴` at `10⁻⁵`,
+`3.595·10⁻⁴` at `10⁻⁴`). The flip test of 11.12.2026 confirmed
+`k_max(a_start)`: `3.945/3.960·10⁻⁴` fail at `10⁻⁶` and pass at `10⁻⁵`,
+`3.930·10⁻⁴` fails at both. The question of regularization beyond the pole
+is open and not part of the verdict.
+
+`C_l` against the CAMB proxy: TT max `1.6825%` (`l = 30`), EE `1.2429%`
+(`l = 241`), TE `1.8705%` (`l = 40`), corr `0.99998`; medians TT `0.235%`,
+EE `0.201%`; `801–1200` — `0.764/0.797/0.760%`; `l = 2–29` — `11.3/20.9%`
+outside the verdict. This is **not** criterion 4: `camb_cl` applies `ε` to
+`ωc` today (`Ωm = 0.3141`), while the family has `Ωm = 0.3002`; the
+`δc = 0` control on the background `Ωm = 0.3165`, `h = 0.6706` has not been
+run. The peak shift is not extracted (`D_l` jitters `0.12–0.16%` rms, `α`
+from `−0.27%` to `0.00%`), χ² is not computed (no Planck files).
+
+The tail 662 (`k = 0.2–0.3`) is in progress and not part of 1.96. The labels
+of the statements are in §2.13-quinta. Next: merge at `k = 0.2`, recompute
+`C_l`, the `δc = 0` control, criterion 4 and χ² → 1.97; the nature of the
+pole — a separate item after 1.97.
 
 **How to use:** this is the only file where the answer should be looked for, but it does not need to be read in full. Addressed navigation and showing a section:
 
@@ -1554,6 +1595,246 @@ forbidden: it hides a dead channel. The checks are placed by zone:
 
 ---
 
+### 2.13-quinta. The family CMB run: first pass, the pole and the boundary `l* = 6` (11.12.2026)
+
+**Status of the section.** This is a **first pass**, not the closure of step 4 of §4.9.
+Criterion 4 is not closed: `C_l` is compared with a CAMB proxy, not with the
+pre-registered `δc = 0` control on the same background; the first-peak shift is not
+extracted; χ² is not computed. Labels: ✅ — canon (verified and independent of the open
+items), ⚠️ — first pass (numbers exist, not in the verdict; in this section it does not
+mean the "recompute" of the legend), ⛔ — not a canon number (rejected or not extracted),
+⏳ — in progress.
+
+| What | Label | Basis |
+|---|---|---|
+| Code fixes: `q_φ` ×`k`, friction `−dc·H√6x·v_c`, `+3E²x²` in the IC | ✅ | the identity of §5 holds; the `family=False` base is bitwise `max|dY| = 0` at `k/H₀ = 4.35` and `43.5` |
+| 1603 real points (1265 shards + point 85 + 337 phone) | ✅ | checkpoint, reproduction of 85, exclusion of 87–89 |
+| Identity `dΦ/dN = Φ_p/ℋ` | ✅ | residuals of level B/C, the methods agree |
+| Boundary `l* = 6` | ✅ | `h`/`rtol` test at one point; indirect for the other `k` |
+| Pole `k = √3·ℋ·|x|`, `k_max(a_start)` | ✅ | analytics and the flip test; the question beyond the pole is open |
+| `C_l` against the CAMB proxy | ⚠️ | not the same background; not the pre-registered control |
+| Peak shift `α` | ⛔ | the fit is unstable, the `0.05%` threshold is unreachable |
+| χ² | ⛔ | no official Planck files |
+| Tail 662 (`k = 0.2–0.3`) | ⏳ | in progress, not part of 1.96 |
+| Pilot percentages | ⛔ | "rejected variant versus new" |
+
+#### 1. What was fixed in the code against 1.95 (`f3de944`)
+
+Three fixes, all in the family branch (`rhs_tc_fam` / `rhs_full_fam` /
+`metric_fam` / `field_rhs`):
+
+1. `q_φ = k·E√6·x·χ/a` — the factor `k` added. In the code `q ≡ (ρ+p)θ/k`
+   (the same for `qg`, `qr`, `vc`), while the field formula gave `T⁰ᵢ/(−ik)`.
+   This was the cause of the identity violation.
+2. Friction `−dc·H√6·x·v_c` in `dv_c` (missing in 1.95).
+3. IC `v₀`: the term `+3E²x²` added to the denominator — `Φ_i` goes from
+   `1.188` to `1`.
+
+Rejected, not in the code: the load `+dc·H√6x(Dc−2Ψ)` in `dDc`
+(double counting). The term `−6dcOcΨ` in the field source is retained.
+
+**The base is untouched.** At `family=False` the fix changes nothing: bitwise
+`max|dY| = 0` at `k/H₀ = 4.35` and `43.5`. Therefore no published number
+changes, and the decision "the old archive is legacy below `l*`" has lost its
+subject — there is nothing to declare legacy.
+
+#### 2. The label on the pilot percentages (mandatory)
+
+`1.8·10⁻²` at `l = 30` and `6·10⁻³` at `l = 100` are **the rejected variant
+versus the new one** (load + no friction), **not** canon 1.95 versus the new
+one. A comparison with 1.95 will give different numbers and is measured
+separately. Without the label these numbers do not enter the canon.
+
+The full 34-point pilot (`dc006`, `lmax = 200`, `n_uniform = 4000`), medians
+of `|ΔTH/TH|` by band — also **rejected versus new**: `6.4·10⁻²` (2–5),
+`4.5·10⁻²` (5–10), `2.4·10⁻²` (10–30), `1.3·10⁻²` (30–60), `8.5·10⁻³`
+(60–100), `6.0·10⁻³` (100–150), `4.5·10⁻³` (150–199). The shape correlation
+at `l > 60` is `0.999`, i.e. the shift is almost purely amplitude. The sign
+flips with `k` (`13/31` points below unity at `l = 50`) — but that is a
+property of the rejected variant, not a conclusion about the new code.
+
+Qualitative marker: at `l = 2` the rejected variant gives TT `2.6·10³` times
+above CAMB, the new one `0.59`. This is not a shift but a divergence; the load
+`+dc√6x(Dc−2Ψ)` was not a small error but a destruction of the low `l`. The
+label of the section is ⛔: the pilot numbers remain in history as rejected,
+not in the verdict.
+
+#### 3. The composition of the numbers: 1603 real points
+
+| Block | Points | What it is |
+|---|---:|---|
+| shards, run `48485569590` | 1265 | 16/16 launched, 12 successful; red 5, 7, 8, 9 |
+| point 85 separately | 1 | `k = 3.3123106·10⁻⁴` (`l ≈ 4.64`), 217 s |
+| phone, `recover_337` | 337 | exactly the missing points after the merge |
+| **total real** | **1603** | 1606 minus 87, 88, 89 |
+
+Merge: 16 shard artifacts were merged manually into
+`cmb11b_checkpoint_recover_1606.npz`; it has 1269 `done`, of which 1266 are
+real (1265 shards + point 85) and 3 are stubs 87–89; 337 rows are not yet
+computed. The phone run filled exactly those 337; the final
+`cmb11b_checkpoint_recover_337_20261210.npz` contains all 1606 `done`, of
+which 1603 are real. 87–89 remain zeros and are excluded.
+
+The red shards are a fact of the infrastructure, not of the data: their points
+entered the 337 and were computed on the phone. The cause of the shard
+failures does not affect the numbers, but the shard defect itself is not
+closed; the next series must verify that 16/16 again give the full set.
+
+The `C_l` integral over `ln k` is computed over segments without zero dips:
+87–89 are not interpolated and not replaced by neighbours. The `C_l` file
+stores `excluded = [87, 88, 89]`.
+
+#### 4. The failures 87–89 and why they are not numbers
+
+87 and 88 fail in the full phase (`full: Radau`), 89 in tight coupling
+(`tc: DOP853`). All three reproduce singly, deterministically; the batch run
+and the BLAS threads are not the cause. The integrator refusal is
+`Required step size is less than spacing between numbers`.
+
+85 (`l ≈ 4.64`) is computed and reproduced bitwise both with the first run and
+with the final checkpoint. 87–89 (`l = 5.04…5.47`) are not computed. Label:
+⛔ for 87–89 — these are not numbers of the model but a solver refusal.
+
+#### 5. The identity `dΦ/dN = Φ_p/ℋ`
+
+Numbers of the new code: `dc000`, `k = 4.35`: `R = +1.35·10⁻⁷` (`N = −5`),
+`+4.99·10⁻⁸` (`N = −3`), `−2.75·10⁻⁷` (`N = 0`). At `k = 43.5`:
+`+1.05·10⁻⁷`, `+3.14·10⁻⁸`, `≈2·10⁻¹⁰` (floor). The start `10⁻⁴` gives the
+same numbers to 5 digits.
+
+Method cross-check: RK45 / DOP853 / LSODA / Radau — agreement to 4 digits, no
+stiff stage. `h`-convergence: at `N = −7` the residual falls as `h²` (this is
+the finite-difference error), at `N ≥ −5` it is stable.
+
+Label: ✅ — this is a closure check of level B/C, not a physical prediction.
+The discriminator is the identity `dΦ/dN = Φ_p/ℋ`, not `ζ`.
+
+**The naive `ζ`.** The growth of `ζ = −Φ − Hδρ/ρ′` was observed in the
+**naive** definition, identically for `dc000` and `dc006` and at both starts.
+This is a gauge/subhorizon effect, not a coupling artefact. The
+superhorizon definition is a separate line after the run; it is not part of
+the 1.96 verdict.
+
+#### 6. The boundary of applicability of the family channel: `l* = 6`
+
+`R` grows towards low `k` together with `χ`: `1.6·10⁻⁴` (`l ≈ 0.14`),
+`8·10⁻⁶` (`l ≈ 6`), `4.3·10⁻⁷` (`l ≈ 14`), `1.6·10⁻¹⁰` (`l ≈ 140`). Level B
+(`10⁻⁵`) holds from `l ≈ 6`; below `l = 6` the channel is not falsifiable at
+this level, `l ≥ 6` is falsifiable. The zone `l = 2–5` is a zone of
+degeneracy: there the residual is comparable to the signal, and no conclusion
+about the channel is drawn.
+
+**Integrator test: `l = 6`, three `h`, two `rtol`** (`k/H₀ = 1.8`,
+`χ = −0.157`, `x = −0.219`): `R = −8.049·10⁻⁶` at `h = 10⁻⁴, 10⁻⁵, 10⁻⁶`
+and at `rtol = 10⁻¹⁰` and `10⁻¹²` — agreement to four digits; `Φ` is stable
+to the fifth (`0.68971 → 0.68970`). So the residual is **not numerical**: it
+is a property of the closure at `l = 6`. Label: ✅.
+
+**Limits of this check.** It was performed **at one point** and does not
+extend to the whole grid. For the other `k` the conclusion relies on indirect
+arguments — the monotonicity of `R` in `k` without outliers and the smoothness
+of `Φ` (`0.690` at `l = 6`, `0.671` at `l = 14`); this is a degree of
+confidence "consistent", not "proven". A direct `h`/`rtol` test at other `k`
+was not performed.
+
+The exponent of `R` in `χ` (and in `χ²`) is **not identified**: `R/χ` is
+`5.1·10⁻⁵` at `l = 6` and `5.1·10⁻⁶` at `l = 14`, there is no constant; the
+exponent does not enter the canon (⛔).
+
+#### 7. The pole `k_pole = 3.98·10⁻⁴ Mpc⁻¹` (`l ≈ 5.5`)
+
+The pole is not the point `√3·H₀` but the line `k = √3·ℋ·|x|` in `(k, N)`,
+where `ℋ = aH` is the conformal Hubble rate (`Hc` in the code); `x < 0`, the
+Poisson denominator contains `x²`, so `|x|` is used. Label: ✅ as a property
+of the closure; the question beyond the pole is open.
+
+In the computation the pole is reachable only at
+`k < k_max = √3·ℋ(a_start)·|x(a_start)|`: `3.979·10⁻⁴` at
+`a_start = 10⁻⁶` (`l ≈ 5.57`), `3.939·10⁻⁴` at `10⁻⁵`, `3.595·10⁻⁴` at
+`10⁻⁴`. The conversion to `l` is `l ≈ k·χ₀` with `χ₀ ≈ 14 000 Mpc`,
+background-dependent, not an observation.
+
+**The flip test of 11.12.2026.** `k = 3.945·10⁻⁴` and `3.960·10⁻⁴` fail at
+`a_start = 10⁻⁶` and pass at `10⁻⁵`; `k = 3.930·10⁻⁴` fails at both — this is
+predicted, the point is below `k_max` at both starts. "Failure" is the
+integrator refusal `Required step size is less than spacing between numbers`,
+either in tight coupling (`tc`, DOP853) or in the full phase (`full`, Radau).
+
+Above `k_max` the pole is not crossed, so `l ≥ 6` is always computed; the upper
+boundary of the failure zone is physics, the lower one is a solver property.
+85 (`l = 4.64`) is computed and reproduced bitwise; 87–89 (`l = 5.04…5.47`)
+are not computed.
+
+The coincidences of `3.98·10⁻⁴` with `√π·H₀` and `√3·H₀` at `h = 0.689` are
+random: `√π/√3 = 1.0233` coincides with `0.689/0.6733`. Label: ✅ — this is
+arithmetic, not physics.
+
+**Scaling.** In the radiation era `x ∝ a`, `ℋ ∝ a⁻¹`, therefore
+`ℋ|x| ≈ const` (`1.023 → 1.013` at `a = 10⁻⁶ → 10⁻⁵`, `−9%` over the next
+decade). This is understanding for the canon, not a separate statement.
+Label: ✅.
+
+**Open question.** Whether the pole can be passed by regularization and
+whether the solution beyond it is physical; this is not part of the 1.96
+verdict (⏳). A separate item after 1.97 — the diagnostics of the nature of
+the pole: the condition number of the Jacobian and which variable diverges.
+
+#### 8. `C_l`: the first pass against the CAMB proxy
+
+Configuration: `family_m09_dc006_ai1e8`, `lmax = 1500`,
+`n_uniform = 10000`, `ztc = 20000`, `a_start = 10⁻⁶`. Background:
+`h = 0.6733`, `Oc = 0.250854`, `ε = 0.055327`, `neff = 2.994`.
+File: `Данные-КМВ/cmb11b_cl_recover_337_20261210.npz`.
+The label of all numbers in this item is ⚠️ first pass.
+
+| Band | TT | EE | TE |
+|---|---|---|---|
+| 30–800 | median `0.235%`, max `1.6825%` (`l = 30`) | median `0.201%`, max `1.2429%` (`l = 241`) | max `abs(Δ)/max(abs(C)) = 1.8705%` (`l = 40`), corr `0.99998` |
+| 801–1200 | median `0.267%`, max `0.764%` (`l = 1038`) | median `0.270%`, max `0.797%` (`l = 876`) | max `0.760%` |
+| 2–29 | median `1.95%`, max `11.3%` (`l = 4`) | median `0.34%`, max `20.9%` (`l = 3`) | — |
+
+The band `l = 2–29` is outside the verdict: low `k` and ISW, not the same gate
+as `30–800`. The sign of TE and the shape agree; the correlation `0.99998` is
+a coincidence of shape, not of amplitude.
+
+**The main caveat.** `camb_cl` is only a **proxy**: it applies `ε` to `ωc`
+today (`omch2 = 0.120012`), giving `Ωm = 0.3141`, while the family has
+`Ωm = 0.3002`. This is not the same background. The pre-registered control is
+`cmb_bg_family_m09_dc000.npz`: `δc = 0`, `Ωm = 0.316500`, `h = 0.6706`,
+`Ωc = 0.266756`, `ωc = 0.11996`, `ε = 0`, `w(1) = −0.885`. The comparison
+with it has **not** been made. Therefore `1.68%` is "family versus CAMB proxy",
+not "family versus control"; criterion 4 is not closed.
+
+**The first-peak shift is not extracted** (⛔). `D_l` near `l ≈ 220` jitters by
+`0.12–0.16%` rms; quadratic fits over different windows give `α` from `−0.27%`
+to `0.00%`. The `0.05%` threshold is unreachable on this grid. The
+single-window `220.55` versus `220.70` is diagnostics, not a canon number. The
+predicted background shift `+0.31%` is not tested by this run.
+
+**χ² is not computed** (⛔): there are no official Planck TT/TE/EE files.
+Substituting the CAMB-proxy comparison for χ² is forbidden.
+
+#### 9. What this means
+
+The first pass says: the family spectrum is close to the proxy, but it is
+**not a test of ε**. There is no control on the same background, no peak shift,
+no χ². Therefore the result of §2.13 remains an "indication", not a
+"measurement"; the verdict of §8 does not change.
+
+The failures are recorded explicitly: 4 red shards, 3 uncomputed points, the
+pole. None of them is hidden or replaced by interpolation. The tail 662
+(`k = 0.2–0.3`) is in progress and is not part of the 1.96 numbers; its
+contribution to `l ≤ 1500` is a truncation control, not new numbers, because
+`k = 0.2` corresponds to `l ≈ 2800`.
+
+Next: after the tail finishes, merge with `combine_k03tail.py` at the node
+`k = 0.2`, recompute `C_l`, cross-check `TH`/`EH`/`C_l`; then the `δc = 0`
+control run on the background `Ωm = 0.3165`, `h = 0.6706`; close criterion 4
+and χ² → 1.97. A separate item after 1.97 — the diagnostics of the nature of
+the pole.
+
+---
+
 ## 3. Contradictions and how they are resolved
 
 | # | Contradiction | Verdict |
@@ -2015,7 +2296,7 @@ A system of 6 equations (§4.8) solved for three nodes; the coupling sign β = +
 
 **The boundaries.** TT/TE/EE — 11b. The background is the solver one (Ωφ(0) = 0,7, Ωm = 0,2999), not the Planckian fit of §2.13 (Ωm = 0,3002): the numbers do not transfer here.
 
-### 4.9. Protocol: CMB TT/TE/EE (machine 11b) (✅ step 0 on 05.12.2026; ✅ step 1 on 06.12.2026; ✅ step 2 — TT δc=0, criterion 1 — 06.12.2026; ✅ step 3 — TE/EE δc=0, criterion — 08.12.2026; step 4 — the family run ⏳; the criteria BEFORE the computation)
+### 4.9. Protocol: CMB TT/TE/EE (machine 11b) (✅ step 0 on 05.12.2026; ✅ step 1 on 06.12.2026; ✅ step 2 — TT δc=0, criterion 1 — 06.12.2026; ✅ step 3 — TE/EE δc=0, criterion — 08.12.2026; step 4 — the first pass on 11.12.2026, criterion 4 not closed ⚠️; the criteria BEFORE the computation)
 
 **The question.** What is the spectrum of the family (δc ≠ 0) in TT/TE/EE, and does the channel change the sign and magnitude of ε versus the background estimate of §2.13.
 
@@ -2130,6 +2411,20 @@ The system python 3.14 is under PEP 668, so install only inside the venv.
 - Assemble the coupled system: `cmb11b.py` is currently δc = 0; `perturb.py` gives the field + DM but not the photon hierarchy. The coupling terms are needed in the photon–baryon hierarchy, not a flag switch.
 - Compute `ΔC_l/C_l`, the first-peak shift, the sign of ε; compare with the background ε = 5,5% (§2.13).
 - **Criterion 4:** the sign and magnitude of ε in TT/TE/EE consistent with the background estimate; the peak shift stated as a number.
+- **Status 11.12.2026 (first pass, criterion 4 not closed ⚠️).** The family
+  run `family_m09_dc006_ai1e8` (`lmax = 1500`, `n_uniform = 10000`,
+  `ztc = 20000`) is assembled on 1603 points: 1265 from the shards + point
+  85 separately + 337 on the phone; 87–89 are excluded (a deterministic
+  integrator refusal). `C_l` is computed; against the CAMB proxy TT max
+  `1.6825%` (`l = 30`), EE max `1.2429%` (`l = 241`), TE max
+  `|Δ|/max|C| = 1.8705%` (`l = 40`), corr `0.99998` over 30–800. This is
+  **not** criterion 4: `camb_cl` applies `ε` to `ωc` today and gives
+  `Ωm = 0.3141`, while the family has `Ωm = 0.3002`; the pre-registered
+  `δc = 0` control (`cmb_bg_family_m09_dc000.npz`, `Ωm = 0.3165`,
+  `h = 0.6706`) has not been run. The first-peak shift is not extracted
+  (`D_l` jitters `0.12–0.16%` rms, `α` from `−0.27%` to `0.00%`); χ² is
+  not computed (no Planck files). The numbers, the composition of the
+  points, the pole and the boundary `l* = 6` — §2.13-quinta.
 
 **Step 5. χ².**
 - Only by the official Planck TT/TE/EE files in `Первоисточники/planck/`.
@@ -2359,7 +2654,7 @@ Machines 1–3 are the core: without them nothing from section 4 is computed.
 4. **The definition of s** for verifying the Bianchi identity.
 5. ~~**The fσ8 data**~~ — **closed 02.12.2026:** 22 points of Sagredo et al. 2018 with covariance blocks in `fsigma8_data.py`; the growth computed (§2.10). **S8 (DES/KiDS) is still missing** — in the files only a paraphrase.
 6. ~~**The code of the coupled model** — did not survive in any session.~~ **Closed 02.12.2026:** modules 1–4 restored (`solver.py` §5.4, `profile_m.py` §5.5), 6 — `growth.py`, 8 — the grid, 9 — the harness (§5.9), 10 and 10b — Planck and the joint fit (§5.8). **Remaining: 11b (the CMB spectrum).** Module 5 closed on 03.12.2026 (`cpl.py`); module 7 (ISW) closed as the baseline on 03.12.2026 (`isw.py`, §4.7): EdS 0, ΛCDM 1, matter+Λ 0,610; module 11a (perturbations, μ/D/f) closed on 03.12.2026 (`perturb.py`, §4.8). The family ISW and the spectrum — inside 11b.
-7. **The CMB spectrum** (machine 11b): the δc = 0 TT control computed on 06–07.12.2026 on 1606 points (`…_ztc20k`, `z_tc = 20000`, §1.71); max `|ΔC_l/C_l|` = 0.77% up to `l = 1500` (0.769% at 30–800), `l = 2/3/5` — −0.726/−0.314/+0.096%. The §1.74 probe: at 20000 the `z_tc` correction is ≤0.015%; 20000 is accepted (§1.75). The shift against the 5000 run — +0.105/+0.667/+1.173/+1.239% in the bands 30–800/800–1200/1200–1400/1400–1500, **verdict E**: the `l > 1000` zone is closed, the −0.37% residual in 1200–1400 is unexplained. The E transfer and TE/EE are implemented, the pilot and the smoke test passed (§1.76), and the full 1606-k E run is closed with the step-3 criterion met (§1.77). The family spectrum δc ≠ 0 not computed: the transfer of ρc to recombination is implemented only at the background level (`joint_cmb.py`, §2.13), so ε = 5.5% is a Δφ, not a ΔT/T; the growth with the channel computed (11a, §4.8): μ = 1 + 2δc²Ωc/Ωm, +0.6…1.7% to the force, +0.15…0.39% to D at z = 1. Without the family TT/TE/EE the sign and magnitude of ε in the spectrum are unchecked. The operative CMB blocker remains §4.9: step 4 (the channel); TE/EE is closed in §1.77; the low end and the merge closed on 06.12.2026. The mass profile §4.4 closed on 05.12.2026; the Gaussian-prior interval §4.6 closed by the report `report_joint_cmb_prior_20261205.md` on 05.12.2026.
+7. **The CMB spectrum** (machine 11b): the δc = 0 TT control computed on 06–07.12.2026 on 1606 points (`…_ztc20k`, `z_tc = 20000`, §1.71); max `|ΔC_l/C_l|` = 0.77% up to `l = 1500` (0.769% at 30–800), `l = 2/3/5` — −0.726/−0.314/+0.096%. The §1.74 probe: at 20000 the `z_tc` correction is ≤0.015%; 20000 is accepted (§1.75). The shift against the 5000 run — +0.105/+0.667/+1.173/+1.239% in the bands 30–800/800–1200/1200–1400/1400–1500, **verdict E**: the `l > 1000` zone is closed, the −0.37% residual in 1200–1400 is unexplained. The E transfer and TE/EE are implemented, the pilot and the smoke test passed (§1.76), and the full 1606-k E run is closed with the step-3 criterion met (§1.77). The family spectrum δc ≠ 0 was computed as a first pass on 11.12.2026 on 1603 points (§2.13-quinta): TT/EE/TE against the CAMB proxy give max `1.6825/1.2429/1.8705%`, corr TE `0.99998`. This is **not** the closure of criterion 4: the `δc = 0` control on the same background (`Ωm = 0.3165`, `h = 0.6706`) has not been run, the peak shift is not extracted, χ² is not computed. The operative CMB blocker remains §4.9: step 4 (the channel); TE/EE is closed in §1.77; the low end and the merge closed on 06.12.2026. The mass profile §4.4 closed on 05.12.2026; the Gaussian-prior interval §4.6 closed by the report `report_joint_cmb_prior_20261205.md` on 05.12.2026.
 
 ---
 
@@ -2396,9 +2691,20 @@ By AIC the channel loses 0,67 to the family without the channel and 2,35 to ΛCD
 
 **Branch A is cut off by the data** at all 12 nodes with δc ≠ 0, so the branch prior does not affect the result; the old "bimodality" was a pair of branches A/B, not two physical solutions. The canonical branch is B.
 
+**The family spectrum: the first pass (11.12.2026).** The run
+`family_m09_dc006_ai1e8` is assembled on 1603 points (§2.13-quinta). Against
+the CAMB proxy TT max `1.6825%` (`l = 30`), EE `1.2429%` (`l = 241`), TE
+`1.8705%` (`l = 40`), corr `0.99998`; the medians in `30–800` are
+`0.235/0.201%`. But this is ⚠️ a first pass, not criterion 4: the proxy
+applies `ε` to `ωc` today (`Ωm = 0.3141`), while the family has
+`Ωm = 0.3002`; the `δc = 0` control on the background `Ωm = 0.3165`,
+`h = 0.6706` has not been run, the first-peak shift is not extracted, χ² is
+not computed. Therefore the verdict does not change: the spectrum has come
+closer, but ε in it is not yet measured.
+
 **What is missing for a verdict.** Three things, all stated honestly:
 
-1. **The family CMB spectrum.** ε = 5.5% is an estimate from the background. The δc = 0 TT control has 1606 points and is closed in `z_tc`: 20000 is on the asymptote and accepted (§1.71, §1.74, §1.75), max `|ΔC_l/C_l|` = 0.77% up to 1500. But this is a control, not the family spectrum: the E transfer and TE/EE are implemented and the full E run is closed (§1.77), while there is no δc channel in the hierarchy. The modified growth of perturbations and the ISW contribution of the channel were not computed; the sign and the magnitude may change. The plan — §4.9, step 4. Without it, the result of §2.13 is an "indication", not a "measurement".
+1. **The family CMB spectrum.** ε = 5.5% is an estimate from the background. The δc = 0 TT control has 1606 points and is closed in `z_tc` (§1.71, §1.74, §1.75), max `|ΔC_l/C_l|` = 0.77% up to 1500. The family first pass of 11.12.2026 exists (§2.13-quinta), but criterion 4 is not closed: the comparison with the CAMB proxy is not the same background, the `δc = 0` control on the same background has not been run, the peak shift is not extracted, χ² is not computed. Without this, the result of §2.13 is an "indication", not a "measurement". The plan — §4.9, step 4.
 2. **Localizing δc.** `report_joint_cmb.md` confirms individual nodes of the hard constraint of §4.3; `report_joint_cmb_prior_20261205.md` reproduces the Gaussian-prior profile and the interval bracket of §4.6 (`δc ∈ ≈[0,039; 0,090]`, `Δχ²(δc = 0) = 1,92` → ≈1,4σ). The localization remains weak: an interval, not a detection.
 3. **An independent check.** The entire gain is a single bin, LRG2 at z = 0,706; in the bins z = 0,934 and Lyα the family loses. Until this is confirmed by another survey, it is a trend, not a signal.
 
@@ -2417,6 +2723,20 @@ By AIC the channel loses 0,67 to the family without the channel and 2,35 to ΛCD
   by the invariance (u, x, δc) → (−u, −x, −δc). In the old tables the branches are labeled
   by the convention δc = −0,1, so their ordering by w_eff is inverted relative to the canonical one.
 - **R(0)** — the energy-conservation control; the canon is 3,000000.
+- **ℋ** — the conformal Hubble rate, ℋ = aH (`Hc` in the code); it enters the
+  family Poisson constraint and the pole line.
+- **k_max** — the maximum `k` at which the pole is reachable for a given
+  start: `k_max = √3·ℋ(a_start)·|x(a_start)|`; above it the pole is not
+  crossed, and `l ≥ 6` is always computed.
+- **l\*** — the boundary of applicability of the family channel, `l* = 6`:
+  below (`l = 2–5`) is the zone of degeneracy, above it the channel is
+  falsifiable.
+- **R** — the residual of the identity `dΦ/dN = Φ_p/ℋ`, a measure of the
+  closure violation; the discriminator is it, not `ζ`.
+- **tc / full** — the two phases of the 11b hierarchy: tight coupling (`tc`,
+  DOP853) and the full system (`full`, Radau).
+- **The pole** — the line `k = √3·ℋ·|x|` in `(k, N)` where the Poisson
+  denominator vanishes; not the point `√3·H₀`.
 - **The one-way coupling (oneway)** — an old bug: the field equation has no exchange source; it violates Bianchi, R(0) = 3,10/2,94.
 
 ---

@@ -283,6 +283,9 @@ def main():
                          "k (0 disables the guard)")
     ap.add_argument("--reuse-tag", action="append", default=[],
                     help="copy completed k from another checkpoint (repeatable)")
+    ap.add_argument("--exclude-index", type=int, action="append", default=[],
+                    help="k-grid index excluded from C_l as degenerate "
+                         "(repeatable; the point must have no data)")
     ap.add_argument("--only-index", type=int,
                     help="compute only this zero-based k-grid index (0 is kmin)")
     ap.add_argument("--index-start", type=int,
@@ -384,6 +387,15 @@ def main():
         done |= copied
         append_run_log(report_path,
                        f"Reuse {reuse}: скопировано {int(copied.sum())} точек.")
+    excluded = sorted(set(args.exclude_index))
+    for i in excluded:
+        if not 0 <= i < args.nk:
+            ap.error(f"--exclude-index {i} is outside the k grid")
+    if excluded:
+        done[excluded] = True
+        append_run_log(
+            report_path,
+            f"Исключённые индексы (в C_l не входят): {excluded}.")
     N = M.make_grid()
     start = time.monotonic()
     if args.only_index is not None:
@@ -580,14 +592,20 @@ def main():
     ls = np.arange(2, args.lmax + 1)
     base = (ks / K0)[:, None]**(NS - 1.0)
     pref = (16.0 * np.pi / 9.0) * A_S
-    Cl_TT_dimless = pref * np.trapezoid(
-        TH**2 * base, x=np.log(ks), axis=0)
+    keep = np.ones(args.nk, dtype=bool)
+    keep[excluded] = False
+    kept = np.flatnonzero(keep)
+    runs = np.split(kept, np.flatnonzero(np.diff(kept) > 1) + 1)
+
+    def integrate(y):
+        return sum(np.trapezoid(y[r], x=np.log(ks[r]), axis=0)
+                   for r in runs)
+
+    Cl_TT_dimless = pref * integrate(TH**2 * base)
     ctnorm = (ls - 1.0) * ls * (ls + 1.0) * (ls + 2.0)
     E_full = EH * np.sqrt(ctnorm)[None, :]
-    Cl_EE_dimless = pref * np.trapezoid(
-        E_full**2 * base, x=np.log(ks), axis=0)
-    Cl_TE_dimless = pref * np.trapezoid(
-        TH * E_full * base, x=np.log(ks), axis=0)
+    Cl_EE_dimless = pref * integrate(E_full**2 * base)
+    Cl_TE_dimless = pref * integrate(TH * E_full * base)
     Cl_TT_uK2 = Cl_TT_dimless * T_CMB_UK**2
     Cl_EE_uK2 = Cl_EE_dimless * T_CMB_UK**2
     Cl_TE_uK2 = Cl_TE_dimless * T_CMB_UK**2
@@ -627,7 +645,8 @@ def main():
                 nk=np.array(args.nk), lmax=np.array(args.lmax),
                 solver=np.array(solver_name),
                 n_uniform=np.array(args.n_uniform), a_tc=np.array(M.A_TC),
-                a_start=np.array(M.A_START))
+                a_start=np.array(M.A_START),
+                excluded=np.array(excluded, dtype=int))
     if not args.no_sync:
         sync_to_phone(final)
     print(f"saved: {final}", flush=True)

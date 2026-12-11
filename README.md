@@ -5,7 +5,7 @@ conformal coupling to dark matter against DESI DR2 BAO, the Planck-normalised
 background, growth data and — in progress — the CMB.
 
 <!-- СТАТУС:НАЧАЛО -->
-**Status:** work in progress · canon **1.95** · 2026-12-09
+**Status:** work in progress · canon **1.96** · 2026-12-11
 <!-- СТАТУС:КОНЕЦ -->
 
 The family is neither confirmed as a discovery nor excluded. The CMB module has

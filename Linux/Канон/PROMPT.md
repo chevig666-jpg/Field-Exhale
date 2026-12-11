@@ -1,6 +1,6 @@
 # PROJECT PROMPT: KANON AND MACHINES
 
-Version 2.6 - 2026-12-05 - written against canon 1.41
+Version 2.9 - 2026-12-11 - written against canon 1.96
 
 2.1: the sections that repeated canon content (machines, 11b commands, units,
 grid, physics traps) are reduced to addresses. This file is an orientation
@@ -16,6 +16,14 @@ two workers; if the worker pool fails or proves unstable, rerun with one worker
 pinned to CPU 6 (or 7). Verify affinity; it does not force clock frequency.
 2.6: multi-point JSON machines write an atomic first-batch snapshot, then
 update the same path with the complete result; see 5.1-5.3.
+2.7: environment and sync addresses refreshed for canon 1.96:
+system Python has CAMB 2.0.5 (no venv), `make` is absent, `sync_status.py`
+checks the mirror.
+2.8: the navigator addresses suffixed sections (`2.13-бис`, `2.13-тер`,
+`2.13-кватер`, `2.13-квинта`); the family CMB bundle points to them.
+2.9: the family CMB first pass is entered as `2.13-квинта`; criterion 4 is not
+closed, the `C_l` numbers are not a verdict, and the archived draft is not
+canon.
 
 This is an operating prompt: procedure, routing, environment. It is not a source
 of numbers, criteria, statuses or verdicts. `Канон/KANON.md` is the only source
@@ -59,21 +67,23 @@ The canon is long. Never read it whole and never run `cat` on it. Use the
 navigator:
 
 ```bash
-python Канон/kanon_nav.py list
-python Канон/kanon_nav.py show 4.9
-python Канон/kanon_nav.py show 4.9 2.11 8
-python Канон/kanon_nav.py show --no-lines 4.9
-python Канон/kanon_nav.py find losfix
+python3 Канон/kanon_nav.py list
+python3 Канон/kanon_nav.py show 4.9
+python3 Канон/kanon_nav.py show 4.9 2.11 8
+python3 Канон/kanon_nav.py show --no-lines 4.9
+python3 Канон/kanon_nav.py find losfix
 ```
 
-An address is `4.9`, `8` or `10.1`. `show` prints from a heading to the next
+An address is `4.9`, `8`, `10.1` or a suffixed section such as `2.13-бис`.
+`show` prints from a heading to the next
 heading of the same or higher level; several addresses print a bundle. `find`
 searches headings and lines.
 
 ### 2.1 Start bundle
 
-1. Header block: version, changelog, usage, status legend:
-   `sed -n '1,/^## 1\./p' Канон/KANON.md`.
+1. Header: version and status legend, not the changelog:
+   `grep -m1 '^Версия' Канон/KANON.md`
+   `sed -n '/Легенда статусов/,/^## 1\./p' Канон/KANON.md`.
 2. `show 8` - current verdict.
 3. `show 2.7` - forbidden numbers.
 4. The task bundle from the table below.
@@ -85,7 +95,7 @@ searches headings and lines.
 |---|---|
 | Any number | the `2.x` section that defines it; `8`; `3` and `10` only if it is disputed or historical |
 | New calculation | `4.x` protocol; `5` machine; `6` if a new machine is needed; `7` blockers; `2.x` inputs |
-| CMB 11b | `2.11`; `4.9`; `5.10`; `7`; `8` |
+| CMB 11b | `2.11`; `2.13-бис`; `2.13-тер`; `2.13-кватер`; `2.13-квинта`; `4.9`; `5.10`; `7`; `8` |
 | Family `dc != 0` | `2.6`; `2.12`; `2.13`; `4.3`; `4.4`; `5.4`-`5.8`; `8` |
 | Growth and ISW | `2.10`; `4.7`; `4.8`; `5.7`; `5.11`; `5.12`; `8` |
 | Normalization | `2.12`; `2.13`; `4.1`; `4.3`; `7`; `8` |
@@ -95,7 +105,7 @@ searches headings and lines.
 
 1. Read from a heading to the next heading of the same or higher level.
 2. For every number, find its definition and status:
-   `python Канон/kanon_nav.py find <number>`. A number without a status is not
+   `python3 Канон/kanon_nav.py find <number>`. A number without a status is not
    quoted.
 3. Follow "see X" one hop, and only if it changes the decision.
 4. Read the header and the needed row of a table, not the whole table.
@@ -220,28 +230,26 @@ Rules:
 
 ## 6. Environment
 
-- Project folder on the phone: `Linux/`; working copy: `/tmp/opencode/Linux`.
+- Project folder on the phone: `Linux/`; working copy: the repository clone at
+  `/root/Field-Exhale` (`Linux/` inside it).
+- GitHub Actions shards run on `ubuntu-latest`, not on the phone: no
+  `/tmp/opencode` and no `taskset`; the environment is fixed by
+  `.github/workflows/cmb-run.yml`, and artifacts move through Actions,
+  including a failed shard's partial checkpoint.
 - Folder names are Cyrillic; file names are Latin.
-- System Python has numpy and scipy but no CAMB. Any module that imports `camb`
-  must run only with `/tmp/opencode/venv/bin/python`.
-- For CPU-bound jobs using two process workers on this phone, prefer CPUs 6 and
-  7: they are the high-performance pair exposed by the current device
-  (`cpuinfo_max_freq` reports about 3.8 GHz there, versus about 3.3 GHz on
-  CPUs 0–5). Restrict the launcher and its children with `taskset -c 6,7 ...`,
-  then verify the worker affinity with `taskset -pc <PID>`; if needed, pin one
-  worker to CPU 6 and the other to CPU 7. Recheck the mapping after device or
-  system changes. Affinity selects eligible cores; Android's governor and
-  thermal policy still control their frequency.
-- If two workers fail to start, crash, or do not complete reliably, stop that
-  run and rerun with one worker pinned to CPU 6 (or CPU 7), for example with
-  `taskset -c 6 python ...`. Keep the same calculation protocol and controls;
-  reducing workers is a recovery path, not permission to relax tolerances or
-  accept partial output.
+- System Python 3.14 has numpy, scipy and CAMB 2.0.5. There is no venv; run
+  everything with `python3`.
+- For CPU-bound jobs with two process workers, prefer CPUs 6 and 7 (about
+  3.8 GHz versus 3.3 GHz on 0–5): `taskset -c 6,7 ...`, then verify with
+  `taskset -pc <PID>`. If the pool fails or is unreliable, stop and rerun with
+  one worker pinned to CPU 6 (or 7), same protocol and tolerances; reducing
+  workers is recovery, not permission to relax them. Affinity selects cores;
+  Android's governor still controls frequency.
 - Check the environment:
 
 ```bash
-python -c "import numpy, scipy; print(numpy.__version__, scipy.__version__)"
-/tmp/opencode/venv/bin/python -c "import camb; print(camb.__version__)"
+python3 -c "import numpy, scipy; print(numpy.__version__, scipy.__version__)"
+python3 -c "import camb; print(camb.__version__)"
 ```
 
 - `/tmp/opencode/run/` holds temporary JSON/NPZ files. It is outside `Linux`,
@@ -250,12 +258,12 @@ python -c "import numpy, scipy; print(numpy.__version__, scipy.__version__)"
   (section 5.1); a file only in `/tmp/opencode/run/` is not a result.
 - No `/usr/bin/time`: measure wall time with `date +%s.%N` or the shell `time`
   keyword.
-- No `gcc`, `gfortran` or `make`: CLASS and MGCAMB cannot be built from source.
+- `gcc` and `gfortran` are present, `make` is not: CLASS and MGCAMB are not built.
 - Smoke test before the first machine run:
 
 ```bash
 mkdir -p /tmp/opencode/run
-cd Расчётные-машины && python harness.py
+cd Расчётные-машины && python3 harness.py
 ```
 
 Expect `6/6` and exit code 0 in tens of seconds. If it fails, stop: the control
@@ -295,11 +303,14 @@ Date: <YYYY-MM-DD>. Protocol: `Канон/KANON.md` section <x>. Machine: `<file
 The phone folder is the source of truth. The local copy may disappear.
 
 ```bash
-omalauncher put /tmp/opencode/Linux/<path> Linux/<folder>
+omalauncher put /root/Field-Exhale/Linux/<path> Linux/<folder>
 omalauncher get Linux/<path> /tmp/opencode/verify >/dev/null
 omalauncher ls Linux/<folder>
-md5sum /tmp/opencode/Linux/<path> /tmp/opencode/verify/<file>
+md5sum /root/Field-Exhale/Linux/<path> /tmp/opencode/verify/<file>
 ```
+
+Run `python3 tools/sync_status.py --check` from `/root/Field-Exhale`; it must
+print `всё сходится`. The canon mirror is `/root/.cache/phone_kanon/`.
 
 The 11b scripts sync checkpoints, final NPZ and logs themselves. Do not duplicate
 them manually. Before deleting or overwriting a phone file, download and compare
@@ -308,7 +319,8 @@ it.
 ## 9. CMB 11b
 
 The protocol, the step criteria, the run rules and the current status are in
-`4.9`; the file map is `5.10`. Read them before touching 11b. Nothing below
+`4.9`; the family pre-registration is in `2.13-бис`–`2.13-кватер`, and the
+first-pass result is in `2.13-квинта`; the file map is `5.10`. Read them before touching 11b. Nothing below
 repeats their numbers.
 
 Working copies: run only `Расчётные-машины/Оптимизация/cmb11b*.py`; the copies in
@@ -319,7 +331,7 @@ Entry points (fill the placeholders from `4.9`):
 
 ```bash
 cd Расчётные-машины/Оптимизация
-V=/tmp/opencode/venv/bin/python
+V=python3
 $V cmb11b_bg.py --tag <bg_tag>
 $V cmb11b.py --test --k <k>          # single-k diagnostic
 $V cmb11b.py --transfer --k <k>      # single-k diagnostic
@@ -374,14 +386,17 @@ data traps are in `4.9` and `5.10`; do not maintain a second list here.
 This prompt does not track status: anything written here would be stale. Read:
 
 ```bash
-python Канон/kanon_nav.py show 8
-python Канон/kanon_nav.py show 4.9 --no-lines
+python3 Канон/kanon_nav.py show 8
+python3 Канон/kanon_nav.py show 4.9 --no-lines
 ```
 
-`8` is the verdict; `4.9` is the protocol and the status recorded so far. If a
-step has no recorded status, it has not been run. If the current step's criterion
-is not met, do not start the next step, whatever an old report or command
-suggests.
+`8` is the verdict; `4.9` is the protocol and the status recorded so far. The
+archived draft of 1.96 is `Канон/_архив-черновик-1.96.md`; it is not canon, it
+was fully absorbed into 1.96, and it does not override `4.9` or `8`.
+
+If a step has no recorded status, it has not been run. If the current step's
+criterion is not met, do not start the next step, whatever an old report or
+command suggests.
 
 ## 12. Communication with the user
 
@@ -399,7 +414,7 @@ suggests.
 
 ```text
 `Канон/KANON.md` is the only source of numbers and verdicts. Never read it
-whole: use `python Канон/kanon_nav.py list`, then `show 8`, `show 2.7` and the
+whole: use `python3 Канон/kanon_nav.py list`, then `show 8`, `show 2.7` and the
 semantic bundle for your question. Status comes from the canon, never from a
 prompt or a report. Resolve conflicts and missing provenance by the rule in
 2.3. If code and protocol differ, stop and reconcile them before using results.
@@ -411,8 +426,8 @@ md5. Keep diagnostics apart from verdicts and never move a Delta chi^2
 between configurations. Before comparing with CAMB, name the object and its
 normalization: `delta_p_l_k` and `get_time_evolution` are different objects, and
 a ratio measured at one k is not a conversion factor. Run machines from
-`Расчётные-машины/`; use `/tmp/opencode/venv/bin/python` for anything with CAMB;
-run `mkdir -p /tmp/opencode/run` and `python harness.py` (expect 6/6) first.
+`Расчётные-машины/`; use `python3` for anything with CAMB;
+run `mkdir -p /tmp/opencode/run` and `python3 harness.py` (expect 6/6) first.
 CMB 11b is the fragile node: its status and next action are in `4.9` and `8`; do
 not run the grid while the current step's criterion is unmet. Answer the user in
 Russian.

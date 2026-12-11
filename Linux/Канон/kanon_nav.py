@@ -2,7 +2,7 @@
 """Адресный навигатор по KANON.md: печатает только нужный раздел.
 
 Не читает и не пересказывает канон целиком; не содержит чисел и вердиктов.
-Адрес — номер раздела в виде 4.9, §4.9 или 8.
+Адрес — номер раздела в виде 4.9, §4.9, 8 или 2.13-бис.
 
     python Канон/kanon_nav.py list
     python Канон/kanon_nav.py show 4.9
@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 KANON = Path(__file__).with_name("KANON.md")
-HEAD = re.compile(r"^(#{2,3})\s+(\d+(?:\.\d+)*)\.\s+(.*)$")
+HEAD = re.compile(r"^(#{2,3})\s+(\d+(?:\.\d+)*(?:-[^\s.]+)?)\.\s+(.*)$")
 MAX_FIND_LINES = 40
 
 
@@ -73,10 +73,11 @@ def suggest(heads: list[dict], addr: str) -> str:
 
 
 def cmd_list(heads: list[dict]) -> int:
-    print("адрес  строки   раздел")
+    print("адрес          строки   раздел")
+    width = max(len(h["addr"]) for h in heads) + 1
     for h in heads:
         pad = "  " if h["level"] == 3 else ""
-        print(f"§{h['addr']:<5} {h['line']:>6}   {pad}{h['title']}")
+        print(f"§{h['addr']:<{width}} {h['line']:>6}   {pad}{h['title']}")
     return 0
 
 
