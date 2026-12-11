@@ -128,11 +128,15 @@ def ratio_stats(ls: np.ndarray, fam: np.ndarray, ctl: np.ndarray,
     }
 
 
-def machine_rows(ckpt: Path, n_expected: int) -> dict:
+def machine_rows(ckpt: Path, n_expected: int,
+                 ref_a_start: float | None = None,
+                 ref_a_tc: float | None = None) -> dict:
     with np.load(ckpt) as d:
         done = np.asarray(d["done"], dtype=bool)
         th = np.asarray(d["TH"], dtype=float)
         eh = np.asarray(d["EH"], dtype=float)
+        a_start = float(d["a_start"]) if "a_start" in d.files else None
+        a_tc = float(d["a_tc"]) if "a_tc" in d.files else None
     out = {
         "path": str(ckpt),
         "n": int(len(done)),
@@ -141,15 +145,27 @@ def machine_rows(ckpt: Path, n_expected: int) -> dict:
         "all_done": bool(len(done) == n_expected and done.all()),
         "finite": bool(np.all(np.isfinite(th)) and np.all(np.isfinite(eh))),
         "rows_87_89": {
-            "TH": th[87:90].tolist(),
-            "EH": eh[87:90].tolist(),
+            "TH_min": [float(np.min(th[i])) for i in range(87, 90)],
+            "TH_max": [float(np.max(th[i])) for i in range(87, 90)],
+            "EH_min": [float(np.min(eh[i])) for i in range(87, 90)],
+            "EH_max": [float(np.max(eh[i])) for i in range(87, 90)],
             "finite": bool(np.all(np.isfinite(th[87:90]))
                            and np.all(np.isfinite(eh[87:90]))),
             "nonzero": bool(np.all(th[87:90] != 0.0)
                             and np.all(eh[87:90] != 0.0)),
         },
     }
-    out["M4_pass"] = out["all_done"] and out["finite"]
+    out["a_start"] = a_start
+    out["a_tc"] = a_tc
+    settings = True
+    if ref_a_start is not None:
+        settings &= a_start is not None and np.isclose(
+            a_start, ref_a_start, rtol=0.0, atol=1e-18)
+    if ref_a_tc is not None:
+        settings &= a_tc is not None and np.isclose(
+            a_tc, ref_a_tc, rtol=0.0, atol=1e-18)
+    out["settings_match"] = bool(settings)
+    out["M4_pass"] = out["all_done"] and out["finite"] and out["settings_match"]
     out["M5_pass"] = out["rows_87_89"]["finite"] and out["rows_87_89"]["nonzero"]
     return out
 
@@ -171,7 +187,13 @@ def main() -> int:
     rep: dict = {"family": str(args.family), "control": str(args.control)}
 
     if args.control_checkpoint is not None:
-        rep["machine"] = machine_rows(args.control_checkpoint, len(ls))
+        with np.load(args.family) as fd:
+            ref_a_start = (float(fd["a_start"]) if "a_start" in fd.files
+                           else None)
+            ref_a_tc = float(fd["a_tc"]) if "a_tc" in fd.files else None
+            n_expected = int(fd["nk"]) if "nk" in fd.files else len(ls)
+        rep["machine"] = machine_rows(args.control_checkpoint, n_expected,
+                                      ref_a_start, ref_a_tc)
 
     for name in ("TT", "EE"):
         if np.any(fam[name] <= 0.0) or np.any(ctl[name] <= 0.0):
