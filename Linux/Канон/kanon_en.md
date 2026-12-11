@@ -1299,7 +1299,7 @@ The control `family_dc000_k03_20261211` (run 48711712876, 2267 points,
 background `family_m09_dc000`) is running; its `C_l` has not been opened.
 The register below is fixed before the numbers. Frozen snapshot:
 `Отчёты-расчётов/prediction_family_cmb_20261211_addendum_r2.md`,
-md5 `3498b2e38f62645ea82fddd84481fe61`; r1
+md5 `198a4088b077fa27e3b55c34152dabf5`; r1
 (`prediction_family_cmb_20261211_addendum.md`, md5 `1fb47fef…`) remains
 history. The file of 06.12 (`0063e636…`) is not touched. r2 corrects T2
 (the plateau, not all `l ≲ 30`), T3 (this is P1, not the μ-toy) and T5

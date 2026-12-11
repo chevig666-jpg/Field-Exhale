@@ -28,7 +28,7 @@ canon.
 `Sigma = 1` long knowledge) is an addendum to `2.13-bis`, frozen before the
 `dc = 0` control numbers were opened; the current snapshot is
 `Отчёты-расчётов/prediction_family_cmb_20261211_addendum_r2.md`, md5
-`3498b2e3…`; r1 (`1fb47fef…`) remains history and records the three corrected
+`198a4088…`; r1 (`1fb47fef…`) remains history and records the three corrected
 rows (T2 plateau, T3 is P1, T5 minimum). An M-row violation is a bug or a stop,
 a T-row violation means the theory loses; the 06.12 file is not edited. The
 addendum enters 1.97.
