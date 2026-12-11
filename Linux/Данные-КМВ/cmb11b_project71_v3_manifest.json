@@ -1,0 +1,64 @@
+{
+ "tag": "project71_v3_20261212",
+ "role": "corrected family TT/TE/EE product at delta_c = 0.06: all 71 pole-crossing rows (indices 19-89) recomputed with DOP853+Radau instead of the LSODA checkpoint rows, and rows 87-89 no longer excluded. Canon 1.97.",
+ "date_utc": "2026-12-11T18:10:00+00:00",
+ "derived_from": {
+  "checkpoint": {
+   "file": "Linux/Данные-КМВ/cmb11b_checkpoint_recover_k03_20261211.npz",
+   "sha256": "9c6308da6442cb450d1b2e8546d97025392dcb3c01f88b8ed8ddcb4db11a93be",
+   "bytes": 54394691,
+   "nk": 2267,
+   "solver": "LSODA"
+  },
+  "cl": {
+   "file": "Linux/Данные-КМВ/cmb11b_cl_recover_k03_20261211.npz",
+   "sha256": "e8708bf772f43ce4bcb591cc8c5945499c44e56f2e388ae5d91fd9f2a2dc5570",
+   "excluded": [87, 88, 89]
+  }
+ },
+ "product": {
+  "file": "Linux/Данные-КМВ/cmb11b_cl_project71_v3_20261212.npz",
+  "bytes": 54493661,
+  "md5": "809e3c4c15c0af164904e95852c1bdde",
+  "sha256": "2497addaafa11d0d356de9ba76527ffe348ff0b2b0823223ac7032dca24add27"
+ },
+ "grid": {
+  "n": 2267,
+  "kmin_mpc": 1e-05,
+  "kmax_mpc": 0.3,
+  "file": "Linux/Расчётные-машины/Оптимизация/grid_step1_khybrid_lowk_2267.npy",
+  "md5": "f4390335172dde933c0f820a32e3b8d7"
+ },
+ "parameters": {
+  "ztc": 20000,
+  "a_tc": 4.999750012499375e-05,
+  "a_start": 1e-06,
+  "lmax": 1500,
+  "n_uniform": 10000,
+  "solver": "DOP853+Radau",
+  "rtol": [1e-10, 1e-08],
+  "atol": [1e-14, 1e-12],
+  "bg": "cmb_bg_family_m09_dc006_ai1e8.npz",
+  "replaced_rows": "19-89",
+  "excluded": []
+ },
+ "evidence": {
+  "free_vs_alg_TH_max_rel": 7.2e-07,
+  "free_vs_alg_EH_max_rel": 5.6e-08,
+  "cl_TT_max_rel": 1.2e-08,
+  "cl_EE_max_rel": 1.5e-08,
+  "cl_TE_max_rel": 1.9e-08,
+  "checkpoint_drift_TH_max_rel": 4.88e-02,
+  "checkpoint_drift_rows": [32, 40, 61, 76, 81],
+  "hole_dlnk": 0.1647,
+  "crossing_dlnk_total": 2.8825
+ },
+ "change_vs_old_product": {
+  "l_max": 9,
+  "TT_max_pct": 20.96,
+  "EE_max_pct": 28.29,
+  "TE_max_pct": 52.42,
+  "l_at_max": {"TT": 4, "EE": 3, "TE": 4},
+  "above_l10_max_rel": 1.8e-06
+ }
+}

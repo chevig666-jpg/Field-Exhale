@@ -1,6 +1,6 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 1.96, 11.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 1.97, 12.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -696,6 +696,59 @@ of the statements are in §2.13-quinta. Next: merge at `k = 0.2`, recompute
 `C_l`, the `δc = 0` control, criterion 4 and χ² → 1.97; the nature of the
 pole — a separate item after 1.97.
 
+1.97 — 12.12.2026: the tail and the merge are closed, the product has 2267
+points; criterion 4 is closed with a **negative** result, the family branch
+is frozen on 71 crossing rows, and the product is corrected (`V3`).
+
+The merge at `k = 0.2` was done on 11.12; the product
+`cmb11b_cl_recover_k03_20261211.npz` has 2267 points, `k = 10⁻⁵…0.3`,
+`excluded = [87, 88, 89]`. It was not part of 1.96.
+
+**Criterion 4.** No admissible `δc = 0` control exists in the current gauge:
+r2 is a forcing `∝ 1/k²` (`max|C|·k² = 2.773·10⁻⁵` on all 71 rows, `x` no
+longer protects the Poisson denominator), r3 is an inconsistent
+linearisation, r4 has decaying `x`. This is a statement about the gauge, not
+about physical non-existence of the limit. T1–T6 were not measured and no
+threshold was moved.
+
+**Family freeze on 71 rows** (`idx 19–89`, `k = 2.187·10⁻⁵…3.905·10⁻⁴`
+Mpc⁻¹). Free evolution of `Φ` with the exact projection `C_0 = 0` against the
+algebraic etalon computed with the same solver (`DOP853 + Radau`): `TH`
+median `1.6·10⁻⁸`, maximum `7.2·10⁻⁷`; `EH` — `7.8·10⁻⁹` / `5.6·10⁻⁸`;
+full `C_l` — TT `1.2·10⁻⁸`, EE `1.5·10⁻⁸`, TE `1.9·10⁻⁸`. All 71 rows are
+band A (`≤10⁻³`), a margin of three orders. Band B: `TH` of rows `87` and
+`88` (`1.30·10⁻³`, `2.65·10⁻³`) — sensitivity to where the projection is
+applied; `EH` there is `1.0·10⁻⁴` (A); the third leg on `rtol`
+(`10⁻¹²/10⁻¹⁰`) gives `4.7·10⁻⁷` — that is the start point, not the
+tolerance. No row is excluded: `87–89` returned under the pre-registered
+rule.
+
+**Two etalons.** The pre-registered test against the canonical checkpoint
+(`LSODA`): median `9.7·10⁻⁵`, maximum `4.88·10⁻²` (idx61), C rows `61` and
+`81` (`4.88·10⁻²`, `2.10·10⁻²`). The cause is checkpoint reproducibility:
+the fresh algebraic run differs from it by the same numbers, while free `Φ`
+against the fresh one differs by `1.6·10⁻⁷` and `1.0·10⁻⁸`; a tighter `rtol`
+on `61/81` changes nothing bitwise. Both tables stay in the canon: the first
+is product quality, the second is the verdict.
+
+**Product `V3`.** `cmb11b_cl_project71_v3_20261212.npz` (2267 points, all 71
+rows algebraic, `excluded = []`). The difference from the old product is
+confined to `l ≤ 9`, because of a hole `Δln k = 0.1647` out of `2.8825` at
+the `TH` peak: TT `l = 4` `+20.96%`, EE `l = 3` `+28.29%`, TE `l = 4`
+`+52.42%`; above `l = 10` it is `≤1.8·10⁻⁶`. The `30–800` band is untouched;
+`l = 2–5` is the degeneracy zone. Three independent fills — only `87–89`,
+all 71 with free `Φ`, all 71 with the fresh algebraic solution — give the
+same low end (spread `≤0.21` percentage points). Hence: **low `l` is fixed by
+filling, high `l` depends neither on the choice of the fill nor on the fill
+itself**; the `21–52%` is the price of the cut window, not a property of the
+model. The merge reproduces the canonical product bitwise on untouched rows.
+
+Open: Planck χ² (no TT/TE/EE files), the ARM/x86 platform audit, the 16 r3/r4
+shards are forbidden (both configurations rejected), the nature of the pole
+and regularisation — the next item. Report:
+`Отчёты-расчётов/zamorozka_vetvi_71_20261212.md`; manifest:
+`Данные-КМВ/cmb11b_project71_v3_manifest.json`.
+
 **How to use:** this is the only file where the answer should be looked for, but it does not need to be read in full. Addressed navigation and showing a section:
 
     python Канон/kanon_nav.py list
@@ -1369,8 +1422,9 @@ not an exact zero); r3 corrected the control definition and M4/M5, and
 left T1–T6 unchanged, but the r3 control itself was rejected before the
 numbers.
 
-The canon version stays 1.96: this is a pre-registration; it enters
-1.97 after criterion 4 is closed.
+The canon version is 1.97: the pre-registration is closed, criterion 4 is
+closed with a negative result, and the family branch is frozen on 71 rows
+(§1.97).
 
 Labels: **M** — machine (violation = bug/stop), **T** — theoretical
 (violation = the theory loses), **Σ** — long knowledge. This is not the
@@ -1776,7 +1830,7 @@ mean the "recompute" of the legend), ⛔ — not a canon number (rejected or not
 | `C_l` against the CAMB proxy | ⚠️ | not the same background; not the pre-registered control |
 | Peak shift `α` | ⛔ | the fit is unstable, the `0.05%` threshold is unreachable |
 | χ² | ⛔ | no official Planck files |
-| Tail 662 (`k = 0.2–0.3`) | ⏳ | in progress, not part of 1.96 |
+| Tail 662 (`k = 0.2–0.3`) | ✅ | merged on 11.12; 2267-point product, 1.97 |
 | Pilot percentages | ⛔ | "rejected variant versus new" |
 
 #### 1. What was fixed in the code against 1.95 (`f3de944`)
