@@ -1320,6 +1320,23 @@ the gauge is changed; T1–T6 were not computed and the thresholds did not
 move. Report:
 `Отчёты-расчётов/report_control_dcpert0_failure_20261211.md`.
 
+**Definition of the `δc = 0` control (11.12.2026).** In this model the
+limit `δc → 0` is not "the same theory with the coupling term switched
+off" and not a branch replacement in one sector. Without the coupling `x`
+is not held up: in the radiation era it decays as `a⁻¹` (⚠️ diagnostic:
+`x(10⁻⁶) = −1,067·10⁻⁴`, `x(10⁻³) = −5,1·10⁻⁸`), so the field dies out,
+and the limit is an asymptotic with `x → 0`, not a neighbouring branch
+with the same `x(a)`. The control must be a **consistent limit**:
+background and perturbations solved with the same `δc` (in the limit
+`δc = 0`), or a correct limit in which both sectors are consistent. r3
+(family background, `δc = 0` only in the perturbations) violated this
+from above; r4 (a `δc = 0` background with `x(a_start) ≠ 0`) from the
+side: the decay of `x` still drags the pole. The wording "control =
+consistent limit" closes future attempts to substitute a branch.
+Consequence for criterion 4: in the current gauge the consistent
+`δc = 0` limit gives a pole sweep; without regularisation or a gauge
+change the control is not computed.
+
 Frozen snapshot:
 `Отчёты-расчётов/prediction_family_cmb_20261211_addendum_r3.md`,
 md5 `93ee3f312290dd89df0a5b83074ba47b`; r1/r2 remain history. The file of

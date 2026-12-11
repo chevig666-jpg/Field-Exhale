@@ -34,6 +34,9 @@ pole; the r3 control (family background, perturbation coupling off) is
 rejected by inconsistent linearisation (point 64: `6,87·10³¹` on both LSODA
 and Radau); the r4 background with `x(a_start) ≠ 0` is rejected because
 without the coupling `x` decays as `a⁻¹` and the pole sweeps the low block.
+Any `dc = 0` control must be a consistent limit of background and
+perturbations together, not a branch replacement: without the coupling the
+field dies out (`x ~ a⁻¹`), so the limit is an asymptotic with `x → 0`.
 Criterion 4 is structurally blocked until the pole is regularised or the
 gauge is changed; T1-T6 were not measured and 1.97 waits for a decision. An
 M-row violation is a bug or a stop, a T-row violation means the theory
