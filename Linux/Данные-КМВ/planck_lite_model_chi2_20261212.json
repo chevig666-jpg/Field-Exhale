@@ -1,0 +1,47 @@
+{
+ "status": "model against data; partial l<=1500 vector",
+ "model": "cmb11b_cl_project71_v3_20261212.npz",
+ "likelihood": "plik_lite_v22_TTTEEE",
+ "bins_total": 613,
+ "bins_used": 507,
+ "bins_skipped": 106,
+ "lmax_model": 1500,
+ "chi2": 905.9944175098791,
+ "dof": 507,
+ "chi2_per_dof": 1.7869712376920692,
+ "max_abs_pull": 4.2750301157894395,
+ "max_abs_pull_bin": [
+  "TT",
+  115
+ ],
+ "max_abs_pull_l": 1013.0131556487838,
+ "rms_pull": 1.27683698871797,
+ "ratio_median": 1.0033571003285815,
+ "tool_check_best_fit_chi2": 473.76959032589167,
+ "tool_check_best_fit_dof": 507,
+ "tool_check_best_fit_chi2_per_dof": 0.9344567856526463,
+ "per_block": {
+  "TT": {
+   "bins": 169,
+   "chi2": 423.39566213157036,
+   "rms_pull": 1.4773152094415356,
+   "max_pull": 4.2750301157894395,
+   "lmax": 1494
+  },
+  "TE": {
+   "bins": 169,
+   "chi2": 293.58492936797904,
+   "rms_pull": 1.2868889278155102,
+   "max_pull": 3.8812157522991217,
+   "lmax": 1494
+  },
+  "EE": {
+   "bins": 169,
+   "chi2": 180.52413222208878,
+   "rms_pull": 1.0258629278288982,
+   "max_pull": 2.5881232665384886,
+   "lmax": 1494
+  }
+ },
+ "note": "Модель V3 имеет l=2..1500; взяты только бины с окном l<=1500. Это не полный 613-биновый вектор plik_lite; χ² не закрывает критерий 4."
+}
