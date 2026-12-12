@@ -810,11 +810,15 @@ not close or replace criterion 4.
 `61/81` the true algebra (`cmb11b.py`, `DOP853+Radau`) versus the free one
 gives `9.7·10⁻⁵`/`2.3·10⁻⁴` (A), and versus the checkpoint
 `4.887·10⁻²`/`2.077·10⁻²`: the C triggers are the checkpoint path, not
-the family. The full 71-row table and, if needed, `V4` — entry 1.98.1.
+the family. The full 71-row table and, if needed, `V4` — entry 1.99.
 Report: `Отчёты-расчётов/sverka_etalonov_20261212.md`.
 
+**Numbering.** The next entry is `1.99`, then `2.0`; fractional
+sub-versions (`1.98.1`) are no longer used. `tools/sync_status.py`
+accepts both forms, so the title page will not break.
+
 Open: the Planck model χ² (data and covariance are in place, the assembly
-is checked); the full 71-row algebraic etalon table (1.98.1); the ARM/x86
+is checked); the full 71-row algebraic etalon table (1.99); the ARM/x86
 platform audit; the 16 r3/r4 shards are forbidden (both configurations
 rejected). Report: `Отчёты-расчётов/zamorozka_vetvi_71_20261212.md`;
 manifest: `Данные-КМВ/cmb11b_project71_v3_manifest.json`.
@@ -1899,7 +1903,7 @@ mean the "recompute" of the legend), ⛔ — not a canon number (rejected or not
 | Pole `k = √3·ℋ·|x|`, `k_max(a_start)` | ✅ | analytics and the flip test; the question beyond the pole is open |
 | `C_l` against the CAMB proxy | ⚠️ | not the same background; not the pre-registered control |
 | Peak shift `α` | ⛔ | the fit is unstable, the `0.05%` threshold is unreachable |
-| χ² | ⛔ | no official Planck files; model against data, not against a control (1.97.1) |
+| χ² | ⛔ | Planck files are in place (PR3), the model χ² has not been computed; model against data, not against a control (1.97.1) |
 | Tail 662 (`k = 0.2–0.3`) | ✅ | merged on 11.12; 2267-point product, 1.97 |
 | Pilot percentages | ⛔ | "rejected variant versus new" |
 
