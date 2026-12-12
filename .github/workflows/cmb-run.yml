@@ -39,6 +39,14 @@ on:
         description: "comma-separated k-grid indices excluded from C_l (optional)"
         required: false
         default: ""
+      index_start:
+        description: "first k-grid index of this batch (default 0)"
+        required: false
+        default: "0"
+      index_stop:
+        description: "stop k-grid index of this batch (default: all)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -87,9 +95,12 @@ jobs:
           PHYS: ${{ inputs.physical_bg && '--physical-bg' || '' }}
           EXCLUDE: ${{ inputs.exclude_indices }}
           SHARD: ${{ matrix.shard }}
+          ISTART: ${{ inputs.index_start }}
+          ISTOP: ${{ inputs.index_stop }}
         run: |
           cd "Linux/Расчётные-машины/Оптимизация"
           NK=$(python3 -c "import numpy as np,sys; print(len(np.load(sys.argv[1])))" "$GRID")
+          if [ -z "$ISTOP" ]; then ISTOP="$NK"; fi
           EXCL=""
           if [ -n "$EXCLUDE" ]; then
             for i in ${EXCLUDE//,/ }; do EXCL="$EXCL --exclude-index $i"; done
@@ -99,7 +110,8 @@ jobs:
             --tag "$TAG" --bg-tag "$BG" $PHYS \
             --lmax "$LMAX" --workers 4 --solver LSODA \
             --n-uniform "$NUNIFORM" --ztc "$ZTC" --a-start "$ASTART" \
-            --index-start "$SHARD" --index-stop "$NK" --index-step "$NSHARDS" \
+            --index-start "$((ISTART + SHARD))" \
+            --index-stop "$ISTOP" --index-step "$NSHARDS" \
             --checkpoint-every 5 --report-every 10 \
             --no-sync --stall-timeout 3600 $EXCL || test $? -eq 124
 
@@ -147,11 +159,20 @@ jobs:
           BG: ${{ inputs.bg_tag }}
           PHYS: ${{ inputs.physical_bg && '--physical-bg' || '' }}
           EXCLUDE: ${{ inputs.exclude_indices }}
+          ISTART: ${{ inputs.index_start }}
+          ISTOP: ${{ inputs.index_stop }}
         run: |
           python3 tools/merge_checkpoint_shards.py \
             --output "Linux/Данные-КМВ/cmb11b_checkpoint_${TAG}.npz" \
             --expect-tag "$TAG" shards/shard-*/*.npz
           cd "Linux/Расчётные-машины/Оптимизация"
+          NK=$(python3 -c "import numpy as np,sys; print(len(np.load(sys.argv[1])))" "$GRID")
+          if [ -z "$ISTOP" ]; then ISTOP="$NK"; fi
+          if [ "$ISTART" = "0" ] && [ "$ISTOP" = "$NK" ]; then
+            RANGE=""
+          else
+            RANGE="--index-start $ISTART --index-stop $ISTOP --index-step 1"
+          fi
           EXCL=""
           if [ -n "$EXCLUDE" ]; then
             for i in ${EXCLUDE//,/ }; do EXCL="$EXCL --exclude-index $i"; done
@@ -160,7 +181,8 @@ jobs:
             --grid-file "$GRID" \
             --tag "$TAG" --bg-tag "$BG" $PHYS \
             --lmax "$LMAX" --workers 1 --solver LSODA \
-            --n-uniform "$NUNIFORM" --ztc "$ZTC" --a-start "$ASTART" --no-sync $EXCL
+            --n-uniform "$NUNIFORM" --ztc "$ZTC" --a-start "$ASTART" \
+            $RANGE --no-sync $EXCL
 
       - name: Upload final products
         if: always()
