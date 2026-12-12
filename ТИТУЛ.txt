@@ -31,5 +31,6 @@ Development tool: OmaLauncher, github.com/SimonSchubert/omalauncher
 Device:           IQOO VIVO 15R 12/512, Snapdragon 8 Gen 5 (Adreno 829)
 
 No discovery. m and delta_c are not measured. TT/TE/EE at delta_c = 0 is a
-control; no family TT/TE/EE and no CMB chi2. A number without a date
-and a validating run is not part of the canon.
+control; the family TT/TE/EE is a first pass only and no CMB chi2 of the model
+is quoted. A number without a date and a validating run is not part of the
+canon.

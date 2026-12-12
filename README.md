@@ -9,8 +9,9 @@ background, growth data and — in progress — the CMB.
 <!-- СТАТУС:КОНЕЦ -->
 
 The family is neither confirmed as a discovery nor excluded. The CMB module has
-a validated δc = 0 TT/TE/EE control but no family spectrum; no TT/TE/EE
-constraints are claimed.
+a validated δc = 0 TT/TE/EE control; the family spectrum is a first pass only
+(2267 lines, low-l from a fill), criterion 4 is not met, and no TT/TE/EE
+constraint or Planck χ² of the model is claimed.
 
 Title page: [`ТИТУЛ.md`](ТИТУЛ.md) · How to run: [`REPRODUCING.md`](REPRODUCING.md) ·
 Canon: [English](Linux/Канон/kanon_en.md)
@@ -39,8 +40,9 @@ profile.
 - Planck normalisation of the background (canon §2.12). The δc = 0 CMB control
   uses the fixed point ω_b = 0.02237, ω_c = 0.1200, h = 0.6890, Ωm = 0.2999.
 - Growth: fσ8.
-- CMB: own hierarchy and line-of-sight, compared with CAMB 2.0.5. Planck
-  likelihood files are not redistributed; no CMB χ² is quoted.
+- CMB: own hierarchy and line-of-sight, compared with CAMB 2.0.5. Planck PR3
+  spectra and the `plik_lite` v22 covariance are included as official, hashed
+  primary sources (`Linux/Первоисточники/planck/`); no model χ² is quoted yet.
 
 ## Status
 
@@ -110,9 +112,10 @@ Automated checks verify reproducibility, not physics.
 
 - No discovery. The family is neither confirmed nor excluded.
 - No measurement of m or δc. The 12-point map does not determine either.
-- No CMB TT/TE/EE constraint. The stage 1 TT/TE/EE is a δc = 0 control against
-  CAMB, not a likelihood; the family spectrum is not implemented.
-  ε = 5.5% is a background estimate, not a spectrum.
+- No CMB TT/TE/EE constraint. The family spectrum is a first pass (2267 lines,
+  low-l from a fill, and that low-l is an artifact); the δc = 0 TT/TE/EE
+  control is against CAMB, not a likelihood; no Planck χ² of the model is
+  quoted. ε = 5.5% is a background estimate, not a spectrum.
 - No σ-level exclusion from the DESI+CMB ellipse.
 - No family ISW on the horizon.
 
@@ -170,9 +173,9 @@ Automated checks verify reproducibility, not physics.
 ## Disclaimer
 
 Work in progress. The CMB TT/TE/EE control at δc = 0 is computed; the family
-spectrum is not, so no cosmological parameter constraints from this repository
-should be cited until §4.9 is closed. This README is a reading aid — the canon
-prevails.
+spectrum is a first pass only (low-l from a fill), and criterion 4 is not met,
+so no cosmological parameter constraints from this repository should be cited
+until §4.9 is closed. This README is a reading aid — the canon prevails.
 
 ## License
 
