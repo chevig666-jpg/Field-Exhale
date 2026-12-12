@@ -72,7 +72,8 @@ def bands(th, dl, Ls):
 def run(bf=False, lmax=300):
     os.makedirs(OUT, exist_ok=True)
     b = bf_bg() if bf else M.Bg(BG)
-    k = K_MPC / M.H0_MPC
+    M.set_h0(M.bg_h(b))
+    k = K_MPC / M.h0()
     N = M.make_grid()
     Y = M.solve_k(k, b, N, verbose=True)
     s = M.source_grid(k, Y, b, N)

@@ -44,11 +44,6 @@ _WORKER_N = None
 _WORKER_N_UNIFORM = None
 
 
-def bg_h(bg):
-    """h from the npz; the stage-1 Planck background predates the h key."""
-    return float(bg.d["h"]) if "h" in bg.d.files else 0.6890
-
-
 def atomic_save(path: Path, **arrays):
     temp = path.with_name(path.name + ".tmp")
     with temp.open("wb") as stream:
@@ -192,8 +187,8 @@ def initialize_worker(bg_tag, N, n_uniform, solver, a_tc, physical_bg,
     global _WORKER_BG, _WORKER_N, _WORKER_N_UNIFORM
     path = str(Path(M.RUN) / f"cmb_bg_{bg_tag}.npz")
     _WORKER_BG = M.Bg(path) if physical_bg else bf_bg(path)
-    h = bg_h(_WORKER_BG)
-    M.H0_MPC = 100.0*h/299792.458
+    h = M.bg_h(_WORKER_BG)
+    M.set_h0(h)
     _WORKER_N = N
     _WORKER_N_UNIFORM = n_uniform
     M.A_TC = a_tc
@@ -203,7 +198,7 @@ def initialize_worker(bg_tag, N, n_uniform, solver, a_tc, physical_bg,
 def compute_one(item):
     i, k_mpc, lmax = item
     start = time.monotonic()
-    k = k_mpc / M.H0_MPC
+    k = k_mpc / M.h0()
     states = M.solve_k(k, _WORKER_BG, _WORKER_N)
     source = M.source_grid(k, states, _WORKER_BG, _WORKER_N)
     theta = M.theta_l_uniform(source, lmax, k,
@@ -222,7 +217,7 @@ def camb_cl(lmax, bg=None):
         omch2 = 0.1200
         nnu = None
     else:
-        h = bg_h(bg)
+        h = M.bg_h(bg)
         ombh2 = float(bg.Ob)*h*h
         omch2 = float(bg.Oc)*h*h
         if getattr(bg, "family", False):
@@ -337,7 +332,7 @@ def main():
     bg_tag = args.bg_tag or args.tag
     bg_path = Path(M.RUN) / f"cmb_bg_{bg_tag}.npz"
     bg_main = M.Bg(str(bg_path)) if args.physical_bg else bf_bg(str(bg_path))
-    M.H0_MPC = 100.0*bg_h(bg_main)/299792.458
+    M.set_h0(M.bg_h(bg_main))
     checkpoint = Path(M.RUN) / f"cmb11b_checkpoint_{args.tag}.npz"
     final = Path(M.RUN) / f"cmb11b_cl_{args.tag}.npz"
     report_id = datetime.now().astimezone().strftime("%Y%m%dT%H%M%S")

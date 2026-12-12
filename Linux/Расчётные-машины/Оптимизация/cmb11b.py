@@ -18,7 +18,34 @@ from scipy.special import spherical_jn
 
 RUN = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..",
                                    "Данные-КМВ"))
-H0_MPC = 100.0*0.6890/299792.458
+H0_MPC = None  # no default: set_h0(bg_h(bg)) before any k conversion
+
+
+def set_h0(h):
+    """Set H0_MPC from the background's h; there is no silent default.
+
+    A wrong h shifts k by a few per cent, which moves every zero of the
+    transfer functions and silently changes the l of every spike.
+    """
+    global H0_MPC
+    H0_MPC = 100.0 * float(h) / 299792.458
+    return H0_MPC
+
+
+def h0():
+    if H0_MPC is None:
+        raise RuntimeError(
+            "cmb11b.H0_MPC is not set: call "
+            "cmb11b.set_h0(cmb11b.bg_h(bg)) for the background used "
+            "to compute k")
+    return H0_MPC
+
+
+def bg_h(b):
+    """h of a background; the stage-1 Planck npz predates the h key."""
+    return float(b.d["h"]) if "h" in b.d.files else 0.6890
+
+
 LMAX = 120
 A_START = 1e-6
 A_TC = 1.0 / 20001.0
@@ -652,7 +679,8 @@ def E_l_uniform(s, lmax, k, n_uniform=20000, chunk=64):
 
 def transfer_test(k_mpc=0.02, lmax=1500):
     b = Bg(os.path.join(RUN, "cmb_bg_stage1_planck.npz"))
-    k = k_mpc / H0_MPC
+    set_h0(bg_h(b))
+    k = k_mpc / h0()
     print(f"k = {k_mpc} Mpc^-1 = {k:.3f} H0, lmax={lmax}")
     N = make_grid()
     Y = solve_k(k, b, N, verbose=True)
@@ -687,7 +715,8 @@ def transfer_test(k_mpc=0.02, lmax=1500):
 
 def test(k_mpc=0.02):
     b = Bg(os.path.join(RUN, "cmb_bg_stage1_planck.npz"))
-    k = k_mpc / H0_MPC
+    set_h0(bg_h(b))
+    k = k_mpc / h0()
     print(f"фон: z*={b.zstar:.2f}, r*={b.rstar:.3f}, eta0={b.eta0:.4f}, "
           f"g-err={b.g_err:.2e}, k={k:.3f} H0")
     N = make_grid()
@@ -701,7 +730,7 @@ def test(k_mpc=0.02):
     p.InitPower = InitialPowerLaw(As=2.1e-9, ns=0.965, pivot_scalar=0.05)
     p.set_for_lmax(2500, lens_potential_accuracy=1)
     r = camb.get_results(p)
-    eta = s["eta"] / H0_MPC
+    eta = s["eta"] / h0()
     out = r.get_time_evolution(np.array([k_mpc]), eta,
                                vars=["T_source", "Weyl"])
     ts = out[0, :, 0]; wy = out[0, :, 1]
