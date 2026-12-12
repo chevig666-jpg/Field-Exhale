@@ -14,3 +14,8 @@ Linux/Данные-КМВ/cmb11b_checkpoint_*_e.npz
 Linux/Данные-КМВ/cmb11b_cl_*_e.npz
 Linux/Данные-КМВ/cmb11b_checkpoint_*_teee.npz
 Linux/Данные-КМВ/cmb11b_cl_*_teee.npz
+
+# Planck: the tarball is ignored by the *.tar.gz rule; low-l clik files stay
+# as hashed primary sources on disk, their SHA256 is tracked in
+# Linux/Первоисточники/planck/likelihood/SHA256SUMS_likelihood.txt.
+Linux/Первоисточники/planck/likelihood/low_l/

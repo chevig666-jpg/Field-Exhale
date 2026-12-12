@@ -1,6 +1,6 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 1.97.1, 12.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 1.98, 12.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -758,11 +758,66 @@ is worded as "model against data" with an explicit note that the null
 branch is not tested. This is a caption under the plot, not a threshold;
 no threshold was moved.
 
-Open: Planck χ² (no TT/TE/EE files), the ARM/x86 platform audit, the 16 r3/r4
-shards are forbidden (both configurations rejected), the nature of the pole
-and regularisation — the next item. Report:
-`Отчёты-расчётов/zamorozka_vetvi_71_20261212.md`; manifest:
-`Данные-КМВ/cmb11b_project71_v3_manifest.json`.
+1.98 — 12.12.2026: the pole is closed as a removable `0/0`; the Planck
+data are fixed before χ²; the term "algebraic etalon" is corrected.
+
+**The pole is removable.** Along the free solution the Poisson constraint
+`D·Φ + a²A = 0`, `D = 2(k² − 3a²E²x²)`, holds to solver accuracy, so
+`A = −D·Φ/a²`, and as `D → 0` the numerator and the denominator vanish
+together: `Φ_alg = −a²A/D → Φ`. This is a degeneracy of the algebraic
+elimination of `Φ`, not a physical singularity. The test on all 71 rows
+(105 simple roots): `E = |Φ_alg−Φ|/|Φ|`, maximum over `N`, threshold
+`10⁻²` registered before the map was read (commit `4e7f436`); `E_max`
+median `7.5·10⁻⁷`, 90th percentile `2.7·10⁻⁵`, maximum `1.08·10⁻³`
+(idx52), 71/71 below the threshold, margin `9.2×`. The numerator
+separately: `|A(root)|/max|A|` median `9.5·10⁻¹⁵`, maximum `1.1·10⁻⁵`
+over 105 roots. Report: `Отчёты-расчётов/polyus_priroda_20261212.md`.
+
+**Regular form.** Free `Φ` (`Φ` is a state, `Φ'` from the 0i equation, the
+constraint only at `a_start`) does not divide by `D`; this is the regular
+representation of the family. The checkpoint failures `87–89` are
+crossings at `a_tc`, where the division by `D` is at its worst; the free
+form passes them.
+
+**Criterion 4.** Remains **not met**, but the obstacle is not the pole: the
+`δc = 0` limit without the `x` coupling decays as `a⁻¹`, the pole line
+falls as `a⁻²` and sweeps away the low block (r4). Regularising the pole
+does not cure this; a different background branch or a calibration is
+needed. The wording "until the pole is regularised" is replaced by "until
+the background or the calibration is changed": the family has a regular
+representation. T1–T6 were not computed, no threshold was moved.
+
+**Planck data.** **PR3 (Planck 2018)** is chosen, not PR4: the canon is
+calibrated on Planck 2018, and the official spectra/likelihood of that
+release are PR3. Products: TT full `R3.01`, TE/EE full `R3.01`, TT binned
+`R3.01`, TE/EE binned `R3.02`; names and hashes —
+`Первоисточники/planck/README.md` and `SHA256SUMS_spectra.txt`. Downloaded
+12.12.2026 from the official IRSA mirror (PLA returned 503 on the ftp
+backend). χ² is computed **only with the full covariance** from
+`COM_Likelihood_Data-baseline_R3.00.tar.gz`; the diagonal is diagnostics,
+not a verdict. `plik_lite_v22_TTTEEE` is chosen — the version marginalised
+over foregrounds and nuisance parameters (the model has no such
+parameters); low-l (`commander`, `simall`) and lensing are not part of the
+first χ² — a limitation of the first pass, not a verdict. The χ² assembly
+was checked on the official Planck best-fit model: `206.58` over 215 TT
+bins (`0.9609` per bin) — ✅ a tool check, not a model result. The
+covariance is unpacked and described (`Первоисточники/planck/README.md`);
+the model χ² has not been computed yet. χ² is model against data; it does
+not close or replace criterion 4.
+
+**Etalon.** The `alg71` run, called "algebraic" in 1.97, is free `Φ` with
+`Φ(a_start) = 1` (`family = 1 → solve_k_fam`), not algebra. On the C rows
+`61/81` the true algebra (`cmb11b.py`, `DOP853+Radau`) versus the free one
+gives `9.7·10⁻⁵`/`2.3·10⁻⁴` (A), and versus the checkpoint
+`4.887·10⁻²`/`2.077·10⁻²`: the C triggers are the checkpoint path, not
+the family. The full 71-row table and, if needed, `V4` — entry 1.98.1.
+Report: `Отчёты-расчётов/sverka_etalonov_20261212.md`.
+
+Open: the Planck model χ² (data and covariance are in place, the assembly
+is checked); the full 71-row algebraic etalon table (1.98.1); the ARM/x86
+platform audit; the 16 r3/r4 shards are forbidden (both configurations
+rejected). Report: `Отчёты-расчётов/zamorozka_vetvi_71_20261212.md`;
+manifest: `Данные-КМВ/cmb11b_project71_v3_manifest.json`.
 
 **How to use:** this is the only file where the answer should be looked for, but it does not need to be read in full. Addressed navigation and showing a section:
 
