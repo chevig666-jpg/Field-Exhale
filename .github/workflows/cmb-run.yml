@@ -162,12 +162,14 @@ jobs:
           ISTART: ${{ inputs.index_start }}
           ISTOP: ${{ inputs.index_stop }}
         run: |
+          NK=$(python3 -c "import numpy as np,sys; print(len(np.load(sys.argv[1])))" "Linux/Расчётные-машины/Оптимизация/$GRID")
+          if [ -z "$ISTOP" ]; then ISTOP="$NK"; fi
           python3 tools/merge_checkpoint_shards.py \
             --output "Linux/Данные-КМВ/cmb11b_checkpoint_${TAG}.npz" \
-            --expect-tag "$TAG" shards/shard-*/*.npz
+            --expect-tag "$TAG" \
+            --expect-start "$ISTART" --expect-stop "$ISTOP" \
+            shards/shard-*/*.npz
           cd "Linux/Расчётные-машины/Оптимизация"
-          NK=$(python3 -c "import numpy as np,sys; print(len(np.load(sys.argv[1])))" "$GRID")
-          if [ -z "$ISTOP" ]; then ISTOP="$NK"; fi
           if [ "$ISTART" = "0" ] && [ "$ISTOP" = "$NK" ]; then
             RANGE=""
           else

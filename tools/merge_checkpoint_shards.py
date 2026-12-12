@@ -38,6 +38,10 @@ def main():
     ap.add_argument("shards", nargs="+")
     ap.add_argument("--output", required=True)
     ap.add_argument("--expect-tag", default=None)
+    ap.add_argument("--expect-start", type=int, default=0,
+                    help="first row of the expected block (default 0)")
+    ap.add_argument("--expect-stop", type=int, default=None,
+                    help="stop row of the expected block (default: all rows)")
     args = ap.parse_args()
 
     base = None
@@ -76,11 +80,19 @@ def main():
 
     if base is None:
         raise SystemExit("no shards")
-    if not np.all(out_done):
-        missing = np.flatnonzero(~out_done)
+    rows = len(out_done)
+    stop = rows if args.expect_stop is None else args.expect_stop
+    start = args.expect_start
+    if not (0 <= start < stop <= rows):
         raise SystemExit(
-            f"incomplete: {len(missing)} rows missing, first indices "
-            f"{missing[:10].tolist()}")
+            f"bad expected block: start={start}, stop={stop}, rows={rows}")
+    expected = np.zeros(rows, dtype=bool)
+    expected[start:stop] = True
+    missing = np.flatnonzero(expected & ~out_done)
+    if len(missing):
+        raise SystemExit(
+            f"incomplete block [{start}, {stop}): {len(missing)} rows "
+            f"missing, first indices {missing[:10].tolist()}")
 
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
