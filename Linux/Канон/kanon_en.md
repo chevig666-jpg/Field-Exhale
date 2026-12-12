@@ -1,6 +1,6 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.0, 12.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 2.1, 12.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -910,6 +910,122 @@ family spectrum; the ARM/x86 platform audit; the 16 r3/r4 shards are
 forbidden (both configurations rejected). Report:
 `Отчёты-расчётов/zamorozka_vetvi_71_20261212.md`; manifest:
 `Данные-КМВ/cmb11b_project71_v3_manifest.json`.
+
+2.1 — 12.12.2026: the quadrature at the production `k = 0.3`; the "spikes"
+of the relative error are zeros, not a signal; `n_uniform = 10 000` stays
+frozen; no convergence order is claimed.
+
+**Occasion.** Before extending the model to `l = 2508` it was necessary to
+decide whether the spikes of the relative projection error
+(`2.78·10⁻⁴`, `4.93·10⁻⁴`, `3.0·10⁻³`) are real or an artefact of
+division by a near-zero. The answer: an artefact. But on the way a larger
+error was found — not in the measure, but in `k`.
+
+**The `k` error.** The quadrature benchmark used the default `H0_MPC`
+(`h = 0.6890`), while the family driver sets `h = 0.6733` from the
+background `cmb_bg_family_m09_dc006_ai1e8.npz`. The ratio
+`0.6890/0.6733 = 1.02332`, i.e. `k` is shifted by `2.33%`. With an
+oscillatory kernel this is enough to move every zero in `l`. Therefore
+the draft's "zeros" — `TT l = 234` (`Θ_l = +3.99·10⁻⁹`) and `EE l = 65`
+(`E_l = −1.01·10⁻¹⁶`) — belong to the shifted `k`. In `V3` (row `2266`,
+`k = 0.3`) there `Θ_l(234) = +3.255·10⁻⁶` (0.55 of the maximum of the
+`30–500` band) and `E_l(65) = +4.353·10⁻¹⁴` (0.12 of the band) — not
+zeros. The draft numbers `2.78·10⁻⁴`, `4.93·10⁻⁴`, `3.8·10⁻⁴`, the
+ratios `3.69` and `65.3` are ⛔ as production numbers: they refer to the
+shifted `k` and do not enter the canon.
+
+**The inoculation.** `cmb11b.py` no longer has a default `H0_MPC`: the
+only input is `set_h0(bg_h(bg))`, and a `k` conversion without it fails
+with an instruction what to call. The driver, `diag_total` and
+`cmb11b_cl` are switched to it (commit `8ffbae8`). Old diagnostics that
+do not set `h` now fail — that is the goal, not a regression.
+
+**Phase: `h` confirmed.** A fresh run `k = 0.3`, `n = 10 000`,
+`lmax = 1500` against `V3` row `2266`: the shift in `l` in the
+`501–1500` band is exactly `0` (correlation `0.99997` TH, `0.99987` EH;
+at a shift of `±1` — `0.25–0.26`). A `k` error of `2.3%` would shift the
+peaks by `~2.3%` in `l` (at `l = 1000` — by `~23`) and would destroy the
+correlation. ⚠️ `h` is closed by phase; this is not a `C_l` verdict.
+
+**The absolute against `V3` did not converge, and this is not `h`.**
+`max|ΔTH| = 1.51·10⁻⁷` (`1.63·10⁻²` of the peak `9.22·10⁻⁶`),
+`max|ΔE| = 7.96·10⁻¹¹` (`6.96·10⁻¹` of the peak `1.14·10⁻¹⁰`); worst at
+`l ≤ 17`. Checked and rejected: projection (`10k → 20k` changes `rms` by
+`9.5·10⁻⁵` TH and `1.7·10⁻⁷` EH, a hundred times less), amplitude
+(`A = 0.99983` TH / `1.00021` EH), a constant in the source (the `α` fit
+gives `2.9·10⁻⁴…−9.0·10⁻⁴` instead of `2.3·10⁻⁵`, changing sign between
+bands). The residual is source-level drift, not identified element by
+element; the decisive check is the x86 row `2266` from batch B. It does
+not affect the quadrature or 2.1; it does affect the comparison with
+`V3` in the full vector, and there an explicit "drift" tolerance is
+needed, not `10⁻⁶`.
+
+**The zero rule — before the numbers.** `|f| < 10⁻³·A_loc`, where `A_loc`
+is the maximum over the window `l−14…l+10`; ranking by `|Δf|/A_band`; at
+a zero `rel` is printed but not ranked; the order — only at points that
+survive the rule at both `n`. Recorded in
+`Отчёты-расчётов/predregistraciya_nulei_20261212.md`, commit `5bcf888`,
+before applying it to the profile and before `n = 40 000`.
+
+**Profile at `k = 0.3`.** Fraction of the band maximum, outside zeros; in
+parentheses — the `l` of the maximum:
+
+| channel | band | `10→20` | `20→40` | `10→40` |
+|---|---|---:|---:|---:|
+| TH | 30–500 | `1.57·10⁻⁷` (51) | `1.07·10⁻⁷` (276) | `2.30·10⁻⁷` (77) |
+| TH | 501–1500 | `1.66·10⁻⁷` (513) | `1.18·10⁻⁷` (521) | `2.48·10⁻⁷` (504) |
+| EH | 30–500 | `1.63·10⁻⁵` (30) | `6.07·10⁻⁷` (34) | `1.59·10⁻⁵` (30) |
+| EH | 501–1500 | `1.27·10⁻⁸` (1500) | `2.19·10⁻⁹` (1014) | `1.46·10⁻⁸` (1500) |
+
+No zeros in `30–500`; in `TH 501–1500` — one.
+
+**The zero `TH l = 775`.** `f = +2.77·10⁻¹⁰`, `f/A_loc = 6.3·10⁻⁵`;
+`10k→20k` `rel = 3.0·10⁻³`, `20k→40k` `9.1·10⁻⁴` (ratio `3.3`), in
+absolute terms `1.4·10⁻⁷` of the band maximum. This was the point of the
+former "spike" `3.0·10⁻³`. It behaves as a zero, not as a signal.
+
+**No order is claimed.** At individual points the sequence is
+non-monotonic: TH `l = 30` — `8.6·10⁻⁸ → 3.1·10⁻⁷`; TH `l = 1500` —
+`5.0·10⁻⁸ → 1.2·10⁻⁷`; EH `l = 40` — `−2.5·10⁻⁴ → +1.4·10⁻⁵` (ratio
+`17.4`), at neighbouring points — `5…48`. The envelope falls, the point
+wanders: this is pre-asymptotics (`k·h ≈ 0.4` rad per step in `χ`).
+Therefore the uncertainty of `n = 10 000` is taken as the `10k → 40k`
+spread: `≤ 2.5·10⁻⁷` (TH) and `≤ 1.6·10⁻⁵` (EH) of the band maximum, not
+an extrapolation of an order. The wording "converged at `10⁻⁷`" is
+withdrawn: for TH the bound is `2.5·10⁻⁷`, for EH — `1.6·10⁻⁵`.
+
+**What this means for the spikes.** Outside zeros the worst relative
+difference `10k→20k` is `2.0·10⁻⁵` (EH, `l = 30`). All former spikes
+were either zeros of the shifted `k` or the zero `l = 775`. "The spikes
+are real" — ⛔ false; only the zero is real, and it is not a signal.
+
+**Tolerance.** There is no pre-registered tolerance: this is a
+measurement, not a test. `10⁻³` (§4.9, canary) is used only as a
+retrospective scale. Where it comes from: 1.94 (09.12, `7af8c71`) — the
+canary `max|ΔTH/TH| ≤ 10⁻³`; the `C_l` pre-registration on 71 rows
+(11.12, 20:49, `e39cf86`, before reading 45 of 71 rows) — the upper edge
+of band A, "an order above the observed `~10⁻⁴` and an order below the
+theory systematic `1.7%` at `l = 30`". The 2.1 measurement is 12.12,
+later; it was impossible to tune the number to its result. Tuning would
+have been to take `10⁻²` to make the margin look comfortable, or `10⁻⁴`
+to declare a failure.
+
+**Limits.** The projection is checked at a fixed `k = 0.3`, not the
+convolution over `k`. The draft's numbers for `l > 1500` are withdrawn
+together with the shifted `k`; they will be measured on the production
+background during the full-vector validation. `V3` stays frozen. The
+full 613-bin χ² and the lensed spectrum are separate; the 507-bin χ²
+remains ⚠️ partial. Criterion 4 remains **not met**; 2.1 does not touch
+it.
+
+**Run.** The extension is split into two index batches (`0…1605` and
+`1606…2266`) with the same 16-shard workflow; for a partial batch the
+merge does not compute `C_l`, the final assembly is a separate run with
+`--reuse-tag` (code `3701dea`). The runs were started before the
+`H0_MPC` inoculation; the driver there also sets `h` from the
+background, so the numbers are unaffected. The `stage1_l2508` control
+and both family batches are running; their numbers are in the next
+entry.
 
 **How to use:** this is the only file where the answer should be looked for, but it does not need to be read in full. Addressed navigation and showing a section:
 

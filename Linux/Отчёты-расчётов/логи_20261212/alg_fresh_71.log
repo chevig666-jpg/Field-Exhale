@@ -1,0 +1,402 @@
+{"idx": 19, "solve_s": 136.93, "done": true}
+{"idx": 20, "solve_s": 320.89, "done": true}
+{"idx": 21, "solve_s": 110.92, "done": true}
+{"idx": 22, "solve_s": 103.42, "done": true}
+{"idx": 23, "solve_s": 103.65, "done": true}
+{"idx": 24, "solve_s": 102.21, "done": true}
+{"idx": 25, "solve_s": 102.71, "done": true}
+{"idx": 26, "solve_s": 99.89, "done": true}
+{"idx": 27, "solve_s": 102.65, "done": true}
+{"idx": 28, "solve_s": 104.3, "done": true}
+{"idx": 29, "solve_s": 123.49, "done": true}
+{"idx": 30, "solve_s": 101.4, "done": true}
+{"idx": 31, "solve_s": 103.72, "done": true}
+{"idx": 19, "skipped": true}
+{"idx": 20, "skipped": true}
+{"idx": 21, "skipped": true}
+{"idx": 22, "skipped": true}
+{"idx": 23, "skipped": true}
+{"idx": 24, "skipped": true}
+{"idx": 25, "skipped": true}
+{"idx": 26, "skipped": true}
+{"idx": 27, "skipped": true}
+{"idx": 28, "skipped": true}
+{"idx": 29, "skipped": true}
+{"idx": 30, "skipped": true}
+{"idx": 31, "skipped": true}
+{"idx": 32, "solve_s": 101.98, "done": true}
+{"idx": 33, "solve_s": 105.33, "done": true}
+{"idx": 34, "solve_s": 113.78, "done": true}
+{"idx": 35, "solve_s": 119.49, "done": true}
+{"idx": 36, "solve_s": 122.42, "done": true}
+{"idx": 37, "solve_s": 124.0, "done": true}
+{"idx": 38, "solve_s": 116.11, "done": true}
+{"idx": 39, "solve_s": 118.4, "done": true}
+{"idx": 40, "solve_s": 110.12, "done": true}
+{"idx": 41, "solve_s": 117.77, "done": true}
+{"idx": 19, "skipped": true}
+{"idx": 20, "skipped": true}
+{"idx": 21, "skipped": true}
+{"idx": 22, "skipped": true}
+{"idx": 23, "skipped": true}
+{"idx": 24, "skipped": true}
+{"idx": 25, "skipped": true}
+{"idx": 26, "skipped": true}
+{"idx": 27, "skipped": true}
+{"idx": 28, "skipped": true}
+{"idx": 29, "skipped": true}
+{"idx": 30, "skipped": true}
+{"idx": 31, "skipped": true}
+{"idx": 32, "skipped": true}
+{"idx": 33, "skipped": true}
+{"idx": 34, "skipped": true}
+{"idx": 35, "skipped": true}
+{"idx": 36, "skipped": true}
+{"idx": 37, "skipped": true}
+{"idx": 38, "skipped": true}
+{"idx": 39, "skipped": true}
+{"idx": 40, "skipped": true}
+{"idx": 41, "skipped": true}
+{"idx": 42, "solve_s": 97.02, "done": true}
+{"idx": 43, "solve_s": 98.14, "done": true}
+{"idx": 44, "solve_s": 100.11, "done": true}
+{"idx": 45, "solve_s": 100.93, "done": true}
+{"idx": 46, "solve_s": 103.33, "done": true}
+{"idx": 47, "solve_s": 99.44, "done": true}
+{"idx": 48, "solve_s": 104.07, "done": true}
+{"idx": 49, "solve_s": 110.92, "done": true}
+{"idx": 50, "solve_s": 111.47, "done": true}
+{"idx": 51, "solve_s": 115.91, "done": true}
+{"idx": 52, "solve_s": 107.37, "done": true}
+{"restart_at": "05:10:27"}
+{"idx": 19, "skipped": true}
+{"idx": 20, "skipped": true}
+{"idx": 21, "skipped": true}
+{"idx": 22, "skipped": true}
+{"idx": 23, "skipped": true}
+{"idx": 24, "skipped": true}
+{"idx": 25, "skipped": true}
+{"idx": 26, "skipped": true}
+{"idx": 27, "skipped": true}
+{"idx": 28, "skipped": true}
+{"idx": 29, "skipped": true}
+{"idx": 30, "skipped": true}
+{"idx": 31, "skipped": true}
+{"idx": 32, "skipped": true}
+{"idx": 33, "skipped": true}
+{"idx": 34, "skipped": true}
+{"idx": 35, "skipped": true}
+{"idx": 36, "skipped": true}
+{"idx": 37, "skipped": true}
+{"idx": 38, "skipped": true}
+{"idx": 39, "skipped": true}
+{"idx": 40, "skipped": true}
+{"idx": 41, "skipped": true}
+{"idx": 42, "skipped": true}
+{"idx": 43, "skipped": true}
+{"idx": 44, "skipped": true}
+{"idx": 45, "skipped": true}
+{"idx": 46, "skipped": true}
+{"idx": 47, "skipped": true}
+{"idx": 48, "skipped": true}
+{"idx": 49, "skipped": true}
+{"idx": 50, "skipped": true}
+{"idx": 51, "skipped": true}
+{"idx": 52, "skipped": true}
+{"idx": 53, "solve_s": 97.85, "done": true}
+{"idx": 54, "solve_s": 97.69, "done": true}
+{"idx": 55, "solve_s": 97.78, "done": true}
+{"idx": 56, "solve_s": 102.67, "done": true}
+{"idx": 57, "solve_s": 120.06, "done": true}
+{"idx": 58, "solve_s": 97.56, "done": true}
+{"idx": 59, "solve_s": 102.93, "done": true}
+{"idx": 60, "solve_s": 114.93, "done": true}
+{"idx": 61, "skipped": true}
+{"idx": 62, "solve_s": 103.66, "done": true}
+{"idx": 63, "solve_s": 103.21, "done": true}
+{"idx": 64, "solve_s": 102.47, "done": true}
+{"restart_at": "05:31:11"}
+{"idx": 19, "skipped": true}
+{"idx": 20, "skipped": true}
+{"idx": 21, "skipped": true}
+{"idx": 22, "skipped": true}
+{"idx": 23, "skipped": true}
+{"idx": 24, "skipped": true}
+{"idx": 25, "skipped": true}
+{"idx": 26, "skipped": true}
+{"idx": 27, "skipped": true}
+{"idx": 28, "skipped": true}
+{"idx": 29, "skipped": true}
+{"idx": 30, "skipped": true}
+{"idx": 31, "skipped": true}
+{"idx": 32, "skipped": true}
+{"idx": 33, "skipped": true}
+{"idx": 34, "skipped": true}
+{"idx": 35, "skipped": true}
+{"idx": 36, "skipped": true}
+{"idx": 37, "skipped": true}
+{"idx": 38, "skipped": true}
+{"idx": 39, "skipped": true}
+{"idx": 40, "skipped": true}
+{"idx": 41, "skipped": true}
+{"idx": 42, "skipped": true}
+{"idx": 43, "skipped": true}
+{"idx": 44, "skipped": true}
+{"idx": 45, "skipped": true}
+{"idx": 46, "skipped": true}
+{"idx": 47, "skipped": true}
+{"idx": 48, "skipped": true}
+{"idx": 49, "skipped": true}
+{"idx": 50, "skipped": true}
+{"idx": 51, "skipped": true}
+{"idx": 52, "skipped": true}
+{"idx": 53, "skipped": true}
+{"idx": 54, "skipped": true}
+{"idx": 55, "skipped": true}
+{"idx": 56, "skipped": true}
+{"idx": 57, "skipped": true}
+{"idx": 58, "skipped": true}
+{"idx": 59, "skipped": true}
+{"idx": 60, "skipped": true}
+{"idx": 61, "skipped": true}
+{"idx": 62, "skipped": true}
+{"idx": 63, "skipped": true}
+{"idx": 64, "skipped": true}
+{"idx": 65, "solve_s": 103.54, "done": true}
+{"idx": 66, "solve_s": 103.44, "done": true}
+{"idx": 67, "solve_s": 99.76, "done": true}
+{"idx": 68, "solve_s": 101.78, "done": true}
+{"idx": 69, "solve_s": 144.7, "done": true}
+{"idx": 70, "solve_s": 180.1, "done": true}
+{"idx": 71, "solve_s": 198.68, "done": true}
+{"idx": 72, "solve_s": 1192.92, "done": true}
+{"idx": 73, "solve_s": 99.84, "done": true}
+{"idx": 74, "solve_s": 102.7, "done": true}
+{"idx": 75, "solve_s": 114.18, "done": true}
+{"idx": 76, "solve_s": 233.15, "done": true}
+{"idx": 77, "solve_s": 108.13, "done": true}
+{"idx": 78, "solve_s": 126.42, "done": true}
+{"idx": 79, "solve_s": 111.76, "done": true}
+{"idx": 80, "solve_s": 128.37, "done": true}
+{"idx": 81, "skipped": true}
+{"idx": 82, "solve_s": 159.54, "done": true}
+{"idx": 83, "solve_s": 162.71, "done": true}
+{"idx": 84, "solve_s": 209.16, "done": true}
+{"idx": 85, "solve_s": 214.06, "done": true}
+{"idx": 86, "solve_s": 278.83, "done": true}
+{"idx": 87, "done": false, "error": "RuntimeError('full: Required step size is less than spacing between numbers.')"}
+{"restart_at": "06:52:56"}
+{"idx": 19, "skipped": true}
+{"idx": 20, "skipped": true}
+{"idx": 21, "skipped": true}
+{"idx": 22, "skipped": true}
+{"idx": 23, "skipped": true}
+{"idx": 24, "skipped": true}
+{"idx": 25, "skipped": true}
+{"idx": 26, "skipped": true}
+{"idx": 27, "skipped": true}
+{"idx": 28, "skipped": true}
+{"idx": 29, "skipped": true}
+{"idx": 30, "skipped": true}
+{"idx": 31, "skipped": true}
+{"idx": 32, "skipped": true}
+{"idx": 33, "skipped": true}
+{"idx": 34, "skipped": true}
+{"idx": 35, "skipped": true}
+{"idx": 36, "skipped": true}
+{"idx": 37, "skipped": true}
+{"idx": 38, "skipped": true}
+{"idx": 39, "skipped": true}
+{"idx": 40, "skipped": true}
+{"idx": 41, "skipped": true}
+{"idx": 42, "skipped": true}
+{"idx": 43, "skipped": true}
+{"idx": 44, "skipped": true}
+{"idx": 45, "skipped": true}
+{"idx": 46, "skipped": true}
+{"idx": 47, "skipped": true}
+{"idx": 48, "skipped": true}
+{"idx": 49, "skipped": true}
+{"idx": 50, "skipped": true}
+{"idx": 51, "skipped": true}
+{"idx": 52, "skipped": true}
+{"idx": 53, "skipped": true}
+{"idx": 54, "skipped": true}
+{"idx": 55, "skipped": true}
+{"idx": 56, "skipped": true}
+{"idx": 57, "skipped": true}
+{"idx": 58, "skipped": true}
+{"idx": 59, "skipped": true}
+{"idx": 60, "skipped": true}
+{"idx": 61, "skipped": true}
+{"idx": 62, "skipped": true}
+{"idx": 63, "skipped": true}
+{"idx": 64, "skipped": true}
+{"idx": 65, "skipped": true}
+{"idx": 66, "skipped": true}
+{"idx": 67, "skipped": true}
+{"idx": 68, "skipped": true}
+{"idx": 69, "skipped": true}
+{"idx": 70, "skipped": true}
+{"idx": 71, "skipped": true}
+{"idx": 72, "skipped": true}
+{"idx": 73, "skipped": true}
+{"idx": 74, "skipped": true}
+{"idx": 75, "skipped": true}
+{"idx": 76, "skipped": true}
+{"idx": 77, "skipped": true}
+{"idx": 78, "skipped": true}
+{"idx": 79, "skipped": true}
+{"idx": 80, "skipped": true}
+{"idx": 81, "skipped": true}
+{"idx": 82, "skipped": true}
+{"idx": 83, "skipped": true}
+{"idx": 84, "skipped": true}
+{"idx": 85, "skipped": true}
+{"idx": 86, "skipped": true}
+{"idx": 87, "done": false, "error": "RuntimeError('full: Required step size is less than spacing between numbers.')"}
+{"idx": 88, "done": false, "error": "RuntimeError('full: Required step size is less than spacing between numbers.')"}
+{"idx": 89, "done": false, "error": "RuntimeError('tc: Required step size is less than spacing between numbers.')"}
+{"restart_at": "07:12:37"}
+{"idx": 19, "skipped": true}
+{"idx": 20, "skipped": true}
+{"idx": 21, "skipped": true}
+{"idx": 22, "skipped": true}
+{"idx": 23, "skipped": true}
+{"idx": 24, "skipped": true}
+{"idx": 25, "skipped": true}
+{"idx": 26, "skipped": true}
+{"idx": 27, "skipped": true}
+{"idx": 28, "skipped": true}
+{"idx": 29, "skipped": true}
+{"idx": 30, "skipped": true}
+{"idx": 31, "skipped": true}
+{"idx": 32, "skipped": true}
+{"idx": 33, "skipped": true}
+{"idx": 34, "skipped": true}
+{"idx": 35, "skipped": true}
+{"idx": 36, "skipped": true}
+{"idx": 37, "skipped": true}
+{"idx": 38, "skipped": true}
+{"idx": 39, "skipped": true}
+{"idx": 40, "skipped": true}
+{"idx": 41, "skipped": true}
+{"idx": 42, "skipped": true}
+{"idx": 43, "skipped": true}
+{"idx": 44, "skipped": true}
+{"idx": 45, "skipped": true}
+{"idx": 46, "skipped": true}
+{"idx": 47, "skipped": true}
+{"idx": 48, "skipped": true}
+{"idx": 49, "skipped": true}
+{"idx": 50, "skipped": true}
+{"idx": 51, "skipped": true}
+{"idx": 52, "skipped": true}
+{"idx": 53, "skipped": true}
+{"idx": 54, "skipped": true}
+{"idx": 55, "skipped": true}
+{"idx": 56, "skipped": true}
+{"idx": 57, "skipped": true}
+{"idx": 58, "skipped": true}
+{"idx": 59, "skipped": true}
+{"idx": 60, "skipped": true}
+{"idx": 61, "skipped": true}
+{"idx": 62, "skipped": true}
+{"idx": 63, "skipped": true}
+{"idx": 64, "skipped": true}
+{"idx": 65, "skipped": true}
+{"idx": 66, "skipped": true}
+{"idx": 67, "skipped": true}
+{"idx": 68, "skipped": true}
+{"idx": 69, "skipped": true}
+{"idx": 70, "skipped": true}
+{"idx": 71, "skipped": true}
+{"idx": 72, "skipped": true}
+{"idx": 73, "skipped": true}
+{"idx": 74, "skipped": true}
+{"idx": 75, "skipped": true}
+{"idx": 76, "skipped": true}
+{"idx": 77, "skipped": true}
+{"idx": 78, "skipped": true}
+{"idx": 79, "skipped": true}
+{"idx": 80, "skipped": true}
+{"idx": 81, "skipped": true}
+{"idx": 82, "skipped": true}
+{"idx": 83, "skipped": true}
+{"idx": 84, "skipped": true}
+{"idx": 85, "skipped": true}
+{"idx": 86, "skipped": true}
+{"idx": 87, "done": false, "error": "RuntimeError('full: Required step size is less than spacing between numbers.')"}
+{"idx": 88, "done": false, "error": "RuntimeError('full: Required step size is less than spacing between numbers.')"}
+{"idx": 89, "done": false, "error": "RuntimeError('tc: Required step size is less than spacing between numbers.')"}
+{"restart_at": "07:31:56"}
+{"idx": 19, "skipped": true}
+{"idx": 20, "skipped": true}
+{"idx": 21, "skipped": true}
+{"idx": 22, "skipped": true}
+{"idx": 23, "skipped": true}
+{"idx": 24, "skipped": true}
+{"idx": 25, "skipped": true}
+{"idx": 26, "skipped": true}
+{"idx": 27, "skipped": true}
+{"idx": 28, "skipped": true}
+{"idx": 29, "skipped": true}
+{"idx": 30, "skipped": true}
+{"idx": 31, "skipped": true}
+{"idx": 32, "skipped": true}
+{"idx": 33, "skipped": true}
+{"idx": 34, "skipped": true}
+{"idx": 35, "skipped": true}
+{"idx": 36, "skipped": true}
+{"idx": 37, "skipped": true}
+{"idx": 38, "skipped": true}
+{"idx": 39, "skipped": true}
+{"idx": 40, "skipped": true}
+{"idx": 41, "skipped": true}
+{"idx": 42, "skipped": true}
+{"idx": 43, "skipped": true}
+{"idx": 44, "skipped": true}
+{"idx": 45, "skipped": true}
+{"idx": 46, "skipped": true}
+{"idx": 47, "skipped": true}
+{"idx": 48, "skipped": true}
+{"idx": 49, "skipped": true}
+{"idx": 50, "skipped": true}
+{"idx": 51, "skipped": true}
+{"idx": 52, "skipped": true}
+{"idx": 53, "skipped": true}
+{"idx": 54, "skipped": true}
+{"idx": 55, "skipped": true}
+{"idx": 56, "skipped": true}
+{"idx": 57, "skipped": true}
+{"idx": 58, "skipped": true}
+{"idx": 59, "skipped": true}
+{"idx": 60, "skipped": true}
+{"idx": 61, "skipped": true}
+{"idx": 62, "skipped": true}
+{"idx": 63, "skipped": true}
+{"idx": 64, "skipped": true}
+{"idx": 65, "skipped": true}
+{"idx": 66, "skipped": true}
+{"idx": 67, "skipped": true}
+{"idx": 68, "skipped": true}
+{"idx": 69, "skipped": true}
+{"idx": 70, "skipped": true}
+{"idx": 71, "skipped": true}
+{"idx": 72, "skipped": true}
+{"idx": 73, "skipped": true}
+{"idx": 74, "skipped": true}
+{"idx": 75, "skipped": true}
+{"idx": 76, "skipped": true}
+{"idx": 77, "skipped": true}
+{"idx": 78, "skipped": true}
+{"idx": 79, "skipped": true}
+{"idx": 80, "skipped": true}
+{"idx": 81, "skipped": true}
+{"idx": 82, "skipped": true}
+{"idx": 83, "skipped": true}
+{"idx": 84, "skipped": true}
+{"idx": 85, "skipped": true}
+{"idx": 86, "skipped": true}
+{"idx": 87, "done": false, "error": "RuntimeError('full: Required step size is less than spacing between numbers.')"}
+{"idx": 88, "done": false, "error": "RuntimeError('full: Required step size is less than spacing between numbers.')"}
