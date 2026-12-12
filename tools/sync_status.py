@@ -23,8 +23,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CANON = ROOT / "Linux/Канон/KANON.md"
 
-TITLE_RE = re.compile(r"^Версия (\d+\.\d+), (\d{2})\.(\d{2})\.(\d{4})", re.M)
-HEADER_RE = re.compile(r"^Version \d+\.\d+, \d{2}\.\d{2}\.\d{4}\.", re.M)
+TITLE_RE = re.compile(r"^Версия (\d+\.\d+(?:\.\d+)?), (\d{2})\.(\d{2})\.(\d{4})", re.M)
+HEADER_RE = re.compile(r"^Version \d+\.\d+(?:\.\d+)?, \d{2}\.\d{2}\.\d{4}\.", re.M)
 
 MARKERS = {
     "md": ("<!-- СТАТУС:НАЧАЛО -->", "<!-- СТАТУС:КОНЕЦ -->"),
