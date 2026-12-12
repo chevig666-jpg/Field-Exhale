@@ -2,6 +2,10 @@ __pycache__/
 *.pyc
 *.tar.gz
 
+# Working arrays of the 12.12 diagnostics (stepwise checks); the scripts are
+# tracked, the npz are intermediate and stay on disk only.
+Linux/Расчётные-машины/Оптимизация/диагностика_20261212/work_20261212/
+
 # Run-time files: logs, pids, locks. The driver scripts themselves are tracked.
 run/*
 !run/*.sh

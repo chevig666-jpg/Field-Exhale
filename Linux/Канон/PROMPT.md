@@ -1,6 +1,6 @@
 # PROJECT PROMPT: KANON AND MACHINES
 
-Version 2.10 - 2026-12-11 - written against canon 1.96
+Version 2.11 - 2026-12-12 - written against canon 2.0
 
 2.1: the sections that repeated canon content (machines, 11b commands, units,
 grid, physics traps) are reduced to addresses. This file is an orientation
@@ -55,6 +55,12 @@ gauge is changed; T1-T6 were not measured and 1.97 waits for a decision. An
 M-row violation is a bug or a stop, a T-row violation means the theory
 loses; the 06.12 file is not edited. The addendum enters 1.97 only after
 criterion 4 is closed.
+2.11: `/tmp` is only for artefacts that can be regenerated in a few minutes;
+it is lost on environment crashes and restarts. Working arrays, source grids,
+intermediate spectra and stepwise scripts belong in the repository tree (e.g.
+`Расчётные-машины/Оптимизация/диагностика_<date>/work_<date>/`, git-ignored,
+with the scripts tracked beside it). A stepwise check must be resumable from
+files on disk, not from `/tmp`.
 
 This is an operating prompt: procedure, routing, environment. It is not a source
 of numbers, criteria, statuses or verdicts. `Канон/KANON.md` is the only source
@@ -286,7 +292,10 @@ python3 -c "import camb; print(camb.__version__)"
 - `/tmp/opencode/run/` holds temporary JSON/NPZ files. It is outside `Linux`,
   may disappear and is not created automatically: `mkdir -p` before the first
   machine run. Every `.npz` used by a calculation is mirrored to `Чекпоинт/`
-  (section 5.1); a file only in `/tmp/opencode/run/` is not a result.
+  (section 5.1); a file only in `/tmp/opencode/run/` is not a result. Keep
+  there only artefacts that can be regenerated in a few minutes: the folder
+  has repeatedly been lost to crashes. Working arrays, source grids and
+  stepwise scripts go into the repository tree (see 2.11).
 - No `/usr/bin/time`: measure wall time with `date +%s.%N` or the shell `time`
   keyword.
 - `gcc` and `gfortran` are present, `make` is not: CLASS and MGCAMB are not built.
@@ -459,7 +468,8 @@ between configurations. Before comparing with CAMB, name the object and its
 normalization: `delta_p_l_k` and `get_time_evolution` are different objects, and
 a ratio measured at one k is not a conversion factor. Run machines from
 `Расчётные-машины/`; use `python3` for anything with CAMB;
-run `mkdir -p /tmp/opencode/run` and `python3 harness.py` (expect 6/6) first.
+run `mkdir -p /tmp/opencode/run` and `python3 harness.py` (expect 6/6) first;
+keep working arrays out of `/tmp`, which does not survive a crash.
 CMB 11b is the fragile node: its status and next action are in `4.9` and `8`; do
 not run the grid while the current step's criterion is unmet. Answer the user in
 Russian.
