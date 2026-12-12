@@ -341,7 +341,8 @@ def main():
     append_run_log(
         report_path,
         f"Запуск: tag={args.tag}; nk={args.nk}; lmax={args.lmax}; "
-        f"bg_tag={bg_tag}; workers={args.workers}; solver={solver_name}; "
+        f"bg_tag={bg_tag}; physical_bg={args.physical_bg}; "
+        f"workers={args.workers}; solver={solver_name}; "
         f"n_uniform={args.n_uniform}; grid_file={args.grid_file}; "
         f"a_tc={a_tc!r}; a_start={args.a_start!r}; ztc={args.ztc}; "
         f"reuse_tag={args.reuse_tag}; "

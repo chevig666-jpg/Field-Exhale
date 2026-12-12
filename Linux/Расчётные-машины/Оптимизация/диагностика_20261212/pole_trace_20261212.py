@@ -64,7 +64,7 @@ def main():
     rec = {"max_lam": -np.inf, "a_at_max": np.nan,
            "min_lam": np.inf, "a_at_min_lam": np.nan,
            "min_abs_denom": np.inf, "a_at_min": np.nan,
-           "below": 0, "calls": 0}
+           "phi_at_min": np.nan, "below": 0, "calls": 0}
     orig = M.metric_fam
 
     def wrapped(*a, **kw):
@@ -80,10 +80,12 @@ def main():
             rec["a_at_min_lam"] = aa
         if lam < 1.0:
             rec["below"] += 1
+        out = orig(*a, **kw)
         if abs(den) < rec["min_abs_denom"]:
             rec["min_abs_denom"] = abs(den)
             rec["a_at_min"] = aa
-        return orig(*a, **kw)
+            rec["phi_at_min"] = float(out[0])
+        return out
 
     M.metric_fam = wrapped
     if args.method != "Radau":
@@ -130,6 +132,7 @@ def main():
         grid_max_lam=np.array(gmax), grid_a_max=np.array(gmax_a),
         min_abs_denom=np.array(rec["min_abs_denom"]),
         a_at_min=np.array(rec["a_at_min"]),
+        phi_at_min=np.array(rec["phi_at_min"]),
         calls=np.array(rec["calls"]), status=np.array(status),
         error=np.array(err), elapsed=np.array(elapsed),
         method=np.array(args.method),
@@ -145,7 +148,8 @@ def main():
         "grid_min_lam": gmin, "grid_a_min": gmin_a,
         "grid_max_lam": gmax, "grid_a_max": gmax_a,
         "min_abs_denom": rec["min_abs_denom"],
-        "a_at_min": rec["a_at_min"], "calls": rec["calls"],
+        "a_at_min": rec["a_at_min"],
+        "phi_at_min": rec["phi_at_min"], "calls": rec["calls"],
         "elapsed_s": round(elapsed, 1), "error": err, "out": str(out),
     }, ensure_ascii=False))
 
