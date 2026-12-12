@@ -949,8 +949,8 @@ correlation. ⚠️ `h` is closed by phase; this is not a `C_l` verdict.
 
 **The absolute against `V3` did not converge, and this is not `h`.**
 `max|ΔTH| = 1.51·10⁻⁷` (`1.63·10⁻²` of the peak `9.22·10⁻⁶`),
-`max|ΔE| = 7.96·10⁻¹¹` (`6.96·10⁻¹` of the peak `1.14·10⁻¹⁰`); worst at
-`l ≤ 17`. Checked and rejected: projection (`10k → 20k` changes `rms` by
+`max|ΔE| = 7.96·10⁻¹¹` (`6.96·10⁻¹` of the peak `1.14·10⁻¹⁰`); both maxima
+are at `l = 2`. Checked and rejected: projection (`10k → 20k` changes `rms` by
 `9.5·10⁻⁵` TH and `1.7·10⁻⁷` EH, a hundred times less), amplitude
 (`A = 0.99983` TH / `1.00021` EH), a constant in the source (the `α` fit
 gives `2.9·10⁻⁴…−9.0·10⁻⁴` instead of `2.3·10⁻⁵`, changing sign between
