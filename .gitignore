@@ -23,3 +23,11 @@ Linux/Данные-КМВ/cmb11b_cl_*_teee.npz
 # as hashed primary sources on disk, their SHA256 is tracked in
 # Linux/Первоисточники/planck/likelihood/SHA256SUMS_likelihood.txt.
 Linux/Первоисточники/planck/likelihood/low_l/
+
+# Restart checkpoints of one-off runs: intermediate ODE states, not needed to
+# reproduce a published spectrum (code, settings, manifests and C_l are
+# tracked). They stay on disk and in tag 2.1; do not push new ones.
+Linux/Данные-КМВ/cmb11b_checkpoint_*_2026????.npz
+Linux/Данные-КМВ/cmb11b_checkpoint_recover_1606.npz
+Linux/Данные-КМВ/cmb11b_checkpoint_sanity_astart1e4_ztc5k.npz
+Linux/Данные-КМВ/cmb11b_checkpoint_stage1_planck_astart1e4_ztc5k.npz
