@@ -1,6 +1,6 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 1.98, 12.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 1.99, 12.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -724,7 +724,8 @@ band A (`≤10⁻³`), a margin of three orders. Band B: `TH` of rows `87` and
 applied; `EH` there is `1.0·10⁻⁴` (A); the third leg on `rtol`
 (`10⁻¹²/10⁻¹⁰`) gives `4.7·10⁻⁷` — that is the start point, not the
 tolerance. No row is excluded: `87–89` returned under the pre-registered
-rule.
+rule. ⚠️ 1.99 check: `alg71` is free `Φ`, not algebra; this paragraph
+measures the projection point; the true numbers and the verdict are in 1.99.
 
 **Two etalons.** The pre-registered test against the canonical checkpoint
 (`LSODA`): median `9.7·10⁻⁵`, maximum `4.88·10⁻²` (idx61), C rows `61` and
@@ -735,7 +736,8 @@ on `61/81` changes nothing bitwise. Both tables stay in the canon: the first
 is product quality, the second is the verdict.
 
 **Product `V3`.** `cmb11b_cl_project71_v3_20261212.npz` (2267 points, all 71
-rows algebraic, `excluded = []`). The difference from the old product is
+rows free unprojected, `excluded = []`; the "algebraic" caption is
+corrected in 1.99). The difference from the old product is
 confined to `l ≤ 9`, because of a hole `Δln k = 0.1647` out of `2.8825` at
 the `TH` peak: TT `l = 4` `+20.96%`, EE `l = 3` `+28.29%`, TE `l = 4`
 `+52.42%`; above `l = 10` it is `≤1.8·10⁻⁶`. The `30–800` band is untouched;
@@ -817,11 +819,49 @@ Report: `Отчёты-расчётов/sverka_etalonov_20261212.md`.
 sub-versions (`1.98.1`) are no longer used. `tools/sync_status.py`
 accepts both forms, so the title page will not break.
 
+1.99 — 12.12.2026: the true algebraic etalon on 71 rows (68 computed);
+the `C_l` verdict is A; `V4` is not needed, only the `V3` caption is
+fixed.
+
+**Run.** `cmb11b.py` (`DOP853+Radau`, same tolerances) on rows `19–89`:
+68 computed; `87–89` fail deterministically (`done = False`,
+`Required step size is less than spacing between numbers` in `full`/`tc`)
+and are excluded under the pre-registration (item 3), not by residual.
+Free `Φ` versus algebra: `TH` median `9.71·10⁻⁵`, maximum `9.82·10⁻²`
+(idx37, `l = 2`); `EH` — `9.27·10⁻⁵` / `2.99·10⁻²`. Row-wise `TH/EH`:
+A — 62, B — 3 (`35`, `39`, `86`), C — 3 (`36`, `37`, `41`); all C at
+`l = 2`. This is localisation, not the verdict.
+
+**Verdict.** Pre-registration §4 decides by the full `C_l`. Replacing the
+68 `V3` rows with algebra (`V4`): TT `2.65·10⁻⁴` (`l = 3`), EE
+`3.97·10⁻⁴` (`l = 2`), TE `6.61·10⁻⁴` (`l = 3`); `l ≤ 10` — the same,
+`l > 10` — `≤3.3·10⁻¹⁰`; row-wise `C_l` — 68/68 A, maximum `4.64·10⁻⁴`.
+Band A; margin `1.5×` full and `2.2×` row-wise, not "three orders".
+
+**Product.** `6.61·10⁻⁴ < 10⁻³`, so `V3` is not rebuilt as `V4`: the
+caption "algebraic" is replaced by "free unprojected, algebraic check of
+68 rows". The file `cmb11b_cl_project71_v3_20261212.npz`
+(`sha256 2497adda…4add27`) and `excluded = []` are unchanged; `87–89`
+remain free in the product.
+
+**What is corrected in 1.97.** The numbers `1.6·10⁻⁸ / 7.2·10⁻⁷` and
+`C_l 1.2…1.9·10⁻⁸` are the projection-point test (free `Φ` versus free),
+not algebra; "all 71 in A" for `TH/EH` is wrong (62 A, 3 B, 3 C), for
+`C_l` it is true on the 68 computed rows; "three independent fills" — two
+are independent, `V2` and `V3` differ only by the projection point. The
+low-`l` conclusion stands: algebra changes `l ≤ 10` by `≤6.6·10⁻⁴`,
+`l > 10` by `≤3.3·10⁻¹⁰`. Erratum 2 —
+`Отчёты-расчётов/zamorozka_vetvi_71_20261212.md`; report —
+`Отчёты-расчётов/sverka_etalonov_20261212.md`; hashes —
+`Данные-КМВ/etalon_20261212/SHA256SUMS_etalon.txt`.
+
+Criterion 4 remains **not met**; the Planck χ² has not been computed yet.
+
 Open: the Planck model χ² (data and covariance are in place, the assembly
-is checked); the full 71-row algebraic etalon table (1.99); the ARM/x86
-platform audit; the 16 r3/r4 shards are forbidden (both configurations
-rejected). Report: `Отчёты-расчётов/zamorozka_vetvi_71_20261212.md`;
-manifest: `Данные-КМВ/cmb11b_project71_v3_manifest.json`.
+is checked); the ARM/x86 platform audit; the 16 r3/r4 shards are forbidden
+(both configurations rejected). Report:
+`Отчёты-расчётов/zamorozka_vetvi_71_20261212.md`; manifest:
+`Данные-КМВ/cmb11b_project71_v3_manifest.json`.
 
 **How to use:** this is the only file where the answer should be looked for, but it does not need to be read in full. Addressed navigation and showing a section:
 
@@ -1477,7 +1517,16 @@ threshold. The proposed regularity criterion (pre-registration) is the
 relative agreement of `C_l` with the algebraic reference on every
 crossing row (`≤10⁻³`); where the algebraic reference is singular (the
 control), it is the stability of `C_l` under tolerance/window refinement.
-The full 71-row run has not been done. In the current gauge the
+The full 71-row run is **done** (✅ 1.99): the true algebra is computed
+on 68 rows (`87–89` — `done = False`); `TH` median `9.7·10⁻⁵`, maximum
+`9.8·10⁻²` (idx37, `l = 2`), `EH` — `9.3·10⁻⁵` / `3.0·10⁻²`; row-wise
+`TH/EH` — 62 A, 3 B, 3 C. The pre-registration verdict is the full `C_l`:
+`2.65·10⁻⁴` (TT), `3.97·10⁻⁴` (EE), `6.61·10⁻⁴` (TE), `l > 10` —
+`≤3.3·10⁻¹⁰`; row-wise `C_l` — 68/68 A. Against the canonical `LSODA`
+checkpoint — two C rows (`61`, `81`), fully explained by the checkpoint
+drift, not the family. Both tables are in 1.99 and
+`Отчёты-расчётов/sverka_etalonov_20261212.md`; Erratum 2 —
+`Отчёты-расчётов/zamorozka_vetvi_71_20261212.md`. In the current gauge the
 consistent `δc = 0` limit has **no regular representation found**; this
 is a statement about the gauge, not a proof that the physical limit does
 not exist. Without regularisation or a gauge change the control is not
