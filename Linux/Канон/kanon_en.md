@@ -1,6 +1,6 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.3, 13.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 2.4, 13.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -1035,6 +1035,12 @@ background, so the numbers are unaffected. The `stage1_l2508` control
 and both family batches are running; their numbers are in the next
 entry.
 
+2.4 — 13.12.2026: in the decomposition of the 613-bin χ² the intermediate
+terms are given with ellipses (`707.619910…` etc.), so that rounding does not
+create false arithmetic; the exact values are in
+`Данные-КМВ/chi2_block_decomposition_20261213.json`. The numbers,
+normalization, bin set and verdict do not change.
+
 2.3 — 13.12.2026: the decomposition of the full 613-bin χ² is clarified. The
 channel numbers `686.38/324.33/227.35` are independent submatrices
 `d_b^T C_bb^{-1} d_b`; they are not additive. The row-split of the full form
@@ -1147,15 +1153,15 @@ windows and compared with `plik_lite_v22_TTTEEE` over the full covariance:
 `l = 2–29`. The numbers `686.38/324.33/227.35` are
 `d_b^T C_bb^{-1} d_b`: each submatrix is inverted separately, so they need
 not add up to the full χ². The full form decomposes as: block-diagonal part
-`707.6199 + 378.2077 + 243.7252 = 1329.5529`; cross terms
-`TT–TE −60.8434`, `TT–EE +6.9205`, `TE–EE −35.0693`, sum `−88.9922`;
-total `1240.5607` (residual `≤2.1·10⁻¹²`). The row-split is
-`680.6585 + 330.2514 + 229.6508 = 1240.5607` (residual `1.8·10⁻¹²`). The
-difference `2.4932` is the sum of `+91.4853` (moving from independent
-submatrices to the block-diagonal part of the full `C^{-1}`) and `−88.9922`
-(the cross terms). The agreement of the independent-submatrix sum with the
-full χ² to `2.49` is an accidental cancellation, not a missing block of
-bins. Normalization and the bin set did not change; the band table was
+`707.619910… + 378.207745… + 243.725232… = 1329.552888…`; cross terms
+`TT–TE −60.843385…`, `TT–EE +6.920510…`, `TE–EE −35.069282…`, sum
+`−88.992156…`; total `1240.560731…` (residual `≤2.1·10⁻¹²`). The row-split
+is `680.658472… + 330.251412… + 229.650846… = 1240.560731…` (residual
+`1.8·10⁻¹²`). The difference `2.493186…` is the sum of `+91.485342…`
+(moving from independent submatrices to the block-diagonal part of the full
+`C^{-1}`) and `−88.992156…` (the cross terms). The agreement of the
+independent-submatrix sum with the full χ² to `2.49` is an accidental
+cancellation, not a missing block of bins. Normalization and the bin set did not change; the band table was
 computed the same way and is therefore also not additive. The decomposition
 numbers are in `Данные-КМВ/chi2_block_decomposition_20261213.json`.
 
