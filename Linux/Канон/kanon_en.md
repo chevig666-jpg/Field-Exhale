@@ -1112,7 +1112,10 @@ fix does not touch `TH`.
 `f8e28a79…6941e` (every 12.12 commit gives the same one), current code
 `20ba6708…744f2`; the difference is the `stats` counters and the
 `rtol1/atol1` parameters with unchanged defaults, and the numbers were
-measured not to move. `proj_sha256`: `68452b77…` before the fix →
+measured not to move. The parameters were added for the G4 flagger
+(re-solving FLAG points with `rtol1 = 10⁻¹²`); the change was made
+**before** the Planck run so that the Planck and family runs carry one
+`th_sha256`, not two. `proj_sha256`: `68452b77…` before the fix →
 `c538daae…` after; `PH` from these two epochs is not comparable
 (difference up to `1.1·10⁻³` at `k = 0.3, l = 2`), so the Planck control
 and the family run must carry the same `proj_sha256`. `proj_sha256` is not
