@@ -1,6 +1,6 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.5, 13.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 2.6, 13.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -1035,6 +1035,42 @@ background, so the numbers are unaffected. The `stage1_l2508` control
 and both family batches are running; their numbers are in the next
 entry.
 
+2.6 — 13.12.2026: the peak shift is measured; P2 is not met; criterion 4
+is still not met.
+
+**Numbers.** α_TT = +0.7391%, α_EE = +0.7444% (window 150–1000, degree-4
+polynomial, residual 1.72·10⁻³ and 1.96·10⁻³). Locally: 380–650 —
++0.7397%, 700–1000 — +0.7475%; the 150–320 window hits the estimator
+bound ±1% and is not a measurement. TT peaks: +0.973% (221.41/219.28),
++0.428% (535.33/533.05), +1.039% (816.97/808.57). TE zeros: +0.117%
+(52.68/52.61), then +0.673, +0.678, +0.766, +0.736, +0.747, +0.745%.
+
+**P2.** The pre-registration requires `|α − 0.31%| ≤ 0.05%`; measured
++0.739% and +0.744%, a deviation of 0.43% — 8.6 times the band. P2 is
+**not met**. The T1 number `1.00307` is not reproducible from the stored
+backgrounds: the `d_A` ratio is 1.004975, `l_A = π d_A/r*` is 1.007170,
+`l_A` with `r_drag` is 1.007145. The 0.31% target is unreachable for any
+spectrum built on these backgrounds; this is a pre-registration defect,
+recorded as a failure, not rewritten after the fact.
+
+**Corrected comparison.** The +0.717% target was fixed on 13.12 before the
+α measurement (`geometry_peak_shift_20261213.json` was written before
+`peak_shift_alpha_20261213.json`): deviations 0.022% (TT) and 0.027% (EE),
+inside 0.05%. This is agreement with the geometry of the model's own
+backgrounds; it does not close P2.
+
+**Uniformity.** The peaks give 0.43…1.04%, the TE zeros (except the first)
+0.67…0.77%. The 0.6% peak scatter is an order of magnitude above the 0.05%
+tolerance, but it is not a uniformity test: the family/control shape
+differences (0.9845 at `l = 500`) shift a distorted peak apex by
+0.1–0.3%. At the 0.05% level uniformity is **not measured**.
+
+**Etalon bug.** A `w(a)` table clipped exactly at −1 breaks the CAMB
+fluid dark energy (division by `1 + w`): the control `C_l` comes out
+48 times above the family at `l = 150`. Clipped at −0.999 the background
+is the same (`χ* = 13825.06`, `r* = 145.0033`) and the spectrum matches
+ΛCDM. The first α is discarded as a bug. Details in §2.13-sexta.
+
 2.5 — 13.12.2026: the convention of the best-fit control is checked.
 `584.29/613 = 0.953` is computed over the full 613×613 covariance, the same
 way as `1240.56`; the sum of independent submatrices would give
@@ -2046,6 +2082,11 @@ run, not by tuning.
   shift towards larger `l` by **+0.31%** (`Δl/l`). This is the
   response to `ε = +5.53%` with a single fit procedure; the sign is
   positive.
+  ⚠️ **13.12.2026 (canon 2.6).** The number `1.00307` is not reproducible
+  from the stored backgrounds: the `d_A` ratio is `1.004975`, `l_A =
+  π d_A/r*` is `1.007170` (+0.717%). The entry is kept as the
+  pre-registration act; the measurement and the verdict are in
+  §2.13-sexta.
 - Amplitude: after removing the shift, a smooth change of the relative
   amplitudes of order `Δμ = 2δc²Ωc/Ωm ≈ 0.6%` remains (this is `μ − 1`,
   not a measured `C_l` residual; clarified in 1.86); without
@@ -2494,6 +2535,76 @@ Next: after the tail finishes, merge with `combine_k03tail.py` at the node
 control run on the background `Ωm = 0.3165`, `h = 0.6706`; close criterion 4
 and χ² → 1.97. A separate item after 1.97 — the diagnostics of the nature of
 the pole.
+
+---
+
+### 2.13-sexta. Peak shift: measurement of α (13.12.2026; criterion 4 not closed)
+
+**Status.** The first measured answer to P2 (§2.13-quater). The comparison
+is the family `cmb11b_cl_family_l2508_20261212` against the CAMB 2.0.5
+etalon on the control background `cmb_bg_family_m09_dc000` (δc = 0,
+`h = 0.6706`, Ωm = 0.3165, tabulated field `w(a)`, `N_eff = 2.934`). The
+δc = 0 control on the family background is still unavailable (hard pole),
+so this is a geometry diagnostic, not a closure of criterion 4.
+
+**Numbers.** α_TT = **+0.7391%**, α_EE = **+0.7444%** (window
+`l = 150…1000`, degree-4 polynomial in ln l; residual 1.72·10⁻³ and
+1.96·10⁻³). Local windows: 380–650 — +0.7397%, 700–1000 — +0.7475%; the
+150–320 window hits the ±1% estimator bound and is not a measurement. TT
+peaks: +0.973% (221.41/219.28), +0.428% (535.33/533.05), +1.039%
+(816.97/808.57). TE zeros: +0.117% (52.68/52.61), then +0.673, +0.678,
++0.766, +0.736, +0.747, +0.745% (mean of the six — +0.724%).
+
+**Estimator.** Injecting +0.717% into the control returns +0.7167%
+(ratio 0.9995); the peaks of the recovered model are +0.718% each. The
+spread over the polynomial degree is 0.7358…0.7404%, over the etalon
+variant (`w` table start 10⁻⁴/10⁻³, `AccuracyBoost` 2/3) 0.0007%, between
+windows 2–3 0.008%. The numerical floor of α is ≤ 0.02%.
+
+**Geometry.** From the same backgrounds: `d_A(family)/d_A(control) =
+1.004975` (+0.498%), `r*(control)/r*(family) = 1.002184`, `l_A = π d_A/r*`
+— `1.007170` (**+0.717%**). The sign is positive, as predicted. CAMB on
+the control background reproduces the model `χ*` to 0.011% and `r*` to
+0.007%; the CAMB family etalon (ΛCDM at the family Ωm and h) gives an
+`l_A` ratio of 1.007211 (0.004% from the model).
+
+**P2 verdict.** The pre-registration requires `|α − 0.31%| ≤ 0.05%`.
+Measured +0.739% (TT) and +0.744% (EE): a deviation of **0.43%**, 8.6
+times the band. **P2 is not met.** The T1 number `1.00307` from addendum
+r3 is not reproducible by `d_A` (1.00498), by `l_A` (1.00717) or by `l_A`
+with `r_drag` (1.00714); it is not equal to the `d_A` ratio either, so it
+cannot be explained by a single misplaced factor. This is a
+pre-registration defect, not a property of the model: the 0.31% target is
+unreachable for any spectrum built on these backgrounds.
+
+**Corrected comparison** (the +0.717% target was fixed on 13.12 **before**
+the α measurement: `geometry_peak_shift_20261213.json` was written before
+`peak_shift_alpha_20261213.json`): deviations 0.022% (TT) and 0.027% (EE)
+— inside 0.05%. This is agreement of the diagnostic with the model's own
+background geometry; it does not close P2, because the target changed
+after the χ².
+
+**Uniformity.** T1 required the same shift for the peaks and the TE zeros
+with a 0.05% tolerance between them. The peaks give 0.43…1.04%, the TE
+zeros (except the first) 0.67…0.77%. The 0.6% peak scatter is an order of
+magnitude above the tolerance, but it is not a uniformity test: the
+family/control ratio has its own 1–1.5% shape differences (0.9845 at
+`l = 500`, 1.0017 at `l = 220`), which shift a distorted peak apex by
+0.1–0.3%. Therefore uniformity at the 0.05% level is **not measured**
+rather than refuted; the global α is the only statistic comparable with
+the 0.05% band.
+
+**Etalon bug.** The first control run gave a `C_l` 48 times above the
+family at `l = 150` and up to 2·10⁴ at `l = 1500`. The cause: the `w(a)`
+table was clipped exactly at −1, and the CAMB fluid dark energy divides by
+`1 + w`. Clipped at −0.999 the background is unchanged (`χ* = 13825.06`,
+`r* = 145.0033`) and the spectrum matches ΛCDM (`C_l(150) = 1.2196`
+versus 1.2116). The first α is discarded as a bug, not a signal; an exact
+−1 in the `w` table is forbidden.
+
+**Status.** Criterion 4 is **not met**: there is no lensed family
+spectrum and no δc = 0 control on the family background. The peak shift
+is a geometry diagnostic, not a closure.
 
 ---
 

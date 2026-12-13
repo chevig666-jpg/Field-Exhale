@@ -1,0 +1,80 @@
+{
+ "script": "geometry_peak_shift_20261213.py",
+ "date": "13.12.2026",
+ "question": "Воспроизводится ли предсказание T1 аддендума r3 `d_A(семья)/d_A(контроль) = 1,00307` → `+0,31%` из сохранённых фонов?",
+ "control": {
+  "path": "cmb_bg_family_m09_dc000.npz",
+  "h": 0.6706,
+  "zstar": 1089.790317079085,
+  "astar": 0.0009167664805439389,
+  "delta_eta": 3.0928568572914803,
+  "chi_star_Mpc": 13826.65015642064,
+  "rstar_Mpc": 145.0133850624339,
+  "rdrag_Mpc": 147.6767382101235,
+  "lA": 299.5427114294699,
+  "lA_drag": 294.14045219065866,
+  "endpoint_check_Mpc": 13826.650156296855
+ },
+ "family": {
+  "path": "cmb_bg_family_m09_dc006.npz",
+  "h": 0.6733,
+  "zstar": 1089.8537774597655,
+  "astar": 0.0009167131476857204,
+  "delta_eta": 3.12075944168607,
+  "chi_star_Mpc": 13895.442504823623,
+  "rstar_Mpc": 144.69739924818336,
+  "rdrag_Mpc": 147.3586602566793,
+  "lA": 301.6904264924534,
+  "lA_drag": 296.2419719037488,
+  "endpoint_check_Mpc": 13895.44250385514
+ },
+ "dA_ratio_family_over_control": 1.004975344542947,
+ "dA_shift_pct": 0.49753445429470133,
+ "rs_ratio_control_over_family": 1.0021837698251133,
+ "rstar_shift_pct_family_vs_control": 0.21837698251132576,
+ "lA_ratio_family_over_control": 1.0071699793753428,
+ "peak_shift_pct_lA": 0.7169979375342805,
+ "peak_shift_pct_dA_only": 0.49753445429470133,
+ "old_T1_ratio": 1.00307,
+ "old_T1_shift_pct": 0.3069999999999906,
+ "old_minus_new_ratio": -0.0019053445429471072,
+ "old_minus_new_pct": -0.4099979375342899,
+ "old_ratio_reproducible": false,
+ "old_ratio_candidates": {
+  "ratio_dA": 1.004975344542947,
+  "ratio_lA_rstar": 1.0071699793753428,
+  "ratio_lA_rdrag": 1.007144613049442
+ },
+ "P2_old_target": 0.0031,
+ "P2_old_tol": 0.0005,
+ "P2_new_target": 0.007169979375342805,
+ "P2_new_tol": 0.0005,
+ "alpha_measured": false,
+ "note": "Предсказание P2 исправляется ДО измерения alpha на полном векторе: старое 1,00307 не воспроизводится ни по chi*, ни по r*, ни по r_drag; оно равно d_A-отношению без множителя r*/r* и само по себе не совпадает с 1,00498. Новое предсказание — l_A-отношение 1,00717 (+0,72%).",
+ "camb": {
+  "available": true,
+  "control_w_table": {
+   "w_a1": -0.8844190444114437,
+   "w_min": -1.0,
+   "a_min": 0.00010037455389349364,
+   "n": 5334
+  },
+  "camb_control": {
+   "chi_star_Mpc": 13825.062148060446,
+   "rstar_Mpc": 145.00334057875486,
+   "zstar": 1089.7937278592885,
+   "lA": 299.52905571978636
+  },
+  "camb_family_ldcm_same_Om_h": {
+   "chi_star_Mpc": 13895.680859931292,
+   "rstar_Mpc": 144.7005955687705,
+   "zstar": 1089.8525385572848,
+   "lA": 301.68893731637166
+  },
+  "model_minus_camb_control_chi_pct": 0.011486446449104903,
+  "model_minus_camb_control_rs_pct": 0.006927070534357149,
+  "model_family_chi_vs_ldcm_pct": -0.0017153179471485203,
+  "lA_ratio_camb_family_over_control": 1.0072109251351091
+ },
+ "camb_minus_model_lA_ratio_pct": 0.004065426949262374
+}
