@@ -19,7 +19,8 @@ from pathlib import Path
 import numpy as np
 
 META = ("ks", "lmax", "tag", "solver", "n_uniform", "a_tc")
-META_OPT = ("a_start", "bg_sha256", "grid_sha256")
+META_OPT = ("a_start", "bg_sha256", "grid_sha256",
+            "th_sha256", "proj_sha256", "cmb_sha256")
 EXTRA = ("PH", "nfev_tc", "nfev_full")
 
 
@@ -115,7 +116,10 @@ def main():
                   n_uniform=base["n_uniform"], a_tc=base["a_tc"],
                   a_start=base["a_start"], ks=base["ks"],
                   bg_sha256=base["bg_sha256"],
-                  grid_sha256=base["grid_sha256"])
+                  grid_sha256=base["grid_sha256"],
+                  th_sha256=base["th_sha256"],
+                  proj_sha256=base["proj_sha256"],
+                  cmb_sha256=base["cmb_sha256"])
     arrays.update(out_extra)
     with tmp.open("wb") as stream:
         np.savez(stream, **arrays)

@@ -204,13 +204,52 @@ def load_checkpoint(path, ks, lmax, tag, *, solver, n_uniform, a_start,
     return TH, EH, PH, done, nfev_tc, nfev_full
 
 
+WEYL_NODES = ("weyl_from_profile", "weyl_l_uniform")
+
+
+def code_hashes(path=None):
+    """(th_sha256, proj_sha256, cmb_sha256) модуля cmb11b.py.
+
+    th_sha256  — AST модуля без узлов проекции: всё, что делает TH/EH
+                 (solve_k, source_grid, theta_l_uniform, E_l_uniform).
+    proj_sha256 — AST только узлов проекции: точно ли та же Delta_phi,
+                 от которой получен PH.
+    cmb_sha256 — sha256 текста файла: категорическое «не тот код».
+
+    AST, а не текст: отступы и комментарии не должны двигать хэш, иначе
+    G4 будет ловить смену версии вместо ухода с траектории.  Правка
+    docstring внутри функции хэш двигает.
+    """
+    import ast
+    import hashlib
+    src = Path(path or M.__file__).read_text()
+    tree = ast.parse(src)
+    weyl = [n for n in tree.body
+            if isinstance(n, ast.FunctionDef) and n.name in WEYL_NODES]
+    rest = ast.Module(body=[n for n in tree.body if n not in weyl],
+                      type_ignores=[])
+    th = hashlib.sha256(ast.dump(rest).encode()).hexdigest()
+    proj = (hashlib.sha256("".join(ast.dump(n) for n in weyl).encode())
+            .hexdigest() if weyl else "none")
+    return th, proj, hashlib.sha256(src.encode()).hexdigest()
+
+
+# Хэши берутся один раз при импорте: это код, которым реально посчитаны
+# строки, а не файл на диске к моменту записи чекпоинта.
+_HASHES = code_hashes()
+
+
 def save_checkpoint(path, ks, TH, EH, PH, done, lmax, tag, *,
                     solver, n_uniform, nfev_tc=None, nfev_full=None,
                     bg_sha256=None, grid_sha256=None):
     arrays = dict(ks=ks, TH=TH, EH=EH, PH=PH, done=done,
                   lmax=np.array(lmax), tag=np.array(tag),
                   solver=np.array(solver), n_uniform=np.array(n_uniform),
-                  a_tc=np.array(M.A_TC), a_start=np.array(M.A_START))
+                  a_tc=np.array(M.A_TC), a_start=np.array(M.A_START),
+                  th_sha256=np.array(_HASHES[0]),
+                  proj_sha256=np.array(_HASHES[1]),
+                  cmb_sha256=np.array(_HASHES[2]))
+
     if nfev_tc is not None:
         arrays["nfev_tc"] = np.asarray(nfev_tc, dtype=np.int32)
     if nfev_full is not None:
@@ -644,6 +683,39 @@ def main():
                     bg_sha256=bg_sha, grid_sha256=grid_sha)
     if not args.no_sync:
         sync_to_phone(checkpoint)
+
+    # Зоны классификатора G4 — отдельным файлом и до всякого сравнения с
+    # чекпоинтом (prereg, порядок пересмотра): r_i считает другой скрипт,
+    # который читает этот файл.  nfev точки = nfev_tc + nfev_full: работа
+    # обеих стадий решателя; порог зоны — 3*median этого числа.
+    import json
+    counted = done & (nfev_full > 0)
+    nfev_sum = (nfev_tc + nfev_full)[counted].astype(int)
+    med = float(np.median(nfev_sum))
+    p90 = float(np.percentile(nfev_sum, 90))
+    stable = nfev_sum > 3.0*med
+    zones = dict(
+        tag=args.tag, n_points=int(counted.sum()),
+        nfev_definition="nfev_tc+nfev_full",
+        median_nfev=med, p90_nfev=p90,
+        max_nfev=float(nfev_sum.max()),
+        stable_threshold=3.0*med,
+        n_stable=int(stable.sum()),
+        stable_fraction=float(stable.mean()),
+        trigger_v2=bool(nfev_sum.max() < 3.0*med),
+        nfev=nfev_sum.tolist(),
+        indices=np.flatnonzero(counted).tolist(),
+        excluded=sorted(set(args.exclude_index)),
+    )
+    zones_path = Path(M.RUN) / f"weyl_zones_{args.tag}.json"
+    zones_path.write_text(json.dumps(zones))
+    append_run_log(report_path,
+                   f"Зоны G4: median nfev={med:.0f}, p90={p90:.0f}, "
+                   f"стойких {int(stable.sum())}/{int(counted.sum())}; "
+                   f"файл {zones_path.name}.")
+    print(f"G4 zones: median nfev={med:.0f}, p90={p90:.0f}, stable="
+          f"{int(stable.sum())}/{int(counted.sum())}, "
+          f"trigger_v2={zones['trigger_v2']}; {zones_path}", flush=True)
 
     if args.only_index is not None:
         append_run_log(
