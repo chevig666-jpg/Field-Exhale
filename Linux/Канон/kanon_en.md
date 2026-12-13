@@ -1,6 +1,6 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.1, 12.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 2.2, 13.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -781,6 +781,14 @@ representation of the family. The checkpoint failures `87–89` are
 crossings at `a_tc`, where the division by `D` is at its worst; the free
 form passes them.
 
+**Update 2.2 (13.12.2026).** This holds for the free form of `Φ`; in the
+algebraic elimination actually used the pole is **hard**. The trace
+`85–90` gives `A = O(1)` (`0.55; 0.66; −1.07; 2.06; −6.93`) and
+`Φ = A·a²/|denom|`, so the numerator does not vanish together with the
+denominator. "Removable" must therefore not be read as "the working
+closure has no pole": the working closure steps over it rather than
+regularising it. See §2.2.
+
 **Criterion 4.** Remains **not met**, but the obstacle is not the pole: the
 `δc = 0` limit without the `x` coupling decays as `a⁻¹`, the pole line
 falls as `a⁻²` and sweeps away the low block (r4). Regularising the pole
@@ -1026,6 +1034,113 @@ merge does not compute `C_l`, the final assembly is a separate run with
 background, so the numbers are unaffected. The `stage1_l2508` control
 and both family batches are running; their numbers are in the next
 entry.
+
+2.2 — 13.12.2026: the production `lmax = 2508` vector assembled; the full
+613-bin χ²; the hard pole `λ = 1`; the scope of bitwise reproducibility.
+
+**What was computed.** The family `family_m09_dc006_ai1e8` on the full
+grid of `2267` points: A2 (`0…1605`, x86, 16 shards, the longest
+`103.8 min`), B2 (`1606…2266`, x86), and five phone fills
+`3, 13, 73, 85, 86` (ARM, `--physical-bg`, `lmax = 2508`). Fill times:
+`3` — `107.8 s`, `13` — `117.0 s`, `73` — `142.7 s`, `85` — `164.3 s`,
+`86` — `312.6 s`. All five: `done`, finite, `physical_bg=True`. Rows
+`87–89` are excluded. The assembled checkpoint
+`cmb11b_checkpoint_family_l2508_20261212.npz` has `done = 2264`, holes
+exactly `87–89`; block B is bitwise, block A matches A2 everywhere except
+the five replacements, each fill is bitwise against its file. The product
+`cmb11b_cl_family_l2508_20261212.npz`: TT to `l = 2508`, TE/EE to `1996`
+(array to `2508`), `excluded = [87, 88, 89]`.
+
+**B2 is valid.** The log has `physical_bg=True`, `661/661` rows. Row
+`2266` against the phone physical run: `max|ΔTH| = 5.76·10⁻¹⁵`,
+`max|ΔEH| = 3.77·10⁻²⁰`; rows `1606/1800/2000/2266` against `V3` —
+`10⁻²⁰…2·10⁻¹⁵`. The invalid B (`bf_bg`) gave `1.61·10⁻²` and `229%`;
+it does not enter the canon.
+
+**The pole `λ = 1` is hard.** Trace `85–90` (LSODA, physical bg):
+
+| idx | `k`, Mpc⁻¹ | `min\|1−λ\|` | `Φ` at the minimum | `A` | outcome |
+|---|---:|---:|---:|---:|---|
+| 85 | `3.3123·10⁻⁴` | `4.96·10⁻⁹` | `1.0097` | `0.5541` | ok, stepped over |
+| 86 | `3.4516·10⁻⁴` | `2.93·10⁻⁹` | `1.0214` | `0.6589` | ok, stepped over |
+| 87 | `3.5967·10⁻⁴` | `3.09·10⁻¹³` | `−6647.18` | `−1.0657` | failed, crossed |
+| 88 | `3.7479·10⁻⁴` | `3.52·10⁻¹²` | `336.44` | `2.0643` | failed, not crossed |
+| 89 | `3.9054·10⁻⁴` | `3.71·10⁻¹⁴` | `−9512.96` | `−6.9343` | failed tc, not crossed |
+| 90 | `4.0696·10⁻⁴` | `4.41·10⁻²` | `1.0000` | — | ok |
+
+The relation `Φ = A·a²/|denom|` gives `A = Φ·|denom|/a²`; all measured
+`A` are `O(1)` (`0.55; 0.66; −1.07; 2.06; −6.93`), so this is not `0/0`.
+The failure corridor is `|1−λ| = 3.1·10⁻¹³…3.5·10⁻¹²`; the passes are at
+`2.9·10⁻⁹…5.0·10⁻⁹`. `85/86` pass by **stepping over**, not by
+convergence. `87` crossed the pole (`min λ = 0.9999942`), `88/89` did not
+(`min λ = 1 + 3.52·10⁻¹²` and `1 + 3.71·10⁻¹⁴`) yet failed: crossing is
+not necessary for failure, the trigger is the proximity of the sampled RHS
+point, not the crossing itself. A solver-kernel swap does not remove the
+pole, it only steps over it; it is exploratory until pre-registered and
+cannot be a silent canon change. `k_max = 3.9789·10⁻⁴` (`l ≈ 5.57`); the
+χ² band `l ≥ 30` relies on `k ≥ 2.1·10⁻³`, pole-free; `l = 2–29` is
+outside §8.
+
+**Bitwise reproducibility is a property of the environment and the step
+sequence, not of `lmax`.** Fills at `2508` against the phone
+`recover_1606` (`1500`, same settings):
+
+| idx | `max\|ΔTH\|` | at `l` | `max` at `l ≥ 31` |
+|---|---:|---:|---:|
+| 3 | `3.95·10⁻¹¹` | 2 | `4.3·10⁻⁷⁷` |
+| 13 | `1.96·10⁻¹⁰` | 2 | `2.0·10⁻⁷¹` |
+| 73 | `2.05·10⁻⁷` | 2 | `1.5·10⁻³⁷` |
+| 85 | `0` | — | `0` |
+| 86 | `1.425·10⁻⁴` | 3 | `1.1·10⁻²⁶` |
+
+At `l ≥ 31` all five rows are bitwise or accurate to `10⁻²⁶` or better;
+the low `l` behaviour is a property of the row, not of `lmax`. `86` is
+the only row with a visible low-frequency shift (`0.22%` at `l = 3`),
+outside the χ² band `l ≥ 30`. A full-row match exists only for `85`. On
+x86 `85` failed on 10.12, so "bitwise" always means: the same
+environment, the same `lmax`, the same step sequence. x86 versus ARM on
+row `2266` is `5.76·10⁻¹⁵`, not bitwise but a `~6·10⁻¹⁰` relative
+tolerance.
+
+**High `l`: a code check.** The δc = 0 control `stage1_l2508` (Planck
+background, same code and k grid) against CAMB: `max|Δ/T|` = `0.779%`
+(TT), `0.833%` (EE), `0.995%` (TE) over `30…2508`; over `1501…2508` —
+`0.271/0.167/0.429%`. This is a code check, not a family verdict. The
+δc = 0 control on the **family** background is still not run.
+
+**Family against the old product** (`recover_k03`, also without
+`87–89`): `l = 2–10` — `8.0·10⁻⁴` (TT), `8.1·10⁻⁴` (EE), `2.5·10⁻³`
+(TE); `l = 11–29` — `≤1.8·10⁻⁸`; `l ≥ 30` —
+`4.2·10⁻⁹/1.3·10⁻⁹/1.1·10⁻⁷`. Low `l`: TT/EE band A, TE band B
+(`2.5·10⁻³`), and that is stated honestly. `V3` is a reference only at
+`l ≥ 30`; it fills `87–89`, so at `l = 2–10` it differs by construction
+(`17/22/34%`) and is not a reference there.
+
+**The full 613-bin χ².** The model is convolved with the same `bweight`
+windows and compared with `plik_lite_v22_TTTEEE` over the full covariance:
+
+| quantity | value |
+|---|---:|
+| `χ²` | `1240.56` |
+| `dof` | `613` |
+| `χ²/dof` | `2.024` |
+| TT / TE / EE | `686.38 / 324.33 / 227.35` |
+| bands 30–500 / 501–800 / 801–1500 / 1501–2508 | `0.925 / 1.652 / 2.485 / 2.976` per bin |
+| rms pull | `1.283` |
+| max \|pull\| | `4.275` (TT, `l ≈ 1013`) |
+| best-fit control | `584.29/613 = 0.953` |
+
+The high `χ²` is a comparison of a linear model with lensed data; the
+lensed family spectrum is not computed. **Criterion 4 remains not met**:
+the Planck χ² compares the model with data and neither closes nor replaces
+the criterion; the first-peak shift is not extracted, and the sign of ε in
+the spectrum is not matched to the background `5.5%`.
+
+**Limits.** 2.2 does not change the family physics and does not move
+`V3`. Open: the lensed family spectrum; the δc = 0 control on the family
+background; the first-peak shift and the sign of ε; a formulation change
+of the closure (2.3+), if the pole is to be removed rather than stepped
+over.
 
 **How to use:** this is the only file where the answer should be looked for, but it does not need to be read in full. Addressed navigation and showing a section:
 
@@ -2107,6 +2222,11 @@ items), ⚠️ — first pass (numbers exist, not in the verdict; in this sectio
 mean the "recompute" of the legend), ⛔ — not a canon number (rejected or not extracted),
 ⏳ — in progress.
 
+**Update 2.2 (13.12.2026).** The full `lmax = 2508` vector is assembled
+(§2.2): `2264` rows, `87–89` excluded; the 613-bin χ² is
+`1240.56/613 = 2.024`. The table below is a snapshot of the first pass of
+11.12.2026; it is kept as history and is not rewritten.
+
 | What | Label | Basis |
 |---|---|---|
 | Code fixes: `q_φ` ×`k`, friction `−dc·H√6x·v_c`, `+3E²x²` in the IC | ✅ | the identity of §5 holds; the `family=False` base is bitwise `max|dY| = 0` at `k/H₀ = 4.35` and `43.5` |
@@ -2116,7 +2236,7 @@ mean the "recompute" of the legend), ⛔ — not a canon number (rejected or not
 | Pole `k = √3·ℋ·|x|`, `k_max(a_start)` | ✅ | analytics and the flip test; the question beyond the pole is open |
 | `C_l` against the CAMB proxy | ⚠️ | not the same background; not the pre-registered control |
 | Peak shift `α` | ⛔ | the fit is unstable, the `0.05%` threshold is unreachable |
-| χ² | ⚠️ | 2.0: first pass on the partial vector 507/613, `905.99/507 = 1.787`; no full 613-bin χ² (model to `l = 1500`); model against data, not against a control (1.97.1) |
+| χ² | ⚠️ | first pass 2.0: partial vector 507/613, `905.99/507 = 1.787`; the full 613-bin value — 2.2, `1240.56/613 = 2.024` (§2.2); model against data, not against a control (1.97.1) |
 | Tail 662 (`k = 0.2–0.3`) | ✅ | merged on 11.12; 2267-point product, 1.97 |
 | Pilot percentages | ⛔ | "rejected variant versus new" |
 
@@ -3157,7 +3277,7 @@ Machines 1–3 are the core: without them nothing from section 4 is computed.
 4. **The definition of s** for verifying the Bianchi identity.
 5. ~~**The fσ8 data**~~ — **closed 02.12.2026:** 22 points of Sagredo et al. 2018 with covariance blocks in `fsigma8_data.py`; the growth computed (§2.10). **S8 (DES/KiDS) is still missing** — in the files only a paraphrase.
 6. ~~**The code of the coupled model** — did not survive in any session.~~ **Closed 02.12.2026:** modules 1–4 restored (`solver.py` §5.4, `profile_m.py` §5.5), 6 — `growth.py`, 8 — the grid, 9 — the harness (§5.9), 10 and 10b — Planck and the joint fit (§5.8). **Remaining: 11b (the CMB spectrum).** Module 5 closed on 03.12.2026 (`cpl.py`); module 7 (ISW) closed as the baseline on 03.12.2026 (`isw.py`, §4.7): EdS 0, ΛCDM 1, matter+Λ 0,610; module 11a (perturbations, μ/D/f) closed on 03.12.2026 (`perturb.py`, §4.8). The family ISW and the spectrum — inside 11b.
-7. **The CMB spectrum** (machine 11b): the δc = 0 TT control computed on 06–07.12.2026 on 1606 points (`…_ztc20k`, `z_tc = 20000`, §1.71); max `|ΔC_l/C_l|` = 0.77% up to `l = 1500` (0.769% at 30–800), `l = 2/3/5` — −0.726/−0.314/+0.096%. The §1.74 probe: at 20000 the `z_tc` correction is ≤0.015%; 20000 is accepted (§1.75). The shift against the 5000 run — +0.105/+0.667/+1.173/+1.239% in the bands 30–800/800–1200/1200–1400/1400–1500, **verdict E**: the `l > 1000` zone is closed, the −0.37% residual in 1200–1400 is unexplained. The E transfer and TE/EE are implemented, the pilot and the smoke test passed (§1.76), and the full 1606-k E run is closed with the step-3 criterion met (§1.77). The family spectrum δc ≠ 0 was computed as a first pass on 11.12.2026 on 1603 points (§2.13-quinta): TT/EE/TE against the CAMB proxy give max `1.6825/1.2429/1.8705%`, corr TE `0.99998`. This is **not** the closure of criterion 4: the `δc = 0` control on the same background (`Ωm = 0.3165`, `h = 0.6706`) has not been run, the peak shift is not extracted; χ² is a first pass in 2.0 on the partial vector 507/613 (`905.99/507 = 1.787`), with no full 613-bin χ². The operative CMB blocker remains §4.9: step 4 (the channel); TE/EE is closed in §1.77; the low end and the merge closed on 06.12.2026. The mass profile §4.4 closed on 05.12.2026; the Gaussian-prior interval §4.6 closed by the report `report_joint_cmb_prior_20261205.md` on 05.12.2026.
+7. **The CMB spectrum** (machine 11b): the δc = 0 TT control computed on 06–07.12.2026 on 1606 points (`…_ztc20k`, `z_tc = 20000`, §1.71); max `|ΔC_l/C_l|` = 0.77% up to `l = 1500` (0.769% at 30–800), `l = 2/3/5` — −0.726/−0.314/+0.096%. The §1.74 probe: at 20000 the `z_tc` correction is ≤0.015%; 20000 is accepted (§1.75). The shift against the 5000 run — +0.105/+0.667/+1.173/+1.239% in the bands 30–800/800–1200/1200–1400/1400–1500, **verdict E**: the `l > 1000` zone is closed, the −0.37% residual in 1200–1400 is unexplained. The E transfer and TE/EE are implemented, the pilot and the smoke test passed (§1.76), and the full 1606-k E run is closed with the step-3 criterion met (§1.77). The family spectrum δc ≠ 0 was assembled on 13.12.2026 on the full `lmax = 2508` vector (§2.2): `2264` rows, `87–89` excluded; the code control `stage1_l2508` against CAMB — `0.779/0.833/0.995%` over `30–2508`; the family against CAMB — max `1.668/1.243/1.870%` (TT/EE/TE), over `1501–2508` — `0.449/0.719/1.246%` (TE/EE to `1996`). The full 613-bin χ² is `1240.56/613 = 2.024`; it compares the model with data and does not close criterion 4. The δc = 0 control on the family background has not been run, the lensed spectrum is not computed, and the peak shift is not extracted. The operative CMB blocker remains §4.9: step 4 (the channel); TE/EE is closed in §1.77; the low end and the merge closed on 06.12.2026. The mass profile §4.4 closed on 05.12.2026; the Gaussian-prior interval §4.6 closed by the report `report_joint_cmb_prior_20261205.md` on 05.12.2026.
 
 ---
 
@@ -3194,24 +3314,22 @@ By AIC the channel loses 0,67 to the family without the channel and 2,35 to ΛCD
 
 **Branch A is cut off by the data** at all 12 nodes with δc ≠ 0, so the branch prior does not affect the result; the old "bimodality" was a pair of branches A/B, not two physical solutions. The canonical branch is B.
 
-**The family spectrum: the first pass (11.12.2026).** The run
-`family_m09_dc006_ai1e8` is assembled on 1603 points (§2.13-quinta). Against
-the CAMB proxy TT max `1.6825%` (`l = 30`), EE `1.2429%` (`l = 241`), TE
-`1.8705%` (`l = 40`), corr `0.99998`; the medians in `30–800` are
-`0.235/0.201%`. But this is ⚠️ a first pass, not criterion 4: the proxy
-applies `ε` to `ωc` today (`Ωm = 0.3141`), while the family has
-`Ωm = 0.3002`; the `δc = 0` control on the background `Ωm = 0.3165`,
-`h = 0.6706` has not been run, the first-peak shift is not extracted; χ² is a first
-pass in 2.0 on the partial vector 507/613: `905.99/507 = 1.787`;
-controls — unlensed CAMB `994.40`, lensed CAMB `576.87`, best fit
-`473.77`; the main contribution is the absence of lensing, not the
-family's own difference. There is no full 613-bin χ². Therefore the
-verdict does not change: the spectrum has come closer, but ε in it is
-not yet measured.
+**The family spectrum: the full vector (13.12.2026).** The run
+`family_m09_dc006_ai1e8` is assembled on `2264` rows at `lmax = 2508`
+(§2.2), with `87–89` excluded. Against CAMB: TT max `1.668%`, EE
+`1.243%`, TE `1.870%`; over `1501–2508` — `0.449/0.719/1.246%`
+(TE/EE to `1996`). The full 613-bin χ² is `1240.56/613 = 2.024`, TT
+`686.38`, TE `324.33`, EE `227.35`; the bands `30–500/501–800/
+801–1500/1501–2508` give `0.925/1.652/2.485/2.976` per bin; max
+`|pull| = 4.275` (TT, `l ≈ 1013`). The best-fit control is
+`584.29/613 = 0.953`. This is still a comparison of the model with data:
+the lensed family spectrum is not computed, the δc = 0 control on the
+family background has not been run, and the first-peak shift is not
+extracted. Criterion 4 is **not met**; χ² does not close it.
 
 **What is missing for a verdict.** Three things, all stated honestly:
 
-1. **The family CMB spectrum.** ε = 5.5% is an estimate from the background. The δc = 0 TT control has 1606 points and is closed in `z_tc` (§1.71, §1.74, §1.75), max `|ΔC_l/C_l|` = 0.77% up to 1500. The family first pass of 11.12.2026 exists (§2.13-quinta), but criterion 4 is not closed: the comparison with the CAMB proxy is not the same background, the `δc = 0` control on the same background has not been run, the peak shift is not extracted; χ² is a first pass in 2.0 on the partial vector (507/613, `905.99/507 = 1.787`), with no full 613-bin χ². Without the full vector and the lensed family spectrum, the result of §2.13 is an "indication", not a "measurement". The plan — §4.9, step 4.
+1. **The family CMB spectrum.** ε = 5.5% is an estimate from the background. The full `lmax = 2508` vector is assembled (§2.2), and the 613-bin χ² is `2.024`. But criterion 4 is not closed: there is no δc = 0 control on the family background, no lensed family spectrum, and no extracted first-peak shift or sign of ε. Without these the χ² remains a comparison with data, and the result of §2.13 is an "indication", not a "measurement". The plan — §4.9, step 4.
 2. **Localizing δc.** `report_joint_cmb.md` confirms individual nodes of the hard constraint of §4.3; `report_joint_cmb_prior_20261205.md` reproduces the Gaussian-prior profile and the interval bracket of §4.6 (`δc ∈ ≈[0,039; 0,090]`, `Δχ²(δc = 0) = 1,92` → ≈1,4σ). The localization remains weak: an interval, not a detection.
 3. **An independent check.** The entire gain is a single bin, LRG2 at z = 0,706; in the bins z = 0,934 and Lyα the family loses. Until this is confirmed by another survey, it is a trend, not a signal.
 
