@@ -696,20 +696,31 @@ def weyl_from_profile(chi, phi_w, ls, k, chi_rec, n_uniform=10000, n_log=400,
     order = np.argsort(chi_s)
     chi_s = chi_s[order]
     phi_s = phi_s[order]
+    chi_lo = float(chi_s[0])
+    n_hi = n_uniform - n_log + 1
+    if n_hi < 8:
+        raise RuntimeError("weyl: n_uniform too small")
+    dln = np.log(1000.0)/(n_log - 1.0)
+    # Самосогласованный шов: шаг лог-сетки в точке стыка равен шагу
+    # равномерной, chi_split*dln = (chi_rec-chi_split)/(n_hi-1).  Иначе
+    # вес стыкового узла O(h) и сходимость по n_uniform падает до 1/n
+    # (измерено: 1,4e-3 при n=10k, l=2, k=0.3 на синтетическом профиле).
     if chi_split is None:
-        chi_split = (float(chi_s[2]) if chi_s[2] > chi_rec*1e-3
-                     else chi_rec*1e-3)
-    keep = (chi_s >= chi_split) & (chi_s <= chi_rec)
+        chi_split = chi_rec/(dln*(n_hi - 1) + 1.0)
+        chi_split = min(chi_split, 0.5*chi_rec)
+        chi_split = max(chi_split, chi_lo*1.001)
+    keep = (chi_s >= chi_lo) & (chi_s <= chi_rec)
     if keep.sum() < 4:
         raise RuntimeError("weyl: too few source nodes inside chi_rec")
     sp = CubicSpline(chi_s[keep], phi_s[keep])
-    n_hi = n_uniform - n_log
-    if n_hi < 8:
-        raise RuntimeError("weyl: n_uniform too small")
+    # Непрерывная сетка: chi_split входит в лог-часть, равномерная
+    # начинается со следующего узла.  Иначе интервал между последним
+    # лог-узлом и chi_split выпадает из весов трапеций (шов ~2e-5 по chi
+    # при chi_split=1.1e-3 давал до 3% в Delta_phi при k=0.3, l=2).
     cu = np.concatenate([
-        np.geomspace(chi_split*1e-3, chi_split, n_log)[:-1],
-        np.linspace(chi_split, chi_rec, n_hi)])
-    pw = sp(np.clip(cu, chi_split, chi_rec))
+        np.geomspace(chi_split*1e-3, chi_split, n_log),
+        np.linspace(chi_split, chi_rec, n_hi)[1:]])
+    pw = sp(np.clip(cu, chi_lo, chi_rec))
     src = -2.0*(chi_rec - cu)/(chi_rec*cu)*pw
     w = np.zeros_like(cu)
     w[1:-1] = 0.5*(cu[2:] - cu[:-2])
@@ -738,11 +749,13 @@ def weyl_l_uniform(s, lmax, k, n_uniform=10000, n_log=400, chi_split=None,
     обрыв на chi_rec взяты из CAMB (equations.f90, SourceNum=3):
     ``-2*phi*f_K(tau-tau_maxvis)/(f_K(tau0-tau_maxvis)*ang_dist)``.
 
-    При chi < chi_split сетка ОДУ не разрешает множитель 1/chi (шаг там
-    ~0.006 H0^-1, а 1/chi растёт к нулю), поэтому Phi_W там берётся
-    постоянным по значению в chi_split, а узлы ставятся логарифмически:
-    сам интеграл int j_l(k chi)/chi dchi сходится, и его вклад для l>=2
-    конечен.  k в H0-единицах.
+    При chi < chi_split узлы ставятся логарифмически: равномерная сетка
+    не разрешает множитель 1/chi у нуля.  Стык самосогласован по шагу:
+    chi_split*ln(1000)/(n_log-1) = (chi_rec-chi_split)/(n_uniform-n_log).
+    Phi_W берётся сплайном по узлам профиля (зажим только ниже первого
+    узла).  Сетка непрерывна: chi_split принадлежит лог-части,
+    равномерная начинается со следующего узла, веса трапеций считаются
+    по объединённой сетке.  k в H0-единицах.
     """
     eta = np.asarray(s["eta"], dtype=float)
     g = np.asarray(s["g"], dtype=float)
