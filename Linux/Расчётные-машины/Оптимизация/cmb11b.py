@@ -410,7 +410,7 @@ def rhs_full_fam(N, y, k, b):
                            [Hc*dchi, Hc*dchip]])/Hc
 
 
-def solve_k_fam(k, b, N=None, verbose=False):
+def solve_k_fam(k, b, N=None, verbose=False, stats=None):
     if N is None:
         N = make_grid()
     N = np.asarray(N, dtype=float)
@@ -440,6 +440,9 @@ def solve_k_fam(k, b, N=None, verbose=False):
             Nsol[idx], N, rtol=0.0, atol=2e-13):
         raise RuntimeError("ODE output grid does not match source grid")
     Y = Ysol[:, idx]
+    if stats is not None:
+        stats["nfev_tc"] = int(s1.nfev)
+        stats["nfev_full"] = int(s2.nfev)
     if verbose:
         print(f"  k={k:.5f} H0: tc {s1.nfev} f, full {s2.nfev} f, "
               f"{time.time()-t0:.2f} s")
@@ -454,9 +457,9 @@ def state_full_from_tc(y, k, b):
                            [Dr, qr, Pr], G, E])
 
 
-def solve_k(k, b, N=None, verbose=False):
+def solve_k(k, b, N=None, verbose=False, stats=None):
     if getattr(b, "family", False):
-        return solve_k_fam(k, b, N, verbose)
+        return solve_k_fam(k, b, N, verbose, stats=stats)
     if N is None:
         N = make_grid()
     N = np.asarray(N, dtype=float)
@@ -486,6 +489,9 @@ def solve_k(k, b, N=None, verbose=False):
             Nsol[idx], N, rtol=0.0, atol=2e-13):
         raise RuntimeError("ODE output grid does not match source grid")
     Y = Ysol[:, idx]
+    if stats is not None:
+        stats["nfev_tc"] = int(s1.nfev)
+        stats["nfev_full"] = int(s2.nfev)
     if verbose:
         print(f"  k={k:.5f} H0: tc {s1.nfev} f, full {s2.nfev} f, "
               f"{time.time()-t0:.2f} s")
@@ -675,6 +681,78 @@ def E_l_uniform(s, lmax, k, n_uniform=20000, chunk=64):
         J = spherical_jn(part[:, None].astype(float), x[None, :])
         out[start:start+len(part)] = J @ f
     return out
+
+
+def weyl_from_profile(chi, phi_w, ls, k, chi_rec, n_uniform=10000, n_log=400,
+                      chi_split=None, chunk=64):
+    """Проекция Delta_phi(k,l) по заданному профилю Phi_W(chi).
+
+    Ядро то же, что в weyl_l_uniform: интеграл от 0 до chi_rec с весом
+    -2 (chi_rec-chi)/(chi_rec chi) и j_l(k chi).  Вынесено отдельно, чтобы
+    проверять проекцию на чужом профиле (CAMB) и не дублировать код.
+    """
+    chi_s = np.asarray(chi, dtype=float)
+    phi_s = np.asarray(phi_w, dtype=float)
+    order = np.argsort(chi_s)
+    chi_s = chi_s[order]
+    phi_s = phi_s[order]
+    if chi_split is None:
+        chi_split = (float(chi_s[2]) if chi_s[2] > chi_rec*1e-3
+                     else chi_rec*1e-3)
+    keep = (chi_s >= chi_split) & (chi_s <= chi_rec)
+    if keep.sum() < 4:
+        raise RuntimeError("weyl: too few source nodes inside chi_rec")
+    sp = CubicSpline(chi_s[keep], phi_s[keep])
+    n_hi = n_uniform - n_log
+    if n_hi < 8:
+        raise RuntimeError("weyl: n_uniform too small")
+    cu = np.concatenate([
+        np.geomspace(chi_split*1e-3, chi_split, n_log)[:-1],
+        np.linspace(chi_split, chi_rec, n_hi)])
+    pw = sp(np.clip(cu, chi_split, chi_rec))
+    src = -2.0*(chi_rec - cu)/(chi_rec*cu)*pw
+    w = np.zeros_like(cu)
+    w[1:-1] = 0.5*(cu[2:] - cu[:-2])
+    w[0] = 0.5*(cu[1] - cu[0]); w[-1] = 0.5*(cu[-1] - cu[-2])
+    f = src*w
+    x = k*cu
+    ls = np.asarray(ls, dtype=float)
+    out = np.empty(len(ls))
+    for start in range(0, len(ls), chunk):
+        part = ls[start:start+chunk]
+        J = spherical_jn(part[:, None], x[None, :])
+        out[start:start+len(part)] = J @ f
+    return out
+
+
+def weyl_l_uniform(s, lmax, k, n_uniform=10000, n_log=400, chi_split=None,
+                   chunk=64):
+    """Delta_phi(k,l): линзионный потенциал из Weyl-переноса.
+
+        Delta_phi(l) = -2 int_0^chi_rec dchi (chi_rec-chi)/(chi_rec chi)
+                       Phi_W(k,chi) j_l(k chi),
+        Phi_W = (Phi + Psi)/2, chi = eta0 - eta.
+
+    Интеграл обрывается на chi_rec — расстоянии до пика видимости: за ним
+    источника нет (формула дала бы там смену знака).  Множитель ``-2`` и
+    обрыв на chi_rec взяты из CAMB (equations.f90, SourceNum=3):
+    ``-2*phi*f_K(tau-tau_maxvis)/(f_K(tau0-tau_maxvis)*ang_dist)``.
+
+    При chi < chi_split сетка ОДУ не разрешает множитель 1/chi (шаг там
+    ~0.006 H0^-1, а 1/chi растёт к нулю), поэтому Phi_W там берётся
+    постоянным по значению в chi_split, а узлы ставятся логарифмически:
+    сам интеграл int j_l(k chi)/chi dchi сходится, и его вклад для l>=2
+    конечен.  k в H0-единицах.
+    """
+    eta = np.asarray(s["eta"], dtype=float)
+    g = np.asarray(s["g"], dtype=float)
+    chi = s["eta0"] - eta
+    chi_rec = float(chi[int(np.argmax(g))])
+    phi_w = 0.5*(np.asarray(s["Phi"], dtype=float)
+                 + np.asarray(s["Psi"], dtype=float))
+    return weyl_from_profile(chi, phi_w, np.arange(2, lmax + 1), k, chi_rec,
+                             n_uniform=n_uniform, n_log=n_log,
+                             chi_split=chi_split, chunk=chunk)
 
 
 def transfer_test(k_mpc=0.02, lmax=1500):

@@ -116,12 +116,16 @@ def restore_checkpoint(path: Path):
         )
 
 
-def load_checkpoint(path, ks, lmax, tag, *, solver, n_uniform, a_start):
+def load_checkpoint(path, ks, lmax, tag, *, solver, n_uniform, a_start,
+                    bg_sha256=None, grid_sha256=None):
     TH = np.zeros((len(ks), lmax - 1), dtype=np.float64)
     EH = np.zeros_like(TH)
+    PH = np.zeros_like(TH)
     done = np.zeros(len(ks), dtype=bool)
+    nfev_tc = np.zeros(len(ks), dtype=np.int32)
+    nfev_full = np.zeros(len(ks), dtype=np.int32)
     if not path.exists():
-        return TH, EH, done
+        return TH, EH, PH, done, nfev_tc, nfev_full
 
     with np.load(path) as saved:
         if (str(saved["tag"].item()) != tag
@@ -142,6 +146,27 @@ def load_checkpoint(path, ks, lmax, tag, *, solver, n_uniform, a_start):
                 f"Checkpoint {path} has EH shape {saved['EH'].shape}, "
                 f"expected {EH.shape}."
             )
+        if "PH" not in saved.files:
+            raise ValueError(
+                f"Checkpoint {path} has no Weyl transfer (made before "
+                "линзирование); choose a new --tag.")
+        if saved["PH"].shape != PH.shape:
+            raise ValueError(
+                f"Checkpoint {path} has PH shape {saved['PH'].shape}, "
+                f"expected {PH.shape}."
+            )
+        if bg_sha256 is not None and "bg_sha256" in saved.files:
+            if str(saved["bg_sha256"].item()) != bg_sha256:
+                raise ValueError(
+                    f"Checkpoint {path} was made with bg_sha256="
+                    f"{str(saved['bg_sha256'].item())[:16]}..., this run "
+                    f"uses {bg_sha256[:16]}...; choose a new --tag.")
+        if grid_sha256 is not None and "grid_sha256" in saved.files:
+            if str(saved["grid_sha256"].item()) != grid_sha256:
+                raise ValueError(
+                    f"Checkpoint {path} was made with grid_sha256="
+                    f"{str(saved['grid_sha256'].item())[:16]}..., this run "
+                    f"uses {grid_sha256[:16]}...; choose a new --tag.")
         saved_solver = (str(saved["solver"].item())
                         if "solver" in saved.files else "LSODA")
         if saved_solver != solver:
@@ -170,16 +195,41 @@ def load_checkpoint(path, ks, lmax, tag, *, solver, n_uniform, a_start):
                 "choose a new --tag.")
         TH[:] = saved["TH"]
         EH[:] = saved["EH"]
+        PH[:] = saved["PH"]
         done[:] = saved["done"]
-    return TH, EH, done
+        if "nfev_tc" in saved.files:
+            nfev_tc[:] = saved["nfev_tc"]
+        if "nfev_full" in saved.files:
+            nfev_full[:] = saved["nfev_full"]
+    return TH, EH, PH, done, nfev_tc, nfev_full
 
 
-def save_checkpoint(path, ks, TH, EH, done, lmax, tag, *, solver, n_uniform):
-    atomic_save(path, ks=ks, TH=TH, EH=EH, done=done, lmax=np.array(lmax),
-                tag=np.array(tag), solver=np.array(solver),
-                n_uniform=np.array(n_uniform), a_tc=np.array(M.A_TC),
-                a_start=np.array(M.A_START))
+def save_checkpoint(path, ks, TH, EH, PH, done, lmax, tag, *,
+                    solver, n_uniform, nfev_tc=None, nfev_full=None,
+                    bg_sha256=None, grid_sha256=None):
+    arrays = dict(ks=ks, TH=TH, EH=EH, PH=PH, done=done,
+                  lmax=np.array(lmax), tag=np.array(tag),
+                  solver=np.array(solver), n_uniform=np.array(n_uniform),
+                  a_tc=np.array(M.A_TC), a_start=np.array(M.A_START))
+    if nfev_tc is not None:
+        arrays["nfev_tc"] = np.asarray(nfev_tc, dtype=np.int32)
+    if nfev_full is not None:
+        arrays["nfev_full"] = np.asarray(nfev_full, dtype=np.int32)
+    if bg_sha256 is not None:
+        arrays["bg_sha256"] = np.array(bg_sha256)
+    if grid_sha256 is not None:
+        arrays["grid_sha256"] = np.array(grid_sha256)
+    atomic_save(path, **arrays)
     sync_to_phone(path)
+
+
+def sha256_file(path):
+    import hashlib
+    h = hashlib.sha256()
+    with open(path, "rb") as stream:
+        for block in iter(lambda: stream.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
 
 
 def initialize_worker(bg_tag, N, n_uniform, solver, a_tc, physical_bg,
@@ -199,16 +249,29 @@ def compute_one(item):
     i, k_mpc, lmax = item
     start = time.monotonic()
     k = k_mpc / M.h0()
-    states = M.solve_k(k, _WORKER_BG, _WORKER_N)
+    stats = {}
+    states = M.solve_k(k, _WORKER_BG, _WORKER_N, stats=stats)
     source = M.source_grid(k, states, _WORKER_BG, _WORKER_N)
     theta = M.theta_l_uniform(source, lmax, k,
                               n_uniform=_WORKER_N_UNIFORM)
     e_red = M.E_l_uniform(source, lmax, k,
                           n_uniform=_WORKER_N_UNIFORM)
-    return i, theta, e_red, time.monotonic() - start
+    phi = M.weyl_l_uniform(source, lmax, k,
+                           n_uniform=_WORKER_N_UNIFORM)
+    return (i, theta, e_red, phi, int(stats["nfev_tc"]),
+            int(stats["nfev_full"]), time.monotonic() - start)
 
 
-def camb_cl(lmax, bg=None):
+def te_zero_crossings(y, ls):
+    """Положения нулей по линейной интерполяции между узлами сетки l."""
+    y = np.asarray(y, dtype=float)
+    ls = np.asarray(ls, dtype=float)
+    idx = np.flatnonzero(np.sign(y[:-1]) * np.sign(y[1:]) < 0)
+    return np.array([ls[i] - y[i] * (ls[i + 1] - ls[i]) / (y[i + 1] - y[i])
+                     for i in idx])
+
+
+def _camb_params(bg, lmax, *, lensing):
     import camb
     p = camb.CAMBparams()
     if bg is None or "h" not in bg.d.files:
@@ -231,12 +294,18 @@ def camb_cl(lmax, bg=None):
     if nnu is not None:
         kw["nnu"] = nnu
     p.set_cosmology(**kw)
-    p.set_for_lmax(lmax, lens_potential_accuracy=0)
-    p.DoLensing = False
+    p.set_for_lmax(lmax, lens_potential_accuracy=2 if lensing else 0)
+    p.DoLensing = bool(lensing)
     p.set_accuracy(AccuracyBoost=2.0)
     p.Accuracy.BessIntBoost = 10.0
     from camb.initialpower import InitialPowerLaw
     p.InitPower = InitialPowerLaw(As=A_S, ns=NS, pivot_scalar=K0)
+    return p
+
+
+def camb_cl(lmax, bg=None):
+    import camb
+    p = _camb_params(bg, lmax, lensing=False)
     res = camb.get_results(p)
     cls = res.get_cmb_power_spectra(
         p, CMB_unit="muK", raw_cl=True)["unlensed_scalar"]
@@ -244,10 +313,23 @@ def camb_cl(lmax, bg=None):
     return cls[sel, 0], cls[sel, 1], cls[sel, 3]
 
 
+def camb_lensed_ref(lmax, bg=None):
+    """Нелинзенный и линзенный спектры CAMB и C_L^phiphi на той же космологии."""
+    import camb
+    p = _camb_params(bg, lmax, lensing=True)
+    res = camb.get_results(p)
+    unl = res.get_unlensed_scalar_cls(lmax=lmax, CMB_unit="muK", raw_cl=True)
+    len_ = res.get_lensed_scalar_cls(lmax=lmax, CMB_unit="muK", raw_cl=True)
+    phi = res.get_lens_potential_cls(lmax=lmax, raw_cl=True)[:, 0]
+    return unl[:, 0], unl[:, 1], unl[:, 3], len_[:, 0], len_[:, 1], len_[:, 3], phi
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--nk", type=int, default=32)
     ap.add_argument("--lmax", type=int, default=1500)
+    ap.add_argument("--lensed-lmax", type=int, default=2508,
+                    help="максимум l для линзированного выхода (<= --lmax)")
     ap.add_argument("--tag", default="stage1_planck")
     ap.add_argument("--bg-tag", default=None,
                     help="background tag (defaults to --tag)")
@@ -323,6 +405,8 @@ def main():
         ap.error("--ztc must be positive")
     if args.a_start <= 0:
         ap.error("--a-start must be positive")
+    if args.lensed_lmax > args.lmax:
+        ap.error("--lensed-lmax must be <= --lmax")
     if args.checkpoint_every < 1 or args.report_every < 1:
         ap.error("--checkpoint-every and --report-every must be >= 1")
     a_tc = 1.0 / (1.0 + args.ztc) if args.ztc is not None else DEFAULT_A_TC
@@ -341,6 +425,7 @@ def main():
     append_run_log(
         report_path,
         f"Запуск: tag={args.tag}; nk={args.nk}; lmax={args.lmax}; "
+        f"lensed_lmax={args.lensed_lmax}; "
         f"bg_tag={bg_tag}; physical_bg={args.physical_bg}; "
         f"workers={args.workers}; solver={solver_name}; "
         f"n_uniform={args.n_uniform}; grid_file={args.grid_file}; "
@@ -355,10 +440,14 @@ def main():
     try:
         if not args.no_sync and not checkpoint.exists():
             restore_checkpoint(checkpoint)
-        TH, EH, done = load_checkpoint(
+        bg_sha = sha256_file(bg_path)
+        grid_sha = (sha256_file(Path(M.RUN) / args.grid_file)
+                    if args.grid_file else None)
+        TH, EH, PH, done, nfev_tc, nfev_full = load_checkpoint(
             checkpoint, ks, args.lmax, args.tag,
             solver=solver_name, n_uniform=args.n_uniform,
-            a_start=args.a_start)
+            a_start=args.a_start, bg_sha256=bg_sha,
+            grid_sha256=grid_sha)
     except Exception as exc:
         append_run_log(report_path,
                        "Ошибка при восстановлении или чтении checkpoint.",
@@ -369,10 +458,11 @@ def main():
             other = Path(M.RUN) / f"cmb11b_checkpoint_{reuse}.npz"
             if not other.exists() and not args.no_sync:
                 restore_checkpoint(other)
-            THo, EHo, doneo = load_checkpoint(
+            THo, EHo, PHo, doneo, ntc, nfu = load_checkpoint(
                 other, ks, args.lmax, reuse,
                 solver=solver_name, n_uniform=args.n_uniform,
-                a_start=args.a_start)
+                a_start=args.a_start, bg_sha256=bg_sha,
+                grid_sha256=grid_sha)
         except Exception as exc:
             append_run_log(report_path,
                            f"Reuse {reuse} отброшен: {exc}")
@@ -380,6 +470,9 @@ def main():
         copied = doneo & ~done
         TH[copied] = THo[copied]
         EH[copied] = EHo[copied]
+        PH[copied] = PHo[copied]
+        nfev_tc[copied] = ntc[copied]
+        nfev_full[copied] = nfu[copied]
         done |= copied
         append_run_log(report_path,
                        f"Reuse {reuse}: скопировано {int(copied.sum())} точек.")
@@ -461,9 +554,13 @@ def main():
                             last_heartbeat = now
                         continue
                     for future in completed:
-                        i, theta, e_red, elapsed = future.result()
+                        (i, theta, e_red, phi, n_tc, n_full,
+                         elapsed) = future.result()
                         TH[i] = theta
                         EH[i] = e_red
+                        PH[i] = phi
+                        nfev_tc[i] = n_tc
+                        nfev_full[i] = n_full
                         done[i] = True
                         pool_breaks = 0
                         pending = [item for item in pending if item[0] != i]
@@ -477,14 +574,12 @@ def main():
                         checkpoint_due = (
                             completed_since_checkpoint >= args.checkpoint_every)
                         if sync_due or checkpoint_due:
-                            atomic_save(checkpoint, ks=ks, TH=TH, EH=EH,
-                                        done=done,
-                                        lmax=np.array(args.lmax),
-                                        tag=np.array(args.tag),
-                                        solver=np.array(solver_name),
-                                        n_uniform=np.array(args.n_uniform),
-                                        a_tc=np.array(M.A_TC),
-                                        a_start=np.array(M.A_START))
+                            save_checkpoint(
+                                checkpoint, ks, TH, EH, PH, done, args.lmax,
+                                args.tag, solver=solver_name,
+                                n_uniform=args.n_uniform,
+                                nfev_tc=nfev_tc, nfev_full=nfev_full,
+                                bg_sha256=bg_sha, grid_sha256=grid_sha)
                             completed_since_checkpoint = 0
                         if sync_due:
                             sync_to_phone(checkpoint)
@@ -543,11 +638,10 @@ def main():
             )
             raise
 
-    atomic_save(checkpoint, ks=ks, TH=TH, EH=EH, done=done,
-                lmax=np.array(args.lmax), tag=np.array(args.tag),
-                solver=np.array(solver_name),
-                n_uniform=np.array(args.n_uniform),
-                a_tc=np.array(M.A_TC), a_start=np.array(M.A_START))
+    save_checkpoint(checkpoint, ks, TH, EH, PH, done, args.lmax, args.tag,
+                    solver=solver_name, n_uniform=args.n_uniform,
+                    nfev_tc=nfev_tc, nfev_full=nfev_full,
+                    bg_sha256=bg_sha, grid_sha256=grid_sha)
     if not args.no_sync:
         sync_to_phone(checkpoint)
 
@@ -602,6 +696,7 @@ def main():
     E_full = EH * np.sqrt(ctnorm)[None, :]
     Cl_EE_dimless = pref * integrate(E_full**2 * base)
     Cl_TE_dimless = pref * integrate(TH * E_full * base)
+    Cl_PP_dimless = pref * integrate(PH**2 * base)
     Cl_TT_uK2 = Cl_TT_dimless * T_CMB_UK**2
     Cl_EE_uK2 = Cl_EE_dimless * T_CMB_UK**2
     Cl_TE_uK2 = Cl_TE_dimless * T_CMB_UK**2
@@ -629,19 +724,94 @@ def main():
                   f"{Cl_TE_uK2[i]:11.4e} {Clc_TE[i]:11.4e} "
                   f"{Cl_TE_uK2[i]/Clc_TE[i]:8.4f}")
 
-    atomic_save(final, ks=ks, TH=TH, EH=EH,
+    # --- линзирование: C_L^phiphi из Weyl-переноса, затем оператор CAMB ---
+    # Свёртка идёт по l' до lmax_conv по формуле CAMB (LensingExtrapLmax при
+    # LensAccuracyBoost=2), выше args.lmax входы продолжаются шаблоном CAMB:
+    # без этого приращение ΔC_l на l >= 500 уезжает на 0.4-1.1% от C_l
+    # (измерено 13.12.2026, см. отчёт weyl_budget/ворота).
+    lmax_out = int(min(args.lensed_lmax, args.lmax))
+    lsm = np.arange(args.lmax + 1, dtype=float)
+    fac_l = lsm*(lsm + 1.0)/(2.0*np.pi)
+    cls_in = np.zeros((args.lmax + 1, 4))
+    cls_in[2:, 0] = Cl_TT_uK2 * fac_l[2:]
+    cls_in[2:, 1] = Cl_EE_uK2 * fac_l[2:]
+    cls_in[2:, 3] = Cl_TE_uK2 * fac_l[2:]
+    clpp = (lsm*(lsm + 1.0))**2 * Cl_PP_dimless / (2.0*np.pi)
+    lmax_conv = int(min(8000, lmax_out + 50
+                        + np.ceil((0.45*lmax_out + 400.0)*2.0)))
+    from camb.correlations import lensed_cls
+    lens = lensed_cls(cls_in, clpp, lmax=lmax_conv, lmax_lensed=lmax_out,
+                      sampling_factor=2.8, theta_max=np.pi/16.0,
+                      use_lensing_template=True, low_l_ee_taper=True)
+    fac_out = fac_l[2:lmax_out + 1]
+    Cl_TT_lens = lens[2:, 0]/fac_out
+    Cl_EE_lens = lens[2:, 1]/fac_out
+    Cl_TE_lens = lens[2:, 3]/fac_out
+    (uTT, uEE, uTE, rTT, rEE, rTE, pp) = camb_lensed_ref(lmax_out, bg_main)
+    ls_out = np.arange(2, lmax_out + 1)
+    dTT = Cl_TT_lens - Cl_TT_uK2[:lmax_out - 1]
+    dEE = Cl_EE_lens - Cl_EE_uK2[:lmax_out - 1]
+    dTE = Cl_TE_lens - Cl_TE_uK2[:lmax_out - 1]
+    rTT_in = rTT[2:] - uTT[2:]
+    rEE_in = rEE[2:] - uEE[2:]
+    rTE_in = rTE[2:] - uTE[2:]
+    g1 = ls_out >= 500
+    g2 = ls_out >= 1000
+    print("\n--- G1 (приращение, l>=500) ---", flush=True)
+    for name, d, r, u in (("TT", dTT, rTT_in, uTT[2:]),
+                          ("EE", dEE, rEE_in, uEE[2:])):
+        print(f"{name}: max|Δours−ΔCAMB|/C_unl = "
+              f"{np.max(np.abs(d[g1] - r[g1])/u[g1]):.4%}", flush=True)
+    print("--- G2 (отношение приращений, l>=1000) ---", flush=True)
+    for name, d, r in (("TT", dTT, rTT_in), ("EE", dEE, rEE_in)):
+        print(f"{name}: max|Δours/ΔCAMB−1| = "
+              f"{np.max(np.abs(d[g2]/r[g2] - 1.0)):.4%}", flush=True)
+    print("--- G3 (TE) ---", flush=True)
+    print(f"TE: max|Δours−ΔCAMB| / max|ΔCAMB| = "
+          f"{np.max(np.abs(dTE - rTE_in))/np.max(np.abs(rTE_in)):.4%}; "
+          f"max|Δ| = {np.max(np.abs(dTE - rTE_in)):.3e} uK^2", flush=True)
+    z_ours = te_zero_crossings(Cl_TE_lens, ls_out)
+    z_camb = te_zero_crossings(rTE[2:], ls_out)
+    z_ref = z_camb[(z_camb > 30.0) & (z_camb < 2400.0)]
+    if len(z_ref) and len(z_ours):
+        dz = np.array([np.min(np.abs(z_ours - z)) for z in z_ref])
+        print(f"TE нули: у CAMB {len(z_ref)} в 30<l<2400, у нас {len(z_ours)}; "
+              f"max Δl = {dz.max():.2f} при l={z_ref[np.argmax(dz)]:.0f}, "
+              f"медиана Δl = {np.median(dz):.2f}", flush=True)
+    else:
+        print(f"TE нули: у CAMB {len(z_ref)}, у нас {len(z_ours)} — "
+              "сравнение невозможно", flush=True)
+    print("--- C_L^phiphi: ours/CAMB ---", flush=True)
+    for ell in (2, 5, 10, 30, 100, 300, 1000, 2000):
+        if 0 <= ell <= lmax_out:
+            print(f"  L={ell:5d}  {Cl_PP_dimless[ell-2]:11.4e}  "
+                  f"{pp[ell]:11.4e}  {Cl_PP_dimless[ell-2]/pp[ell]:8.4f}",
+                  flush=True)
+
+    atomic_save(final, ks=ks, TH=TH, EH=EH, PH=PH,
                 Cl_TT_dimless=Cl_TT_dimless,
                 Cl_EE_dimless=Cl_EE_dimless,
                 Cl_TE_dimless=Cl_TE_dimless,
+                Cl_PP_dimless=Cl_PP_dimless,
                 Cl_dimless=Cl_TT_dimless,
                 Cl_uK2=Cl_TT_uK2,
                 Cl_EE_uK2=Cl_EE_uK2, Cl_TE_uK2=Cl_TE_uK2,
+                Cl_TT_lens_uK2=Cl_TT_lens,
+                Cl_EE_lens_uK2=Cl_EE_lens,
+                Cl_TE_lens_uK2=Cl_TE_lens,
                 Cl_camb_uK2=Clc_TT, Cl_camb_EE_uK2=Clc_EE,
-                Cl_camb_TE_uK2=Clc_TE, ls=ls,
+                Cl_camb_TE_uK2=Clc_TE,
+                Cl_camb_TT_lens_uK2=rTT[2:], Cl_camb_EE_lens_uK2=rEE[2:],
+                Cl_camb_TE_lens_uK2=rTE[2:],
+                Cl_camb_PP=pp, lmax_lensed=np.array(lmax_out),
+                lmax_conv=np.array(lmax_conv),
+                ls=ls, ls_lensed=ls_out,
                 nk=np.array(args.nk), lmax=np.array(args.lmax),
                 solver=np.array(solver_name),
                 n_uniform=np.array(args.n_uniform), a_tc=np.array(M.A_TC),
                 a_start=np.array(M.A_START),
+                bg_sha256=np.array(bg_sha),
+                grid_sha256=np.array(grid_sha if grid_sha else ""),
                 excluded=np.array(excluded, dtype=int))
     if not args.no_sync:
         sync_to_phone(final)
