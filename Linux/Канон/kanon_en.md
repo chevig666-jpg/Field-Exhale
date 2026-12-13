@@ -1076,8 +1076,14 @@ unusable for a comparison without calibration (step 0, §2.7).
 `0.0411% / 0.0873%` (TT/EE), 2551 → `0.0134% / 0.0414%`, 2708 →
 `0.0008% / 0.0003%`; hence `lmax` 2708.
 
-**G0(k = 0.02) PASS** ⚠️: `7.69·10⁻⁶` before the fix and `1.02·10⁻⁵`
-after, 10k vs 15k `4.9·10⁻⁶`.
+**G0(k = 0.02) PASS** ⚠️: before the fix the 10k/15k pair gave `7.69·10⁻⁶`.
+After the fix, against the n = 200000 reference: `1.021·10⁻⁵` at `l = 2`
+(threshold `10⁻⁴`), `5.271·10⁻⁶` at n = 15k; the 10k/15k pair —
+`4.944·10⁻⁶` (threshold `5·10⁻⁴`); the old scheme against the same
+reference — `1.364·10⁻⁵`. Errors at `l = 10 / 30 / 100` —
+`5.3·10⁻¹² / 1.7·10⁻¹¹ / 3.4·10⁻¹²`. The numbers are from
+`gate_g0_fix2.log` (real profile `k = 0.02`,
+`max|Δ_ref| = 2.339334·10⁻²`).
 
 **G0(k = 0.3) FAIL recorded** ⚠️: `1.101·10⁻³` at `l = 2` (threshold
 `5·10⁻⁴`). The cause is quadrature, not the model: an uncovered
@@ -1099,7 +1105,8 @@ cache).
 **G4 on a single point** ⚠️: index 393 (`k = 0.02`), `lmax = 2708`
 against archive row 2508 — `r = 1.133·10⁻¹¹` over 2507 columns,
 `nfev_tc = 6737`, `nfev_full = 69688`; repeated after the flagger change,
-same `r`.
+same `r`. That is a measurement, not an assurance: the v1.3 quadrature
+fix does not touch `TH`.
 
 **Provenance locked by hashes (AST, not text)** ✅: archive `th_sha256`
 `f8e28a79…6941e` (every 12.12 commit gives the same one), current code
@@ -1108,7 +1115,10 @@ same `r`.
 measured not to move. `proj_sha256`: `68452b77…` before the fix →
 `c538daae…` after; `PH` from these two epochs is not comparable
 (difference up to `1.1·10⁻³` at `k = 0.3, l = 2`), so the Planck control
-and the family run must carry the same `proj_sha256`. `cmb_sha256` is the
+and the family run must carry the same `proj_sha256`. `proj_sha256` is not
+part of G4-meta: the archive holds no `PH`, so equality is impossible by
+construction; it locks the comparability of `PH` between the Planck
+control and the family run, not the G4 base. `cmb_sha256` is the
 categorical "not that code". The 12.12 archive carries no hashes; its
 `th_sha256` is restored from git and registered as the pair
 `f8e28a79` / `20ba6708`; any third hash stops the verdict before `r_i`.
@@ -1123,6 +1133,14 @@ by the fix.
 16-shard Planck control waits for G0(k = 0.3). The family `l2708` run
 follows it; then the merge, the 2267-point G4 and the lensed χ² over 613
 bins. A gate failure is a bug, not a signal; no threshold is softened.
+
+**Drafts removed (13.12.2026).** `_черновик-2.8.md` is deleted — its
+content is entirely in this entry (gates, G0 status, hashes, the G4-meta
+rule); `_архив-черновик-1.96.md` is moved to
+`Отчёты-расчётов/архив-канона-1.96.md`. The reason is written in "How to
+use": the canon is a trusted source, not a shop window; a record exists so
+that a position can be justified later. This event, too, is recorded here
+and not in a separate file.
 
 2.7 — 13.12.2026: the scope of P2 and of the per-peak numbers is written
 down explicitly. No new numbers, no threshold moved.
@@ -1333,6 +1351,14 @@ over.
 Then read the semantic bundle: a number — together with its definition and status; a protocol — together with the machine and blockers; a verdict — together with §8.
 If the question is about numbers — section 2; about contradictions — 3; what to do — 4; what to compute with — 5–6;
 what is missing — 7; a brief verdict — 8.
+
+**There are no drafts in `Канон/`.** Only the canon lives here: `KANON.md`,
+its English mirror `kanon_en.md`, and the navigator. Every event — a
+failure, a win, a code change, a refused run, a hash change — is written
+here as a record with a date and a reason. This is not reporting for a
+shop window: the record exists so that a position can be justified later
+and the same argument is not had twice. A record that is not in the canon
+does not exist; a draft sitting next to the canon does not exist even more.
 
 ## Path map (Cyrillic ↔ English)
 

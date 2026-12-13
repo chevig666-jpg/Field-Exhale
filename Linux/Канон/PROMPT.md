@@ -1,6 +1,6 @@
 # PROJECT PROMPT: KANON AND MACHINES
 
-Version 2.11 - 2026-12-12 - written against canon 2.0
+Version 2.12 - 2026-12-13 - written against canon 2.8
 
 2.1: the sections that repeated canon content (machines, 11b commands, units,
 grid, physics traps) are reduced to addresses. This file is an orientation
@@ -61,6 +61,12 @@ intermediate spectra and stepwise scripts belong in the repository tree (e.g.
 `Расчётные-машины/Оптимизация/диагностика_<date>/work_<date>/`, git-ignored,
 with the scripts tracked beside it). A stepwise check must be resumable from
 files on disk, not from `/tmp`.
+2.12: there are no drafts in `Канон/`. Every event — a failure, a win, a code
+change, a refused run, a hash change, a removed file — is written into
+`KANON.md` itself (and its English mirror) as a dated record with the reason.
+The record exists so that a position can be justified later without re-arguing
+it; a record that is not in the canon does not exist. The 1.96 draft archive
+lives in `Отчёты-расчётов/архив-канона-1.96.md`.
 
 This is an operating prompt: procedure, routing, environment. It is not a source
 of numbers, criteria, statuses or verdicts. `Канон/KANON.md` is the only source
@@ -256,6 +262,9 @@ Rules:
 2. Write a report to `Отчёты-расчётов/report_<topic>_<YYYYMMDD>.md` (section 7).
 3. Put into the canon only what passed the criteria: status, exact numbers with
    units and configuration, and what is proven and what is not.
+   A failure is recorded exactly like a win: the number, the threshold it
+   missed, and the cause. A gate failure is neither hidden nor softened, and
+   a threshold is never moved after the number is seen.
 4. If a criterion was not tested, write "not tested", not "failed".
 5. Apply the report/provenance rule in 2.3. If evidence is insufficient, mark
    the result UNVERIFIED / NOT CANONICAL, archive the old value, and plan a rerun.
@@ -432,8 +441,10 @@ python3 Канон/kanon_nav.py show 4.9 --no-lines
 ```
 
 `8` is the verdict; `4.9` is the protocol and the status recorded so far. The
-archived draft of 1.96 is `Канон/_архив-черновик-1.96.md`; it is not canon, it
-was fully absorbed into 1.96, and it does not override `4.9` or `8`.
+archive of the 1.96 draft is `Отчёты-расчётов/архив-канона-1.96.md`;
+it is not canon, it was fully absorbed into 1.96, and it does not override
+`4.9` or `8`. There are no drafts in `Канон/`: every event is written into
+the canon itself.
 
 If a step has no recorded status, it has not been run. If the current step's
 criterion is not met, do not start the next step, whatever an old report or
