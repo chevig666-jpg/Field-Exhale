@@ -1,0 +1,82 @@
+{
+ "model": "cmb11b_cl_family_l2508_20261212.npz",
+ "likelihood": "plik_lite_v22_TTTEEE",
+ "bins": 613,
+ "l_min": 30,
+ "l_max": 2508,
+ "bins_below_30": 0,
+ "total_chi2": 1240.5607310825364,
+ "sum_independent_subcov": 1238.067545376775,
+ "total_minus_sum_independent": 2.4931857057615616,
+ "sum_row_split_full_inverse": 1240.5607310825383,
+ "row_split_minus_total": 1.8189894035458565e-12,
+ "sum_block_diag_full_inverse": 1329.5528875300863,
+ "sum_block_diag_minus_independent": 91.48534215331142,
+ "pair_cross_terms": {
+  "TT-TE": -60.8433846570216,
+  "TT-EE": 6.920510007260258,
+  "TE-EE": -35.06928179779047
+ },
+ "sum_pair_cross_terms": -88.9921564475518,
+ "block_diag_plus_pair_minus_total": -2.0463630789890885e-12,
+ "per_block": {
+  "TT": {
+   "bins": 215,
+   "independent_subcov": 686.3844261402234,
+   "row_split_full_inverse": 680.6584723421247,
+   "block_diag_full_inverse": 707.6199096670051,
+   "independent_minus_row_split": 5.725953798098658,
+   "row_split_minus_block_diag": -26.96143732488042
+  },
+  "TE": {
+   "bins": 199,
+   "independent_subcov": 324.33351410449023,
+   "row_split_full_inverse": 330.25141224683864,
+   "block_diag_full_inverse": 378.20774547424105,
+   "independent_minus_row_split": -5.917898142348406,
+   "row_split_minus_block_diag": -47.95633322740241
+  },
+  "EE": {
+   "bins": 199,
+   "independent_subcov": 227.34960513206133,
+   "row_split_full_inverse": 229.650846493575,
+   "block_diag_full_inverse": 243.72523238884017,
+   "independent_minus_row_split": -2.301241361513661,
+   "row_split_minus_block_diag": -14.07438589526518
+  }
+ },
+ "bands": {
+  "30-500": {
+   "bins": 177,
+   "independent_subcov": 163.7443404940771,
+   "row_split_full_inverse": 163.98636968314824,
+   "independent_per_bin": 0.9251092683281192,
+   "row_split_per_bin": 0.9264766648765437
+  },
+  "501-800": {
+   "bins": 99,
+   "independent_subcov": 163.5018449866409,
+   "row_split_full_inverse": 164.38232500559954,
+   "independent_per_bin": 1.6515337877438474,
+   "row_split_per_bin": 1.6604275253090863
+  },
+  "801-1500": {
+   "bins": 234,
+   "independent_subcov": 581.549378263419,
+   "row_split_full_inverse": 592.8994994821649,
+   "independent_per_bin": 2.4852537532624743,
+   "row_split_per_bin": 2.5337585447955764
+  },
+  "1501-2508": {
+   "bins": 103,
+   "independent_subcov": 306.55610974477537,
+   "row_split_full_inverse": 319.2925369116259,
+   "independent_per_bin": 2.97627291014345,
+   "row_split_per_bin": 3.0999275428313195
+  }
+ },
+ "sum_band_independent_subcov": 1215.3516734889124,
+ "sum_band_row_split_full_inverse": 1240.5607310825385,
+ "band_row_split_minus_total": 2.0463630789890885e-12,
+ "note": "Все 613 бинов plik_lite имеют l >= 30 по построению; бинов l = 2–29 в векторе нет. Разница между полным χ² и суммой независимых подматриц — кросс-канальная ковариация TT/TE/EE, а не низкие l. Построчное разложение полной формы и блочно-диагональное разложение дают total с невязкой ~1e-12."
+}

@@ -1,6 +1,6 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.2, 13.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 2.3, 13.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -1035,6 +1035,16 @@ background, so the numbers are unaffected. The `stage1_l2508` control
 and both family batches are running; their numbers are in the next
 entry.
 
+2.3 — 13.12.2026: the decomposition of the full 613-bin χ² is clarified. The
+channel numbers `686.38/324.33/227.35` are independent submatrices
+`d_b^T C_bb^{-1} d_b`; they are not additive. The row-split of the full form
+is `680.66/330.25/229.65`, sum `1240.56`. The difference `2.4932` comes from
+cross-channel covariance and the separate inversion of submatrices, not from
+bins `l = 2–29`: in `plik_lite` all 613 bins have `l ≥ 30` (`l_min = 30`,
+`l_max = 2508`, zero bins below `30`). The band table is of the same type; the additive values are
+`0.926/1.660/2.534/3.100` per bin. Normalization, the bin set and the verdict
+do not change; criterion 4 remains not met.
+
 2.2 — 13.12.2026: the production `lmax = 2508` vector assembled; the full
 613-bin χ²; the hard pole `λ = 1`; the scope of bitwise reproducibility.
 
@@ -1124,11 +1134,30 @@ windows and compared with `plik_lite_v22_TTTEEE` over the full covariance:
 | `χ²` | `1240.56` |
 | `dof` | `613` |
 | `χ²/dof` | `2.024` |
-| TT / TE / EE | `686.38 / 324.33 / 227.35` |
-| bands 30–500 / 501–800 / 801–1500 / 1501–2508 | `0.925 / 1.652 / 2.485 / 2.976` per bin |
+| TT / TE / EE, independent submatrices `d_b^T C_bb^{-1} d_b` | `686.38 / 324.33 / 227.35`; sum `1238.07`, **not** the full χ² |
+| TT / TE / EE, row-split of the full form `d_b^T (C^{-1} d)_b` | `680.66 / 330.25 / 229.65`; sum `1240.56` |
+| bands 30–500 / 501–800 / 801–1500 / 1501–2508, independent submatrices | `0.925 / 1.652 / 2.485 / 2.976` per bin; sum `1215.35`, **not** the full χ² |
+| the same bands, row-split of the full form | `0.926 / 1.660 / 2.534 / 3.100` per bin; sum `1240.56` |
 | rms pull | `1.283` |
 | max \|pull\| | `4.275` (TT, `l ≈ 1013`) |
 | best-fit control | `584.29/613 = 0.953` |
+
+**The `2.4932` decomposition is not low `l`.** In `plik_lite_v22_TTTEEE` all
+613 bins have `l ≥ 30`: `l_min = 30`, `l_max = 2508`, zero bins at
+`l = 2–29`. The numbers `686.38/324.33/227.35` are
+`d_b^T C_bb^{-1} d_b`: each submatrix is inverted separately, so they need
+not add up to the full χ². The full form decomposes as: block-diagonal part
+`707.6199 + 378.2077 + 243.7252 = 1329.5529`; cross terms
+`TT–TE −60.8434`, `TT–EE +6.9205`, `TE–EE −35.0693`, sum `−88.9922`;
+total `1240.5607` (residual `≤2.1·10⁻¹²`). The row-split is
+`680.6585 + 330.2514 + 229.6508 = 1240.5607` (residual `1.8·10⁻¹²`). The
+difference `2.4932` is the sum of `+91.4853` (moving from independent
+submatrices to the block-diagonal part of the full `C^{-1}`) and `−88.9922`
+(the cross terms). The agreement of the independent-submatrix sum with the
+full χ² to `2.49` is an accidental cancellation, not a missing block of
+bins. Normalization and the bin set did not change; the band table was
+computed the same way and is therefore also not additive. The decomposition
+numbers are in `Данные-КМВ/chi2_block_decomposition_20261213.json`.
 
 The high `χ²` is a comparison of a linear model with lensed data; the
 lensed family spectrum is not computed. **Criterion 4 remains not met**:
@@ -3319,8 +3348,9 @@ By AIC the channel loses 0,67 to the family without the channel and 2,35 to ΛCD
 (§2.2), with `87–89` excluded. Against CAMB: TT max `1.668%`, EE
 `1.243%`, TE `1.870%`; over `1501–2508` — `0.449/0.719/1.246%`
 (TE/EE to `1996`). The full 613-bin χ² is `1240.56/613 = 2.024`, TT
-`686.38`, TE `324.33`, EE `227.35`; the bands `30–500/501–800/
-801–1500/1501–2508` give `0.925/1.652/2.485/2.976` per bin; max
+`680.66`, TE `330.25`, EE `229.65` (row-split; the independent
+submatrices are `686.38/324.33/227.35`, not additive); the bands `30–500/501–800/
+801–1500/1501–2508` give `0.926/1.660/2.534/3.100` per bin (row-split); max
 `|pull| = 4.275` (TT, `l ≈ 1013`). The best-fit control is
 `584.29/613 = 0.953`. This is still a comparison of the model with data:
 the lensed family spectrum is not computed, the δc = 0 control on the
