@@ -1,6 +1,6 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.6, 13.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 2.7, 13.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -1034,6 +1034,24 @@ merge does not compute `C_l`, the final assembly is a separate run with
 background, so the numbers are unaffected. The `stage1_l2508` control
 and both family batches are running; their numbers are in the next
 entry.
+
+2.7 — 13.12.2026: the scope of P2 and of the per-peak numbers is written
+down explicitly. No new numbers, no threshold moved.
+
+- P2 remains a **permanent pre-registration failure**. The source of
+  `1.00307` has not been found; if it is, a single line "error source
+  found" is added and the verdict does not change. A second reason for
+  non-executability: the registered r3 control on the family background
+  is blocked by the hard pole.
+- P2 is a failure of the pre-registration act, **not evidence against the
+  model**; it must not be cited as an argument against the theory.
+- Per-peak comparability: the floor is set by the measured residual of
+  the smooth fit, `0.172%` (TT) / `0.196%` (EE), not by the `0.1–0.3%`
+  estimate (⚠️). The mean of the three peaks, `0.813%`, exceeds the
+  global α by `0.074%` with a standard error of `0.194%` — not
+  significant.
+- The first-pass status (§2.13-quinta) now carries a pointer to
+  §2.13-sexta.
 
 2.6 — 13.12.2026: the peak shift is measured; P2 is not met; criterion 4
 is still not met.
@@ -2577,6 +2595,15 @@ cannot be explained by a single misplaced factor. This is a
 pre-registration defect, not a property of the model: the 0.31% target is
 unreachable for any spectrum built on these backgrounds.
 
+The source of `1.00307` has **not been found**; if it is found, a single
+line "error source found" is added and the verdict does not change. A
+second reason for non-executability: the registered r3 control
+(`family_dcpert0_k03_20261211`, family background, δc = 0) is blocked by
+the hard pole, so P2 as written cannot be executed, and the comparison
+that was executed — against the CAMB etalon on the `dc000` background —
+is a different test. Both circumstances strengthen the failure rather
+than soften it.
+
 **Corrected comparison** (the +0.717% target was fixed on 13.12 **before**
 the α measurement: `geometry_peak_shift_20261213.json` was written before
 `peak_shift_alpha_20261213.json`): deviations 0.022% (TT) and 0.027% (EE)
@@ -2589,10 +2616,14 @@ with a 0.05% tolerance between them. The peaks give 0.43…1.04%, the TE
 zeros (except the first) 0.67…0.77%. The 0.6% peak scatter is an order of
 magnitude above the tolerance, but it is not a uniformity test: the
 family/control ratio has its own 1–1.5% shape differences (0.9845 at
-`l = 500`, 1.0017 at `l = 220`), which shift a distorted peak apex by
-0.1–0.3%. Therefore uniformity at the 0.05% level is **not measured**
-rather than refuted; the global α is the only statistic comparable with
-the 0.05% band.
+`l = 500`, 1.0017 at `l = 220`), which shift a distorted peak apex by the
+scale of the measured smooth-fit residual — `0.172%` rms (TT) and
+`0.196%` (EE). The `0.1–0.3%` estimate is ⚠️, not a measurement. The mean
+of the three peaks is `0.813%`, the sample standard deviation `0.335%`,
+the standard error `0.194%`; the excess over the global α, `+0.074%`,
+is 0.38 SE — not significant. Therefore uniformity at the 0.05% level is
+**not measured** rather than refuted; the global α is the only statistic
+comparable with the 0.05% band.
 
 **Etalon bug.** The first control run gave a `C_l` 48 times above the
 family at `l = 150` and up to 2·10⁴ at `l = 1500`. The cause: the `w(a)`
@@ -3428,7 +3459,7 @@ Machines 1–3 are the core: without them nothing from section 4 is computed.
 4. **The definition of s** for verifying the Bianchi identity.
 5. ~~**The fσ8 data**~~ — **closed 02.12.2026:** 22 points of Sagredo et al. 2018 with covariance blocks in `fsigma8_data.py`; the growth computed (§2.10). **S8 (DES/KiDS) is still missing** — in the files only a paraphrase.
 6. ~~**The code of the coupled model** — did not survive in any session.~~ **Closed 02.12.2026:** modules 1–4 restored (`solver.py` §5.4, `profile_m.py` §5.5), 6 — `growth.py`, 8 — the grid, 9 — the harness (§5.9), 10 and 10b — Planck and the joint fit (§5.8). **Remaining: 11b (the CMB spectrum).** Module 5 closed on 03.12.2026 (`cpl.py`); module 7 (ISW) closed as the baseline on 03.12.2026 (`isw.py`, §4.7): EdS 0, ΛCDM 1, matter+Λ 0,610; module 11a (perturbations, μ/D/f) closed on 03.12.2026 (`perturb.py`, §4.8). The family ISW and the spectrum — inside 11b.
-7. **The CMB spectrum** (machine 11b): the δc = 0 TT control computed on 06–07.12.2026 on 1606 points (`…_ztc20k`, `z_tc = 20000`, §1.71); max `|ΔC_l/C_l|` = 0.77% up to `l = 1500` (0.769% at 30–800), `l = 2/3/5` — −0.726/−0.314/+0.096%. The §1.74 probe: at 20000 the `z_tc` correction is ≤0.015%; 20000 is accepted (§1.75). The shift against the 5000 run — +0.105/+0.667/+1.173/+1.239% in the bands 30–800/800–1200/1200–1400/1400–1500, **verdict E**: the `l > 1000` zone is closed, the −0.37% residual in 1200–1400 is unexplained. The E transfer and TE/EE are implemented, the pilot and the smoke test passed (§1.76), and the full 1606-k E run is closed with the step-3 criterion met (§1.77). The family spectrum δc ≠ 0 was assembled on 13.12.2026 on the full `lmax = 2508` vector (§2.2): `2264` rows, `87–89` excluded; the code control `stage1_l2508` against CAMB — `0.779/0.833/0.995%` over `30–2508`; the family against CAMB — max `1.668/1.243/1.870%` (TT/EE/TE), over `1501–2508` — `0.449/0.719/1.246%` (TE/EE to `1996`). The full 613-bin χ² is `1240.56/613 = 2.024`; it compares the model with data and does not close criterion 4. The δc = 0 control on the family background has not been run, the lensed spectrum is not computed, and the peak shift is not extracted. The operative CMB blocker remains §4.9: step 4 (the channel); TE/EE is closed in §1.77; the low end and the merge closed on 06.12.2026. The mass profile §4.4 closed on 05.12.2026; the Gaussian-prior interval §4.6 closed by the report `report_joint_cmb_prior_20261205.md` on 05.12.2026.
+7. **The CMB spectrum** (machine 11b): the δc = 0 TT control computed on 06–07.12.2026 on 1606 points (`…_ztc20k`, `z_tc = 20000`, §1.71); max `|ΔC_l/C_l|` = 0.77% up to `l = 1500` (0.769% at 30–800), `l = 2/3/5` — −0.726/−0.314/+0.096%. The §1.74 probe: at 20000 the `z_tc` correction is ≤0.015%; 20000 is accepted (§1.75). The shift against the 5000 run — +0.105/+0.667/+1.173/+1.239% in the bands 30–800/800–1200/1200–1400/1400–1500, **verdict E**: the `l > 1000` zone is closed, the −0.37% residual in 1200–1400 is unexplained. The E transfer and TE/EE are implemented, the pilot and the smoke test passed (§1.76), and the full 1606-k E run is closed with the step-3 criterion met (§1.77). The family spectrum δc ≠ 0 was assembled on 13.12.2026 on the full `lmax = 2508` vector (§2.2): `2264` rows, `87–89` excluded; the code control `stage1_l2508` against CAMB — `0.779/0.833/0.995%` over `30–2508`; the family against CAMB — max `1.668/1.243/1.870%` (TT/EE/TE), over `1501–2508` — `0.449/0.719/1.246%` (TE/EE to `1996`). The full 613-bin χ² is `1240.56/613 = 2.024`; it compares the model with data and does not close criterion 4. The δc = 0 control on the family background has not been run and the lensed spectrum is not computed. The peak shift is measured (`α_TT = +0.739%`, `α_EE = +0.744%` against the model's own geometry `+0.717%`, §2.13-sexta), but P2 is not met by the letter of the pre-registration and the shift is a geometry diagnostic, not a closure; P2 is a failure of the pre-registration act, not evidence against the model. The operative CMB blocker remains §4.9: step 4 (the channel); TE/EE is closed in §1.77; the low end and the merge closed on 06.12.2026. The mass profile §4.4 closed on 05.12.2026; the Gaussian-prior interval §4.6 closed by the report `report_joint_cmb_prior_20261205.md` on 05.12.2026.
 
 ---
 
