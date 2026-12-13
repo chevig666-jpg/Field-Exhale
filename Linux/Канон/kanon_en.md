@@ -1,6 +1,6 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.7, 13.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 2.8, 13.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -1034,6 +1034,95 @@ merge does not compute `C_l`, the final assembly is a separate run with
 background, so the numbers are unaffected. The `stage1_l2508` control
 and both family batches are running; their numbers are in the next
 entry.
+
+2.8 — 13.12.2026: Weyl pass; gates G0–G4 registered; G0(k = 0.02) PASS,
+G0(k = 0.3) FAIL and the quadrature fix; criterion 4 is not met.
+
+**What is being built.** Our own lensing pipeline: `Φ_W = (Φ+Ψ)/2` →
+`Δ_φ(l,k)` → `C_L^φφ` → lensed `C_l`. Lensing is applied by the CAMB
+operator `camb.correlations.lensed_cls` (`use_lensing_template=True`),
+`C_L^φφ` from `get_lens_potential_cls(...)[:,0]` with `raw_cl=True`; our
+own convolution operator comes later, as a cross-check.
+
+**Gates registered before the run** (`prereg_weyl_gate_20261213.md`,
+amendments v1.1–v1.4 before a single `r_i` exists):
+
+| | rule |
+|---|---|
+| G0 | `max|Δφ(10k) − Δφ(15k)|/max|Δφ| ≤ 5·10⁻⁴` |
+| G1 | `|ΔC_l^ours − ΔC_l^CAMB|/C_l^unl ≤ 0.2%`, `l ≥ 500`, TT and EE |
+| G2 | increment ratio `≤ 5%`, `l ≥ 1000` |
+| G3 | TE: `max|Δ| ≤ 0.05·max|ΔCAMB|`, zeros `Δl ≤ 2` |
+| G4 | 2267 `TH` points: `r_i ≤ 10⁻⁶` PASS; `10⁻⁶ < r_i ≤ 10⁻⁴` FLAG only in the stiff zone (`nfev > 3·median`) and with `δ_tol ≥ r_i/3`; otherwise FAIL; > 113 flags FAIL |
+
+The point's `nfev` is `nfev_tc + nfev_full`; the run writes
+`Данные-КМВ/weyl_zones_<tag>.json` (median, p90, stiff-zone fraction,
+per-point array) right after the checkpoint and **before** any `r_i`; the
+verdict script reads that file. The run uses `--lmax 2708` (= CAMB
+`Max_l` for a 2508 output), `--lensed-lmax 2508`, 16 shards,
+`ubuntu-latest`, `--workers 4`.
+
+**Normalization closed: 0.4444 = 4/9 = (2/3)²** ✅ — a convention
+conversion `Φ0 = 1` (our solve) versus `R = 1` (CAMB). `16π/9` is correct
+for our `PH`; fed with CAMB's `delta_p_l_k[2]`, the formula
+`C_L^φφ = 4π·A_s·∫dlnk (k/K0)^{n_s−1} Δ_φ²` gives the ratio
+`1.000011 / 0.999996 / 0.999964 / 0.999990 / 0.999999 / 1.000003 /
+1.000068` at `L = 2 / 3 / 10 / 29 / 90 / 300 / 1000`. No normalization
+code was changed; `get_time_evolution('Weyl')` returns `k²Φ_W` and is
+unusable for a comparison without calibration (step 0, §2.7).
+
+**Operator validated** ⚠️: `1.54·10⁻⁵` (TT) and `1.58·10⁻⁵` (EE) at
+`l ≥ 500` against CAMB. Convolution truncation measured: cut 2508 →
+`0.0411% / 0.0873%` (TT/EE), 2551 → `0.0134% / 0.0414%`, 2708 →
+`0.0008% / 0.0003%`; hence `lmax` 2708.
+
+**G0(k = 0.02) PASS** ⚠️: `7.69·10⁻⁶` before the fix and `1.02·10⁻⁵`
+after, 10k vs 15k `4.9·10⁻⁶`.
+
+**G0(k = 0.3) FAIL recorded** ⚠️: `1.101·10⁻³` at `l = 2` (threshold
+`5·10⁻⁴`). The cause is quadrature, not the model: an uncovered
+log/uniform seam (`1.9·10⁻⁵` in `χ`) plus an `O(h)` weight at the joint
+node; invisible at `k = 0.02` because `j₂(kχ_split) = 3.5·10⁻⁵`, while at
+`k = 0.3` `j₂ = 0.20`. The threshold and the `n` pair were not moved; the
+failure is kept.
+
+**Fix registered before the re-run** (v1.3/v1.3a): a continuous grid
+(`χ_split` belongs to the log part, the uniform part starts at the next
+node) and a step-consistent joint
+`χ_split·Δlnχ = (χ_rec − χ_split)/(n_uniform − n_log)`. On a synthetic
+profile `Φ_W = −1`, `k = 0.3`: 10k `1.11·10⁻⁵`, 15k `1.75·10⁻⁵`,
+10k vs 15k `2.9·10⁻⁵` against `1.4·10⁻³` for the old scheme. After the
+fix G0(k = 0.02) PASS; G0(k = 0.3) on the saved real profile is ⏳ (the
+n = 200k reference takes ~60 min, computed in blocks with a pulse and a
+cache).
+
+**G4 on a single point** ⚠️: index 393 (`k = 0.02`), `lmax = 2708`
+against archive row 2508 — `r = 1.133·10⁻¹¹` over 2507 columns,
+`nfev_tc = 6737`, `nfev_full = 69688`; repeated after the flagger change,
+same `r`.
+
+**Provenance locked by hashes (AST, not text)** ✅: archive `th_sha256`
+`f8e28a79…6941e` (every 12.12 commit gives the same one), current code
+`20ba6708…744f2`; the difference is the `stats` counters and the
+`rtol1/atol1` parameters with unchanged defaults, and the numbers were
+measured not to move. `proj_sha256`: `68452b77…` before the fix →
+`c538daae…` after; `PH` from these two epochs is not comparable
+(difference up to `1.1·10⁻³` at `k = 0.3, l = 2`), so the Planck control
+and the family run must carry the same `proj_sha256`. `cmb_sha256` is the
+categorical "not that code". The 12.12 archive carries no hashes; its
+`th_sha256` is restored from git and registered as the pair
+`f8e28a79` / `20ba6708`; any third hash stops the verdict before `r_i`.
+
+**Invalid** ⛔: the first G0 measurement on the real profile fed `k` in
+Mpc⁻¹ while `χ` was in `H0⁻¹`; its numbers never entered a verdict. Also
+recorded: the end-to-end `Cl_TT/Cl_CAMB = 0.9985` (median 500–2000) is the
+**unlensed** TT of the production path, independent of `PH` and untouched
+by the fix.
+
+**Status.** Criterion 4 is **not met**. G1–G3 have not been run: the
+16-shard Planck control waits for G0(k = 0.3). The family `l2708` run
+follows it; then the merge, the 2267-point G4 and the lensed χ² over 613
+bins. A gate failure is a bug, not a signal; no threshold is softened.
 
 2.7 — 13.12.2026: the scope of P2 and of the per-peak numbers is written
 down explicitly. No new numbers, no threshold moved.
@@ -3518,6 +3607,8 @@ extracted. Criterion 4 is **not met**; χ² does not close it.
 3. **An independent check.** The entire gain is a single bin, LRG2 at z = 0,706; in the bins z = 0,934 and Lyα the family loses. Until this is confirmed by another survey, it is a trend, not a signal.
 
 **The former "M\* = 1,11 ± 0,21, Δχ² = −3,4" is not reproduced:** −3,4 was measured relative to a ΛCDM with a fixed Ωm = 0,314 and means a return to the ΛCDM optimum, not a gain (contradictions 10–11).
+
+**Where criterion 4 stands (2.8).** Gates G0–G4 are registered; G0(k = 0.02) PASS, G0(k = 0.3) FAIL caused by the projection quadrature, and the fix was registered before the re-run. Until G0 passes at both `k`, the Planck control is not launched, so the family lensed spectrum and the 613-bin lensed χ² still do not exist. Criterion 4 is **not met**; 2.8 does not change the numbers of §8 — it records the state of the pass.
 
 ---
 
