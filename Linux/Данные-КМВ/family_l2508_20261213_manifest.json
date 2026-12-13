@@ -1,0 +1,136 @@
+{
+ "release": "family-l2508-20261213",
+ "canon": "2.2",
+ "canon_commit": "36851ae54ed86cf14025e2b7e4ff87c1ba29865ec95b8e4f43cd1149cce898dc",
+ "date": "2026-12-13",
+ "checkpoint": {
+  "path": "Linux/Данные-КМВ/cmb11b_checkpoint_family_l2508_20261212.npz",
+  "bytes": 90956871,
+  "sha256": "e3ca50fb7b0680495ac59c1fb26317365a12d593d1de530a7309cb01a7686425"
+ },
+ "cl": {
+  "path": "Linux/Данные-КМВ/cmb11b_cl_family_l2508_20261212.npz",
+  "bytes": 91177954,
+  "sha256": "79acc2689149a2c1a4fa7b9d43a8c9c65d20f6f41d6b0ae271659180915cf0c2"
+ },
+ "grid": {
+  "path": "Linux/Расчётные-машины/Оптимизация/grid_step1_khybrid_lowk_k03_2267.npy",
+  "bytes": 18264,
+  "sha256": "581b22d5d6c563b253218fb1e99cb9675311447aa059e7f052d0f60ff67e7fc3"
+ },
+ "rows": 2267,
+ "lmax": 2508,
+ "done": 2264,
+ "excluded": [
+  87,
+  88,
+  89
+ ],
+ "filled_indices": [
+  3,
+  13,
+  73,
+  85,
+  86
+ ],
+ "assembly": {
+  "output": "Linux/Данные-КМВ/cmb11b_checkpoint_family_l2508_20261212.npz",
+  "rows": 2267,
+  "lmax": 2508,
+  "split": 1606,
+  "done": 2264,
+  "excluded": [
+   87,
+   88,
+   89
+  ],
+  "filled_indices": [
+   3,
+   13,
+   73,
+   85,
+   86
+  ],
+  "a": {
+   "path": "Linux/Данные-КМВ/cmb11b_checkpoint_family_l2508_20261212_a2.npz",
+   "tag": "family_l2508_20261212_a2",
+   "sha256": "dbf2154e93ba41abf0695e517fac51e658c64f0d8d102afd77e0be9ca0adffcf"
+  },
+  "b": {
+   "path": "Linux/Данные-КМВ/cmb11b_checkpoint_family_l2508_20261212_b2.npz",
+   "tag": "family_l2508_20261212_b2",
+   "sha256": "943d3d6b92886356250c8b27e67ba5cfad33664369ed755cde48edfcc65ff408"
+  },
+  "fills": [
+   {
+    "path": "Linux/Данные-КМВ/cmb11b_checkpoint_idx3_phys_2508_20261212.npz",
+    "tag": "idx3_phys_2508_20261212",
+    "index": 3,
+    "sha256": "44abcab083c879a3223e0871620c015683282245aca5e2c8badcfe19f03eb219"
+   },
+   {
+    "path": "Linux/Данные-КМВ/cmb11b_checkpoint_idx13_phys_2508_20261212.npz",
+    "tag": "idx13_phys_2508_20261212",
+    "index": 13,
+    "sha256": "dbef94d22c4ac0e05b022fdc864f1f325b2de8ec801e677bf5e8c8a94c9cea22"
+   },
+   {
+    "path": "Linux/Данные-КМВ/cmb11b_checkpoint_idx73_phys_2508_20261212.npz",
+    "tag": "idx73_phys_2508_20261212",
+    "index": 73,
+    "sha256": "3e6f41e00ac77ea88b800c04b6194f6ae088380cb5f6faab83ca420a5d41a1ce"
+   },
+   {
+    "path": "Linux/Данные-КМВ/cmb11b_checkpoint_idx85_phys_2508_20261212.npz",
+    "tag": "idx85_phys_2508_20261212",
+    "index": 85,
+    "sha256": "623248c82ec7a2b89eb97b96de0bfdfd6d5e6d6e7ff2cb040e222a9b08cd0e0e"
+   },
+   {
+    "path": "Linux/Данные-КМВ/cmb11b_checkpoint_idx86_phys_2508_20261212.npz",
+    "tag": "idx86_phys_2508_20261212",
+    "index": 86,
+    "sha256": "a5af2036b2901cd9ad0978a9f428de7aed9c10289715e8a8d1ae931228c9c906"
+   }
+  ],
+  "created": "2026-12-13T13:36:19+0300"
+ },
+ "validation": {
+  "file": "Linux/Данные-КМВ/validate_l2508_20261212.json",
+  "control_vs_camb_max": {
+   "TT": 0.007793437178716278,
+   "EE": 0.008325795871950259,
+   "TE": 0.009945015222263362
+  },
+  "family_vs_old_l2_10": {
+   "TT": 0.0008010318007340977,
+   "EE": 0.0008088324624394572,
+   "TE": 0.0024948274394998027
+  },
+  "family_vs_old_l30_1500": {
+   "TT": 4.187595492588514e-09,
+   "EE": 1.2654794989686025e-09,
+   "TE": 1.1164372271110778e-07
+  },
+  "family_vs_v3_l30_1500": {
+   "TT": 4.187595492588514e-09,
+   "EE": 1.2654794989686025e-09,
+   "TE": 1.1164372271110778e-07
+  }
+ },
+ "chi2": {
+  "file": "Linux/Данные-КМВ/planck_lite_model_chi2_full_20261212.json",
+  "chi2": 1240.5607310825405,
+  "dof": 613,
+  "chi2_per_dof": 2.0237532317822846,
+  "max_abs_pull": 4.2750301171362475,
+  "best_fit_chi2_per_dof": 0.9531628952563492
+ },
+ "bitwise_scope": {
+  "file": "Linux/Данные-КМВ/bitwise_scope_20261213.json",
+  "row86_low_l": 0.00014249798180544782,
+  "row2266_x86_vs_arm": 5.756033568890279e-15
+ },
+ "pole_summary": "Linux/Данные-КМВ/pole_trace_summary_20261212.json",
+ "created": "2026-12-13T13:46:50+0300"
+}
