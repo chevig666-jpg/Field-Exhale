@@ -1,0 +1,84 @@
+{
+ "model": "bf_lite_plikTTTEEE_v22b_lowl_simall.minimum.theory_cl",
+ "likelihood": "plik_lite_v22_TTTEEE",
+ "bins": 613,
+ "total_chi2_full_cov": 584.2888547921409,
+ "total_chi2_full_cov_per_dof": 0.9531628952563473,
+ "driver_total": 584.288854792142,
+ "driver_total_per_dof": 0.9531628952563492,
+ "driver_minus_decomposition": 1.1368683772161603e-12,
+ "sum_independent_subcov": 590.640097780758,
+ "sum_independent_subcov_per_dof": 0.9635238136717096,
+ "total_minus_sum_independent": -6.351242988617059,
+ "total_minus_sum_independent_per_dof": -0.01036091841536225,
+ "sum_row_split_full_inverse": 584.2888547921409,
+ "row_split_minus_total": 0.0,
+ "sum_block_diag_full_inverse": 654.9713282907621,
+ "sum_block_diag_minus_independent": 64.33123051000416,
+ "pair_cross_terms": {
+  "TT-TE": -41.88126631009562,
+  "TT-EE": 6.65896671916672,
+  "TE-EE": -35.460173907694134
+ },
+ "sum_pair_cross_terms": -70.68247349862304,
+ "block_diag_plus_pair_minus_total": -1.8189894035458565e-12,
+ "per_block": {
+  "TT": {
+   "bins": 215,
+   "independent_subcov": 206.58441834225968,
+   "row_split_full_inverse": 204.70420803989003,
+   "block_diag_full_inverse": 222.31535783535452,
+   "independent_minus_row_split": 1.8802103023696475,
+   "row_split_minus_block_diag": -17.611149795464485
+  },
+  "TE": {
+   "bins": 199,
+   "independent_subcov": 187.17281436285242,
+   "row_split_full_inverse": 182.18778683797612,
+   "block_diag_full_inverse": 220.85850694686889,
+   "independent_minus_row_split": 4.985027524876301,
+   "row_split_minus_block_diag": -38.670720108892766
+  },
+  "EE": {
+   "bins": 199,
+   "independent_subcov": 196.88286507564584,
+   "row_split_full_inverse": 197.39685991427473,
+   "block_diag_full_inverse": 211.79746350853873,
+   "independent_minus_row_split": -0.5139948386288893,
+   "row_split_minus_block_diag": -14.400603594263998
+  }
+ },
+ "bands": {
+  "30-500": {
+   "bins": 177,
+   "independent_subcov": 149.65401994060826,
+   "row_split_full_inverse": 150.23222764273956,
+   "independent_per_bin": 0.8455029375175608,
+   "row_split_per_bin": 0.8487696476990936
+  },
+  "501-800": {
+   "bins": 99,
+   "independent_subcov": 101.64693459206164,
+   "row_split_full_inverse": 102.57568090218246,
+   "independent_per_bin": 1.0267367130511278,
+   "row_split_per_bin": 1.036117988910934
+  },
+  "801-1500": {
+   "bins": 234,
+   "independent_subcov": 225.01956301736934,
+   "row_split_full_inverse": 225.54718009916763,
+   "independent_per_bin": 0.9616220641767921,
+   "row_split_per_bin": 0.963876838030631
+  },
+  "1501-2508": {
+   "bins": 103,
+   "independent_subcov": 104.97629135492238,
+   "row_split_full_inverse": 105.9337661480511,
+   "independent_per_bin": 1.0191872947079843,
+   "row_split_per_bin": 1.028483166485933
+  }
+ },
+ "sum_band_independent_subcov": 581.2968089049616,
+ "sum_band_row_split_full_inverse": 584.2888547921408,
+ "note": "Драйвер считает контроль лучшей модели по полной 613×613 ковариации: chi2(x, bf, cov[rows, rows]) при rows = все 613 бинов. Поэтому 584.29 — уже полная квадратичная форма, та же конвенция, что и 1240.56. Числа каналов и полос в этом JSON даны в двух конвенциях: независимые подматрицы (не аддитивны) и построчное разложение полной формы (аддитивно)."
+}

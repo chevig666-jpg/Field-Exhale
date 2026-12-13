@@ -1,6 +1,6 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.4, 13.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 2.5, 13.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -892,7 +892,7 @@ untouched.
 without lensing — `994.40/507 = 1.961`; with lensing —
 `576.87/507 = 1.138`; the official Planck best fit —
 `473.77/507 = 0.934` (✅ tool check on the subset; on all 613 bins —
-`584.29/613 = 0.953`). Decomposition of the excess
+`584.29/613 = 0.953`, full 613×613). Decomposition of the excess
 `905.99 − 473.77 = 432.225`: `+103.097` — the price of fixed parameters,
 `+417.536` — lensing, `−88.408` — the family's own difference. The main
 source in this decomposition is the absence of lensing (from the ΛCDM
@@ -1035,6 +1035,11 @@ background, so the numbers are unaffected. The `stage1_l2508` control
 and both family batches are running; their numbers are in the next
 entry.
 
+2.5 — 13.12.2026: the convention of the best-fit control is checked.
+`584.29/613 = 0.953` is computed over the full 613×613 covariance, the same
+way as `1240.56`; the sum of independent submatrices would give
+`590.64/613 = 0.964`. No recomputation is required.
+
 2.4 — 13.12.2026: in the decomposition of the 613-bin χ² the intermediate
 terms are given with ellipses (`707.619910…` etc.), so that rounding does not
 create false arithmetic; the exact values are in
@@ -1146,7 +1151,7 @@ windows and compared with `plik_lite_v22_TTTEEE` over the full covariance:
 | the same bands, row-split of the full form | `0.926 / 1.660 / 2.534 / 3.100` per bin; sum `1240.56` |
 | rms pull | `1.283` |
 | max \|pull\| | `4.275` (TT, `l ≈ 1013`) |
-| best-fit control | `584.29/613 = 0.953` |
+| best-fit control | `584.29/613 = 0.953` (full 613×613; independent submatrices — `590.64/613 = 0.964`) |
 
 **The `2.4932` decomposition is not low `l`.** In `plik_lite_v22_TTTEEE` all
 613 bins have `l ≥ 30`: `l_min = 30`, `l_max = 2508`, zero bins at
@@ -3358,7 +3363,8 @@ By AIC the channel loses 0,67 to the family without the channel and 2,35 to ΛCD
 submatrices are `686.38/324.33/227.35`, not additive); the bands `30–500/501–800/
 801–1500/1501–2508` give `0.926/1.660/2.534/3.100` per bin (row-split); max
 `|pull| = 4.275` (TT, `l ≈ 1013`). The best-fit control is
-`584.29/613 = 0.953`. This is still a comparison of the model with data:
+`584.29/613 = 0.953` (full 613×613; independent submatrices —
+`590.64/613 = 0.964`). This is still a comparison of the model with data:
 the lensed family spectrum is not computed, the δc = 0 control on the
 family background has not been run, and the first-peak shift is not
 extracted. Criterion 4 is **not met**; χ² does not close it.
