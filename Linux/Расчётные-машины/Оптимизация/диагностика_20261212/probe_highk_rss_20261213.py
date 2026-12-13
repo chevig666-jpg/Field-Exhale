@@ -11,6 +11,7 @@ k = 0,26 пик памяти ~1 ГБ на воркер, то есть 6 ворк
 import os
 import resource
 import sys
+import threading
 import time
 
 import numpy as np
@@ -20,6 +21,25 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT)
 
 import cmb11b as M  # noqa: E402
+
+T0 = time.time()
+
+
+def heartbeat(every=60.0):
+    """Печатает пульс, чтобы прогон не выглядел зависшим.
+
+    Три прошлых запуска умерли от SIGRTMIN (bash: «Real-time signal 1»)
+    ровно в длинных участках без вывода; производственный раннер пульс
+    печатает и не умирал. Проверяем гипотезу «убивают за тишину».
+    """
+    while True:
+        time.sleep(every)
+        cpu = resource.getrusage(resource.RUSAGE_SELF).ru_utime
+        rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0
+        print(f"  [пульс] wall={time.time()-T0:6.0f}s cpu={cpu:6.0f}s peakRSS={rss:5.0f}MB", flush=True)
+
+
+threading.Thread(target=heartbeat, daemon=True).start()
 
 M.A_TC = 4.999750012499375e-05
 M.A_START = 1e-6
