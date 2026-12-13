@@ -8,7 +8,8 @@ l идёт блоками по 24: между блоками пульс (≤45 �
 
 Критерий (prereg v1.3/v1.3a, до прогона):
   |Delta(n) - Delta_ref|/max|Delta_ref| <= 1e-4  при n = 10000 и 15000,
-  Delta_ref: n = 200000, n_log = 400, все l = 2..2708;
+  Delta_ref: n = 200000, n_log = 2000, все l = 2..2708;
+  n = 10k/15k: n_log = 400 (prereg v1.3: референс 2000, проекции 400).
   затем G0: max|Delta(10k) - Delta(15k)|/max|Delta_phi| <= 5e-4.
 """
 import argparse
@@ -26,6 +27,7 @@ HERE = Path(__file__).resolve().parent
 LS = np.arange(2, 2709)
 BLOCK = 24
 N_LOG = 400
+N_LOG_REF = 2000
 
 
 def pulse(msg):
@@ -40,7 +42,7 @@ def save_cache(path, ref, done):
     tmp.replace(path)
 
 
-def projection(chi, phiw, k, chi_rec, n, cache=None):
+def projection(chi, phiw, k, chi_rec, n, n_log, cache=None):
     ref = np.zeros(len(LS))
     done = 0
     if cache is not None and cache.exists():
@@ -51,10 +53,10 @@ def projection(chi, phiw, k, chi_rec, n, cache=None):
     for start in range(done, len(LS), BLOCK):
         part = LS[start:start + BLOCK]
         ref[start:start + len(part)] = M.weyl_from_profile(
-            chi, phiw, part, k, chi_rec, n_uniform=n, n_log=N_LOG, chunk=8)
+            chi, phiw, part, k, chi_rec, n_uniform=n, n_log=n_log, chunk=8)
         if cache is not None:
             save_cache(cache, ref, start + len(part))
-        pulse(f"n={n}: l до {int(part[-1])}, "
+        pulse(f"n={n}, n_log={n_log}: l до {int(part[-1])}, "
               f"max|Delta|={np.max(np.abs(ref[:start+len(part)])):.3e}")
     return ref
 
@@ -74,14 +76,14 @@ def main():
     pulse(f"k={args.k}: chi_rec={chi_rec:.6f}, узлов {len(chi)}, "
           f"k={k_h0:.1f} H0, x_max={k_h0*chi_rec:.0f}")
 
-    ref = projection(chi, phiw, k_h0, chi_rec, 200000,
-                     cache=HERE / f"g0_ref_k{args.k}_n200k.npz")
+    ref = projection(chi, phiw, k_h0, chi_rec, 200000, N_LOG_REF,
+                     cache=HERE / f"g0_ref_k{args.k}_n200k_nlog{N_LOG_REF}.npz")
     m = np.max(np.abs(ref))
     pulse(f"референс готов: max|Delta_ref|={m:.6e}")
 
-    a = projection(chi, phiw, k_h0, chi_rec, 10000)
+    a = projection(chi, phiw, k_h0, chi_rec, 10000, N_LOG)
     pulse("n=10000 готово")
-    b = projection(chi, phiw, k_h0, chi_rec, 15000)
+    b = projection(chi, phiw, k_h0, chi_rec, 15000, N_LOG)
     pulse("n=15000 готово")
 
     ea = np.abs(a - ref) / m

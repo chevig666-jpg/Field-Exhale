@@ -1137,6 +1137,19 @@ by the fix.
 follows it; then the merge, the 2267-point G4 and the lensed χ² over 613
 bins. A gate failure is a bug, not a signal; no threshold is softened.
 
+**G0(k = 0.3), first run stopped — a diagnostic bug (13.12.2026).**
+`gate_g0_fix_k03_20261213.py` used `n_log = 400` for the reference too,
+while the registered criterion (v1.3) requires `n_log = 2000` for the
+reference and `400` only for `n = 10k / 15k`. Comparing 400 against 400
+hid the log-grid error; the numbers never entered a verdict. The run was
+cut at `l = 1321` (`done = 1320`, 20.2 min) with no traceback; a probe of
+the next block gives a peak RSS of `90 MB` and `1.5 s` per `l`, so the
+cause is neither memory nor quadrature, and it is not established. The
+cache `g0_ref_k0.3_n200k.npz` is marked
+`..._nlog400.invalid.npz` and is not used. The script is fixed: reference
+`n_log = 2000`, projections `400`; rerun from scratch. The threshold and
+the `n` pair were not moved.
+
 **Drafts removed (13.12.2026).** `_черновик-2.8.md` is deleted — its
 content is entirely in this entry (gates, G0 status, hashes, the G4-meta
 rule); `_архив-черновик-1.96.md` is moved to
