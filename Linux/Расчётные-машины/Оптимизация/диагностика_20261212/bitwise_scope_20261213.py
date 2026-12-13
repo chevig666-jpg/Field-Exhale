@@ -52,7 +52,11 @@ def main():
             "recover_1606_vs_recover_k03": row_diff(rec, rec3, 86, 1499),
         },
         "row2266_x86_vs_arm": row_diff(b2, ph, 2266, 2507),
+        "fills_vs_recover_1606": {},
     }
+    for i in (3, 13, 73, 85, 86):
+        f = np.load(BASE + f"cmb11b_checkpoint_idx{i}_phys_2508_20261212.npz")
+        out["fills_vs_recover_1606"][str(i)] = row_diff(f, rec, i, 1499)
     out["row86"]["phys2508_vs_recover_1606"]["bands"] = {}
     ls = np.arange(2, 1501)
     dT = np.abs(r86["TH"][86, :1499] - rec["TH"][86])
