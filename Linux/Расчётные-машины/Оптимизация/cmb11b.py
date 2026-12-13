@@ -410,7 +410,8 @@ def rhs_full_fam(N, y, k, b):
                            [Hc*dchi, Hc*dchip]])/Hc
 
 
-def solve_k_fam(k, b, N=None, verbose=False, stats=None):
+def solve_k_fam(k, b, N=None, verbose=False, stats=None,
+                rtol1=1e-10, atol1=1e-14):
     if N is None:
         N = make_grid()
     N = np.asarray(N, dtype=float)
@@ -420,7 +421,7 @@ def solve_k_fam(k, b, N=None, verbose=False, stats=None):
     eval_tc = np.unique(np.concatenate(
         ([N0], N[(N > N0) & (N < Ntc)], [Ntc])))
     s1 = solve_ivp(rhs_tc_fam, (N0, Ntc), y0, method="DOP853",
-                   rtol=1e-10, atol=1e-14, t_eval=eval_tc, args=(k, b))
+                   rtol=rtol1, atol=atol1, t_eval=eval_tc, args=(k, b))
     if not s1.success:
         raise RuntimeError("tc: " + s1.message)
     y1 = state_full_from_tc_fam(s1.y[:, -1], k, b)
@@ -457,9 +458,11 @@ def state_full_from_tc(y, k, b):
                            [Dr, qr, Pr], G, E])
 
 
-def solve_k(k, b, N=None, verbose=False, stats=None):
+def solve_k(k, b, N=None, verbose=False, stats=None,
+            rtol1=1e-10, atol1=1e-14):
     if getattr(b, "family", False):
-        return solve_k_fam(k, b, N, verbose, stats=stats)
+        return solve_k_fam(k, b, N, verbose, stats=stats,
+                           rtol1=rtol1, atol1=atol1)
     if N is None:
         N = make_grid()
     N = np.asarray(N, dtype=float)
@@ -469,7 +472,7 @@ def solve_k(k, b, N=None, verbose=False, stats=None):
     eval_tc = np.unique(np.concatenate(
         ([N0], N[(N > N0) & (N < Ntc)], [Ntc])))
     s1 = solve_ivp(rhs_tc, (N0, Ntc), y0, method="DOP853",
-                   rtol=1e-10, atol=1e-14, t_eval=eval_tc, args=(k, b))
+                   rtol=rtol1, atol=atol1, t_eval=eval_tc, args=(k, b))
     if not s1.success:
         raise RuntimeError("tc: " + s1.message)
     y1 = state_full_from_tc(s1.y[:, -1], k, b)

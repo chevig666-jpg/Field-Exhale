@@ -17,6 +17,8 @@ T0 = time.time()
 here = Path(__file__).resolve().parent
 d = np.load(here / "weyl_profile_k02_k03_20261213.npz")
 LS = np.arange(2, 2709)
+# chi в профилях — H0^-1; k в weyl_from_profile тоже H0-единицы.
+M.set_h0(M.bg_h(M.Bg(str(Path(M.RUN) / "cmb_bg_stage1_planck.npz"))))
 
 
 def pulse(msg):
@@ -24,7 +26,7 @@ def pulse(msg):
 
 
 def proj(chi, phiw, k_mpc, chi_rec, n, n_log, chunk):
-    return M.weyl_from_profile(chi, phiw, LS, k_mpc, chi_rec,
+    return M.weyl_from_profile(chi, phiw, LS, k_mpc/M.h0(), chi_rec,
                                n_uniform=n, n_log=n_log, chunk=chunk)
 
 
@@ -51,10 +53,11 @@ def old_proj(chi, phiw, k_mpc, chi_rec, n_uniform, n_log):
     out = np.empty(len(LS))
     for s in range(0, len(LS), 8):
         p = LS[s:s+8]
-        out[s:s+len(p)] = spherical_jn(p[:, None], k_mpc*cu[None, :]) @ f
+        out[s:s+len(p)] = spherical_jn(p[:, None], (k_mpc/M.h0())*cu[None, :]) @ f
     return out
 
 
+M.set_h0(M.bg_h(M.Bg(str(Path(M.RUN) / "cmb_bg_stage1_planck.npz"))))
 ok = True
 for k_mpc in (0.02, 0.3):
     chi = d[f"chi_{k_mpc}"]
