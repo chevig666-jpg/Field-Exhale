@@ -1,0 +1,62 @@
+{
+ "env": "ARM phone, lmax=1500 vs 2508, same code, physical bg",
+ "row85": {
+  "phys2508_vs_chk85_repro": {
+   "max_abs_dTH": 0.0,
+   "max_abs_dTH_l": 2,
+   "max_abs_dEH": 0.0,
+   "max_abs_dTH_l_ge_31": 0.0,
+   "max_rel_dTH": 0.0
+  },
+  "phys2508_vs_recover_1606": {
+   "max_abs_dTH": 0.0,
+   "max_abs_dTH_l": 2,
+   "max_abs_dEH": 0.0,
+   "max_abs_dTH_l_ge_31": 0.0,
+   "max_rel_dTH": 0.0
+  },
+  "recover_1606_vs_recover_k03": {
+   "max_abs_dTH": 0.0,
+   "max_abs_dTH_l": 2,
+   "max_abs_dEH": 0.0,
+   "max_abs_dTH_l_ge_31": 0.0,
+   "max_rel_dTH": 0.0
+  }
+ },
+ "row86": {
+  "phys2508_vs_recover_1606": {
+   "max_abs_dTH": 0.00014249798180544782,
+   "max_abs_dTH_l": 3,
+   "max_abs_dEH": 2.737643401520861e-07,
+   "max_abs_dTH_l_ge_31": 1.1467007718784762e-26,
+   "max_rel_dTH": 0.002226924127814042,
+   "bands": {
+    "2-30": 0.00014249798180544782,
+    "31-500": 1.1467007718784762e-26,
+    "501-1000": 0.0,
+    "1001-1500": 0.0
+   }
+  },
+  "phys2508_vs_recover_k03": {
+   "max_abs_dTH": 0.00014249798180544782,
+   "max_abs_dTH_l": 3,
+   "max_abs_dEH": 2.737643401520861e-07,
+   "max_abs_dTH_l_ge_31": 1.1467007718784762e-26,
+   "max_rel_dTH": 0.002226924127814042
+  },
+  "recover_1606_vs_recover_k03": {
+   "max_abs_dTH": 0.0,
+   "max_abs_dTH_l": 2,
+   "max_abs_dEH": 0.0,
+   "max_abs_dTH_l_ge_31": 0.0,
+   "max_rel_dTH": 0.0
+  }
+ },
+ "row2266_x86_vs_arm": {
+  "max_abs_dTH": 5.756033568890279e-15,
+  "max_abs_dTH_l": 2481,
+  "max_abs_dEH": 3.7725575163526854e-20,
+  "max_abs_dTH_l_ge_31": 5.756033568890279e-15,
+  "max_rel_dTH": 6.246276345953409e-10
+ }
+}
