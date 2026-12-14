@@ -1184,6 +1184,12 @@ same `--depth=1` works. `g0-weyl.yml` now uses, instead of checkout:
 the full tree. `check.yml` is untouched: it uses `fetch-depth: 0` and
 checks out.
 
+**Status pages caught up with the canon (14.12.2026).** `README.md`,
+`Linux/README.md`, `ТИТУЛ.md`, `ТИТУЛ.txt` said "2.1" while the canon was
+2.8; that is why `tools/sync_status.py --check` failed in `check` (not
+the code). The pages were updated to 2.8 by the same tool; the canon
+version did not change and no numbers were touched.
+
 **Drafts removed (13.12.2026).** `_черновик-2.8.md` is deleted — its
 content is entirely in this entry (gates, G0 status, hashes, the G4-meta
 rule); `_архив-черновик-1.96.md` is moved to
