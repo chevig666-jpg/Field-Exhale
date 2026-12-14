@@ -825,7 +825,11 @@ def main():
     cls_in[2:, 0] = Cl_TT_uK2 * fac_l[2:]
     cls_in[2:, 1] = Cl_EE_uK2 * fac_l[2:]
     cls_in[2:, 3] = Cl_TE_uK2 * fac_l[2:]
-    clpp = (lsm*(lsm + 1.0))**2 * Cl_PP_dimless / (2.0*np.pi)
+    # clpp у CAMB zero-based: индекс = L, а ряд начинается с L=2, поэтому
+    # массив длиной lmax+1 с нулями на 0..1 (13.12.2026 здесь передавался
+    # ряд длины lmax-1 и merge падал: shapes (2709,) vs (2707,)).
+    clpp = np.zeros(args.lmax + 1)
+    clpp[2:] = (lsm[2:]*(lsm[2:] + 1.0))**2 * Cl_PP_dimless / (2.0*np.pi)
     lmax_conv = int(min(8000, lmax_out + 50
                         + np.ceil((0.45*lmax_out + 400.0)*2.0)))
     from camb.correlations import lensed_cls

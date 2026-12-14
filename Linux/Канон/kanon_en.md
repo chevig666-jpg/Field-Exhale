@@ -1,6 +1,6 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.9, 14.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 2.10, 14.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -1337,6 +1337,34 @@ provenance (tag, sha, hashes, background) is history, not a result.
 16 shards on `bf_bg` (`lmax 2708`, 2267 points), the family run, merge,
 G4 and the lensed χ²
 over 613 bins. Criterion 4 is not met.
+
+2.10 — 14.12.2026: the Planck control assembled 2267 rows and reproduced
+the 0.78% baseline; the merge died in lensing (CAMB `clpp` is
+zero-based), fix in the driver. G1–G3 are not computed yet.
+
+**Run `49208465142`** (branch `planck-bf-20261214`, sha `12c411b`, tag
+`stage1_planck_weyl_l2708_bf_20261214`, `physical_bg=false`,
+`stall_timeout 10800`): 16/16 shards `success`, 2267/2267 points, no
+exclusions. Merge assembled the checkpoint from 2267 rows; `PHYS` is
+empty in both shards and merge — i.e. `bf_bg`. Unlensed control on
+`30–1500`: TT `0.7795%`, EE `0.8326%`, TE `0.9959%` — the
+`0.77/0.833/0.995` baseline is reproduced. `weyl_zones`: median
+`nfev = 479,618`, p90 `884,318`, stable `39/2267`, `trigger_v2=False`.
+
+**The merge failure is a bug, not physics.** Line 828 of
+`cmb11b_cl.py`: `clpp = (lsm*(lsm+1))**2 * Cl_PP_dimless / (2π)`;
+`Cl_PP_dimless` is the row `l = 2…2708` (2707 values), while CAMB
+`lensed_cls` expects a zero-based `clpp` of length `lmax+1`, with the
+index equal to `L`. `ValueError: shapes (2709,) (2707,)`. G1–G3 and the
+lensed `C_l` were not computed; artifact `16730026885`
+(107,465,625 bytes) contains only the checkpoint, `weyl_zones` and the
+journal — no `cmb11b_cl_*.npz`. The lensing path had never reached that
+line before: the family `C_l` of 12.12 is unlensed, lensing was added on
+13.12.
+
+**Fix:** `clpp = np.zeros(lmax+1)`, filled from `[2:]`; the change is
+confined to the driver, `cmb_sha256` (of `cmb11b.py`) does not move.
+⚠️ Not verified until a local merge on the same checkpoint.
 
 2.8 — 13.12.2026: Weyl pass; gates G0–G4 registered; G0(k = 0.02) PASS,
 G0(k = 0.3) FAIL and the quadrature fix; criterion 4 is not met.
