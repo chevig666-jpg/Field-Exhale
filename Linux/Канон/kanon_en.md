@@ -1,6 +1,6 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.8, 13.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 2.9, 14.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -1034,6 +1034,43 @@ merge does not compute `C_l`, the final assembly is a separate run with
 background, so the numbers are unaffected. The `stage1_l2508` control
 and both family batches are running; their numbers are in the next
 entry.
+
+2.9 — 14.12.2026: G0(k = 0.3) PASS on 16 Actions shards; G0 passes at
+both `k`, the Planck control is unblocked. Criterion 4 is not met: G1–G4
+are ahead.
+
+**G0(k = 0.3) PASS** ✅: `max|Δ_ref| = 7.813832·10⁻³`; `n = 10k` —
+`2.276·10⁻⁵` at `l = 3` (threshold `10⁻⁴`); `n = 15k` — `3.338·10⁻⁵` at
+`l = 3`; the `10k/15k` pair — `2.859·10⁻⁵` at `l = 2` (threshold
+`5·10⁻⁴`). At `l ≥ 30` the errors are `≤ 2.6·10⁻⁷`, from `l = 100` —
+`≤ 9·10⁻¹³`. `proj_sha256 c538daae…`, `cmb_sha256 610e8c14…`, profile
+`a0bf7d60…`; python 3.14.10, numpy 2.5.5, scipy 1.18.1. The numbers come
+from 16 `l`-slices (tag `g0_k03_nlog2000_20261213`) merged with
+`--merge`: the coverage 2…2708 was checked, no gaps or overlaps. The
+threshold and the `n` pair are the ones registered before the run.
+
+**Cross-check: the "bit for bit" prediction failed, the numbers did not.**
+The x86 reference against the phone cache (1368 `l`): `max|difference| =
+1.544·10⁻¹⁶` at `l = 2` — `1.98·10⁻¹⁴` of `max|Δ_ref|` and `2·10⁻¹⁰` of
+the `10⁻⁴` threshold; the maximum relative difference is `9.8·10⁻¹³`.
+The cause is different SIMD/`libm` paths of `spherical_jn` on ARM and x86
+at the same versions, not a code error (wrong code would give `10⁻³` and
+above). The gate does not mix machines: `ref`, `10k`, `15k` all come from
+runners. The threshold was not moved; the prediction stays a failure in
+the canon, and "bit for bit" between ARM and x86 is no longer claimed.
+
+**The merge step failed on a path, and `tee` hid it.** First run: 16/16
+shards succeeded (4.8 KB slices), the merge — `FileNotFoundError:
+'shards/g0-shard-*/*.npz'` (after `cd` the relative path is elsewhere);
+the job was "success" with an empty log and no JSON because `| tee`
+without `pipefail`. The numbers above come from merging the same 16
+arrays. `g0-weyl.yml` now uses an absolute path
+(`$GITHUB_WORKSPACE`) and `set -o pipefail`; the rerun is for a green run
+and `g0_verdict_*.json`, the numbers do not change.
+
+**Status.** G0 passes at both `k`. Next: the Planck control in 16 shards
+(`lmax 2708`, 2267 points), the family run, merge, G4 and the lensed χ²
+over 613 bins. Criterion 4 is not met.
 
 2.8 — 13.12.2026: Weyl pass; gates G0–G4 registered; G0(k = 0.02) PASS,
 G0(k = 0.3) FAIL and the quadrature fix; criterion 4 is not met.
@@ -3690,7 +3727,7 @@ extracted. Criterion 4 is **not met**; χ² does not close it.
 
 **The former "M\* = 1,11 ± 0,21, Δχ² = −3,4" is not reproduced:** −3,4 was measured relative to a ΛCDM with a fixed Ωm = 0,314 and means a return to the ΛCDM optimum, not a gain (contradictions 10–11).
 
-**Where criterion 4 stands (2.8).** Gates G0–G4 are registered; G0(k = 0.02) PASS, G0(k = 0.3) FAIL caused by the projection quadrature, and the fix was registered before the re-run. The re-run of G0(k = 0.3) is running as 16 shards on Actions (tag `g0_k03_nlog2000_20261213`); its numbers are in the next entry. Until G0 passes at both `k`, the Planck control is not launched, so the family lensed spectrum and the 613-bin lensed χ² still do not exist. Criterion 4 is **not met**; 2.8 does not change the numbers of §8 — it records the state of the pass.
+**Where criterion 4 stands (2.9).** Gates G0–G4 are registered; G0 passes at both `k` (`k = 0.02`: `1.021·10⁻⁵`; `k = 0.3`: `2.276·10⁻⁵` against the `10⁻⁴` threshold), so the Planck control is unblocked and is the next step. Until G1–G3 have run, the family lensed spectrum and the 613-bin lensed χ² still do not exist. Criterion 4 is **not met**; 2.9 does not change the numbers of §8 — it records the state of the pass.
 
 ---
 
