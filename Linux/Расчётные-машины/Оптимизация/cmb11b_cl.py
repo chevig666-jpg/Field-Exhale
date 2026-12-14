@@ -427,6 +427,9 @@ def main():
                          "with --index-start=<shard> for a balanced split)")
     ap.add_argument("--no-sync", action="store_true",
                     help="keep checkpoints local instead of uploading each one")
+    ap.add_argument("--lensing-tail", default=None,
+                    help="checkpoint хвоста k>0.3 (ks, PH): подмешивает "
+                         "PH хвоста в C_L^phiphi, не трогая TH/EH и G4")
     args = ap.parse_args()
     if args.grid_file is None:
         if (args.nk < 2 or args.lmax < 2 or args.workers < 1
@@ -785,7 +788,55 @@ def main():
     E_full = EH * np.sqrt(ctnorm)[None, :]
     Cl_EE_dimless = pref * integrate(E_full**2 * base)
     Cl_TE_dimless = pref * integrate(TH * E_full * base)
-    Cl_PP_dimless = pref * integrate(PH**2 * base)
+
+    tail_ks = tail_ph = None
+    tail_tag = ""
+    tail_sha = ""
+    if args.lensing_tail:
+        tail_path = Path(args.lensing_tail)
+        with np.load(tail_path) as t:
+            tail_ks = np.asarray(t["ks"], dtype=float)
+            tail_ph = np.asarray(t["PH"], dtype=float)
+            t_done = (t["done"].astype(bool) if "done" in t.files
+                      else np.ones(len(tail_ks), dtype=bool))
+            t_bg = str(t["bg_sha256"].item()) if "bg_sha256" in t.files else ""
+            t_lmax = int(t["lmax"]) if "lmax" in t.files else args.lmax
+            tail_tag = str(t["tag"].item()) if "tag" in t.files else tail_path.stem
+        tail_sha = sha256_file(tail_path)
+        if t_lmax != args.lmax:
+            raise RuntimeError(
+                f"Хвост {tail_path}: lmax={t_lmax}, а прогон {args.lmax}")
+        if t_bg and t_bg != bg_sha:
+            raise RuntimeError(
+                f"Хвост {tail_path}: bg_sha256={t_bg[:16]}…, а прогон "
+                f"{bg_sha[:16]}…")
+        if not np.all(t_done):
+            raise RuntimeError(
+                f"Хвост {tail_path} неполный: "
+                f"{int(np.sum(t_done))}/{len(t_done)} точек")
+        if tail_ph.shape != (len(tail_ks), args.lmax - 1):
+            raise RuntimeError(
+                f"Хвост {tail_path}: PH формы {tail_ph.shape}, ожидалось "
+                f"({len(tail_ks)}, {args.lmax - 1})")
+        if tail_ks[0] <= ks[-1]:
+            raise RuntimeError(
+                f"Хвост {tail_path} начинается на k={tail_ks[0]:.6g}, "
+                f"а сетка кончается на {ks[-1]:.6g}")
+        print(f"Хвост n={len(tail_ks)}: k={tail_ks[0]:.5f}…{tail_ks[-1]:.5f} "
+              f"Mpc^-1; tag={tail_tag}; sha256={tail_sha[:16]}…; "
+              f"bg={t_bg[:12]}…", flush=True)
+        ks_pp = np.concatenate([ks, tail_ks])
+        PH_pp = np.vstack([PH, tail_ph])
+        keep_pp = np.concatenate([keep, np.ones(len(tail_ks), dtype=bool)])
+        kept_pp = np.flatnonzero(keep_pp)
+        runs_pp = np.split(kept_pp,
+                           np.flatnonzero(np.diff(kept_pp) > 1) + 1)
+        base_pp = (ks_pp / K0)[:, None]**(NS - 1.0)
+        Cl_PP_dimless = pref * sum(
+            np.trapezoid((PH_pp**2 * base_pp)[r], x=np.log(ks_pp[r]), axis=0)
+            for r in runs_pp)
+    else:
+        Cl_PP_dimless = pref * integrate(PH**2 * base)
     Cl_TT_uK2 = Cl_TT_dimless * T_CMB_UK**2
     Cl_EE_uK2 = Cl_EE_dimless * T_CMB_UK**2
     Cl_TE_uK2 = Cl_TE_dimless * T_CMB_UK**2
@@ -905,6 +956,10 @@ def main():
                 a_start=np.array(M.A_START),
                 bg_sha256=np.array(bg_sha),
                 grid_sha256=np.array(grid_sha if grid_sha else ""),
+                tail_tag=np.array(tail_tag),
+                tail_sha256=np.array(tail_sha),
+                ks_tail=np.array(tail_ks if tail_ks is not None else []),
+                PH_tail=np.array(tail_ph if tail_ph is not None else []),
                 excluded=np.array(excluded, dtype=int))
     if not args.no_sync:
         sync_to_phone(final)

@@ -1,0 +1,233 @@
+name: cmb-tail
+
+# Хвост линзионного потенциала: k > 0,3, только PH. Отдельный workflow,
+# потому что блок 2267 точек уже посчитан и его TH/EH/G4 трогать нельзя.
+# Merge-job берёт блок из артефакта прошлого прогона и подмешивает PH хвоста
+# в C_L^phiphi (cmb11b_cl.py --lensing-tail), затем повторяет G1–G3.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "tail checkpoint tag (new; never reuse)"
+        required: true
+        default: "stage1_planck_weyl_tail_20261214"
+      grid_file:
+        description: "tail k grid .npy, relative to Оптимизация"
+        required: true
+        default: "grid_step1_planck_tail_k03_k26_dln003.npy"
+      block_tag:
+        description: "tag of the 2267-point block (its checkpoint is reused)"
+        required: true
+        default: "stage1_planck_weyl_l2708_bf_20261214"
+      block_grid:
+        description: "block k grid .npy (2267 points)"
+        required: true
+        default: "grid_step1_khybrid_lowk_k03_2267.npy"
+      block_run_id:
+        description: "Actions run id that produced final-<block_tag>"
+        required: true
+        default: "49208465142"
+      bg_tag:
+        description: "background tag"
+        required: true
+        default: "stage1_planck"
+      physical_bg:
+        description: "use M.Bg (family and its controls)"
+        type: boolean
+        default: false
+      lmax:
+        description: "projection lmax"
+        required: true
+        default: "2708"
+      hierarchy_lmax:
+        description: "fixed hierarchy LMAX; 0 = auto max(120, ceil(factor*k*eta_rec))"
+        required: true
+        default: "0"
+      hierarchy_factor:
+        description: "auto LMAX factor"
+        required: true
+        default: "1.3"
+      n_uniform:
+        description: "uniform chi points for the Weyl projection"
+        required: true
+        default: "80000"
+      ztc:
+        description: "tight-coupling redshift"
+        required: true
+        default: "20000"
+      a_start:
+        description: "initial scale factor"
+        required: true
+        default: "1e-6"
+      shards:
+        description: "how many shards cover the tail grid"
+        required: true
+        default: "16"
+      shard_list:
+        description: "JSON array of shard numbers"
+        required: true
+        default: "[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]"
+      stall_timeout:
+        description: "seconds without a finished point before a shard gives up"
+        required: false
+        default: "10800"
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: cmb-tail-${{ inputs.tag }}
+  cancel-in-progress: false
+
+env:
+  GIT_DEFAULT_HASH: sha256
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  MKL_NUM_THREADS: "1"
+  NSHARDS: ${{ inputs.shards }}
+
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(inputs.shard_list) }}
+    steps:
+      - name: Fetch repository (sha256 repo, shallow, sparse)
+        run: |
+          git init -q --object-format=sha256 .
+          git config core.sparseCheckout true
+          printf 'Linux/Расчётные-машины/Оптимизация/\nLinux/Данные-КМВ/cmb_bg_*.npz\n' > .git/info/sparse-checkout
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          git fetch -q --depth=1 --filter=blob:none origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install pinned dependencies
+        run: pip install numpy==2.5.5 scipy==1.18.1
+
+      - name: Compute tail shard
+        working-directory: Linux/Расчётные-машины/Оптимизация
+        env:
+          TAG: ${{ inputs.tag }}
+          GRID: ${{ inputs.grid_file }}
+          BG: ${{ inputs.bg_tag }}
+          PHYS: ${{ inputs.physical_bg && '--physical-bg' || '' }}
+          LMAX: ${{ inputs.lmax }}
+          HLMAX: ${{ inputs.hierarchy_lmax }}
+          HFACTOR: ${{ inputs.hierarchy_factor }}
+          NUNIFORM: ${{ inputs.n_uniform }}
+          ZTC: ${{ inputs.ztc }}
+          ASTART: ${{ inputs.a_start }}
+          SHARD: ${{ matrix.shard }}
+          STALL: ${{ inputs.stall_timeout }}
+        run: |
+          python3 cmb11b_tail.py \
+            --grid-file "$GRID" \
+            --tag "$TAG" --bg-tag "$BG" $PHYS \
+            --lmax "$LMAX" --hierarchy-lmax "$HLMAX" \
+            --hierarchy-factor "$HFACTOR" \
+            --n-uniform "$NUNIFORM" --ztc "$ZTC" --a-start "$ASTART" \
+            --workers 4 --index-start "$SHARD" --index-step "$NSHARDS" \
+            --checkpoint-every 1 --no-sync --stall-timeout "$STALL" \
+            || test $? -eq 124
+
+      - name: Upload tail shard
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tail-shard-${{ matrix.shard }}
+          path: |
+            Linux/Данные-КМВ/cmb11b_checkpoint_${{ inputs.tag }}.npz
+            Linux/Чекпоинт/cmb11b_run_${{ inputs.tag }}_*.md
+          if-no-files-found: warn
+
+  merge:
+    runs-on: ubuntu-latest
+    needs: shard
+    timeout-minutes: 120
+    steps:
+      - name: Fetch repository (sha256 repo, shallow, sparse)
+        run: |
+          git init -q --object-format=sha256 .
+          git config core.sparseCheckout true
+          printf 'tools/\nLinux/Расчётные-машины/Оптимизация/\nLinux/Данные-КМВ/cmb_bg_*.npz\n' > .git/info/sparse-checkout
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          git fetch -q --depth=1 --filter=blob:none origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install pinned dependencies and CAMB
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gfortran
+          pip install numpy==2.5.5 scipy==1.18.1 camb==2.0.5
+
+      - name: Download tail shards
+        uses: actions/download-artifact@v4
+        with:
+          path: shards
+          pattern: tail-shard-*
+
+      - name: Download the 2267-point block
+        uses: actions/download-artifact@v4
+        with:
+          name: final-${{ inputs.block_tag }}
+          run-id: ${{ inputs.block_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: block
+
+      - name: Merge tail and finish C_l with the tail
+        env:
+          TAG: ${{ inputs.tag }}
+          BLOCK: ${{ inputs.block_tag }}
+          GRID: ${{ inputs.grid_file }}
+          BLOCK_GRID: ${{ inputs.block_grid }}
+          BG: ${{ inputs.bg_tag }}
+          PHYS: ${{ inputs.physical_bg && '--physical-bg' || '' }}
+          LMAX: ${{ inputs.lmax }}
+          NUNIFORM: ${{ inputs.n_uniform }}
+          ZTC: ${{ inputs.ztc }}
+          ASTART: ${{ inputs.a_start }}
+        run: |
+          find block -name "cmb11b_checkpoint_*.npz" -exec cp {} "Linux/Данные-КМВ/" \;
+          ls -l "Linux/Данные-КМВ/"
+          mapfile -t CKPTS < <(find shards -name "cmb11b_checkpoint_*.npz" | sort)
+          echo "tail shards: ${#CKPTS[@]}"
+          python3 tools/merge_checkpoint_shards.py \
+            --output "Linux/Данные-КМВ/cmb11b_checkpoint_${TAG}.npz" \
+            --expect-tag "$TAG" \
+            "${CKPTS[@]}"
+          TAIL="$GITHUB_WORKSPACE/Linux/Данные-КМВ/cmb11b_checkpoint_${TAG}.npz"
+          ls -l "$TAIL"
+          cd "Linux/Расчётные-машины/Оптимизация"
+          python3 cmb11b_cl.py \
+            --grid-file "$BLOCK_GRID" \
+            --tag "$BLOCK" --bg-tag "$BG" $PHYS \
+            --lmax "$LMAX" --workers 1 --solver LSODA \
+            --n-uniform "$NUNIFORM" --ztc "$ZTC" --a-start "$ASTART" \
+            --lensing-tail "$TAIL" \
+            --no-sync
+
+      - name: Upload final products
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-${{ inputs.tag }}
+          path: |
+            Linux/Данные-КМВ/cmb11b_cl_${{ inputs.block_tag }}.npz
+            Linux/Данные-КМВ/cmb11b_checkpoint_${{ inputs.tag }}.npz
+            Linux/Чекпоинт/cmb11b_run_*.md
+          if-no-files-found: warn

@@ -20,8 +20,9 @@ import numpy as np
 
 META = ("ks", "lmax", "tag", "solver", "n_uniform", "a_tc")
 META_OPT = ("a_start", "bg_sha256", "grid_sha256",
-            "th_sha256", "proj_sha256", "cmb_sha256")
-EXTRA = ("PH", "nfev_tc", "nfev_full")
+            "th_sha256", "proj_sha256", "cmb_sha256",
+            "hierarchy_lmax", "hierarchy_factor")
+EXTRA = ("PH", "nfev_tc", "nfev_full", "hierarchy_used")
 
 
 def load(path: Path):
