@@ -1128,6 +1128,29 @@ change is in the driver only, which is not hashed into the checkpoint.
 The smokes ran on the pre-patch driver; the difference is this guard
 alone.
 
+**The Planck-control smoke: the path is walked, the low-`k` cost is measured
+(14.12.2026).** `smoke_planck_20261214b` — two points (`index 0`,
+`index 1`); `index 1` finished first in `2593.7 s` with
+`nfev = 18,901,242` (18.9 million right-hand-side evaluations), while
+`index 0` was still running at 60+ min. The shard-1 checkpoint matches the
+locks: `bg_sha256 de5231f9…`, `grid_sha256 581b22d5…`,
+`th/proj/cmb 20ba6708… / c538daae… / 610e8c14…`, `lmax 2708`,
+`n_uniform 10000`, `done [1]`. Lensing is not computed in a shard
+(`Shard complete; full C_l calculation skipped`) — it lives in the merge,
+as registered.
+
+The price of resolution was measured separately on the phone (indices 400
+and 1000): `TH+EE+PH` at `lmax 2708` — `42.9 s` and `161.4 s` against
+`33.4` and `150.0` at 1500, i.e. `+10 s`, not minutes. The expensive
+43 minutes are the solver with `nfev` in the millions, not `lmax`; at
+mid `k` the same code makes `70k` and `377k` evaluations.
+
+**Launch of the Planck control.** 16 shards, tag
+`stage1_planck_weyl_l2708_20261213`, `lmax 2708`, `n_uniform 10000`,
+`ztc 20000`, `a_start 1e-6`, `--physical-bg`, `--checkpoint-every 5
+--no-sync`; the `18000 s` and `330 min` ceilings were raised before the
+run. Estimate — `2.3–2.7 h` per shard.
+
 **Status.** G0 passes at both `k`. Next: the Planck control in 16 shards
 (`lmax 2708`, 2267 points), the family run, merge, G4 and the lensed χ²
 over 613 bins. Criterion 4 is not met.
