@@ -117,9 +117,10 @@ jobs:
           TAG: ${{ inputs.tag }}
           K: ${{ inputs.k }}
         run: |
+          set -o pipefail
           cd "Linux/Расчётные-машины/Оптимизация"
           python3 "диагностика_20261212/gate_g0_fix_k03_20261213.py" \
-            --k "$K" --merge shards/g0-shard-*/*.npz \
+            --k "$K" --merge "$GITHUB_WORKSPACE"/shards/g0-shard-*/*.npz \
             --verdict-json "диагностика_20261212/g0_verdict_${TAG}.json" \
             | tee "диагностика_20261212/g0_verdict_${TAG}.log"
 
