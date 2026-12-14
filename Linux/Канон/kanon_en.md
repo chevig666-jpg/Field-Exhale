@@ -1150,6 +1150,28 @@ cache `g0_ref_k0.3_n200k.npz` is marked
 `n_log = 2000`, projections `400`; rerun from scratch. The threshold and
 the `n` pair were not moved.
 
+**G0(k = 0.3): the phone does not keep a process for ~20 min — sharded run (14.12.2026).**
+The second run with the fixed `n_log = 2000` started 13.12 at 19:55:38,
+reached `l = 1369` (1186 s, `RSS 114 MB`, a pulse every `~38 s`) and
+vanished at 20:15:36 — 19.97 min, no traceback. This is the third death
+around the 20th minute (the first — `l = 1321`, 20.2 min; before it —
+`SIGRTMIN`, `exit 163`, ~22 min without a pulse). A probe of the next
+block: `90 MB`, `1.5 s/l` — so it is neither memory, nor quadrature, nor
+silence, but a lifetime limit for a process on the phone. The second
+reason for the machine switch, named by the user: the venv lives in
+`/tmp/opencode`, and Android may wipe `/tmp` together with the metadata.
+G0(k = 0.3) is computed by 16 `l`-shards on GitHub Actions
+(`g0-weyl.yml`, tag `g0_k03_nlog2000_20261213`, python `3.14.10`,
+numpy `2.5.5`, scipy `1.18.1`). A shard is exact: the `χ`-grid depends
+only on `n`/`n_log`, the spline only on the profile; shard `0/16`
+(`l = 2…170`) matched the phone cache **bit for bit**
+(`max|difference| = 0`). The criterion, `n_log` (2000/400) and the
+thresholds (`10⁻⁴`, `5·10⁻⁴`) were not moved; the numbers — after the
+merge, with `proj_sha256`, `cmb_sha256` and the profile sha from
+`g0_verdict_<tag>.json`. The phone cache (1368 `l`) stays as a
+cross-check: a divergence is a bug, not a signal. G0(k = 0.3) — ⏳ until
+the merge.
+
 **Drafts removed (13.12.2026).** `_черновик-2.8.md` is deleted — its
 content is entirely in this entry (gates, G0 status, hashes, the G4-meta
 rule); `_архив-черновик-1.96.md` is moved to
@@ -3650,7 +3672,7 @@ extracted. Criterion 4 is **not met**; χ² does not close it.
 
 **The former "M\* = 1,11 ± 0,21, Δχ² = −3,4" is not reproduced:** −3,4 was measured relative to a ΛCDM with a fixed Ωm = 0,314 and means a return to the ΛCDM optimum, not a gain (contradictions 10–11).
 
-**Where criterion 4 stands (2.8).** Gates G0–G4 are registered; G0(k = 0.02) PASS, G0(k = 0.3) FAIL caused by the projection quadrature, and the fix was registered before the re-run. Until G0 passes at both `k`, the Planck control is not launched, so the family lensed spectrum and the 613-bin lensed χ² still do not exist. Criterion 4 is **not met**; 2.8 does not change the numbers of §8 — it records the state of the pass.
+**Where criterion 4 stands (2.8).** Gates G0–G4 are registered; G0(k = 0.02) PASS, G0(k = 0.3) FAIL caused by the projection quadrature, and the fix was registered before the re-run. The re-run of G0(k = 0.3) is running as 16 shards on Actions (tag `g0_k03_nlog2000_20261213`); its numbers are in the next entry. Until G0 passes at both `k`, the Planck control is not launched, so the family lensed spectrum and the 613-bin lensed χ² still do not exist. Criterion 4 is **not met**; 2.8 does not change the numbers of §8 — it records the state of the pass.
 
 ---
 

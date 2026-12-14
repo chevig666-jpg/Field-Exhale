@@ -1,0 +1,116 @@
+name: g0-weyl
+
+# G0 (квадратура Δ_φ) на шардах: та же арифметика, что на телефоне, но
+# 16 параллельных job вместо ~60 мин на одном ядре.  Шард точен: χ-сетка
+# зависит только от n и n_log, сплайн — только от профиля, поэтому Δ_l
+# не зависит от соседних l.  Merge проверяет покрытие 2..2708, совпадение
+# proj_sha256/cmb_sha256/профиля и считает вердикт по зарегистрированному
+# критерию prereg v1.3/v1.3a.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "run tag, used in artifact names (unique per run)"
+        required: true
+        default: "g0_k03_nlog2000_20261213"
+      k:
+        description: "k in Mpc^-1"
+        required: true
+        default: "0.3"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: g0-weyl-${{ inputs.tag }}
+  cancel-in-progress: false
+
+env:
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  MKL_NUM_THREADS: "1"
+  NSHARDS: "16"
+
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7,
+                8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install pinned dependencies
+        run: pip install numpy==2.5.5 scipy==1.18.1
+
+      - name: Compute l-shard
+        env:
+          TAG: ${{ inputs.tag }}
+          K: ${{ inputs.k }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          cd "Linux/Расчётные-машины/Оптимизация"
+          python3 "диагностика_20261212/gate_g0_fix_k03_20261213.py" \
+            --k "$K" --shards "$NSHARDS" --shard "$SHARD" \
+            --shard-out "диагностика_20261212/shard_${TAG}_${SHARD}.npz"
+
+      - name: Upload shard
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: g0-shard-${{ matrix.shard }}
+          path: "Linux/Расчётные-машины/Оптимизация/диагностика_20261212/shard_${{ inputs.tag }}_${{ matrix.shard }}.npz"
+          if-no-files-found: warn
+
+  merge:
+    needs: shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install pinned dependencies
+        run: pip install numpy==2.5.5 scipy==1.18.1
+
+      - name: Download shards
+        uses: actions/download-artifact@v4
+        with:
+          path: shards
+          pattern: g0-shard-*
+
+      - name: Merge and verdict
+        env:
+          TAG: ${{ inputs.tag }}
+          K: ${{ inputs.k }}
+        run: |
+          cd "Linux/Расчётные-машины/Оптимизация"
+          python3 "диагностика_20261212/gate_g0_fix_k03_20261213.py" \
+            --k "$K" --merge shards/g0-shard-*/*.npz \
+            --verdict-json "диагностика_20261212/g0_verdict_${TAG}.json" \
+            | tee "диагностика_20261212/g0_verdict_${TAG}.log"
+
+      - name: Upload verdict
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: g0-verdict-${{ inputs.tag }}
+          path: |
+            Linux/Расчётные-машины/Оптимизация/диагностика_20261212/g0_verdict_${{ inputs.tag }}.json
+            Linux/Расчётные-машины/Оптимизация/диагностика_20261212/g0_verdict_${{ inputs.tag }}.log
+          if-no-files-found: warn
