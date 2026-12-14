@@ -1299,6 +1299,17 @@ baseline and G0 used `bf_bg`; the source at `index 400` differs by
 at `03:51 UTC`; relaunch with `physical_bg=false`, new tag
 `stage1_planck_weyl_l2708_bf_20261214`.
 
+**Relaunch (14.12.2026).** Run `49197766086` was cancelled: all 16
+shards stopped; 15/16 artifacts had already been uploaded
+(`if: always()`), but they are `physical_bg=True` and are not used
+(shard 9 did not finish uploading). New run `49208465142` started at
+`03:53 UTC` from branch `planck-bf-20261214` (sha `12c411b`, merge fix),
+tag `stage1_planck_weyl_l2708_bf_20261214`, 16 shards,
+`physical_bg=false`, `stall_timeout 10800`. The configuration check in a
+shard journal is `physical_bg=False`; in the checkpoint it is `TH[0]` at
+`index 0` equal to `8.118166·10⁻⁵` (`bf_bg`), not `6.811792·10⁻⁶`
+(`M.Bg`).
+
 **The merge defect was found by the probe (14.12.2026).**
 `upload-artifact` stores shard files with the `Linux` root
 (`Данные-КМВ/…`, `Чекпоинт/…`), and `download-artifact` unpacks them into
