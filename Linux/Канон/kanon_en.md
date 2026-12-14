@@ -1495,11 +1495,17 @@ points `k = 0.309…2.524` Mpc⁻¹ with `Δln k = 0.03` (`T4`: error
 `LMAX(k) = max(120, ceil(1.3·k·η_rec))`, `η_rec = 280.475 Mpc`; the
 solver is sparse Radau, the projection uses `n_uniform = 80000`,
 `lmax = 2708`. Acceptance tests T1–T3 precede production; T4 is already
-done. G2 is computed by the band preregistration
-`prereg_g2_band_20261214.md` (bands of 50 multipoles, threshold `5%`).
-The decisive step for G1 is the tail merge on the Planck control,
-followed by G1–G3; only after PASS — the family run, G4 and the lensed
-χ² over 613 bins. The G0–G4 thresholds are unchanged.
+done. Additionally, before production, a seam check at
+`k = 0.3 / 0.309136` (`prereg_seam_20261214.md`): both implementations at
+both ends, threshold `10⁻⁶` at the same `n = 10000`, and `≤ 0.1%` on
+`L ∈ [1000, 2508]` for the `n = 10000 → 80000` transition. G2 is computed
+by the band preregistration `prereg_g2_band_20261214.md` (bands of 50
+multipoles, threshold `5%`). The decisive step for G1 is the tail merge
+on the Planck control, followed by G1–G3; only after PASS — the family
+run, G4 and the lensed χ² over 613 bins. After the control, the `l` of
+the EE maximum is recorded separately; G1 remains `l ≥ 500` only, and
+low `l` outside G1 is a separate record, not a redefinition of the gate.
+The G0–G4 thresholds are unchanged.
 
 **Status.** G1 FAIL, G2 undefined, G3 PASS. The family run
 `family_l2708_20261213` was not started; the G0–G4 thresholds are
