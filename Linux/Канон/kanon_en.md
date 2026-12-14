@@ -1184,6 +1184,32 @@ is not established; it does not serve as a reproducibility reference. The
 only measured architectural difference is still the one from G0:
 `1.544·10⁻¹⁶` (`1.98·10⁻¹⁴` of `max|Δ_ref|`).
 
+**Relaunch and two code checks (14.12.2026).** Run `49196569693` was
+cancelled; in its place at `02:24 UTC` we started the production run
+`49197766086` (16 shards, same tag, `stall_timeout 10800`, sha `a7b5d1b`)
+and the probe `49197785832` — one shard, `index 0` in the same
+configuration, to time it separately.
+
+*The code has not moved since 12.12.* The current code on the family
+background reproduces `index 400` (`k = 0.0209`) from
+`family_l2508_20261212` to `7.49·10⁻¹⁰` (`TH`) and `7.18·10⁻¹⁰` (`EH`),
+`nfev = 6485 + 71,465`. So the smoke point's disagreement with the family
+checkpoint is not code drift.
+
+*The `l = 2` difference lies outside the gates.* The smoke
+(`stage1_planck`) has `TH = −2.008·10⁻⁶`, the family checkpoint
+`+4.217·10⁻⁴` — 210 times larger and of the opposite sign, at the same
+`k`, `a_tc` and code. The cause is not established; `l = 2` is not part of
+G1 (`l ≥ 500`), and the family checkpoint is not a reference for the
+smoke.
+
+*Low `l` cannot be checked through CAMB.* At `k = 1.04·10⁻⁵` CAMB returns
+`Θ_2 = −2.809·10⁻⁴`, `Θ_3 = −6.155·10⁻⁶`, and exact zeros for `l ≥ 4`:
+the transfer functions are degenerate at such `q`. Our `TH` follows CAMB's
+sign and shape at `l = 2, 3` with a constant factor `0.007`, so the
+comparison runs into normalisation, not shape. Low `l` stays outside the
+gates; the registered check is G1 at `l ≥ 500` on increments.
+
 **Status.** G0 passes at both `k`. Next: the Planck control in 16 shards
 (`lmax 2708`, 2267 points), the family run, merge, G4 and the lensed χ²
 over 613 bins. Criterion 4 is not met.
