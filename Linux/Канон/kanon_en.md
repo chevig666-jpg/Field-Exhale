@@ -1324,6 +1324,15 @@ error), its merge never ran. The merge fix is required for the relaunch.
 Shards and artifacts stay intact on failure; the checkpoint is assembled
 locally with the same script (precedent — G0, v1.5b).
 
+**Principle (14.12.2026).** Canonicality, reproducibility, validity are
+the three frames; within them there are no other limits. Crystal
+transparency: every bug, error or rollback is recorded in the canon,
+including our own retracted claims; "noise" and "unexplained" are not
+hidden. Any run, configuration or conclusion may be rolled back and
+rerun until a correct, reproducible and validated result; time and
+runner hours are not an argument within these frames. A result without
+provenance (tag, sha, hashes, background) is history, not a result.
+
 **Status.** G0 passes at both `k`. Next: relaunch the Planck control in
 16 shards on `bf_bg` (`lmax 2708`, 2267 points), the family run, merge,
 G4 and the lensed χ²
