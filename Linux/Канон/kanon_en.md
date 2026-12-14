@@ -1180,7 +1180,10 @@ sign, although `ks[1]` and `a_tc` match bit for bit; the family checkpoint
 `family_l2508_20261212` gives `+4.217·10⁻⁴` at `l = 2` against
 `−2.008·10⁻⁶` for the smoke, but it has a different background, so the
 comparison is ambiguous. The cause of the disagreement with the old file
-is not established; it does not serve as a reproducibility reference. The
+is not established; it does not serve as a reproducibility reference.
+**Retracted 14.12.2026:** the cause is established — different background
+wrappers were compared (`M.Bg` versus `bf_bg`); the old file is
+reproduced on `bf_bg` to `7.65·10⁻⁹`, see below. The
 only measured architectural difference is still the one from G0:
 `1.544·10⁻¹⁶` (`1.98·10⁻¹⁴` of `max|Δ_ref|`).
 
@@ -1270,6 +1273,32 @@ point `nfev` `19,791,489`; the job took `45 min 07 s`. The
 now measured, not estimated; the upper bound (`2.3–2.7 h` per shard) is
 not tested.
 
+**The old 06.12 file is the same code; the `M.Bg` comparison is
+retracted (14.12.2026).** *Retraction.* The claim "the old file is a
+different projection generation" is wrong: at `index 400`
+(`k = 0.0209084`) `M.Bg` (`--physical-bg`) was compared with the old
+file computed on `bf_bg` (the Planck-control default). With `bf_bg` the
+current code reproduces the old file: `max|TH| = 7.540485·10⁻³`,
+`max|Δ| = 5.765·10⁻¹¹` (`7.65·10⁻⁹` of `max|TH|`) at `z_tc = 20000`;
+at `z_tc = 5000` — `7.541354·10⁻³`, a `1.15·10⁻⁴` difference (consistent
+with 1.51). So `z_tc` is not involved.
+
+*Where `12×` and `54–62×` came from.* They compared `bf_bg` (old file)
+with `physical_bg=True` (smoke `49189685675` and probe `49197785832`):
+at `index 0` `bf_bg` gives `8.118166·10⁻⁵`, the `M.Bg` probe
+`6.811792·10⁻⁶`; at `index 1` the smoke gives `−2.007836·10⁻⁶` versus
+`+1.096068·10⁻⁴` in the old file. Different background wrappers, not
+code drift. The old file as a `C_l` source (0.77% against
+CAMB, 1.71) is not discredited; it still does not serve as a G4 reference
+— it has no `EH` and no hashes.
+
+*Configuration error.* The probe journal says `physical_bg=True`; so run
+`49197766086` computed the Planck control on `M.Bg`, while the 06.12
+baseline and G0 used `bf_bg`; the source at `index 400` differs by
+`6.85×` (`S = 1.452852·10²` versus `2.121025·10¹`). The run was cancelled
+at `03:51 UTC`; relaunch with `physical_bg=false`, new tag
+`stage1_planck_weyl_l2708_bf_20261214`.
+
 **The merge defect was found by the probe (14.12.2026).**
 `upload-artifact` stores shard files with the `Linux` root
 (`Данные-КМВ/…`, `Чекпоинт/…`), and `download-artifact` unpacks them into
@@ -1278,14 +1307,15 @@ match: `FileNotFoundError`, the probe merge failed in 28 s and the final
 files were not uploaded. For G0 the glob worked because the artifact held
 a single directory. Fix made before any numbers: `find shards -name
 'cmb11b_checkpoint_*.npz'`; tested on the downloaded probe artifact
-(1 point, `th 20ba6708…`, `bg de5231f9…`). **Prediction:** the merge of
-run `49197766086` will fail with the same `FileNotFoundError`, because it
-was started with the old YAML. The shards and their artifacts stay intact;
-on failure the checkpoint is assembled locally with the same script
-(precedent — G0, v1.5b).
+(1 point, `th 20ba6708…`, `bg de5231f9…`). **Prediction not tested:**
+run `49197766086` was cancelled for another reason (the `physical_bg`
+error), its merge never ran. The merge fix is required for the relaunch.
+Shards and artifacts stay intact on failure; the checkpoint is assembled
+locally with the same script (precedent — G0, v1.5b).
 
-**Status.** G0 passes at both `k`. Next: the Planck control in 16 shards
-(`lmax 2708`, 2267 points), the family run, merge, G4 and the lensed χ²
+**Status.** G0 passes at both `k`. Next: relaunch the Planck control in
+16 shards on `bf_bg` (`lmax 2708`, 2267 points), the family run, merge,
+G4 and the lensed χ²
 over 613 bins. Criterion 4 is not met.
 
 2.8 — 13.12.2026: Weyl pass; gates G0–G4 registered; G0(k = 0.02) PASS,
