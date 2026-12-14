@@ -1436,13 +1436,26 @@ physics; its `~6%` variation around `L = 1000` is a separate shape error
 to diagnose after extending k. The candidate is `Φ_W`
 sampling/quadrature, not confirmed.
 
-**The "200 make_grid points at z<600" hypothesis is not confirmed.**
-In the first pass it was called the leading cause; k truncation
-reproduces the deficit at `L ≥ 1500` to `<1%`, so the 79% at
-`L = 2500` is not Φ_W sampling. The hypothesis remains a candidate for
-the residual `~6%` at `L ≈ 1000`; the test is a separate run with a
-dense grid after extending k. This is a retraction of the first pass,
-not canon.
+**Change of the G1 diagnosis (14.12.2026).** In the first pass the
+leading hypothesis was the coarseness of the sampling inside the range:
+200 `make_grid` points at `z < 600`. That is a different mechanism, and
+it is not confirmed as the cause of G1. The failure is caused by the
+absence of the range itself, `k > 0.3`, not by the density of nodes
+inside `k ≤ 0.3`. The evidence: the `C_L^φφ` deficit grows monotonically
+with `L` (our/CAMB from `1.0012` at `L = 2` to `0.2115` at `L = 2500`);
+the same CAMB-transfer integral truncated at `k ≤ 0.3` reproduces our
+`C_L^φφ` at `L = 2500` to `0.5%` (`0.2115` versus `0.2125`) and at
+`L = 1500` to `5%`; `k > 0.3` carries 79% of the integral at
+`L = 2500`, so even perfect sampling inside `k ≤ 0.3` yields at most
+21.2% of the full `C_L^φφ`; the header of the lensed spectrum
+`cmb11b_cl_stage1_planck_weyl_l2708_bf_20261214_lensed.csv` says
+`no high-k tail`. Therefore neither a dense grid in `z` nor a denser
+grid in `k` inside `k ≤ 0.3` is decisive for G1: they test the sampling
+inside the range, not the missing range. The decisive test is the tail
+itself, `k > 0.3`, on the Planck control. The `Φ_W`
+sampling hypothesis remains a candidate only for the residual `~6%`
+shape error near `L ≈ 1000` after the tail is added, not for the G1
+failure. This is a retraction of the first pass, not canon.
 
 **`index 0` confirmed; the 2.9 marker is retracted.** New
 `TH[0][0] = 1.8075380417·10⁻⁴`; old 06.12 —
@@ -1473,6 +1486,20 @@ few; test `n = 20k/40k/80k`, increase `n_uniform` if needed. 3) Repeat
 the Planck control with 16 shards under a new tag, merge, G1–G3.
 4) Only after PASS — the family run, G4, lensed χ². G2 needs a separate
 preregistration. Criterion 4 is not met.
+
+**Plan update (14.12.2026).** Items 1–2 above are refined by the frozen
+tail preregistration `prereg_weyl_tail_20261214.md`: the 2267-point block
+and `TH/EH` are not recomputed; only `PH` is computed separately on 71
+points `k = 0.309…2.524` Mpc⁻¹ with `Δln k = 0.03` (`T4`: error
+`−0.055%` at `L = 2500`). The hierarchy is
+`LMAX(k) = max(120, ceil(1.3·k·η_rec))`, `η_rec = 280.475 Mpc`; the
+solver is sparse Radau, the projection uses `n_uniform = 80000`,
+`lmax = 2708`. Acceptance tests T1–T3 precede production; T4 is already
+done. G2 is computed by the band preregistration
+`prereg_g2_band_20261214.md` (bands of 50 multipoles, threshold `5%`).
+The decisive step for G1 is the tail merge on the Planck control,
+followed by G1–G3; only after PASS — the family run, G4 and the lensed
+χ² over 613 bins. The G0–G4 thresholds are unchanged.
 
 **Status.** G1 FAIL, G2 undefined, G3 PASS. The family run
 `family_l2708_20261213` was not started; the G0–G4 thresholds are
