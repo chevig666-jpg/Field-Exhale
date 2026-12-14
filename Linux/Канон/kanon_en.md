@@ -1151,6 +1151,39 @@ mid `k` the same code makes `70k` and `377k` evaluations.
 --no-sync`; the `18000 s` and `330 min` ceilings were raised before the
 run. Estimate — `2.3–2.7 h` per shard.
 
+**The smoke found a ceiling: `index 0` killed by `stall-timeout`
+(14.12.2026).** An addendum to the note above. Shard 0 of the smoke
+`smoke_planck_20261214b` failed after `1 h 07 min`:
+`TimeoutError: no completed points for 3601 s (stall-timeout=3600);
+unfinished indices=[0]`. No checkpoint was written and the `shard-0`
+artifact is empty. So `index 0` (`k = 1.0·10⁻⁵`) on x86 at `lmax 2708`,
+`a_start 10⁻⁶` did not fit in an hour; the exact time is unknown and will
+be measured on the relaunch with the new ceiling.
+
+**Decision before the relaunch (a technical ceiling, not a threshold).**
+`--stall-timeout` became a workflow input `stall_timeout` with the value
+`10800` (3 h); the outer `18000 s` and `330 min` were not changed. The
+napkin `2.3–2.7 h` per shard stands, but shard 0 now starts at `3 h`.
+
+**The pinning defect is fixed.** The checkout in `cmb-run.yml` fetched
+`$GITHUB_REF_NAME`, i.e. the head of `main`, not the launched sha: a push
+during a run would have swapped the code under the shards and the merge.
+Now `git fetch origin "$GITHUB_SHA"` in both jobs; it was verified
+separately that fetching a full sha works in a sha256 repository. Run
+`49196569693` was cancelled at `02:18 UTC` so that 15 shards would not go
+to the merge without shard 0.
+
+**The smoke point is not compared against earlier files.** `TH` from
+`cmb11b_checkpoint_stage1_planck_khybrid_lowk_ztc20k.npz` (`lmax 1500`,
+6.12) disagrees with the smoke point not only in scale (`54–62×`) but in
+sign, although `ks[1]` and `a_tc` match bit for bit; the family checkpoint
+`family_l2508_20261212` gives `+4.217·10⁻⁴` at `l = 2` against
+`−2.008·10⁻⁶` for the smoke, but it has a different background, so the
+comparison is ambiguous. The cause of the disagreement with the old file
+is not established; it does not serve as a reproducibility reference. The
+only measured architectural difference is still the one from G0:
+`1.544·10⁻¹⁶` (`1.98·10⁻¹⁴` of `max|Δ_ref|`).
+
 **Status.** G0 passes at both `k`. Next: the Planck control in 16 shards
 (`lmax 2708`, 2267 points), the family run, merge, G4 and the lensed χ²
 over 613 bins. Criterion 4 is not met.

@@ -55,6 +55,10 @@ on:
         description: "stop k-grid index of this batch (default: all)"
         required: false
         default: ""
+      stall_timeout:
+        description: "seconds without a finished point before the shard gives up"
+        required: false
+        default: "10800"
 
 permissions:
   contents: read
@@ -87,7 +91,7 @@ jobs:
           git config core.sparseCheckout true
           printf 'Linux/Расчётные-машины/Оптимизация/\nLinux/Данные-КМВ/cmb_bg_*.npz\n' > .git/info/sparse-checkout
           git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
-          git fetch -q --depth=1 --filter=blob:none origin "$GITHUB_REF_NAME"
+          git fetch -q --depth=1 --filter=blob:none origin "$GITHUB_SHA"
           git checkout -q FETCH_HEAD
 
       - name: Set up Python
@@ -112,6 +116,7 @@ jobs:
           SHARD: ${{ matrix.shard }}
           ISTART: ${{ inputs.index_start }}
           ISTOP: ${{ inputs.index_stop }}
+          STALL: ${{ inputs.stall_timeout }}
         run: |
           cd "Linux/Расчётные-машины/Оптимизация"
           NK=$(python3 -c "import numpy as np,sys; print(len(np.load(sys.argv[1])))" "$GRID")
@@ -128,7 +133,7 @@ jobs:
             --index-start "$((ISTART + SHARD))" \
             --index-stop "$ISTOP" --index-step "$NSHARDS" \
             --checkpoint-every 5 --report-every 10 \
-            --no-sync --stall-timeout 3600 $EXCL || test $? -eq 124
+            --no-sync --stall-timeout "$STALL" $EXCL || test $? -eq 124
 
       - name: Upload shard checkpoint
         if: always()
@@ -152,7 +157,7 @@ jobs:
           git config core.sparseCheckout true
           printf 'Linux/Расчётные-машины/Оптимизация/\nLinux/Данные-КМВ/cmb_bg_*.npz\ntools/\n' > .git/info/sparse-checkout
           git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
-          git fetch -q --depth=1 --filter=blob:none origin "$GITHUB_REF_NAME"
+          git fetch -q --depth=1 --filter=blob:none origin "$GITHUB_SHA"
           git checkout -q FETCH_HEAD
 
       - name: Set up Python
