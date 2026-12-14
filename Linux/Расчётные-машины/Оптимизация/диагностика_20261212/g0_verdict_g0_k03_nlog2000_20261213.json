@@ -1,0 +1,17 @@
+{
+  "max_abs_ref": 0.007813831873065677,
+  "err_10k": 2.2764934950648844e-05,
+  "l_10k": 3,
+  "err_15k": 3.338362366037764e-05,
+  "l_15k": 3,
+  "pair": 2.8585765190532517e-05,
+  "l_pair": 2,
+  "pass_": true,
+  "k": 0.3,
+  "proj_sha256": "c538daae31ac547d659807577febc578211aa67f06c353d7fca9cf0e77f3c10b",
+  "cmb_sha256": "610e8c14af6b37e52a2adacbf685b87f312ff05d432957cee4780039f98be9e0",
+  "profile_sha256": "a0bf7d607390b6aa7141bc6ac59efd35d243fa4c8ec2a8aa3d0d6f71f47352d7",
+  "versions": "python 3.14.10 numpy 2.5.5 scipy 1.18.1",
+  "shards": 16,
+  "l_max": 2708
+}
