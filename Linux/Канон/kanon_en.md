@@ -1172,6 +1172,18 @@ merge, with `proj_sha256`, `cmb_sha256` and the profile sha from
 cross-check: a divergence is a bug, not a signal. G0(k = 0.3) — ⏳ until
 the merge.
 
+**Actions and the sha256 repository (14.12.2026).** The first `g0-weyl`
+run failed on all 16 shards in `actions/checkout` (`fetch-depth: 1`):
+`fatal: couldn't find remote ref 75532a3a…` — a 64-hex OID. The cause:
+a depth-1 checkout asks GitHub for a single object, and upload-pack does
+not serve it for a sha256 repository; a fetch by branch name with the
+same `--depth=1` works. `g0-weyl.yml` now uses, instead of checkout:
+`git init --object-format=sha256`, sparse (`Оптимизация/` +
+`cmb_bg_stage1_planck.npz`), `--filter=blob:none`, `--depth=1`, fetch by
+`$GITHUB_REF_NAME`; the probe — `2.8 MB` and `2.8 s` against ~120 MB of
+the full tree. `check.yml` is untouched: it uses `fetch-depth: 0` and
+checks out.
+
 **Drafts removed (13.12.2026).** `_черновик-2.8.md` is deleted — its
 content is entirely in this entry (gates, G0 status, hashes, the G4-meta
 rule); `_архив-черновик-1.96.md` is moved to

@@ -42,8 +42,17 @@ jobs:
         shard: [0, 1, 2, 3, 4, 5, 6, 7,
                 8, 9, 10, 11, 12, 13, 14, 15]
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v5
+      - name: Fetch repository (sha256 repo, shallow, sparse)
+        # actions/checkout с fetch-depth 1 просит у GitHub отдельный OID,
+        # а для sha256-репозитория upload-pack его не отдаёт
+        # ("couldn't find remote ref <sha>"). Fetch по имени ветки работает.
+        run: |
+          git init -q --object-format=sha256 .
+          git config core.sparseCheckout true
+          printf 'Linux/Расчётные-машины/Оптимизация/\nLinux/Данные-КМВ/cmb_bg_stage1_planck.npz\n' > .git/info/sparse-checkout
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          git fetch -q --depth=1 --filter=blob:none origin "$GITHUB_REF_NAME"
+          git checkout -q FETCH_HEAD
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -77,8 +86,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v5
+      - name: Fetch repository (sha256 repo, shallow, sparse)
+        # actions/checkout с fetch-depth 1 просит у GitHub отдельный OID,
+        # а для sha256-репозитория upload-pack его не отдаёт
+        # ("couldn't find remote ref <sha>"). Fetch по имени ветки работает.
+        run: |
+          git init -q --object-format=sha256 .
+          git config core.sparseCheckout true
+          printf 'Linux/Расчётные-машины/Оптимизация/\nLinux/Данные-КМВ/cmb_bg_stage1_planck.npz\n' > .git/info/sparse-checkout
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          git fetch -q --depth=1 --filter=blob:none origin "$GITHUB_REF_NAME"
+          git checkout -q FETCH_HEAD
 
       - name: Set up Python
         uses: actions/setup-python@v5
