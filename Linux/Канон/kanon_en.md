@@ -1262,6 +1262,28 @@ To understand it: (1) an admissible control — another background branch
 or calibration; (2) term-by-term ablation on one background; (3) separation
 of `ε` and `μ`; (4) a check that the rows `k > 0.2877` do not dominate.
 
+**The `index 0` probe is measured (14.12.2026).** One shard, `index 0`
+(`k = 1.0·10⁻⁵`, `lmax 2708`, `a_start 10⁻⁶`): `2689.3 s` (44 min 49 s),
+point `nfev` `19,791,489`; the job took `45 min 07 s`. The
+`stall_timeout 10800` ceiling leaves a `4.0×` margin; the old `3600` was
+25% below the measured time. The lower bound of the napkin for shard 0 is
+now measured, not estimated; the upper bound (`2.3–2.7 h` per shard) is
+not tested.
+
+**The merge defect was found by the probe (14.12.2026).**
+`upload-artifact` stores shard files with the `Linux` root
+(`Данные-КМВ/…`, `Чекпоинт/…`), and `download-artifact` unpacks them into
+`shards/shard-N/Данные-КМВ/…`. The glob `shards/shard-*/*.npz` does not
+match: `FileNotFoundError`, the probe merge failed in 28 s and the final
+files were not uploaded. For G0 the glob worked because the artifact held
+a single directory. Fix made before any numbers: `find shards -name
+'cmb11b_checkpoint_*.npz'`; tested on the downloaded probe artifact
+(1 point, `th 20ba6708…`, `bg de5231f9…`). **Prediction:** the merge of
+run `49197766086` will fail with the same `FileNotFoundError`, because it
+was started with the old YAML. The shards and their artifacts stay intact;
+on failure the checkpoint is assembled locally with the same script
+(precedent — G0, v1.5b).
+
 **Status.** G0 passes at both `k`. Next: the Planck control in 16 shards
 (`lmax 2708`, 2267 points), the family run, merge, G4 and the lensed χ²
 over 613 bins. Criterion 4 is not met.
