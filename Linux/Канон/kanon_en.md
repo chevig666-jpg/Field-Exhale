@@ -1104,7 +1104,8 @@ hours in total, the worst shard at 4 workers `2.23 h`. The spread of the
 same `k` across configurations is `2…30 min`, so the timeouts were raised
 **before** the launch: `timeout 12600 → 18000`, `timeout-minutes 240 → 330`.
 No threshold, gate or number changed. The shard log was added to the
-artifact — otherwise the point timings die with the runner.
+artifact — otherwise the point timings die with the runner; so was
+`weyl_zones_<tag>.json`, the G4 classifier input.
 
 **A retracted claim.** I called the 17-minute smoke on `index 0` an
 anomaly; that was my error — `k = 10⁻⁵` historically costs 25–31 min

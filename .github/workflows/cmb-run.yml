@@ -218,5 +218,6 @@ jobs:
           path: |
             Linux/Данные-КМВ/cmb11b_cl_${{ inputs.tag }}.npz
             Linux/Данные-КМВ/cmb11b_checkpoint_${{ inputs.tag }}.npz
+            Linux/Данные-КМВ/weyl_zones_${{ inputs.tag }}.json
             Linux/Чекпоинт/cmb11b_run_${{ inputs.tag }}_*.md
           if-no-files-found: warn
