@@ -21,7 +21,8 @@ import numpy as np
 META = ("ks", "lmax", "tag", "solver", "n_uniform", "a_tc")
 META_OPT = ("a_start", "bg_sha256", "grid_sha256",
             "th_sha256", "proj_sha256", "cmb_sha256",
-            "hierarchy_lmax", "hierarchy_factor")
+            "hierarchy_lmax", "hierarchy_factor",
+            "projection", "jac_sparse")
 EXTRA = ("PH", "nfev_tc", "nfev_full", "hierarchy_used")
 
 
@@ -120,7 +121,11 @@ def main():
                   grid_sha256=base["grid_sha256"],
                   th_sha256=base["th_sha256"],
                   proj_sha256=base["proj_sha256"],
-                  cmb_sha256=base["cmb_sha256"])
+                  cmb_sha256=base["cmb_sha256"],
+                  hierarchy_lmax=base["hierarchy_lmax"],
+                  hierarchy_factor=base["hierarchy_factor"],
+                  projection=base["projection"],
+                  jac_sparse=base["jac_sparse"])
     arrays.update(out_extra)
     with tmp.open("wb") as stream:
         np.savez(stream, **arrays)

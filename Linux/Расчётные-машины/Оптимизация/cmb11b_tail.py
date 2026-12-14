@@ -29,7 +29,9 @@ from pathlib import Path
 
 import numpy as np
 from scipy.integrate import solve_ivp
+from scipy.interpolate import CubicSpline
 from scipy.sparse import csc_matrix
+from scipy.special import spherical_jn
 
 import cmb11b as M
 from diag_total import bf_bg
@@ -41,15 +43,17 @@ PHONE_LOGS = "Linux/Чекпоинт"
 _W = {}
 
 
-def jac_pattern(lmax):
-    """Разреженность rhs_full: 10 плотных столбцов метрики + тридиагонали.
+def jac_pattern(lmax, extra=0):
+    """Разреженность rhs_full: плотные столбцы метрики + тридиагонали.
 
     Состояние: [Dg,qg,Pg, J(3..lmax), Dc,vc,Db,vb, Dr,qr,Pr, G(3..lmax),
-    E(2..lmax)].  Phi, Psi, Phi_p зависят ровно от Dg,qg,Dc,vc,Db,vb,Dr,qr,
-    Pg,Pr — это 10 столбцов, плотных по всем строкам.  J/G/E связаны только
-    с соседями по l.
+    E(2..lmax)] и, у семейного фона (extra=2), [chi,chip] в конце.
+    Phi, Psi, Phi_p зависят ровно от Dg,qg,Dc,vc,Db,vb,Dr,qr,Pg,Pr, а у
+    семьи ещё от chi,chip — это 10+extra столбцов, плотных по всем строкам;
+    последние extra строк (dchi,dchip) тоже плотны по этим столбцам.
+    J/G/E связаны только с соседями по l.
     """
-    n = 3 + (lmax - 2) + 4 + 3 + (lmax - 2) + (lmax - 1)
+    n = 3 + (lmax - 2) + 4 + 3 + (lmax - 2) + (lmax - 1) + extra
     j0 = 3
     jend = j0 + (lmax - 2)
     d0 = jend
@@ -59,7 +63,8 @@ def jac_pattern(lmax):
     rows = []
     cols = []
     idx = np.arange(n)
-    border = np.concatenate([np.arange(3), np.arange(d0, d0 + 7)])
+    border = np.concatenate([np.arange(3), np.arange(d0, d0 + 7),
+                             np.arange(n - extra, n)])
     rows.append(np.repeat(idx, len(border)))
     cols.append(np.tile(border, n))
 
@@ -73,7 +78,13 @@ def jac_pattern(lmax):
 
     tri(j0, jend)
     tri(g0, gend)
-    tri(e0, n)
+    tri(e0, n - extra)
+    # Три одиночные связи вне блоков: dPg зависит от J0 и E0 (поляризация
+    # в polter), dPr — от G0.  Без них шаблон не является надмножеством
+    # истинного якобиана (Newton сходится, но медленнее и негарантированно).
+    pairs = [(2, j0), (2, e0), (d0 + 6, g0)]
+    rows.append(np.array([p[0] for p in pairs]))
+    cols.append(np.array([p[1] for p in pairs]))
     r = np.concatenate(rows)
     c = np.concatenate(cols)
     return csc_matrix((np.ones(len(r)), (r, c)), shape=(n, n))
@@ -84,28 +95,33 @@ def solve_k_sparse(k, b, N, stats=None, jac=True):
     N = np.asarray(N, dtype=float)
     N0 = np.log(M.A_START)
     Ntc = np.log(M.A_TC)
-    y0 = M.initial_tc(k, b)
+    fam = getattr(b, "family", False)
+    init_tc = M.initial_tc_fam if fam else M.initial_tc
+    rhs_tc = M.rhs_tc_fam if fam else M.rhs_tc
+    to_full = M.state_full_from_tc_fam if fam else M.state_full_from_tc
+    rhs_full = M.rhs_full_fam if fam else M.rhs_full
+    y0 = init_tc(k, b)
     t0 = time.time()
     eval_tc = np.unique(np.concatenate(
         ([N0], N[(N > N0) & (N < Ntc)], [Ntc])))
-    s1 = solve_ivp(M.rhs_tc, (N0, Ntc), y0, method="DOP853",
+    s1 = solve_ivp(rhs_tc, (N0, Ntc), y0, method="DOP853",
                    rtol=1e-10, atol=1e-14, t_eval=eval_tc, args=(k, b))
     if not s1.success:
         raise RuntimeError("tc: " + s1.message)
-    y1 = M.state_full_from_tc(s1.y[:, -1], k, b)
+    y1 = to_full(s1.y[:, -1], k, b)
     eval_full = np.unique(np.concatenate(
         ([Ntc], N[(N > Ntc) & (N < 0.0)], [0.0])))
     kw = {}
     if jac:
-        kw["jac_sparsity"] = jac_pattern(M.LMAX)
-    s2 = solve_ivp(M.rhs_full, (Ntc, 0.0), y1, method="Radau",
+        kw["jac_sparsity"] = jac_pattern(M.LMAX, 2 if fam else 0)
+    s2 = solve_ivp(rhs_full, (Ntc, 0.0), y1, method="Radau",
                    rtol=1e-8, atol=1e-12, t_eval=eval_full, args=(k, b),
                    **kw)
     if not s2.success:
         raise RuntimeError("full: " + s2.message)
     Nsol = np.concatenate([s1.t, s2.t[1:]])
     Ytc = np.column_stack([
-        M.state_full_from_tc(s1.y[:, i], k, b) for i in range(s1.y.shape[1])
+        to_full(s1.y[:, i], k, b) for i in range(s1.y.shape[1])
     ])
     Ysol = np.concatenate([Ytc, s2.y[:, 1:]], axis=1)
     idx = np.searchsorted(Nsol, N)
@@ -121,11 +137,99 @@ def solve_k_sparse(k, b, N, stats=None, jac=True):
     return Y
 
 
+def bessel_transform_fast(x, f, lmax):
+    """out[l] = sum_x j_l(x) f(x), l=0..lmax; x равномерна и > 0.
+
+    Восходящая рекуррентность j_{l+1} = (2l+1)/x j_l - j_{l-1} устойчива
+    при x > l; около и ниже точки поворота (|x-l| <~ 10 l^(1/3)) значение
+    берётся из scipy.special.spherical_jn, ниже — ноль (там j_l < 1e-13
+    от амплитуды).  Точность против прямого spherical_jn: ≤ 6e-11
+    (lmax=2708, n_uniform=2000, отчёт 14.12.2026).
+    """
+    x = np.asarray(x, dtype=float)
+    f = np.asarray(f, dtype=float)
+    out = np.zeros(lmax + 1)
+    xin = np.where(x > 0, x, 1.0)
+    jm = np.where(x > 0, np.sin(x) / xin, 1.0)
+    jt = np.where(x > 0, np.sin(x) / xin**2 - np.cos(x) / xin, 0.0)
+    out[0] = jm @ f
+    if lmax >= 1:
+        out[1] = jt @ f
+    for l in range(1, lmax):
+        jn = ((2 * l + 1) / xin) * jt - jm
+        lim_hi = l + 1 + 10.0 * (l + 1) ** (1.0 / 3.0)
+        m = x < lim_hi
+        if np.any(m):
+            lim_lo = l + 1 - 10.0 * (l + 1) ** (1.0 / 3.0)
+            jn[m] = 0.0
+            win = m & (x >= lim_lo)
+            if np.any(win):
+                jn[win] = spherical_jn(l + 1, x[win])
+        out[l + 1] = jn @ f
+        jm, jt = jt, jn
+    return out
+
+
+def weyl_from_profile_fast(chi, phi_w, ls, k, chi_rec, n_uniform=10000,
+                           n_log=400, chi_split=None):
+    """Та же проекция, что M.weyl_from_profile, но через bessel_transform_fast."""
+    chi_s = np.asarray(chi, dtype=float)
+    phi_s = np.asarray(phi_w, dtype=float)
+    order = np.argsort(chi_s)
+    chi_s = chi_s[order]
+    phi_s = phi_s[order]
+    chi_lo = float(chi_s[0])
+    n_hi = n_uniform - n_log + 1
+    if n_hi < 8:
+        raise RuntimeError("weyl: n_uniform too small")
+    dln = np.log(1000.0) / (n_log - 1.0)
+    if chi_split is None:
+        chi_split = chi_rec / (dln * (n_hi - 1) + 1.0)
+        chi_split = min(chi_split, 0.5 * chi_rec)
+        chi_split = max(chi_split, chi_lo * 1.001)
+    keep = (chi_s >= chi_lo) & (chi_s <= chi_rec)
+    if keep.sum() < 4:
+        raise RuntimeError("weyl: too few source nodes inside chi_rec")
+    sp = CubicSpline(chi_s[keep], phi_s[keep])
+    cu = np.concatenate([
+        np.geomspace(chi_split * 1e-3, chi_split, n_log),
+        np.linspace(chi_split, chi_rec, n_hi)[1:]])
+    pw = sp(np.clip(cu, chi_lo, chi_rec))
+    src = -2.0 * (chi_rec - cu) / (chi_rec * cu) * pw
+    w = np.zeros_like(cu)
+    w[1:-1] = 0.5 * (cu[2:] - cu[:-2])
+    w[0] = 0.5 * (cu[1] - cu[0])
+    w[-1] = 0.5 * (cu[-1] - cu[-2])
+    f = src * w
+    x = k * cu
+    ls = np.asarray(ls, dtype=float)
+    all_j = bessel_transform_fast(x, f, int(np.max(ls)))
+    return all_j[ls.astype(int)]
+
+
+def weyl_l_uniform_fast(s, lmax, k, n_uniform=10000, n_log=400,
+                        chi_split=None):
+    eta = np.asarray(s["eta"], dtype=float)
+    g = np.asarray(s["g"], dtype=float)
+    chi = s["eta0"] - eta
+    chi_rec = float(chi[int(np.argmax(g))])
+    phi_w = 0.5 * (np.asarray(s["Phi"], dtype=float)
+                   + np.asarray(s["Psi"], dtype=float))
+    return weyl_from_profile_fast(chi, phi_w, np.arange(2, lmax + 1), k,
+                                  chi_rec, n_uniform=n_uniform, n_log=n_log,
+                                  chi_split=chi_split)
+
+
 def eta_rec_mpc(b):
-    """χ до пика видимости, Мпк: (η0 − η(z=1091)) / h0, h0 в Мпк^-1."""
-    eta0 = float(b.eta(0.0))
+    """Конформный возраст рекомбинации η(z=1091), Мпк: eta_rec / h0.
+
+    Именно возраст от Большого взрыва (≈ 280 Мпк), а не расстояние до
+    последнего рассеяния (η0 − η_rec ≈ 13833 Мпк): иерархия моментов на
+    отцеплении идёт до l ~ k·η_rec(возраст).  b.eta — конформный возраст
+    в единицах 1/H0, h0 = H0/c в Мпк^-1.
+    """
     eta_rec = float(b.eta(np.log(1.0 / 1091.0)))
-    return (eta0 - eta_rec) / M.h0()
+    return eta_rec / M.h0()
 
 
 def initialize_worker(bg_tag, n_uniform, hierarchy_lmax, factor, a_tc,
@@ -161,7 +265,7 @@ def compute_one(item):
     stats = {}
     states = solve_k_sparse(k, _W["bg"], _W["N"], stats=stats, jac=_W["jac"])
     source = M.source_grid(k, states, _W["bg"], _W["N"])
-    phi = M.weyl_l_uniform(source, lmax, k, n_uniform=_W["n_uniform"])
+    phi = weyl_l_uniform_fast(source, lmax, k, n_uniform=_W["n_uniform"])
     return (i, phi, int(stats["nfev_tc"]), int(stats["nfev_full"]),
             M.LMAX, time.monotonic() - start)
 
@@ -222,6 +326,7 @@ def main():
             hierarchy_lmax=np.array(args.hierarchy_lmax),
             hierarchy_factor=np.array(args.hierarchy_factor),
             jac_sparse=np.array(args.jac_sparse),
+            projection=np.array("bessel_recurrence+scipy_window"),
             bg_sha256=np.array(bg_sha), grid_sha256=np.array(grid_sha))
 
     def save():
@@ -239,6 +344,8 @@ def main():
                     and int(saved["hierarchy_lmax"]) == args.hierarchy_lmax
                     and float(saved["hierarchy_factor"])
                     == args.hierarchy_factor
+                    and str(saved["projection"].item())
+                    == "bessel_recurrence+scipy_window"
                     and str(saved["bg_sha256"].item()) == bg_sha
                     and str(saved["grid_sha256"].item()) == grid_sha)
             if not same:
