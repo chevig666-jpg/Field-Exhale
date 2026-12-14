@@ -1,6 +1,6 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.10, 14.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 2.11, 14.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -1364,7 +1364,119 @@ line before: the family `C_l` of 12.12 is unlensed, lensing was added on
 
 **Fix:** `clpp = np.zeros(lmax+1)`, filled from `[2:]`; the change is
 confined to the driver, `cmb_sha256` (of `cmb11b.py`) does not move.
-⚠️ Not verified until a local merge on the same checkpoint.
+✅ Verified by the local merge of 14.12.2026, see 2.11.
+
+2.11 — 14.12.2026: the local merge with the `clpp` fix completed; the
+0.78% baseline is reproduced, G3 PASS, G1 FAIL, G2 undefined. The cause
+of G1 is the k grid ending at 0.3, while lensing at `L = 2500` needs
+`k` up to ~3. Criterion 4 is not met; the family run was not started.
+
+**Merge.** Tag `stage1_planck_weyl_l2708_bf_20261214`, checkpoint
+2267/2267 (2.10), local merge `--workers 1 --no-sync`, `lmax 2708`,
+`lensed-lmax 2508`, `excluded = []`. File
+`cmb11b_cl_stage1_planck_weyl_l2708_bf_20261214.npz`, 147,730,324 bytes,
+sha256 `695c5dc1c65daeaaece016de83685e127330ffa1a3fc151886702172dc1b5d9b`.
+Unlensed control: TT `0.7795%`, EE `0.8326%`, TE `0.9959%` — the 2.10
+baseline is reproduced. Provenance: `bg de5231f9…`, `grid 581b22d5…`,
+`th 20ba6708…`, `proj c538daae…`, `cmb 610e8c14…`;
+`physical_bg=False`. Merge log —
+`Отчёты-расчётов/логи_20261214/merge_local_20261214.log`. The `clpp`
+fix (zero-based, length `lmax+1`) is confirmed: the merge reached `C_l`
+and saved it; G1 did not fail because of it.
+
+**G1 — ⛔ FAIL.** TT `1.8098%` (maximum at `l = 2508`), EE `0.5537%`
+(maximum at `l = 2418`) against the `0.2%` threshold. First
+exceedances: TT `l = 1858`, EE `l = 1234`; points with error `> 0.2%`:
+TT 607, EE 781. Below `l = 1500` the errors are `0.02–0.17%`; the
+failure is at high `l`. G1 is measured against the unlensed CAMB from
+the same lensed call (`uTT`/`uEE` in `camb_lensed_ref`), not against
+`Cl_camb_uK2` from `camb_cl`: these are different CAMB calls with
+different accuracy, and the saved `Cl_camb_uK2` is not valid for G1.
+
+**G2 — ⛔ formally FAIL, metric undefined.** TT
+`289352.5183%` at `l = 2383`, where `ΔCAMB = −6.8458·10⁻¹⁰`; EE
+`1292.0355%` at `l = 1386`; each has 10 zeros of `ΔCAMB` at
+`l ≥ 1000`. A ratio to zero is a preregistration defect, not a signal;
+the threshold is not changed after the fact, G2 is not PASS. A separate
+preregistration of the definition is needed.
+
+**G3 — ✅ PASS.** TE `2.9875% ≤ 5%`; zeros `11/11`; `max Δl = 0.30` at
+`l = 548`, median `0.12`.
+
+**Cause of G1 — k truncation, not Φ_W sampling.** `C_L^φφ` ours/CAMB:
+`1.0012` (L=2), `0.9950` (100), `0.9534` (300), `0.9085` (500),
+`0.8394` (800), `0.7736` (1000), `0.7007` (1200), `0.5843` (1500),
+`0.4640` (1800), `0.3860` (2000), `0.3117` (2200), `0.2431` (2400),
+`0.2115` (2500). The same integral over CAMB's `delta_p_l_k[2]`,
+truncated at `k ≤ 0.3`, gives:
+
+| L | ours/CAMB | CAMB(k≤0.3)/CAMB(full) |
+|---:|---:|---:|
+| 500 | 0.9085 | 0.9626 |
+| 800 | 0.8394 | 0.8923 |
+| 1000 | 0.7736 | 0.8257 |
+| 1500 | 0.5843 | 0.6147 |
+| 2000 | 0.3860 | 0.3944 |
+| 2500 | 0.2115 | 0.2125 |
+
+At `L = 2500` the truncation reproduces the deficit to `0.5%`, at
+`L = 1500` to `5%`; the rest is a shape error. Cumulative k
+contribution (fraction of the full `C_L^φφ` from CAMB's transfer): at
+`L = 2500` `k ≤ 0.3` — `21.2%`, `≤ 0.5` — `52.2%`, `≤ 1.0` — `86.0%`,
+`≤ 2.0` — `98.5%`, `≤ 2.5` — `99.86%`, `≤ 3.0` — `100.000%`; at
+`L = 1500` `≤ 0.3` — `61.5%`, `≤ 1.0` — `95.8%`, `≤ 2.0` — `99.6%`,
+`≤ 3.0` — `100%`. The current grid ends at `0.3`; `L = 2508` needs
+`k` up to `~3`.
+
+**Residual shape error.** The ratio of our `Cl_PP` to the same CAMB
+integral on our k grid: `2.25` at `L = 2…100`, `2.11` at `L = 1000`,
+`2.245` at `L = 2500`. The factor `2.25 = 1/0.4444` is the known
+normalization difference between `PH` and `delta_p_l_k[2]`, not
+physics; its `~6%` variation around `L = 1000` is a separate shape error
+to diagnose after extending k. The candidate is `Φ_W`
+sampling/quadrature, not confirmed.
+
+**The "200 make_grid points at z<600" hypothesis is not confirmed.**
+In the first pass it was called the leading cause; k truncation
+reproduces the deficit at `L ≥ 1500` to `<1%`, so the 79% at
+`L = 2500` is not Φ_W sampling. The hypothesis remains a candidate for
+the residual `~6%` at `L ≈ 1000`; the test is a separate run with a
+dense grid after extending k. This is a retraction of the first pass,
+not canon.
+
+**`index 0` confirmed; the 2.9 marker is retracted.** New
+`TH[0][0] = 1.8075380417·10⁻⁴`; old 06.12 —
+`8.1181657818·10⁻⁵` (`2.2265×`); the 08.12 E-run (`47959809506`, sha
+`55695b5`) — `1.8110007382·10⁻⁴`; new/E `= 0.998088`, constant in `l`.
+At `index 400` new and E agree to `2.39·10⁻¹¹`, old and new to
+`5.78·10⁻¹¹` by `max|TH|` (`7.67·10⁻⁹` relative). `index 400` lies in
+the dead segment `0…489`, but the old code's error there is already
+below `10⁻⁸`; the `2.23×` discrepancy is concentrated at `index 0` and
+low `k`. The 2.9 marker "`TH[0] = 8.118166·10⁻⁵` = correct `bf_bg`" is
+**retracted**: the correct configuration is `physical_bg=False` in the
+shard log plus hashes; `8.118166·10⁻⁵` is a property of the old file,
+not `bf_bg`.
+
+**Low k are not bit-reproducible.** Between the 08.12 E-run and the new
+run, 673 of 1606 rows differ by `>10⁻¹⁰`, maximum `0.19%` at low `k`;
+at `index 400` — `2.4·10⁻¹¹`. The cause is not established; this is a
+reproducibility limitation of superhorizon modes, not an explanation of
+G1. It does not affect G1 (`l ≥ 500`), but low `l` in the family
+verdict need an explicit tolerance or a repeat.
+
+**Next.** 1) Extend the k grid to `3.0`: the 2267-point block
+unchanged + a high-k block `0.3…3.0` with `Δln k ≤ 0.005`; test
+`C_L^φφ` convergence in k against CAMB (target `≤ 0.1%` at
+`L = 2508`). 2) Test the `weyl_from_profile` quadrature at high k: at
+`k = 3`, `n_uniform = 10000` gives `1.4` Mpc per `~2` Mpc period — too
+few; test `n = 20k/40k/80k`, increase `n_uniform` if needed. 3) Repeat
+the Planck control with 16 shards under a new tag, merge, G1–G3.
+4) Only after PASS — the family run, G4, lensed χ². G2 needs a separate
+preregistration. Criterion 4 is not met.
+
+**Status.** G1 FAIL, G2 undefined, G3 PASS. The family run
+`family_l2708_20261213` was not started; the G0–G4 thresholds are
+unchanged.
 
 2.8 — 13.12.2026: Weyl pass; gates G0–G4 registered; G0(k = 0.02) PASS,
 G0(k = 0.3) FAIL and the quadrature fix; criterion 4 is not met.
