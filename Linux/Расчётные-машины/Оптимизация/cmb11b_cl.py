@@ -22,6 +22,7 @@ from concurrent.futures.process import BrokenProcessPool
 from datetime import datetime
 import json
 import os
+import shutil
 import subprocess
 import time
 import traceback
@@ -38,6 +39,17 @@ K0 = 0.05
 T_CMB_UK = 2.7255e6
 PHONE_DATA = "Linux/Данные-КМВ"
 PHONE_LOGS = "Linux/Чекпоинт"
+
+# Зеркало на телефон есть только там, где стоит launcher.  На runner'е его
+# нет, и каждая запись журнала (старт, пульс каждые 300 с, сторож) пыталась
+# вызвать бинарь и печатала WARNING; числа от этого не менялись, но журнал
+# прогона тонул в шуме.  Решение принимается один раз при импорте: нет
+# бинаря — синка нет и предупреждения нет.  Если бинарь есть, а put упал —
+# прежнее предупреждение остаётся: это настоящий сигнал.
+_HAS_PHONE = shutil.which("omalauncher") is not None
+if not _HAS_PHONE:
+    print("omalauncher не найден: зеркало журнала и чекпоинтов на телефон "
+          "выключено", flush=True)
 DEFAULT_A_TC = 1.0 / 20001.0
 _WORKER_BG = None
 _WORKER_N = None
@@ -56,6 +68,8 @@ def atomic_save(path: Path, **arrays):
 def sync_to_phone(path: Path):
     # The protocol mirrors every checkpoint .npz to both Данные-КМВ/ and
     # Чекпоинт/ under the same name (see canon 5.1/5.10).
+    if not _HAS_PHONE:
+        return
     for folder in (PHONE_DATA, PHONE_LOGS):
         try:
             subprocess.run(
@@ -85,7 +99,7 @@ def append_run_log(path: Path, message: str, *, exc=None, sync=True):
             stream.write("```\n\n")
         stream.flush()
         os.fsync(stream.fileno())
-    if sync:
+    if sync and _HAS_PHONE:
         try:
             subprocess.run(
                 ["omalauncher", "put", str(path), PHONE_LOGS],

@@ -1110,10 +1110,23 @@ artifact — otherwise the point timings die with the runner; so was
 **A retracted claim.** I called the 17-minute smoke on `index 0` an
 anomaly; that was my error — `k = 10⁻⁵` historically costs 25–31 min
 (`1485.1 / 1687.3 / 1889.6 s`). The smoke pair (indices 0 and 1) is the
-worst in the grid, and that is my choice, not a hang. The driver is left
-unpatched: `WARNING ... 'omalauncher'` is the run-log mirror to the phone;
-the runner has no binary, the exception is caught, and no number is
-affected.
+worst in the grid, and that is my choice, not a hang. At first the driver
+was left unpatched: `WARNING ... 'omalauncher'` is the run-log mirror to
+the phone; the runner has no binary, the exception is caught, and no
+number is affected.
+
+**`omalauncher` removed from the logs (14.12.2026, on request).** In
+`cmb11b_cl.py`: `_HAS_PHONE = shutil.which("omalauncher") is not None` at
+import. No binary — `sync_to_phone` and the log mirror return silently,
+with one line printed once («omalauncher не найден: зеркало журнала и
+чекпоинтов на телефон выключено»). If the binary exists and `put` fails,
+the old warning stays — on the phone that is a real signal. Verified by
+two zero-point runs (range `0…1`, index 0 excluded): without the binary
+— 0 `WARNING` and one line; with it — 0 `WARNING`, the mirror ran. The
+`cmb11b.py` hashes did not move: `20ba6708… / c538daae… / 610e8c14…`; the
+change is in the driver only, which is not hashed into the checkpoint.
+The smokes ran on the pre-patch driver; the difference is this guard
+alone.
 
 **Status.** G0 passes at both `k`. Next: the Planck control in 16 shards
 (`lmax 2708`, 2267 points), the family run, merge, G4 and the lensed χ²
