@@ -1078,6 +1078,24 @@ and `2.2764934950648844·10⁻⁵` (green) — `1.1·10⁻¹⁶` absolute,
 background as ARM/x86 in the cross-check; the canon rounds to
 `2.276·10⁻⁵`, and that rounding is stable under recomputation.
 
+**cmb-run before the Planck control: the same checkout and the grid hash (14.12.2026).**
+`cmb-run.yml` now uses the same checkout as `g0-weyl`
+(`git init --object-format=sha256`, sparse: `Оптимизация/`,
+`Данные-КМВ/cmb_bg_*.npz`, plus `tools/` in the merge; `--filter=blob:none`,
+`--depth=1`, fetch by branch) — 13 MB against the 353 MB tracked tree.
+Inputs `shards` and `shard_list` (JSON) were added for a two-point smoke;
+the defaults are 16 shards and the full list.
+
+**The `grid_sha256` bug (14.12.2026).** `cmb11b_cl.py` loaded the grid with
+`np.load(args.grid_file)` from the cwd but hashed
+`Path(M.RUN)/args.grid_file` (`Данные-КМВ/…`); on a runner that is a
+`FileNotFoundError` before any computation. Fixed: the hash is of the same
+path that is loaded. The value did not change — the `sha256` of
+`grid_step1_khybrid_lowk_k03_2267.npy` is `581b22d5…`, and that is what
+goes into the checkpoint. For reference: the `sha256` of
+`cmb_bg_stage1_planck.npz` is `de5231f9…`, of the family background
+`cc0646e5…` (registered).
+
 **Status.** G0 passes at both `k`. Next: the Planck control in 16 shards
 (`lmax 2708`, 2267 points), the family run, merge, G4 and the lensed χ²
 over 613 bins. Criterion 4 is not met.
