@@ -1096,6 +1096,24 @@ goes into the checkpoint. For reference: the `sha256` of
 `cmb_bg_stage1_planck.npz` is `de5231f9…`, of the family background
 `cc0646e5…` (registered).
 
+**The Planck-control napkin (14.12.2026, before the run).** Point timings
+from the historical logs (1711 distinct `k`, matched by `k`; the 1606
+prefix of the 1606 and 2267 grids is bit-identical) with a `+20 s`
+correction for `lmax 2508 → 2708`: median `192 s` per point, `136` core
+hours in total, the worst shard at 4 workers `2.23 h`. The spread of the
+same `k` across configurations is `2…30 min`, so the timeouts were raised
+**before** the launch: `timeout 12600 → 18000`, `timeout-minutes 240 → 330`.
+No threshold, gate or number changed. The shard log was added to the
+artifact — otherwise the point timings die with the runner.
+
+**A retracted claim.** I called the 17-minute smoke on `index 0` an
+anomaly; that was my error — `k = 10⁻⁵` historically costs 25–31 min
+(`1485.1 / 1687.3 / 1889.6 s`). The smoke pair (indices 0 and 1) is the
+worst in the grid, and that is my choice, not a hang. The driver is left
+unpatched: `WARNING ... 'omalauncher'` is the run-log mirror to the phone;
+the runner has no binary, the exception is caught, and no number is
+affected.
+
 **Status.** G0 passes at both `k`. Next: the Planck control in 16 shards
 (`lmax 2708`, 2267 points), the family run, merge, G4 and the lensed χ²
 over 613 bins. Criterion 4 is not met.

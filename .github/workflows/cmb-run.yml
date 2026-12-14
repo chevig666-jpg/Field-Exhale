@@ -73,7 +73,7 @@ env:
 jobs:
   shard:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 330
     strategy:
       fail-fast: false
       matrix:
@@ -120,7 +120,7 @@ jobs:
           if [ -n "$EXCLUDE" ]; then
             for i in ${EXCLUDE//,/ }; do EXCL="$EXCL --exclude-index $i"; done
           fi
-          timeout 12600 python3 cmb11b_cl.py \
+          timeout 18000 python3 cmb11b_cl.py \
             --grid-file "$GRID" \
             --tag "$TAG" --bg-tag "$BG" $PHYS \
             --lmax "$LMAX" --workers 4 --solver LSODA \
@@ -135,7 +135,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: shard-${{ matrix.shard }}
-          path: "Linux/Данные-КМВ/cmb11b_checkpoint_${{ inputs.tag }}.npz"
+          path: |
+            Linux/Данные-КМВ/cmb11b_checkpoint_${{ inputs.tag }}.npz
+            Linux/Чекпоинт/cmb11b_run_${{ inputs.tag }}_*.md
           if-no-files-found: warn
 
   merge:
