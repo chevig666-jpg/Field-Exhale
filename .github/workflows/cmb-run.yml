@@ -39,6 +39,14 @@ on:
         description: "comma-separated k-grid indices excluded from C_l (optional)"
         required: false
         default: ""
+      shards:
+        description: "how many shards cover the grid (index-step)"
+        required: true
+        default: "16"
+      shard_list:
+        description: "JSON array of shard numbers; [0,1] for a two-point smoke"
+        required: true
+        default: "[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]"
       index_start:
         description: "first k-grid index of this batch (default 0)"
         required: false
@@ -60,7 +68,7 @@ env:
   OMP_NUM_THREADS: "1"
   OPENBLAS_NUM_THREADS: "1"
   MKL_NUM_THREADS: "1"
-  NSHARDS: "16"
+  NSHARDS: ${{ inputs.shards }}
 
 jobs:
   shard:
@@ -69,11 +77,18 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7,
-                8, 9, 10, 11, 12, 13, 14, 15]
+        shard: ${{ fromJSON(inputs.shard_list) }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v5
+      - name: Fetch repository (sha256 repo, shallow, sparse)
+        # actions/checkout с fetch-depth 1 просит у GitHub отдельный OID,
+        # а для sha256-репозитория upload-pack его не отдаёт.
+        run: |
+          git init -q --object-format=sha256 .
+          git config core.sparseCheckout true
+          printf 'Linux/Расчётные-машины/Оптимизация/\nLinux/Данные-КМВ/cmb_bg_*.npz\n' > .git/info/sparse-checkout
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          git fetch -q --depth=1 --filter=blob:none origin "$GITHUB_REF_NAME"
+          git checkout -q FETCH_HEAD
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -128,8 +143,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v5
+      - name: Fetch repository (sha256 repo, shallow, sparse)
+        # То же, что в шардах, плюс tools/ для merge_checkpoint_shards.py.
+        run: |
+          git init -q --object-format=sha256 .
+          git config core.sparseCheckout true
+          printf 'Linux/Расчётные-машины/Оптимизация/\nLinux/Данные-КМВ/cmb_bg_*.npz\ntools/\n' > .git/info/sparse-checkout
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          git fetch -q --depth=1 --filter=blob:none origin "$GITHUB_REF_NAME"
+          git checkout -q FETCH_HEAD
 
       - name: Set up Python
         uses: actions/setup-python@v5
