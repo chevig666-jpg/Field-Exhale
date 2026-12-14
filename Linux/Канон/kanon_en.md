@@ -1210,6 +1210,29 @@ sign and shape at `l = 2, 3` with a constant factor `0.007`, so the
 comparison runs into normalisation, not shape. Low `l` stays outside the
 gates; the registered check is G1 at `l ≥ 500` on increments.
 
+**What `210×` at `l = 2` is: checked against observables (14.12.2026).**
+From the family checkpoint (`family_l2508_20261212`, `2267/2267`,
+excluding `87–89`) we computed `C_l^TT` and `C_l^TE` and compared them with
+CAMB on the Planck background. After integrating over `k` the `l = 2`
+difference disappears: `TT` ratios — band `2–9` median `1.007`
+(`0.873`–`1.065`), `10–30` — `1.013`, `31–99` — `1.000`, `100–499` —
+`0.997`, `500–999` — `1.002`; `TE` medians — `0.956` (`2–9`), `0.995`
+(`10–30`), `0.990` (`31–99`), `0.995` (`100–499`), `1.000` (`500–999`),
+with the extremes sitting on the zeros of `C_TE`, where the ratio is
+meaningless. So `210×` is a property of one mode where SW and ISW almost
+cancel, not an excess of power: in `C_l` it is `+6.5%` at `l = 2` and
+`−12.7%` at `l = 4`, and a fraction of a percent for `l ≥ 31`.
+
+It was also checked that the extra field does not silently drop out of the
+equations: `field_rhs`/`rhs_full` in `cmb11b.py` contain `chi`, `chip`,
+`dc`, `m_pert` and couple them to `Dc`, `vc`, `Psi` (lines 282–324). So the
+agreement with CAMB is a property of the model, not a silent reduction to
+ΛCDM.
+
+⚠️ First pass: the numbers come from a December checkpoint without code
+and background hashes; they enter the canon as a result only after the
+family run with `th_sha256/bg_sha256`. No gate is touched.
+
 **Status.** G0 passes at both `k`. Next: the Planck control in 16 shards
 (`lmax 2708`, 2267 points), the family run, merge, G4 and the lensed χ²
 over 613 bins. Criterion 4 is not met.
