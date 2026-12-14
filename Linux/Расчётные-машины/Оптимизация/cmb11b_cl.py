@@ -480,7 +480,10 @@ def main():
         if not args.no_sync and not checkpoint.exists():
             restore_checkpoint(checkpoint)
         bg_sha = sha256_file(bg_path)
-        grid_sha = (sha256_file(Path(M.RUN) / args.grid_file)
+        # Хэш — того файла, который реально загружен (строка выше читает
+        # args.grid_file от cwd).  Path(M.RUN) давал FileNotFoundError на
+        # runner'е, где сетка лежит в Оптимизация/, а не в Данные-КМВ.
+        grid_sha = (sha256_file(Path(args.grid_file))
                     if args.grid_file else None)
         TH, EH, PH, done, nfev_tc, nfev_full = load_checkpoint(
             checkpoint, ks, args.lmax, args.tag,
