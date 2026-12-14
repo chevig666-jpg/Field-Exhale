@@ -1072,8 +1072,8 @@ and `g0_verdict_*.json`, the numbers do not change.
 16/16 shards, merge — `pass_ = true`; the JSON
 `g0_verdict_g0_k03_nlog2000_20261213.json` (`sha256 474288d1…`) was
 placed in `диагностика_20261212/` together with the log. Against the
-local merge of the first slices: `2.2764934950648844·10⁻⁵` (first run)
-and `2.276493495075985·10⁻⁵` (green) — `1.1·10⁻¹⁶` absolute,
+local merge of the first slices: `2.276493495075985·10⁻⁵` (first run)
+and `2.2764934950648844·10⁻⁵` (green) — `1.1·10⁻¹⁶` absolute,
 `4.9·10⁻¹²` relative: different runners recomputed the slices. The same
 background as ARM/x86 in the cross-check; the canon rounds to
 `2.276·10⁻⁵`, and that rounding is stable under recomputation.
