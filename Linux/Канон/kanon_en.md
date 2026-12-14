@@ -1233,6 +1233,35 @@ agreement with CAMB is a property of the model, not a silent reduction to
 
 ⚠️ Status — for the record only. No gate is touched.
 
+**What exactly is predicted, and what is not yet understood (14.12.2026).**
+A methodological note, not a result. The channel's equations are closed:
+the field `χ` with mass `m = 0.9 H0` and coupling `δc = 0.06` enters in
+four places — Poisson (the addition `√6E²xχ′ + m²uχ` and the denominator
+`k² − 3a²E²x²`), the dark-matter continuity equation (`δc·H·χ′`), the
+dark-matter Euler equation (fifth force `δc·k·χ` and drag), and the
+field's own equation sourced by `−3δcΩcDc − 6δcΩcΨ`. So *what* is
+predicted is defined: `C_l^TT/TE/EE` and lensing, with the sign and shape
+of the deviation registered on 06.12 (TT below the control at `l ≲ 30`,
+a smooth peak shift of order `0.6%`, no sign-flipping oscillations, a
+signal only if TT/TE/EE agree).
+
+What is not understood is which part of the curve comes from which term.
+That needs a control with the same geometry and the coupling switched
+off, and there is none: r3 (coupling off in perturbations only) gives
+`6.87·10³¹` at `k = 1.39·10⁻⁴` — another theory around a foreign
+trajectory; r4 (a self-consistent background without coupling) lets `x`
+decay as `a⁻¹`, and the pole sweeps the low block. Hence the numbers
+"family versus the Planck background" (`+6.5%` at `l = 2`, etc.) mix `ε`
+and `μ` and cannot be attributed to the field. The Planck control answers
+a different question — whether the machine is correct (G1), not whether
+the model is right. The 06.12 prediction ("TT below the control at
+`l ≲ 30`") is not tested by those numbers: their comparison base is
+different.
+
+To understand it: (1) an admissible control — another background branch
+or calibration; (2) term-by-term ablation on one background; (3) separation
+of `ε` and `μ`; (4) a check that the rows `k > 0.2877` do not dominate.
+
 **Status.** G0 passes at both `k`. Next: the Planck control in 16 shards
 (`lmax 2708`, 2267 points), the family run, merge, G4 and the lensed χ²
 over 613 bins. Criterion 4 is not met.
