@@ -347,7 +347,13 @@ def _camb_params(bg, lmax, *, lensing):
     if nnu is not None:
         kw["nnu"] = nnu
     p.set_cosmology(**kw)
-    p.set_for_lmax(lmax, lens_potential_accuracy=2 if lensing else 0)
+    # nonlinear=False обязателен: set_for_lmax при nonlinear=None включает
+    # set_nonlinear_lensing(True), т.е. эталонный C_L^phiphi становится
+    # нелинейным (halofit). Наш конвейер линейный; сверка 15.12.2026:
+    # T2_nl/T2_lin = 1,0000 / 1,199 / 2,335 / 3,890 при k = 0,3/0,5/1,0/2,0,
+    # а C_L^phiphi ours/lin = 0,997…1,000 против ours/nl = 0,614…1,000.
+    p.set_for_lmax(lmax, lens_potential_accuracy=2 if lensing else 0,
+                   nonlinear=False)
     p.DoLensing = bool(lensing)
     p.set_accuracy(AccuracyBoost=2.0)
     p.Accuracy.BessIntBoost = 10.0
