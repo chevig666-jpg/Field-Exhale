@@ -4430,7 +4430,7 @@ extracted. Criterion 4 is **not met**; χ² does not close it.
 
 **The former "M\* = 1,11 ± 0,21, Δχ² = −3,4" is not reproduced:** −3,4 was measured relative to a ΛCDM with a fixed Ωm = 0,314 and means a return to the ΛCDM optimum, not a gain (contradictions 10–11).
 
-**Where criterion 4 stands (2.9).** Gates G0–G4 are registered; G0 passes at both `k` (`k = 0.02`: `1.021·10⁻⁵`; `k = 0.3`: `2.276·10⁻⁵` against the `10⁻⁴` threshold), so the Planck control is unblocked and is the next step. Until G1–G3 have run, the family lensed spectrum and the 613-bin lensed χ² still do not exist. Criterion 4 is **not met**; 2.9 does not change the numbers of §8 — it records the state of the pass.
+**Where criterion 4 stands (2.14).** Gates G0–G4 are registered; G0 passes at both `k` (`k = 0.02`: `1.021·10⁻⁵`; `k = 0.3`: `2.276·10⁻⁵` against the `10⁻⁴` threshold) and the Planck control has been computed. With the linear reference (2.13) G1 passes (`0.0224%`/`0.0550%`), G2-chain passes (`2.14%`/`0.29%`), G3 passes; G2-end-to-end is registered as a source measurement (`3.29%`/`6.78%`), not a gate. Criterion 4 is **not met**: the family run is unblocked but not started; there is no lensed family spectrum and no 613-bin lensed χ²; G4 is still ahead.
 
 ---
 

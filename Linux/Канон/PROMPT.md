@@ -388,6 +388,17 @@ $V cmb11b.py --transfer --k <k>      # single-k diagnostic
 $V cmb11b_cl.py --help               # grid flags, tags, --only-index
 ```
 
+Gates and diagnostics on a finished merge (canon 2.11–2.14):
+
+```bash
+$V gates_band.py <merge.npz> --ref ../../Данные-КМВ/camb_linear_ref_l2508_20261215.npz
+$V g2_chain.py   <merge.npz> --ref ../../Данные-КМВ/camb_linear_ref_l2508_20261215.npz
+$V g2_ee_decomposition.py <merge.npz>
+```
+
+`g2_chain.py` prints the chain number on three references; the canonical one is
+the frozen `@2508` file, the same as `gates_band.py --ref`.
+
 `--test` and `--transfer` do not build `C_l`. The production grid size comes from
 the step 1 criterion, not from an old command or checkpoint. Do not run the
 production grid before steps 0 and 1 pass.
