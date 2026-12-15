@@ -420,6 +420,22 @@ Comparing with CAMB is a method, not a factor to remember:
 - If the shape matches but the amplitude does not, the cause is a convention, a
   unit or a component balance, not "noise".
 
+Indexing and reference grids: CAMB arrays are zero-based — index `l` is multipole
+`l`, length `lmax+1` — while our arrays start at `l = 2`. Align before dividing.
+`clpp` from `get_lens_potential_cls` and the lensed arrays from
+`get_lensed_scalar_cls` are zero-based; `delta_p_l_k` is on a sparse `L` grid
+(2…2908, 98 points), not on our dense `l`, so a pointwise `PH/T2` ratio compares
+different multipoles — use the integral.
+
+Band gates: `f_b = |ΣΔC_ref| / Σ|ΔC_ref|` is computed from the reference *before*
+the run, per band. Bands with `f_b < 0.2` are marked input-sensitive in the
+preregistration: they do not judge an input on their own, and a lensing-chain
+verdict is always computed with fixed reference inputs. In such bands a
+0.01–0.02% reference difference becomes 3–5% of the band ratio
+(`[2350,2400)` TT, `[2300,2350)` EE), so the number is only as good as the
+reference; always register which reference file it belongs to. The G2 split
+(chain vs end-to-end) is canon 2.14.
+
 Unit traps to check in `4.9` before forming `x*` or `chi*`: `k` in Mpc^-1 versus
 `H0`; `x*` from `k/H0`; `chi*` versus `r*`. The grid density argument is also in
 `4.9`; a coarse grid does not support a `C_l` verdict.

@@ -1511,6 +1511,270 @@ The G0–G4 thresholds are unchanged.
 `family_l2708_20261213` was not started; the G0–G4 thresholds are
 unchanged.
 
+2.12 — 15.12.2026: the `k > 0.3` tail was computed and merged on the
+Planck control; G1 FAIL, G2 (bands) FAIL, G3 PASS. Criterion 4 is not
+met; the family run was not started.
+
+**Run.** `49473638373`, branch `cmb-tail-20261214` = `56b08fe` (after
+the relative-path fix), 16/16 shards `success`, merge `success`. Tail:
+71/71 points, `k = 0.30914…2.52446` Mpc⁻¹, `Δln k = 0.03`, sha256
+`e77b17c6…`, `bg de5231f9…`, `n_uniform 80000`, `hierarchy_lmax 0`,
+`factor 1.3`. Artifact `final-stage1_planck_weyl_tail_20261215b` —
+110,717,203 bytes; tail checkpoint 4,620,800 bytes. Merge product
+149,269,850 bytes, sha256 `996596a5…`; the file name is
+`cmb11b_cl_stage1_planck_weyl_l2708_bf_20261214.npz` (the workflow
+names the product by `block_tag`; this is a name defect, not a number
+defect: the canonical block of 14.12 lies separately and was not
+overwritten).
+
+**Gates.** G1: TT `1.0954%` at `l = 2508`, EE `0.4855%` at `l = 2417` —
+both above `0.2%`, FAIL. First EE exceedance of `0.2%` — `l = 1549`
+(was 1234), 407 points exceed (was 781). G2 by bands
+(`prereg_g2_band_20261214.md`, 30 bands of 50): TT `153.78%` in
+`[1800,1850)`, EE `14.95%` in `[1200,1250)` — FAIL. G3: TE
+`2.2380% ≤ 5%`, zeros `11/11`, `max Δl = 0.30` at `l = 548`, median
+`0.11` — PASS. Unlensed EE `0.8928%` at `l = 9` (the baseline did not
+move).
+
+**What the tail gave.** `C_L^φφ` ours/CAMB: `0.8429` (1000), `0.7548`
+(1500), `0.6784` (2000), `0.6141` (2500) — was `0.7736`, `0.5843`,
+`0.3860`, `0.2115`. The direction is right, the magnitude is not:
+`≈ 1.0` was expected, because in CAMB `k > 0.3` carries 79% of the
+integral at `L = 2500`. The cumulative share of our integral at
+`L = 2500`: `k ≤ 0.3` — `34.4%`, `≤ 0.5` — `79.5%`, `≤ 1.0` — `97.6%`;
+CAMB — `20.7 / 53.3 / 85.4%`.
+
+**The cause is not the k range.** The ratio of our `PH` to the CAMB
+transfer `delta_p_l_k[2]` at `L = 2500` is `1.500` (normalization) at
+`k = 0.2…0.3` and falls smoothly with `k`: `1.486` (0.30), `1.33`
+(0.43), median `0.83` (0.5–1.0), `0.46` (1–2), `0.34` (2–2.6); the
+log-log slope over `0.3…2.6` is `−0.80`. That is, the `k ≤ 0.3` block
+agrees with CAMB exactly, and the tail loses amplitude the more, the
+larger `k`. The fall starts before the `LMAX` change (already at
+`k = 0.309` with `LMAX = 120`). The contribution to `C_L^φφ` in bins of
+`k` (phase-independent) shows that the deficit is a smooth function of
+`k` alone: at `k > 1` the ratio of contributions is almost independent
+of `L` (`0.055…0.084` at `L = 1000…2500`), i.e. the transfer `Φ_W(k)`
+is lost, not the late evolution.
+
+The 15.12 diagnostics excluded: source sampling in `χ` (grid `N`
+2498 → 9698 changes `PH` by `0.13%` at `k = 0.5` and `0.67%` at
+`k = 1.0`; the recombination `Δχ` is `0.11` Mpc — the earlier estimate
+"22 Mpc" in that record is wrong), the hierarchy (`LMAX = 120` versus
+`183/364`: `0.16%` and `0.72%`) and the quadrature (`n_uniform`
+10000 → 20000: no change). The initial condition is verified:
+`Φ_init = 1.0000` at all `k`, `kη(a_start) ≤ 1.1`, the modes are
+outside the horizon at the start. The test `a_start = 10⁻⁹` is invalid:
+the background table starts at `a = 10⁻⁶`, `Hc` is extrapolated wrongly
+by `10⁴`, so the scale `0.057` proves nothing.
+
+`get_time_evolution("Weyl")` from CAMB returns `k²Φ`; the integral of it
+by `lens_potential_source` reproduces `delta_p_l_k[2]` at `k = 0.2` as
+`1.0000`, at `0.5` — `0.78`, at `1.0` — `0.41`, independent of `n` and
+`χ*`, which corresponds to Gaussian smoothing `σ ≈ 1.4` Mpc. As a
+reference at `k > 0.3` this output is unusable; the projector on the
+same source reproduces the direct integral. The cause of the failure is
+not established; the thresholds are not changed, the family run is
+blocked.
+
+2.13 — 15.12.2026: the CAMB reference was nonlinear; the "PH deficit" is
+retracted, the gates recomputed. G1 PASS, G2 TT PASS, G2 EE FAIL, G3
+PASS. Criterion 4 is not met.
+
+**Cause.** `_camb_params` called
+`set_for_lmax(lmax, lens_potential_accuracy=2 if lensing else 0)`
+without `nonlinear`. In CAMB 2.0.5 `nonlinear=None` means not "linear"
+but `set_nonlinear_lensing(True)`: `p.NonLinear = NonLinear_lens`
+(halofit). The reference `C_L^φφ` and `T2` were nonlinear, our pipeline
+is linear. Hence the whole `PH` "failure" at `k > 0.3` and the growing
+deficit with `L`.
+
+**Numbers.** `T2_nl/T2_lin` at node `L = 2908`: `1.0000` (k=0.30),
+`1.1987` (0.49), `2.3351` (0.99), `3.8904` (1.99). `C_L^φφ` ours /
+nonlinear CAMB: `1.0005` (L=2), `0.9960` (100), `0.9023` (500), `0.8429`
+(1000), `0.6784` (2000), `0.6141` (2500) — these are the numbers of
+2.12. Against linear CAMB: `1.0005 / 0.9995 / 0.9971 / 0.9992 / 0.9980 /
+0.9971`. Agreement `0.3–0.5%` over the whole range.
+
+**Fix.** `p.set_for_lmax(..., nonlinear=False)` in `_camb_params` plus
+the assert `p.NonLinear == NonLinear_none` in `camb_linear_ref.py`. The
+physics of our pipeline did not change: `cmb_sha256 = 610e8c14…` is the
+same. `limber_phi_lmin = 100` and `10⁶` give identical `C_phiphi` bit
+for bit — Limber does not enter the reference.
+
+**Gates after the fix** (the same merge npz, `gates_band.py`, full log):
+G1 TT `0.0224%` at `l = 2202`, EE `0.0550%` at `l = 2358`, no
+exceedances of `0.2%` — both PASS. G2 by bands: TT `3.2875%` in
+`[1050,1100)` — PASS; EE `6.7847%` in `[2300,2350)` — FAIL. G3
+`0.1834%`, zeros `11/11`, `max Δl = 0.30` — PASS. Unlensed EE `0.8928%`
+at `l = 9` (unchanged).
+
+**Cause of G2 EE — not lensing.** One operator `lensed_cls`, one
+`lmax = 2708`, changing one input at a time (the reference is CAMB with
+the same inputs and the same `C_phiphi`): all ours `6.7365%` in
+`[2300,2350)`; only TT ours `0.3584%`; only TE ours `0.3584%`; only EE
+ours `6.7365%`; all CAMB `0.3584%` (this is the contribution of our
+`C_phiphi`). That is, G2 EE catches an error of our unlensed `EE` of
+order `10⁻³` (oscillating with the acoustic period), not `C_phiphi` and
+not the operator. Our `C_phiphi` at fixed inputs gives `0.36%` — three
+times better than the threshold. The band `[2300,2350)` has a reduction
+`|S|/Σ|ΔC| = 0.117`, i.e. it amplifies the input error `8.6` times.
+Reproduced by `g2_ee_decomposition.py`.
+
+**Tail confirmed.** On the CAMB `EE` (a pure lensing chain, ours only
+`C_phiphi`): `14.77%` without the tail → `3.60%` with the tail in
+`[2300,2350)`. At `L = 2500` the tail carries `66%` of `C_phiphi`
+(`pp_base/pp_full = 0.344`). Without the tail G2 fails even on CAMB
+inputs — the tail is mandatory.
+
+**A separate reference file.** The block
+`cmb11b_cl_stage1_planck_weyl_l2708_bf_20261214.npz` (147,730,324 bytes,
+sha256 `695c5dc1…`) was not overwritten: its `Cl_camb_*` fields were
+computed with `NonLinear_lens` and are unusable for the gates. The
+linear reference is `Данные-КМВ/camb_linear_ref_l2508_20261215.npz`
+(144,842 bytes, sha256 `3de959cc…`, `params_sha256 4dbb33fb…`), fields
+`*_linear`, `nonlinear = "NonLinear_none"`, parameters and `bg_sha256`
+inside. Check: all seven arrays coincide with the live
+`camb_lensed_ref(2508)` bit for bit (`max|Δ| = 0`); `gates_band.py --ref`
+reproduces the numbers above. The reference is computed at
+`lmax = 2508`, like the live call: at `lmax = 2708` `set_for_lmax`
+changes the `k` grid, and `C_phiphi` at `L = 500` shifts by `0.5%`.
+
+**What is retracted.** (1) "The `PH` deficit at `k > 0.3`" — an artifact
+of the nonlinear reference; the cause is closed. (2) "`get_time_evolution`
+smooths the source with `σ ≈ 1.4` Mpc" — the comparison was against the
+nonlinear `T2`; moreover, `delta_p_l_k` in CAMB 2.0.5 is returned on a
+sparse `L` grid (2…2908, 98 points: 2…18 step 1, then 21, 23, …, 90,
+then 110…2900 step 50), while `PH` is on a dense one, so the pointwise
+`PH/T2` in 2.12 compared different `l` and different quantities. Only
+the integral `C_phiphi` is valid; it converges at `0.3%`. The conclusion
+about smoothing is withdrawn, not refuted: it needs a separate correct
+test. (3) The G1/G2 verdicts of 2.12 are withdrawn: they were computed
+against the nonlinear reference.
+
+**A limitation for step 5.** Our pipeline is linear. Nonlinear lensing
+is real physics: halofit changes `C_L^φφ` by up to `60%` at `L = 2500`
+and the lensed `C_l` at `l ≳ 1000`. For the χ² against Planck data this
+must either be accounted for (the linear ratio of the family model to GR
+on top of a nonlinear GR baseline), or explicitly written into the
+limitations of the paper: "comparison in the linear approximation,
+nonlinear lensing not included".
+
+**Status.** G1 PASS (TT, EE), G2 TT PASS, G2 EE FAIL (the cause is the
+`EE` source, not lensing), G3 PASS. Criterion 4 is not met; the family
+run is blocked. The `5%` threshold was not changed; the preregistration
+is not edited after the fact. The decision on G2 EE is the user's:
+either accept the failure, or redefine the gate in a separate dated
+record for the lensing chain with fixed inputs (`0.36%`), leaving the
+end-to-end `6.78%` as a measured limitation of the `EE` source.
+
+2.14 — 15.12.2026: G2 is split into chain and end-to-end; the 5%
+threshold is unchanged. G1 PASS, G2-chain PASS (TT, EE), G3 PASS;
+criterion 4 is not closed until G4.
+
+**Decision.** G2 is no longer one test. Over the same 30 bands
+`[1000,1050)…[2450,2500)` and both spectra two numbers are computed:
+
+- **G2-chain** — reference inputs (CAMB), only our `C_L^φφ` is free; the
+  threshold is the old one, `5%`; this is a gate.
+- **G2-end-to-end** — our inputs and our `C_L^φφ`; the number is recorded
+  as a measurement of the source, not a gate.
+
+The reason is the decomposition (`g2_ee_decomposition.py`): in the band
+`[2300,2350)` replacing only `EE` lowers `6.74%` to `0.36%`, replacing
+`TT` or `TE` changes nothing; the band reduces the sum of increments by
+`1/0.117 = 8.6` times. The gate was meant as a test of the chain, but
+with our inputs it measured the input.
+
+**Numbers.** The chain is `g2_chain.py` on the frozen `@2508` reference,
+the same one as in G1 and G2-end-to-end; the end-to-end is the frozen
+gate log `@2508`:
+
+| test | TT | EE |
+|---|---|---|
+| G2-chain `@2508` | `2.14%` `[2350,2400)` PASS | `0.29%` `[1050,1100)` PASS |
+| G2-end-to-end `@2508` | `3.29%` `[1050,1100)` | `6.78%` `[2300,2350)` |
+| G1 (unchanged) | `0.0224%` (l=2202) | `0.0550%` (l=2358) |
+| G3 (unchanged) | — | `0.1834%`, zeros `11/11` |
+
+The same chain comparison gives three numbers depending on the
+reference: `2.14%/0.29%` on the frozen `@2508`, `2.74%/0.36%` on the
+operator reference (CAMB inputs, CAMB `C_phiphi`, the same `lensed_cls`)
+and `2.50%/3.60%` against native `@2708` (`get_lensed_scalar_cls` in the
+same call). All three PASS. The spread is not physics: the bands
+`[2350,2400)` (TT) and `[2300,2350)` (EE) reduce the sum of increments
+(`f_b = 0.46` and `0.117`), so a `0.01–0.02%` pointwise reference
+difference in these bands gives `3–5%` in the ratio. The difference native `@2708`
+versus the frozen `@2508` (`4.87%` TT, `3.47%` EE) is two CAMB runs with
+different `lmax`, not a signal. The canonical number is on the frozen
+`@2508`: it is the same reference for G1, G3 and the end-to-end test,
+and it is a file with a sha256. Log —
+`Отчёты-расчётов/логи_20261215/g2_chain_20261215.log`.
+
+`f_b = |ΣΔC|/Σ|ΔC|`: `0.117` (EE `[2300,2350)`), `0.125` and `0.118`
+(TT `[1050,1100)` and `[1800,1850)`); `f_b < 0.2` — `[1050,1100)` and
+`[1800,1850)` in TT, `[2300,2350)` in EE.
+
+**A correction to 2.13.** The phrase "three times better than the
+threshold" referred to the `1%` variant, not to `5%`: against `5%` the
+chain `0.36%` is better by `14×`. The number `0.36%` is the operator
+reference; on the frozen reference the same comparison gives `0.29%`.
+
+**Why not a 1% threshold.** The chain on TT gives `2.14%` (`2.74%` on
+the operator reference), not `0.36%`: the band `[2350,2400)` amplifies a
+sub-percent `C_phiphi` difference several times (`f_b = 0.46`), and this
+is above CAMB's convergence. A `1%` threshold lies below the
+measurability floor of the band and would turn PASS into FAIL. So the
+threshold stays `5%`; only the object of measurement changed. The rule
+"exclude bands with strong cancellation" is rejected: it would exclude
+`[1050,1100)` in TT, where the end-to-end maximum lives, and keep
+`[2350,2400)`, where the chain maximum lives; it is a free parameter
+chosen after the result.
+
+**Why this is not tuning.** The end-to-end numbers remain forever:
+`3.29%` (TT), `6.78%` (EE). G1 was not changed and still tests the
+end-to-end increment pointwise at `0.2%`; it passes at
+`0.0224%`/`0.0550%`. The end-to-end test is not cancelled but is
+performed by a stricter pointwise test; G2-end-to-end is another
+weighting of the same data. The numbers `6.7847%` (gate, frozen `@2508`)
+and `6.7365%` (decomposition, operator reference) differ by `0.05` p.p.
+— a different reference, not different physics; both live in the canon
+with that note.
+
+**The source limit.** Our unlensed `EE` against linear CAMB: pointwise
+max `5.6·10⁻³` (`l=546`), median `5.6·10⁻⁴`, in 50-wide bands max
+`1.1·10⁻³` (`[2450,2500)`); `TT` — `4.8·10⁻³` / `6.9·10⁻⁴` /
+`2.1·10⁻³`. The fit `fr = a + b·dlnC/dl` explains `94%` of the `EE`
+variance at `l>2000` (`δl ≈ 0.11`, i.e. `ε ≈ 5·10⁻⁵` in scale), `52%`
+at `l=1000…1500` and no more than `19%` below `l=1000`. The
+second-derivative fit explains nothing (`rms/sig = 0.94…1.00`). That
+is, the high-frequency part looks like a scale shift, the low-frequency
+part is neither a shift nor smoothing; the nature below `l=1000` is not
+established (`prereg_ee_source_20261215.md`).
+
+**The family-signal zone.** In 50-wide bands the error at `l=200…1000`
+is `≤7.2·10⁻⁴` (EE) and `≤3.6·10⁻⁴` (TT) against the signal `~6·10⁻³`
+— a margin of `8–17×`. At `l=1000…2500` — `1.1·10⁻³` and `2.1·10⁻³`
+(margin `3–5×`). Pointwise at `l≈550` the `EE` error `5.6·10⁻³` is
+comparable to the signal: pointwise claims about the family signal are
+not allowed there, comparison only in bins.
+
+**The chain cannot be assembled from the `@2508` reference.** When the
+inputs and `C_phiphi` are truncated at 2508, even the reference's own
+`C_phiphi` gives `140%` (TT) and `35%` (EE) in the bands: the lensing
+operator needs inputs up to `2708`. Therefore the inputs and `C_phiphi`
+are computed by the live CAMB `@2708`, and `@2508` serves only as the
+comparison reference.
+
+**A rule for the future.** `f_b` is computed from the reference before
+the run; bands with `f_b < 0.2` are marked input-sensitive in the
+preregistration; a chain verdict is always computed with fixed inputs.
+Added to PROMPT §9.
+
+**Status.** G1 PASS, G2-chain PASS (TT, EE), G2-end-to-end registered,
+G3 PASS. The block on the family run is lifted; criterion 4 is not
+closed until G4. The G0–G4 thresholds were not changed.
+
 2.8 — 13.12.2026: Weyl pass; gates G0–G4 registered; G0(k = 0.02) PASS,
 G0(k = 0.3) FAIL and the quadrature fix; criterion 4 is not met.
 
