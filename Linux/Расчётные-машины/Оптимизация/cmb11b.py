@@ -13,7 +13,7 @@ from __future__ import annotations
 import argparse, math, os, sys, time
 import numpy as np
 from scipy.integrate import solve_ivp
-from scipy.interpolate import CubicSpline
+from scipy.interpolate import CubicSpline, make_interp_spline
 from scipy.special import spherical_jn
 
 RUN = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..",
@@ -51,6 +51,41 @@ A_START = 1e-6
 A_TC = 1.0 / 20001.0
 
 
+class _SplitSpline:
+    """Пятая степень в глубине таблицы, кубическая на последнем грубом шаге.
+
+    Последний интервал семейного фона (z < 0.001) в 100 раз шире соседних;
+    глобальный quintic-сплайн на нём раскачивается.  Кубический сплайн
+    локален и на этом хвосте даёт согласованные производные, а quintic
+    на рабочем диапазоне — точные первые производные у левого края N0
+    (кубический там теряет ~5e-6 в rc' и dlnE).  См. диагностику
+    15.12.2026: без этого производные фона расходились с ОДУ до 6e-6.
+    """
+
+    def __init__(self, hi, lo, xsplit):
+        self.hi = hi
+        self.lo = lo
+        self.xsplit = float(xsplit)
+
+    def __call__(self, x):
+        arr = np.asarray(x)
+        if arr.ndim == 0:
+            val = float(arr)
+            spl = self.lo if val > self.xsplit else self.hi
+            return float(spl(val))
+        return np.where(arr > self.xsplit, self.lo(arr), self.hi(arr))
+
+    def derivative(self):
+        return _SplitSpline(self.hi.derivative(), self.lo.derivative(),
+                            self.xsplit)
+
+
+def _family_spline(N, values):
+    hi = make_interp_spline(N, values, k=5)
+    lo = CubicSpline(N, values)
+    return _SplitSpline(hi, lo, N[-2])
+
+
 class Bg:
     def __init__(self, fn):
         d = np.load(fn)
@@ -77,9 +112,17 @@ class Bg:
         self.m_bg = float(d["m_bg"]) if "m_bg" in d.files else 0.0
         self.m_pert = float(d["m_pert"]) if "m_pert" in d.files else self.m_bg
         if self.family:
-            self.u = CubicSpline(N, d["u"])
-            self.x = CubicSpline(N, d["x"])
-            self.dlnE = CubicSpline(N, d["dlnE"])
+            # Согласованные производные семейного фона (диагностика
+            # 15.12.2026): Hc, rho_c, u, x — split quintic/cubic; dlnE
+            # берётся как Hc'/Hc - 1 из того же сплайна, а не из
+            # np.gradient в таблице (расходились на 6e-6 у N0).
+            self.Hc = _family_spline(N, d["H_conf"])
+            self.rc = _family_spline(N, d["rho_c"])
+            self.u = _family_spline(N, d["u"])
+            self.x = _family_spline(N, d["x"])
+            _Hc_deriv = self.Hc.derivative()
+            self.dlnE = (lambda _N, _h=_Hc_deriv, _H=self.Hc:
+                         float(_h(_N))/float(_H(_N)) - 1.0)
             self.neff = float(d["neff"]) if "neff" in d.files else np.nan
             self.neff_eff = (float(d["neff_eff"]) if "neff_eff" in d.files
                              else np.nan)
@@ -242,36 +285,44 @@ def unpack_tc_fam(y, k, b):
     Dg, qg, Dc, vc, Dr, qr, Pr = y[:7]
     n = 7 + (LMAX - 2)
     G = y[7:n]
-    chi, chip = y[n], y[n+1]
+    chi, chip, Phi = y[n], y[n+1], y[n+2]
     Db = 0.75*Dg
     vb = 0.75*qg
-    return Dg, qg, Dc, vc, Db, vb, Dr, qr, Pr, G, chi, chip
+    return Dg, qg, Dc, vc, Db, vb, Dr, qr, Pr, G, chi, chip, Phi
 
 
 def unpack_full_fam(y, k):
     Dg, qg, Pg, J, Dc, vc, Db, vb, Dr, qr, Pr, G, E = unpack_full(y, k)
-    chi, chip = y[-2], y[-1]
-    return (Dg, qg, Pg, J, Dc, vc, Db, vb, Dr, qr, Pr, G, E, chi, chip)
+    chi, chip, Phi = y[-3], y[-2], y[-1]
+    return (Dg, qg, Pg, J, Dc, vc, Db, vb, Dr, qr, Pr, G, E,
+            chi, chip, Phi)
 
 
 def metric_fam(Dg, qg, Dc, vc, Db, vb, Dr, qr, Pg, Pr, k, a, Hc,
-               rc, rb, rg, rn, chi, chip, u, x, E, m_bg, dc):
+               rc, rb, rg, rn, chi, chip, u, x, E, m_bg, dc, Phi=None):
     """Метрика семейного фона с полем: delta_phi и q_phi учтены явно.
 
     delta_phi = sqrt(6) E^2 x chi_N + m^2 u chi - 6 E^2 x^2 Psi,
     q_phi     = k phi' chi / a = k E sqrt(6) x chi / a.
     Множитель k обязателен: q в коде — (rho+p) theta/k, а не T^0_i/(i k).
     Член -6 E^2 x^2 Psi решается неявно вместе с уравнением Пуассона.
+
+    В регулярной форме Phi переносится в состоянии (Phi=Phi): ограничение
+    Пуассона не делится на 2(k^2 - 3 a^2 E^2 x^2), которое проходит через
+    ноль около N=-3.29, а используется как начальное/диагностическое.
+    Алгебраическая ветвь Phi=None оставлена только для диагностики:
+    на ранних временах она теряет ~8 знаков при сокращении A.
     """
     delta_f = rg*Dg + rn*Dr + rb*Db + rc*Dc
     q_f = rg*qg + rn*qr + rb*vb + rc*vc
     Pi = rg*Pg + rn*Pr
     drho0 = SQ6*E*E*x*chip + m_bg*m_bg*u*chi
     q_phi = k*E*SQ6*x*chi/a
-    denom = 2.0*(k*k - 3.0*a*a*E*E*x*x)
-    A = (delta_f + drho0 + 3.0*Hc*(q_f + q_phi)/k
-         + 6.0*E*E*x*x*a*a*Pi/(k*k))
-    Phi = -a*a*A/denom
+    if Phi is None:
+        denom = 2.0*(k*k - 3.0*a*a*E*E*x*x)
+        A = (delta_f + drho0 + 3.0*Hc*(q_f + q_phi)/k
+             + 6.0*E*E*x*x*a*a*Pi/(k*k))
+        Phi = -a*a*A/denom
     Psi = Phi - a*a*Pi/(k*k)
     Phi_p = a*a*(q_f + q_phi)/(2.0*k) - Hc*Psi
     delta = delta_f + drho0 - 6.0*E*E*x*x*Psi
@@ -305,14 +356,15 @@ def rhs_tc_fam(N, y, k, b):
     rg = 3.0*b.Og*a**-4; rn = 3.0*b.Onu*a**-4
     u = float(b.u(N)); x = float(b.x(N)); dlnE = float(b.dlnE(N))
     Oc = rc/(3.0*E*E)
-    Dg, qg, Dc, vc, Db, vb, Dr, qr, Pr, G, chi, chip = unpack_tc_fam(y, k, b)
+    (Dg, qg, Dc, vc, Db, vb, Dr, qr, Pr, G, chi, chip,
+     Phi) = unpack_tc_fam(y, k, b)
     Pg = 0.0
     dPr = -k*(3.0*G[0] - 2.0*qr)/5.0
     Pi = rg*Pg + rn*Pr
     Pi_p = -4.0*Hc*Pi + rn*dPr
     Phi, Psi, Phi_p, delta, q, Pi = metric_fam(
         Dg, qg, Dc, vc, Db, vb, Dr, qr, Pg, Pr, k, a, Hc,
-        rc, rb, rg, rn, chi, chip, u, x, E, b.m_bg, b.dc)
+        rc, rb, rg, rn, chi, chip, u, x, E, b.m_bg, b.dc, Phi=Phi)
     Psi_p = Phi_p - (2.0*a*a*Hc*Pi + a*a*Pi_p)/(k*k)
     dchi, dchip = field_rhs(
         chi, chip, Dc, k, a, Hc, E, dlnE, u, x, b.m_bg, b.m_pert,
@@ -329,7 +381,44 @@ def rhs_tc_fam(N, y, k, b):
     Gp = np.concatenate([G[1:], [0.0]])
     dG = -k/(2*lG+1.0)*((lG+1.0)*Gp - lG*Gm)
     return np.concatenate([[dDg, dqg, dDc, dvc, dDr, dqr, dPr], dG,
-                           [Hc*dchi, Hc*dchip]])/Hc
+                           [Hc*dchi, Hc*dchip, Phi_p]])/Hc
+
+
+def phi_constraint_ld(y, k, b, N):
+    """Phi из пуассоновского ограничения в longdouble (без сокращения).
+
+    Свободная переносимая Phi не навязывает ограничение в RHS, поэтому
+    начальное состояние должно лежать на нём.  Считаем то же выражение,
+    что metric_fam(Phi=None), но в longdouble: прямое вычисление в double
+    теряет ~8 знаков при сокращении A ~ 5.5e20.
+    """
+    (Dg, qg, Dc, vc, Db, vb, Dr, qr, Pr, G, chi, chip,
+     _) = unpack_tc_fam(y, k, b)
+    a = float(np.exp(N)); Hc = float(b.Hc(N))
+    E = Hc/a
+    rc = float(b.rc(N)); rb = 3.0*b.Ob*a**-3
+    rg = 3.0*b.Og*a**-4; rn = 3.0*b.Onu*a**-4
+    u = float(b.u(N)); x = float(b.x(N))
+    ld = np.longdouble
+    a_ld = ld(a); Hc_ld = ld(Hc); E_ld = Hc_ld/a_ld
+    rc_ld = ld(rc); rb_ld = 3*ld(b.Ob)*a_ld**-3
+    rg_ld = 3*ld(b.Og)*a_ld**-4; rn_ld = 3*ld(b.Onu)*a_ld**-4
+    u_ld = ld(u); x_ld = ld(x)
+    Dg_ld, qg_ld, Dc_ld, vc_ld = map(ld, (Dg, qg, Dc, vc))
+    Db_ld, vb_ld, Dr_ld, qr_ld, Pr_ld = map(ld, (Db, vb, Dr, qr, Pr))
+    chi_ld, chip_ld = ld(chi), ld(chip)
+    delta_f = (rg_ld*Dg_ld + rn_ld*Dr_ld + rb_ld*Db_ld
+               + rc_ld*Dc_ld)
+    q_f = (rg_ld*qg_ld + rn_ld*qr_ld + rb_ld*vb_ld + rc_ld*vc_ld)
+    Pi = rn_ld*Pr_ld
+    drho0 = (ld(SQ6)*E_ld*E_ld*x_ld*chip_ld
+             + ld(b.m_bg)**2*u_ld*chi_ld)
+    q_phi = ld(k)*E_ld*ld(SQ6)*x_ld*chi_ld/a_ld
+    k_ld = ld(k)
+    A = (delta_f + drho0 + 3*Hc_ld*(q_f + q_phi)/k_ld
+         + 6*E_ld*E_ld*x_ld*x_ld*a_ld*a_ld*Pi/(k_ld*k_ld))
+    D = 2*(k_ld*k_ld - 3*a_ld*a_ld*E_ld*E_ld*x_ld*x_ld)
+    return float(-a_ld*a_ld*A/D)
 
 
 def initial_tc_fam(k, b):
@@ -342,24 +431,40 @@ def initial_tc_fam(k, b):
     Phi0 = 1.0
     Sig = (4.0/3.0)*(rg+rn) + rb + rc
     # +3E^2 x^2: the family Poisson denominator is k^2 - 3a^2E^2x^2
-    # (metric_fam); without this term v0 targets the base denominator
-    # and gives Phi_i = 1.188 at k = 1e-3, a = 1e-6.
-    v0 = 2.0*k*Phi0*(rg + rn + 0.75*(rb + rc) - k*k/(a*a)
-                     + 3.0*E*E*x*x)/(3.0*Hc*Sig)
-    y = np.zeros(7 + (LMAX-2) + 2)
+    # (metric_fam); без этого члена v0 целил бы в базовый знаменатель.
+    # Вычисляем v0 в longdouble и округляем один раз: при сокращении
+    # A ~ 5.5e20 в ограничении Пуассона 1 ULP v0 даёт ~1e-8 в Phi_alg.
+    ld = np.longdouble
+    a_ld = ld(a); Hc_ld = ld(Hc); E_ld = ld(E); x_ld = ld(x)
+    rc_ld = ld(rc); rb_ld = ld(rb); rg_ld = ld(rg); rn_ld = ld(rn)
+    Sig_ld = (ld(4)/3)*(rg_ld+rn_ld) + rb_ld + rc_ld
+    k_ld = ld(k); Phi0_ld = ld(Phi0)
+    v0_ld = (2*k_ld*Phi0_ld*(rg_ld + rn_ld
+                             + ld(0.75)*(rb_ld + rc_ld)
+                             - k_ld*k_ld/(a_ld*a_ld)
+                             + 3*E_ld*E_ld*x_ld*x_ld)
+             / (3*Hc_ld*Sig_ld))
+    v0 = float(v0_ld)
+    y = np.zeros(7 + (LMAX-2) + 3)
     y[0] = -2*Phi0; y[1] = (4.0/3.0)*v0
     y[2] = -1.5*Phi0; y[3] = v0
     y[4] = -2*Phi0; y[5] = (4.0/3.0)*v0
     y[6] = 0.0
+    # Каноническая конвенция: Phi на старте — из ограничения (а не
+    # литерал 1.0).  Старая алгебраическая формулировка тоже давала
+    # Phi_alg(y0)=1+O(1e-8); литерал 1.0 нарушал ограничение на 20
+    # индексах до ~4e-8 и был бы другой калибровкой амплитуды.
+    y[-1] = phi_constraint_ld(y, k, b, N0)
     return y
 
 
 def state_full_from_tc_fam(y, k, b):
-    Dg, qg, Dc, vc, Db, vb, Dr, qr, Pr, G, chi, chip = unpack_tc_fam(y, k, b)
+    (Dg, qg, Dc, vc, Db, vb, Dr, qr, Pr, G, chi, chip,
+     Phi) = unpack_tc_fam(y, k, b)
     J = np.zeros(LMAX-2)
     E = np.zeros(LMAX-1)
     return np.concatenate([[Dg, qg, 0.0], J, [Dc, vc, Db, vb],
-                           [Dr, qr, Pr], G, E, [chi, chip]])
+                           [Dr, qr, Pr], G, E, [chi, chip, Phi]])
 
 
 def rhs_full_fam(N, y, k, b):
@@ -370,7 +475,7 @@ def rhs_full_fam(N, y, k, b):
     u = float(b.u(N)); x = float(b.x(N)); dlnE = float(b.dlnE(N))
     Oc = rc/(3.0*E*E)
     (Dg, qg, Pg, J, Dc, vc, Db, vb, Dr, qr, Pr, G, E_pol,
-     chi, chip) = unpack_full_fam(y, k)
+     chi, chip, Phi) = unpack_full_fam(y, k)
     polter = 0.1*Pg + 0.6*E_pol[0]
     dPg = -k*(3*J[0] - 2*qg)/5.0 - op*Pg + op*polter
     dPr = -k*(3*G[0] - 2*qr)/5.0
@@ -378,7 +483,7 @@ def rhs_full_fam(N, y, k, b):
     Pi_p = -4.0*Hc*Pi + rg*dPg + rn*dPr
     Phi, Psi, Phi_p, delta, q, Pi = metric_fam(
         Dg, qg, Dc, vc, Db, vb, Dr, qr, Pg, Pr, k, a, Hc,
-        rc, rb, rg, rn, chi, chip, u, x, E, b.m_bg, b.dc)
+        rc, rb, rg, rn, chi, chip, u, x, E, b.m_bg, b.dc, Phi=Phi)
     Psi_p = Phi_p - (2.0*a*a*Hc*Pi + a*a*Pi_p)/(k*k)
     dchi, dchip = field_rhs(
         chi, chip, Dc, k, a, Hc, E, dlnE, u, x, b.m_bg, b.m_pert,
@@ -407,11 +512,13 @@ def rhs_full_fam(N, y, k, b):
     dE[0] = polarization_ell2_rhs(k, op, E_pol[0], E_pol[1], polter)
     return np.concatenate([[dDg, dqg, dPg], dJ, [dDc, dvc, dDb, dvb],
                            [dDr, dqr, dPr], dG, dE,
-                           [Hc*dchi, Hc*dchip]])/Hc
+                           [Hc*dchi, Hc*dchip, Phi_p]])/Hc
 
 
 def solve_k_fam(k, b, N=None, verbose=False, stats=None,
-                rtol1=1e-10, atol1=1e-14):
+                rtol1=1e-10, atol1=1e-14,
+                tc_method="DOP853", full_method="Radau",
+                full_rtol=1e-8, full_atol=1e-12):
     if N is None:
         N = make_grid()
     N = np.asarray(N, dtype=float)
@@ -420,15 +527,16 @@ def solve_k_fam(k, b, N=None, verbose=False, stats=None,
     t0 = time.time()
     eval_tc = np.unique(np.concatenate(
         ([N0], N[(N > N0) & (N < Ntc)], [Ntc])))
-    s1 = solve_ivp(rhs_tc_fam, (N0, Ntc), y0, method="DOP853",
+    s1 = solve_ivp(rhs_tc_fam, (N0, Ntc), y0, method=tc_method,
                    rtol=rtol1, atol=atol1, t_eval=eval_tc, args=(k, b))
     if not s1.success:
         raise RuntimeError("tc: " + s1.message)
     y1 = state_full_from_tc_fam(s1.y[:, -1], k, b)
     eval_full = np.unique(np.concatenate(
         ([Ntc], N[(N > Ntc) & (N < 0.0)], [0.0])))
-    s2 = solve_ivp(rhs_full_fam, (Ntc, 0.0), y1, method="Radau",
-                   rtol=1e-8, atol=1e-12, t_eval=eval_full, args=(k, b))
+    s2 = solve_ivp(rhs_full_fam, (Ntc, 0.0), y1, method=full_method,
+                   rtol=full_rtol, atol=full_atol, t_eval=eval_full,
+                   args=(k, b))
     if not s2.success:
         raise RuntimeError("full: " + s2.message)
     Nsol = np.concatenate([s1.t, s2.t[1:]])
@@ -528,7 +636,7 @@ def source_grid_fam(k, Y, b, N):
     Dr = Y[i]; qr = Y[i+1]; Pr = Y[i+2]; i += 3
     G0 = Y[i]; i += LMAX-2
     E0 = Y[i]; E1 = Y[i+1]; E2 = Y[i+2]
-    chi = Y[-2]; chip = Y[-1]
+    chi = Y[-3]; chip = Y[-2]; Phi = Y[-1]
     E = Hc/a
     rc = np.array([b.rc(n) for n in N])
     rb = 3.0*b.Ob*a**-3
@@ -540,10 +648,6 @@ def source_grid_fam(k, Y, b, N):
     Pi = rg*Pg + rn*Pr
     drho0 = SQ6*E*E*x*chip + b.m_bg*b.m_bg*u*chi
     q_phi = k*E*SQ6*x*chi/a
-    denom = 2.0*(k*k - 3.0*a*a*E*E*x*x)
-    A = (delta_f + drho0 + 3.0*Hc*(q_f+q_phi)/k
-         + 6.0*E*E*x*x*a*a*Pi/(k*k))
-    Phi = -a*a*A/denom
     Psi = Phi - a*a*Pi/(k*k)
     Phi_p = a*a*(q_f+q_phi)/(2.0*k) - Hc*Psi
     delta = delta_f + drho0 - 6.0*E*E*x*x*Psi

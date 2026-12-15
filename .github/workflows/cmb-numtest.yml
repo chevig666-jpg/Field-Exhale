@@ -1,0 +1,91 @@
+name: cmb-numtest
+
+# Фиксированный 20-точечный тест сходимости численных режимов 11b (семья).
+# Правило выбора режима заморожено 15.12.2026 16:00 UTC; 16 шардов,
+# каждый шард считает одну точку (иногда две) для одного режима.
+# Запускается по одному mode за dispatch; артефакты numtest-<mode>-shard-<n>.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "numerical mode name (see cmb_numtest_fixed20_20261215.py)"
+        required: true
+        type: choice
+        options:
+          - ref_bdf
+          - ref_radau
+          - ref_tc_radau
+          - cand_R_tc1e10_a15
+          - cand_R_tc1e10_a17
+          - cand_R_tc1e12_a15
+          - cand_B_tc1e12_a16
+          - cand_B_tc1e12_5e10_a17
+          - cand_B_tc1e12_a17
+          - cand_B_tc1e10_a17
+      nshards:
+        description: "number of shards (fixed 20-point test uses 16)"
+        required: true
+        default: "16"
+      shard_list:
+        description: "JSON array of shard numbers"
+        required: true
+        default: "[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cmb-numtest-${{ inputs.mode }}
+  cancel-in-progress: false
+
+env:
+  GIT_DEFAULT_HASH: sha256
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  MKL_NUM_THREADS: "1"
+  NSHARDS: ${{ inputs.nshards }}
+
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(inputs.shard_list) }}
+    steps:
+      - name: Fetch repository (sha256 repo, shallow, sparse)
+        run: |
+          git init -q --object-format=sha256 .
+          git config core.sparseCheckout true
+          printf 'Linux/Расчётные-машины/Оптимизация/\nLinux/Данные-КМВ/cmb_bg_family_m09_dc006_ai1e8.npz\n' > .git/info/sparse-checkout
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          git fetch -q --depth=1 --filter=blob:none origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install pinned dependencies
+        run: pip install numpy==2.5.5 scipy==1.18.1
+
+      - name: Compute fixed-20 shard
+        env:
+          MODE: ${{ inputs.mode }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          timeout 18600 python3 \
+            "Linux/Расчётные-машины/Оптимизация/cmb_numtest_fixed20_20261215.py" \
+            --mode "$MODE" --shard "$SHARD" --nshards "$NSHARDS" \
+            --out-dir out || test $? -eq 124
+
+      - name: Upload fixed-20 shard
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: numtest-${{ inputs.mode }}-shard-${{ matrix.shard }}
+          path: out/*.npz
+          if-no-files-found: warn
