@@ -37,8 +37,8 @@ import cmb11b as M
 from diag_total import bf_bg
 from cmb11b_cl import atomic_save, append_run_log, sha256_file
 
-PHONE_DATA = "Linux/Данные-КМВ"
-PHONE_LOGS = "Linux/Чекпоинт"
+PHONE_DATA = Path(M.RUN)
+PHONE_LOGS = PHONE_DATA.parent / "Чекпоинт"
 
 _W = {}
 
