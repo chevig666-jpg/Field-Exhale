@@ -49,9 +49,13 @@ on:
         required: true
         default: "1.3"
       n_uniform:
-        description: "uniform chi points for the Weyl projection"
+        description: "uniform chi points for the tail Weyl projection"
         required: true
         default: "80000"
+      block_n_uniform:
+        description: "n_uniform of the 2267-point block checkpoint (must match it)"
+        required: true
+        default: "10000"
       ztc:
         description: "tight-coupling redshift"
         required: true
@@ -199,6 +203,7 @@ jobs:
           PHYS: ${{ inputs.physical_bg && '--physical-bg' || '' }}
           LMAX: ${{ inputs.lmax }}
           NUNIFORM: ${{ inputs.n_uniform }}
+          BLOCK_NUNIFORM: ${{ inputs.block_n_uniform }}
           ZTC: ${{ inputs.ztc }}
           ASTART: ${{ inputs.a_start }}
         run: |
@@ -217,7 +222,7 @@ jobs:
             --grid-file "$BLOCK_GRID" \
             --tag "$BLOCK" --bg-tag "$BG" $PHYS \
             --lmax "$LMAX" --workers 1 --solver LSODA \
-            --n-uniform "$NUNIFORM" --ztc "$ZTC" --a-start "$ASTART" \
+            --n-uniform "$BLOCK_NUNIFORM" --ztc "$ZTC" --a-start "$ASTART" \
             --lensing-tail "$TAIL" \
             --no-sync
 
