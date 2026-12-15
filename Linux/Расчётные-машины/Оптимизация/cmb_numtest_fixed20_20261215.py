@@ -66,6 +66,21 @@ MODES = {
     "cand_B_tc1e10_a17": dict(tc_method="DOP853", rtol1=1e-10,
                               atol1=1e-14, full_method="BDF",
                               full_rtol=1e-10, full_atol=1e-17),
+    # Второй раунд (15.12.2026): изоляция tc при эталонной полной BDF
+    # 1e-12/1e-15 и независимая проверка полной стадии более тугой Radau.
+    "cand_B2_tc1e9": dict(tc_method="DOP853", rtol1=1e-9,
+                          atol1=1e-13, full_method="BDF",
+                          full_rtol=1e-12, full_atol=1e-15),
+    "cand_B2_tc1e10": dict(tc_method="DOP853", rtol1=1e-10,
+                           atol1=1e-14, full_method="BDF",
+                           full_rtol=1e-12, full_atol=1e-15),
+    "cand_B2_tc1e11": dict(tc_method="DOP853", rtol1=1e-11,
+                           atol1=1e-16, full_method="BDF",
+                           full_rtol=1e-12, full_atol=1e-15),
+    "ref_R9": dict(tc_method="DOP853", rtol1=1e-12, atol1=1e-18,
+                   full_method="Radau", full_rtol=1e-9, full_atol=1e-17),
+    "ref_R10": dict(tc_method="DOP853", rtol1=1e-12, atol1=1e-18,
+                    full_method="Radau", full_rtol=1e-10, full_atol=1e-17),
 }
 
 
