@@ -49,8 +49,9 @@ def jac_pattern(lmax, extra=0):
     Состояние: [Dg,qg,Pg, J(3..lmax), Dc,vc,Db,vb, Dr,qr,Pr, G(3..lmax),
     E(2..lmax)] и, у семейного фона (extra=2), [chi,chip] в конце.
     Phi, Psi, Phi_p зависят ровно от Dg,qg,Dc,vc,Db,vb,Dr,qr,Pg,Pr, а у
-    семьи ещё от chi,chip — это 10+extra столбцов, плотных по всем строкам;
-    последние extra строк (dchi,dchip) тоже плотны по этим столбцам.
+    семьи ещё от chi,chip — это 10+extra столбцов, плотных по всем строкам.
+    Последние extra строк (dchi, dchip) плотны по всем столбцам: dchip
+    зависит от E[0] через Psi_p (Pi_p -> dPg -> polter), а dchi = chip.
     J/G/E связаны только с соседями по l.
     """
     n = 3 + (lmax - 2) + 4 + 3 + (lmax - 2) + (lmax - 1) + extra
@@ -67,6 +68,10 @@ def jac_pattern(lmax, extra=0):
                              np.arange(n - extra, n)])
     rows.append(np.repeat(idx, len(border)))
     cols.append(np.tile(border, n))
+    if extra:
+        tail = np.arange(n - extra, n)
+        rows.append(np.repeat(tail, n))
+        cols.append(np.tile(idx, extra))
 
     def tri(a, b):
         ii = np.arange(a, b)
