@@ -1,6 +1,6 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.14, 15.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 2.15, 15.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -1667,6 +1667,53 @@ is not edited after the fact. The decision on G2 EE is the user's:
 either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
+
+2.15 — 15.12.2026: the preregistration of the lensed spectrum and χ² is
+frozen before the numbers are opened; criterion 4 is still not met.
+
+**What is frozen.** `Отчёты-расчётов/prereg_lensed_chi2_20261215.md`,
+15.12.2026, 10:55 UTC, run `49517474300`, 0/16 shards. The subject is only
+what cannot be checked while the run is in progress: the integrity of the
+2708 block, the tail merge, our own `C_φφ`, the lensed spectrum,
+`α_lensed`, and the χ² over 613 bins. `α`, `ε`, `C_φφ@2508`, and G0–G3
+are input, not subject; P2 is not re-tested.
+
+**The run.** G4: the 13.12 thresholds are unchanged, PASS expected
+(`r_i ≤ 10⁻⁶`; the single-point test `1.13·10⁻¹¹`). The shared `TH/EH`
+columns (2508 vs 2708) must match the archive to `10⁻⁸` (expected
+`10⁻¹²`); larger — stop before G4. Tail: `C_φφ(2500)` of the full product
+to the block-only one `2.94 ± 0.30`; outside `[2.3, 3.6]` — stop.
+
+**Theory.** `C_φφ/GR = 1 ± 0.5%` in 50-wide bands up to `L = 2000` and
+`1 ± 1%` up to `2500` (pointwise `1%/1.5%`; the control already shows
+`0.85%` at `L = 506`); the lensed `ΔC_l/C_l` — `≤ 0.2%` in bands and `≤ 1%` pointwise at
+`l ≤ 1000`, `≤ 1%/2%` at `l > 1000`; `α_lensed = +0.74 ± 0.10%`; TE/EE —
+the same phase, no sign changes. `A` and `B` in the linear domain must
+agree in bands to `0.5%`.
+
+**χ².** Variant A — the linear family-to-GR ratio on top of the nonlinear
+GR CAMB (halofit) baseline at the control background `h = 0.6706`; TE is
+additive because it is sign-changing. Variant B — our linear lensing; its
+failure at `l ≳ 1000` is expected and is not read against the theory.
+613 bins, full covariance, the same windows as in 2.0/2.3. The
+`χ²(GR,NL)` control is computed before the family number is opened. The
+thresholds from `σ = √(2N)`: 613 — PASS `Δχ² ≤ +88`, TENSION `≤ +175`,
+FAIL `> +175`; 342 (linear domain) — `+65/+131`; 271 (`l > 1000`) —
+`+58/+116`. A negative `Δχ²` is not a failure. The prediction is
+`Δχ²(A) = −160…+40`. The absolute `χ²` is not predicted: the verdict is
+on the difference.
+
+**What it gives.** A failure in the linear domain excludes the point
+`m = 0.9, δc = 0.06` and closes criterion 4 negatively; a failure only at
+`l > 1000` excludes the hybrid, not the linear theory; PASS is
+compatibility, not proof. If the linear domain is failed by EE alone
+(`> 80%` of the excess with TT/TE passing), the verdict is "the EE source
+limits" (`prereg_ee_source_20261215.md`), not model exclusion. The
+thresholds and domains are not moved after the result, and bins are not
+removed.
+
+**Status.** The block is running; there are no 2708 numbers. Criterion 4
+is not met.
 
 2.14 — 15.12.2026: G2 is split into chain and end-to-end; the 5%
 threshold is unchanged. G1 PASS, G2-chain PASS (TT, EE), G3 PASS;
@@ -4430,7 +4477,7 @@ extracted. Criterion 4 is **not met**; χ² does not close it.
 
 **The former "M\* = 1,11 ± 0,21, Δχ² = −3,4" is not reproduced:** −3,4 was measured relative to a ΛCDM with a fixed Ωm = 0,314 and means a return to the ΛCDM optimum, not a gain (contradictions 10–11).
 
-**Where criterion 4 stands (2.14).** Gates G0–G4 are registered; G0 passes at both `k` (`k = 0.02`: `1.021·10⁻⁵`; `k = 0.3`: `2.276·10⁻⁵` against the `10⁻⁴` threshold) and the Planck control has been computed. With the linear reference (2.13) G1 passes (`0.0224%`/`0.0550%`), G2-chain passes (`2.14%`/`0.29%`), G3 passes; G2-end-to-end is registered as a source measurement (`3.29%`/`6.78%`), not a gate. Criterion 4 is **not met**: the family run is unblocked but not started; there is no lensed family spectrum and no 613-bin lensed χ²; G4 is still ahead.
+**Where criterion 4 stands (2.15).** Gates G0–G4 are registered; G0 passes at both `k` (`k = 0.02`: `1.021·10⁻⁵`; `k = 0.3`: `2.276·10⁻⁵` against the `10⁻⁴` threshold) and the Planck control has been computed. With the linear reference (2.13) G1 passes (`0.0224%`/`0.0550%`), G2-chain passes (`2.14%`/`0.29%`), G3 passes; G2-end-to-end is registered as a source measurement (`3.29%`/`6.78%`), not a gate. The family 2708 block is running (run `49517474300`, 0/16 shards at the time of 2.15); the preregistration of the lensed χ² was frozen on 15.12.2026 before the numbers were opened. Criterion 4 is **not met**: there is no lensed family spectrum and no 613-bin lensed χ²; G4 is still ahead.
 
 ---
 
