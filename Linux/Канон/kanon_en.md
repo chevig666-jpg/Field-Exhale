@@ -1709,7 +1709,7 @@ versus the frozen `@2508` (`4.87%` TT, `3.47%` EE) is two CAMB runs with
 different `lmax`, not a signal. The canonical number is on the frozen
 `@2508`: it is the same reference for G1, G3 and the end-to-end test,
 and it is a file with a sha256. Log —
-`Отчёты-расчётов/логи_20261215/g2_chain_20261215.log`.
+`Отчёты-расчётов/g2_chain_20261215.log`.
 
 `f_b = |ΣΔC|/Σ|ΔC|`: `0.117` (EE `[2300,2350)`), `0.125` and `0.118`
 (TT `[1050,1100)` and `[1800,1850)`); `f_b < 0.2` — `[1050,1100)` and
