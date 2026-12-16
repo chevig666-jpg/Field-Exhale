@@ -1,0 +1,104 @@
+{
+ "status": "linear lensed GR control reference for prereg 2.15 P2; frozen before opening family 2708+tail",
+ "date": "16.12.2026",
+ "started_utc": "2026-12-16T01:32:42+00:00",
+ "finished_utc": "2026-12-16T01:32:48+00:00",
+ "elapsed_sec": 5.784236431121826,
+ "script_sha256": "150980436851c17c571c8c7d6bc858897565bf6fba5fe00e7022389c2ba6ff27",
+ "prereg_sha256": "758a91ad817495ffe1ab45f8ff5304103dc1e613b8842681b08d836a49226bbc",
+ "params": {
+  "script": "camb_gr_lin_lensed_control_20261216.py",
+  "camb_version": "2.0.5",
+  "background": "cmb_bg_family_m09_dc000.npz",
+  "bg_sha256": "e414aebe357c97faab6baec2dc0403a0555a489d7681211ca6681bb7814b04a7",
+  "bg_md5": "2981a6ab1c9d9db74cb58c06ceec622e",
+  "h": 0.6706,
+  "Om": 0.3165000000012142,
+  "ombh2": 0.022369999999999998,
+  "omch2": 0.11996142994054602,
+  "nnu": 2.934,
+  "tau": 0.054,
+  "mnu": 0.0,
+  "num_massive_neutrinos": 0,
+  "As": 2.1e-09,
+  "ns": 0.965,
+  "pivot_scalar": 0.05,
+  "lmax": 2508,
+  "AccuracyBoost": 2.0,
+  "BessIntBoost": 10.0,
+  "DarkEnergy": "tabulated w(a) from bg npz, w >= -0.999, a >= 1e-4",
+  "w_table_n": 5334,
+  "w_a_min": 0.0001,
+  "w_clamp_low": -0.999,
+  "w_last": -0.8844190444114437,
+  "w_min": -0.999,
+  "w_max": -0.8844190444114437,
+  "w_raw_min": -1.0097679153085413,
+  "w_raw_max": -0.8844190444114437,
+  "w_n_clamped": 4023,
+  "w_table_sha256": "d127218a47cd7bdd1e8d908b75b1fd147d6236931a933c904c89511b4105f5dc",
+  "label": "GR_lin_lensed",
+  "DoLensing": true,
+  "lens_potential_accuracy": 2,
+  "non_linear": "NonLinear_none",
+  "max_l_internal": 2708,
+  "max_eta_k_internal": 36000.0,
+  "lens_output_margin": 200,
+  "derived_params": {
+   "zstar": 1089.7903781821522,
+   "rstar": 145.01337973281056,
+   "rdrag": 147.67673363160162,
+   "chi_star_Mpc": 13826.534300409945
+  },
+  "prereg": "prereg_lensed_chi2_20261215.md §2 P2",
+  "prereg_sha256": "758a91ad817495ffe1ab45f8ff5304103dc1e613b8842681b08d836a49226bbc"
+ },
+ "params_sha256": "85b1a63984b0dc922f93d566ee20d58922e3aee003deea78769cf8463eeac423",
+ "file": {
+  "path": "Linux/Данные-КМВ/camb_gr_lin_lensed_control_20261216.npz",
+  "size": 141244,
+  "sha256": "bb97b42cd565898894ca0a28fb37b4fff022dfbbe094fa70230042ec6925daa9",
+  "md5": "e4ae90441c81b72fe540dd4a4ca2bfc2"
+ },
+ "background_check": {
+  "bg_derived": {
+   "zstar": 1089.790317079085,
+   "rstar": 145.0133850624339,
+   "rdrag": 147.6767382101235
+  },
+  "camb_derived": {
+   "zstar": 1089.7903781821522,
+   "rstar": 145.01337973281056,
+   "rdrag": 147.67673363160162,
+   "chi_star_Mpc": 13826.534300409945
+  },
+  "rel_camb_minus_bg": {
+   "zstar": 5.6068645504225856e-08,
+   "rstar": -3.675263038349641e-08,
+   "rdrag": -3.10036768480515e-08
+  }
+ },
+ "rel_lensed_call_unlensed_vs_frozen_GR_lin": {
+  "TT": {
+   "max_abs": 4.302800880617852e-05,
+   "l_at_max": 20
+  },
+  "EE": {
+   "max_abs": 1.400565683917776e-05,
+   "l_at_max": 2062
+  },
+  "TE": {
+   "max_abs": 0.03795903637413456,
+   "l_at_max": 2167
+  }
+ },
+ "checks": {
+  "NonLinear": "NonLinear_none",
+  "DoLensing": true,
+  "max_l": 2708,
+  "max_eta_k": 36000.0,
+  "lens_output_margin": 200,
+  "limber_phi_lmin": 100
+ },
+ "note": "Опорный спектр P2 (линзированный линейный CAMB на фоне контроля). Посчитан до открытия семейного 2708+tail; числа семьи не открывались. Не заменяет GR_lin (DoLensing=False) для гибрида A."
+}

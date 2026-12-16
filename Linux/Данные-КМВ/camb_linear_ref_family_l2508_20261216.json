@@ -1,0 +1,83 @@
+{
+ "status": "linear CAMB reference on family physical background for prereg 2.15 P1; frozen before opening family 2708+tail",
+ "date": "16.12.2026",
+ "started_utc": "2026-12-16T01:37:08+00:00",
+ "finished_utc": "2026-12-16T01:37:11+00:00",
+ "elapsed_sec": 2.922624349594116,
+ "script_sha256": "87eb3a8ee88157fa0d1b7fdf64da5500f70e8e75eeb14ec8a2eb6c990496178b",
+ "prereg_sha256": "758a91ad817495ffe1ab45f8ff5304103dc1e613b8842681b08d836a49226bbc",
+ "params": {
+  "script": "camb_linear_ref_family_20261216.py",
+  "camb_version": "2.0.5",
+  "background": "cmb_bg_family_m09_dc006_ai1e8.npz",
+  "bg_sha256": "cc0646e575cfff485dbe1cd51ecd9fa1d914ed64721662aafdda3f05e3b02cf1",
+  "bg_md5": "692c344fbea62fe91919ad2a4a807c9a",
+  "h": 0.6733,
+  "Om": 0.300199999997807,
+  "Ob": 0.049345636492423926,
+  "Oc": 0.2508543635053831,
+  "eps": 0.05532707124833802,
+  "ombh2": 0.02237,
+  "omch2_raw_Oc_h2": 0.11372053357700584,
+  "omch2": 0.12001235764061986,
+  "nnu": 2.994,
+  "tau": 0.054,
+  "mnu": 0.0,
+  "num_massive_neutrinos": 0,
+  "As": 2.1e-09,
+  "ns": 0.965,
+  "pivot_scalar": 0.05,
+  "lmax": 2508,
+  "AccuracyBoost": 2.0,
+  "BessIntBoost": 10.0,
+  "label": "GR_linear_family_bg",
+  "DoLensing": true,
+  "lens_potential_accuracy": 2,
+  "non_linear": "NonLinear_none",
+  "max_l_internal": 2708,
+  "max_eta_k_internal": 36000.0,
+  "limber_phi_lmin": 1000000,
+  "derived_params": {
+   "zstar": 1089.8537791764852,
+   "rstar": 144.69738111504878,
+   "rdrag": 147.35864495578252,
+   "chi_star_Mpc": 13895.20035307692
+  },
+  "prereg": "prereg_lensed_chi2_20261215.md §2 P1",
+  "prereg_sha256": "758a91ad817495ffe1ab45f8ff5304103dc1e613b8842681b08d836a49226bbc"
+ },
+ "params_sha256": "51378088a2f171d9195936125acfe47f4c52b37fb1847d4d0072f771ee436756",
+ "file": {
+  "path": "Linux/Данные-КМВ/camb_linear_ref_family_l2508_20261216.npz",
+  "size": 141306,
+  "sha256": "4f2a60284e780d9875bcddd746d398bca7f624ece4462635fee3533cda9b8264",
+  "md5": "804bffaa4b14b99beccffde13ad02473"
+ },
+ "background_check": {
+  "bg_derived": {
+   "zstar": 1089.8537837785973,
+   "rstar": 144.69738071435071,
+   "rdrag": 147.35864129618022
+  },
+  "camb_derived": {
+   "zstar": 1089.8537791764852,
+   "rstar": 144.69738111504878,
+   "rdrag": 147.35864495578252,
+   "chi_star_Mpc": 13895.20035307692
+  },
+  "rel_camb_minus_bg": {
+   "zstar": -4.222687643995471e-09,
+   "rstar": 2.769214413333998e-09,
+   "rdrag": 2.4834663658879208e-08
+  }
+ },
+ "checks": {
+  "NonLinear": "NonLinear_none",
+  "DoLensing": true,
+  "max_l": 2708,
+  "max_eta_k": 36000.0,
+  "lens_output_margin": 200,
+  "limber_phi_lmin": 1000000
+ },
+ "note": "Опорный C_L^phiphi P1 на том же физическом фоне семьи, что и наш конвейер. Сверяется с полем Cl_camb_PP merge-продукта семьи. Числа семьи не открывались."
+}
