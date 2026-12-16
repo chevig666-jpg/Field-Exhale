@@ -1,0 +1,86 @@
+фон cmb_bg_family_m09_dc000.npz: h=0.6706 Om=0.3165000000012142 ombh2=0.02237000 omch2=0.11996143 nnu=2.934 w(1)=-0.884419 n_table=5334
+линейный CAMB: 2.2s; z*=1089.790384 r*=145.013379 rdrag=147.676734
+нелинейный линзированный CAMB: 8.9s; NonLinear=NonLinear_lens halofit=mead2020
+{
+ "chi2_GR_NL": 1278.0971874581924,
+ "chi2_per_dof_GR_NL": 2.084987255233593,
+ "chi2_GR_lin": 1985.4332079751493,
+ "domains": {
+  "full_613": {
+   "bins": 613,
+   "chi2": 1278.0971874581924
+  },
+  "linear_lmax_le_1000": {
+   "bins": 342,
+   "chi2": 721.8036175980128
+  },
+  "nonlinear_lmax_gt_1000": {
+   "bins": 271,
+   "chi2": 550.0950067552146
+  },
+  "lmax_le_1500": {
+   "bins": 507,
+   "chi2": 1062.861120876061
+  }
+ },
+ "per_block": {
+  "TT": {
+   "bins": 215,
+   "chi2": 542.9007289818966
+  },
+  "TE": {
+   "bins": 199,
+   "chi2": 428.0497565335396
+  },
+  "EE": {
+   "bins": 199,
+   "chi2": 306.0703321326737
+  }
+ },
+ "bands": {
+  "30-500": {
+   "bins": 177,
+   "chi2": 210.06860257252512
+  },
+  "501-800": {
+   "bins": 99,
+   "chi2": 252.2802700762486
+  },
+  "801-1500": {
+   "bins": 234,
+   "chi2": 611.1203990263256
+  },
+  "1501-2508": {
+   "bins": 103,
+   "chi2": 196.65701981855835
+  }
+ },
+ "max_abs_pull": 4.235863909237483,
+ "max_abs_pull_bin": [
+  "TT",
+  106,
+  932.0
+ ],
+ "best_fit_chi2": 584.288854792142,
+ "background_rel": {
+  "zstar": 6.136282615365474e-08,
+  "rstar": -4.022091271149719e-08,
+  "rdrag": -3.10036768480515e-08
+ },
+ "files": {
+  "GR_NL": {
+   "path": "Linux/Данные-КМВ/camb_gr_nl_control_20261216.npz",
+   "size": 63646,
+   "sha256": "51b5ff6075e7ea0a86a980c989211ddc2b2faf0187f9d8b85441672b0d0d72a5",
+   "md5": "9eec8bd63e7c8721634d0cb824b095d9"
+  },
+  "GR_lin": {
+   "path": "Linux/Данные-КМВ/camb_gr_lin_control_20261216.npz",
+   "size": 63546,
+   "sha256": "dbbf262ac7320d126ca7b485dae8b99293111ac92aef6e6d398ccff1b659d830",
+   "md5": "bb65ab790fe2b1fbebc5fc6c00bfe683"
+  }
+ },
+ "json": "Linux/Данные-КМВ/chi2_gr_nl_control_20261216.json"
+}
+saved /root/Field-Exhale/Linux/Данные-КМВ/chi2_gr_nl_control_20261216.json
