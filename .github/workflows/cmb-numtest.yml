@@ -28,6 +28,11 @@ on:
           - cand_B2_tc1e11
           - ref_R9
           - ref_R10
+          - cand_R9_sp
+          - cand_R9_tc1e11_sp
+          - cand_B3_tc1e12_a16
+          - cand_B3_tc1e12_a16_sp
+          - cand_B4_tc1e12_a17_sp
       nshards:
         description: "number of shards (fixed 20-point test uses 16)"
         required: true

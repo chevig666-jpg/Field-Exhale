@@ -44,89 +44,56 @@ _W = {}
 
 
 def jac_pattern(lmax, extra=0):
-    """Разреженность rhs_full: плотные столбцы метрики + тридиагонали.
+    """Шаблон Якобиана — канонический M.jac_pattern (один источник правды)."""
+    return M.jac_pattern(lmax, extra)
 
-    Состояние: [Dg,qg,Pg, J(3..lmax), Dc,vc,Db,vb, Dr,qr,Pr, G(3..lmax),
-    E(2..lmax)] и, у семейного фона (extra=2), [chi,chip] в конце.
-    Phi, Psi, Phi_p зависят ровно от Dg,qg,Dc,vc,Db,vb,Dr,qr,Pg,Pr, а у
-    семьи ещё от chi,chip — это 10+extra столбцов, плотных по всем строкам.
-    Последние extra строк (dchi, dchip) плотны по всем столбцам: dchip
-    зависит от E[0] через Psi_p (Pi_p -> dPg -> polter), а dchi = chip.
-    J/G/E связаны только с соседями по l.
+
+def solve_k_sparse(k, b, N, stats=None, jac=True, mode=None):
+    """Решение с разреженным якобианом; семейный фон — каноническим режимом.
+
+    Для семейного фона (+3: chi, chip, Phi) используется тот же
+    M.solve_k_fam с выбранным численным режимом и шаблоном Якобиана
+    jac_pattern(LMAX, 3).  Неймейнстримный путь (Planck stage1, +0)
+    сохранён побитово прежним: DOP853 1e-10/1e-14 + Radau 1e-8/1e-12.
     """
-    n = 3 + (lmax - 2) + 4 + 3 + (lmax - 2) + (lmax - 1) + extra
-    j0 = 3
-    jend = j0 + (lmax - 2)
-    d0 = jend
-    g0 = d0 + 7
-    gend = g0 + (lmax - 2)
-    e0 = gend
-    rows = []
-    cols = []
-    idx = np.arange(n)
-    border = np.concatenate([np.arange(3), np.arange(d0, d0 + 7),
-                             np.arange(n - extra, n)])
-    rows.append(np.repeat(idx, len(border)))
-    cols.append(np.tile(border, n))
-    if extra:
-        tail = np.arange(n - extra, n)
-        rows.append(np.repeat(tail, n))
-        cols.append(np.tile(idx, extra))
-
-    def tri(a, b):
-        ii = np.arange(a, b)
-        for d in (-1, 0, 1):
-            jj = ii + d
-            m = (jj >= a) & (jj < b)
-            rows.append(ii[m])
-            cols.append(jj[m])
-
-    tri(j0, jend)
-    tri(g0, gend)
-    tri(e0, n - extra)
-    # Три одиночные связи вне блоков: dPg зависит от J0 и E0 (поляризация
-    # в polter), dPr — от G0.  Без них шаблон не является надмножеством
-    # истинного якобиана (Newton сходится, но медленнее и негарантированно).
-    pairs = [(2, j0), (2, e0), (d0 + 6, g0)]
-    rows.append(np.array([p[0] for p in pairs]))
-    cols.append(np.array([p[1] for p in pairs]))
-    r = np.concatenate(rows)
-    c = np.concatenate(cols)
-    return csc_matrix((np.ones(len(r)), (r, c)), shape=(n, n))
-
-
-def solve_k_sparse(k, b, N, stats=None, jac=True):
-    """M.solve_k с разреженным якобианом Radau (та же физика и допуски)."""
     N = np.asarray(N, dtype=float)
+    fam = getattr(b, "family", False)
+    if fam:
+        if mode is None:
+            mode = M.DEFAULT_FAMILY_MODE
+        if mode is None:
+            raise RuntimeError("для семейного хвоста нужен --num-mode "
+                               "или M.DEFAULT_FAMILY_MODE")
+        if mode not in M.NUMERICAL_MODES:
+            raise RuntimeError(f"неизвестный численный режим {mode!r}")
+        cfg = dict(M.NUMERICAL_MODES[mode])
+        sp = jac_pattern(M.LMAX, 3) if jac else None
+        return M.solve_k_fam(k, b, N, stats=stats, jac_sparsity=sp, **cfg)
     N0 = np.log(M.A_START)
     Ntc = np.log(M.A_TC)
-    fam = getattr(b, "family", False)
-    init_tc = M.initial_tc_fam if fam else M.initial_tc
-    rhs_tc = M.rhs_tc_fam if fam else M.rhs_tc
-    to_full = M.state_full_from_tc_fam if fam else M.state_full_from_tc
-    rhs_full = M.rhs_full_fam if fam else M.rhs_full
-    y0 = init_tc(k, b)
+    y0 = M.initial_tc(k, b)
     t0 = time.time()
     eval_tc = np.unique(np.concatenate(
         ([N0], N[(N > N0) & (N < Ntc)], [Ntc])))
-    s1 = solve_ivp(rhs_tc, (N0, Ntc), y0, method="DOP853",
+    s1 = solve_ivp(M.rhs_tc, (N0, Ntc), y0, method="DOP853",
                    rtol=1e-10, atol=1e-14, t_eval=eval_tc, args=(k, b))
     if not s1.success:
         raise RuntimeError("tc: " + s1.message)
-    y1 = to_full(s1.y[:, -1], k, b)
+    y1 = M.state_full_from_tc(s1.y[:, -1], k, b)
     eval_full = np.unique(np.concatenate(
         ([Ntc], N[(N > Ntc) & (N < 0.0)], [0.0])))
     kw = {}
     if jac:
-        kw["jac_sparsity"] = jac_pattern(M.LMAX, 2 if fam else 0)
-    s2 = solve_ivp(rhs_full, (Ntc, 0.0), y1, method="Radau",
+        kw["jac_sparsity"] = jac_pattern(M.LMAX, 0)
+    s2 = solve_ivp(M.rhs_full, (Ntc, 0.0), y1, method="Radau",
                    rtol=1e-8, atol=1e-12, t_eval=eval_full, args=(k, b),
                    **kw)
     if not s2.success:
         raise RuntimeError("full: " + s2.message)
     Nsol = np.concatenate([s1.t, s2.t[1:]])
     Ytc = np.column_stack([
-        to_full(s1.y[:, i], k, b) for i in range(s1.y.shape[1])
+        M.state_full_from_tc(s1.y[:, i], k, b)
+        for i in range(s1.y.shape[1])
     ])
     Ysol = np.concatenate([Ytc, s2.y[:, 1:]], axis=1)
     idx = np.searchsorted(Nsol, N)
@@ -137,7 +104,6 @@ def solve_k_sparse(k, b, N, stats=None, jac=True):
     if stats is not None:
         stats["nfev_tc"] = int(s1.nfev)
         stats["nfev_full"] = int(s2.nfev)
-    if stats is not None:
         stats["seconds"] = time.time() - t0
     return Y
 
@@ -238,7 +204,7 @@ def eta_rec_mpc(b):
 
 
 def initialize_worker(bg_tag, n_uniform, hierarchy_lmax, factor, a_tc,
-                      a_start, physical_bg, jac):
+                      a_start, physical_bg, jac, num_mode=None):
     M.A_TC = float(a_tc)
     M.A_START = float(a_start)
     path = Path(M.RUN) / f"cmb_bg_{bg_tag}.npz"
@@ -248,6 +214,7 @@ def initialize_worker(bg_tag, n_uniform, hierarchy_lmax, factor, a_tc,
     _W["N"] = M.make_grid()
     _W["n_uniform"] = int(n_uniform)
     _W["jac"] = bool(jac)
+    _W["num_mode"] = num_mode
     _W["hierarchy_lmax"] = int(hierarchy_lmax)
     _W["factor"] = float(factor)
     _W["eta_rec"] = eta_rec_mpc(b)
@@ -268,7 +235,8 @@ def compute_one(item):
     M.LMAX = lmax_for(k_mpc)
     k = k_mpc / M.h0()
     stats = {}
-    states = solve_k_sparse(k, _W["bg"], _W["N"], stats=stats, jac=_W["jac"])
+    states = solve_k_sparse(k, _W["bg"], _W["N"], stats=stats,
+                            jac=_W["jac"], mode=_W["num_mode"])
     source = M.source_grid(k, states, _W["bg"], _W["N"])
     phi = weyl_l_uniform_fast(source, lmax, k, n_uniform=_W["n_uniform"])
     return (i, phi, int(stats["nfev_tc"]), int(stats["nfev_full"]),
@@ -290,6 +258,10 @@ def main():
     ap.add_argument("--a-start", type=float, default=1e-6)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--solver", default="Radau+sparse")
+    ap.add_argument("--num-mode", default=None,
+                    choices=sorted(M.NUMERICAL_MODES),
+                    help="численный режим семейного хвоста (по умолчанию "
+                         "M.DEFAULT_FAMILY_MODE)")
     ap.add_argument("--jac-sparse", action="store_true", default=True)
     ap.add_argument("--no-jac-sparse", dest="jac_sparse",
                     action="store_false")
@@ -312,6 +284,18 @@ def main():
     grid_sha = sha256_file(grid_path)
     bg_sha = sha256_file(bg_path)
     a_tc = 1.0 / (args.ztc + 1.0)
+    bg_probe = M.Bg(str(bg_path)) if args.physical_bg else bf_bg(str(bg_path))
+    fam = getattr(bg_probe, "family", False)
+    del bg_probe
+    if fam:
+        num_mode = args.num_mode or M.DEFAULT_FAMILY_MODE
+        if num_mode is None:
+            raise SystemExit("для семейного хвоста нужен --num-mode "
+                             "(M.DEFAULT_FAMILY_MODE ещё не выбран)")
+        solver_label = num_mode
+    else:
+        num_mode = None
+        solver_label = args.solver
     checkpoint = Path(PHONE_DATA) / f"cmb11b_checkpoint_{args.tag}.npz"
     report = Path(PHONE_LOGS) / f"cmb11b_run_{args.tag}_{datetime.now():%Y%m%dT%H%M%S}.md"
 
@@ -326,7 +310,7 @@ def main():
 
     def meta():
         return dict(
-            ks=ks, lmax=lmax, tag=args.tag, solver=args.solver,
+            ks=ks, lmax=lmax, tag=args.tag, solver=solver_label,
             n_uniform=args.n_uniform, a_tc=a_tc, a_start=args.a_start,
             hierarchy_lmax=np.array(args.hierarchy_lmax),
             hierarchy_factor=np.array(args.hierarchy_factor),
@@ -344,11 +328,13 @@ def main():
             same = (np.array_equal(saved["ks"], ks)
                     and int(saved["lmax"]) == lmax
                     and str(saved["tag"].item()) == args.tag
+                    and str(saved["solver"].item()) == solver_label
                     and int(saved["n_uniform"]) == args.n_uniform
                     and float(saved["a_tc"]) == a_tc
                     and int(saved["hierarchy_lmax"]) == args.hierarchy_lmax
                     and float(saved["hierarchy_factor"])
                     == args.hierarchy_factor
+                    and bool(saved["jac_sparse"]) == bool(args.jac_sparse)
                     and str(saved["projection"].item())
                     == "bessel_recurrence+scipy_window"
                     and str(saved["bg_sha256"].item()) == bg_sha
@@ -369,30 +355,45 @@ def main():
         f"Хвост: tag={args.tag}, grid={grid_path.name} "
         f"({grid_sha[:12]}…), bg={args.bg_tag} ({bg_sha[:12]}…), "
         f"точек {len(indices)}, готово {int(done[indices].sum())}, "
-        f"ожидают {pending_indices}; hierarchy_lmax={args.hierarchy_lmax}, "
-        f"n_uniform={args.n_uniform}, hierarchy_lmax={args.hierarchy_lmax}, "
+        f"ожидают {pending_indices}; num_mode={num_mode}; "
+        f"solver={solver_label}; hierarchy_lmax={args.hierarchy_lmax}, "
+        f"n_uniform={args.n_uniform}, "
         f"factor={args.hierarchy_factor}, jac_sparse={args.jac_sparse}.",
         sync=not args.no_sync)
 
     pending = [(i, float(ks[i]), lmax) for i in pending_indices]
+    start = time.monotonic()
     last_heartbeat = time.monotonic()
     last_done = time.monotonic()
     completed = 0
     while pending:
-        with ProcessPoolExecutor(
-                max_workers=args.workers,
-                initializer=initialize_worker,
-                initargs=(args.bg_tag, args.n_uniform, args.hierarchy_lmax,
-                          args.hierarchy_factor, a_tc, args.a_start,
-                          args.physical_bg, args.jac_sparse)) as pool:
-            futures = {pool.submit(compute_one, item): item
-                       for item in pending}
-            unfinished = set(futures)
-            while unfinished:
-                done_set, unfinished = wait(
-                    unfinished, timeout=60, return_when=FIRST_COMPLETED)
-                if not done_set:
+        try:
+            with ProcessPoolExecutor(
+                    max_workers=args.workers,
+                    initializer=initialize_worker,
+                    initargs=(args.bg_tag, args.n_uniform,
+                              args.hierarchy_lmax,
+                              args.hierarchy_factor, a_tc, args.a_start,
+                              args.physical_bg, args.jac_sparse,
+                              num_mode)) as pool:
+                futures = {pool.submit(compute_one, item): item
+                           for item in pending}
+                unfinished = set(futures)
+                while unfinished:
+                    done_set, unfinished = wait(
+                        unfinished, timeout=30, return_when=FIRST_COMPLETED)
                     now = time.monotonic()
+                    if now - last_heartbeat >= 300:
+                        append_run_log(
+                            report,
+                            f"Хвост продолжается; прошло {now-start:.1f} с; "
+                            f"ожидают индексы="
+                            f"{[futures[f][0] for f in unfinished]}.",
+                            sync=not args.no_sync)
+                        print(f"pulse tail elapsed={now-start:.1f}s "
+                              f"pending={[futures[f][0] for f in unfinished]}",
+                              flush=True)
+                        last_heartbeat = now
                     if (args.stall_timeout > 0
                             and now - last_done >= args.stall_timeout):
                         exc = TimeoutError(
@@ -401,34 +402,33 @@ def main():
                             f"{[futures[f][0] for f in unfinished]}")
                         append_run_log(report, "Сторож: " + str(exc),
                                        exc=exc, sync=not args.no_sync)
-                        raise exc
-                    if now - last_heartbeat >= 300:
-                        append_run_log(
-                            report,
-                            f"Хвост продолжается; прошло "
-                            f"{now-last_heartbeat:.0f} с с прошлого пульса; "
-                            f"ожидают индексы="
-                            f"{[futures[f][0] for f in unfinished]}.",
-                            sync=not args.no_sync)
-                        last_heartbeat = now
-                    continue
-                for future in done_set:
-                    (i, phi, n_tc, n_full, lm, elapsed) = future.result()
-                    PH[i] = phi
-                    nfev_tc[i] = n_tc
-                    nfev_full[i] = n_full
-                    hierarchy_used[i] = lm
-                    done[i] = True
-                    completed += 1
-                    pending = [item for item in pending if item[0] != i]
-                    last_done = time.monotonic()
-                    print(f"  [{completed}] k={ks[i]:.5f} Mpc^-1: "
-                          f"LMAX={lm}, tc {n_tc} f, full {n_full} f, "
-                          f"{elapsed:.1f} s", flush=True)
-                    if completed % max(1, args.checkpoint_every) == 0:
                         save()
-                save()
+                        raise exc
+                    if not done_set:
+                        continue
+                    for future in done_set:
+                        (i, phi, n_tc, n_full, lm, elapsed) = future.result()
+                        PH[i] = phi
+                        nfev_tc[i] = n_tc
+                        nfev_full[i] = n_full
+                        hierarchy_used[i] = lm
+                        done[i] = True
+                        completed += 1
+                        pending = [item for item in pending
+                                   if item[0] != i]
+                        last_done = time.monotonic()
+                        save()
+                        print(f"  [{completed}] k={ks[i]:.5f} Mpc^-1: "
+                              f"LMAX={lm}, tc {n_tc} f, full {n_full} f, "
+                              f"{elapsed:.1f} s", flush=True)
+        except TimeoutError:
             save()
+            raise
+        except Exception as exc:
+            save()
+            append_run_log(report, "Ошибка хвоста; чекпоинт сохранён.",
+                           exc=exc, sync=not args.no_sync)
+            raise
 
     save()
     append_run_log(

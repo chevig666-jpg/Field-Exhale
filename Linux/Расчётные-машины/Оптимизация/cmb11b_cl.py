@@ -54,6 +54,8 @@ DEFAULT_A_TC = 1.0 / 20001.0
 _WORKER_BG = None
 _WORKER_N = None
 _WORKER_N_UNIFORM = None
+_WORKER_MODE = None
+_WORKER_JAC = None
 
 
 def atomic_save(path: Path, **arrays):
@@ -286,8 +288,9 @@ def sha256_file(path):
 
 
 def initialize_worker(bg_tag, N, n_uniform, solver, a_tc, physical_bg,
-                      a_start):
-    global _WORKER_BG, _WORKER_N, _WORKER_N_UNIFORM
+                      a_start, num_mode=None, jac_sparse=False):
+    global _WORKER_BG, _WORKER_N, _WORKER_N_UNIFORM, _WORKER_MODE
+    global _WORKER_JAC
     path = str(Path(M.RUN) / f"cmb_bg_{bg_tag}.npz")
     _WORKER_BG = M.Bg(path) if physical_bg else bf_bg(path)
     h = M.bg_h(_WORKER_BG)
@@ -296,6 +299,10 @@ def initialize_worker(bg_tag, N, n_uniform, solver, a_tc, physical_bg,
     _WORKER_N_UNIFORM = n_uniform
     M.A_TC = a_tc
     M.A_START = a_start
+    _WORKER_MODE = num_mode
+    _WORKER_JAC = (M.jac_pattern(M.LMAX, 3)
+                   if jac_sparse and getattr(_WORKER_BG, "family", False)
+                   else None)
 
 
 def compute_one(item):
@@ -303,7 +310,9 @@ def compute_one(item):
     start = time.monotonic()
     k = k_mpc / M.h0()
     stats = {}
-    states = M.solve_k(k, _WORKER_BG, _WORKER_N, stats=stats)
+    states = M.solve_k(k, _WORKER_BG, _WORKER_N, stats=stats,
+                       numerical_mode=_WORKER_MODE,
+                       jac_sparsity=_WORKER_JAC)
     source = M.source_grid(k, states, _WORKER_BG, _WORKER_N)
     theta = M.theta_l_uniform(source, lmax, k,
                               n_uniform=_WORKER_N_UNIFORM)
@@ -402,6 +411,21 @@ def main():
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--solver", default="LSODA",
                     choices=["LSODA", "Radau", "DOP853", "RK45", "BDF"])
+    ap.add_argument("--num-mode", default=None,
+                    choices=sorted(M.NUMERICAL_MODES),
+                    help="численный режим семейного фона (по умолчанию "
+                         "M.DEFAULT_FAMILY_MODE; для нелинейного фона "
+                         "игнорируется)")
+    ap.add_argument("--point-retries", type=int, default=1,
+                    help="сколько раз повторить упавшую точку, не теряя "
+                         "остальные (по умолчанию 1)")
+    ap.add_argument("--jac-sparse", action="store_true", default=True,
+                    help="разреженный шаблон Якобиана для семейного фона "
+                         "(по умолчанию включён; сертифицирован тестом 20 "
+                         "индексов)")
+    ap.add_argument("--no-jac-sparse", dest="jac_sparse",
+                    action="store_false",
+                    help="плотный Якобиан (эталонные прогоны)")
     ap.add_argument("--n-uniform", type=int, default=10000,
                     help="uniform chi points for T and E (E needs >= 20000)")
     ap.add_argument("--ztc", type=float, default=None,
@@ -471,14 +495,24 @@ def main():
         ap.error("--lensed-lmax must be <= --lmax")
     if args.checkpoint_every < 1 or args.report_every < 1:
         ap.error("--checkpoint-every and --report-every must be >= 1")
+    if args.point_retries < 0:
+        ap.error("--point-retries must be >= 0")
     a_tc = 1.0 / (1.0 + args.ztc) if args.ztc is not None else DEFAULT_A_TC
     M.A_START = args.a_start
     M.A_TC = a_tc
-    solver_name = args.solver
     bg_tag = args.bg_tag or args.tag
     bg_path = Path(M.RUN) / f"cmb_bg_{bg_tag}.npz"
     bg_main = M.Bg(str(bg_path)) if args.physical_bg else bf_bg(str(bg_path))
     M.set_h0(M.bg_h(bg_main))
+    if getattr(bg_main, "family", False):
+        num_mode = args.num_mode or M.DEFAULT_FAMILY_MODE
+        if num_mode is None:
+            ap.error("для семейного фона нужен --num-mode "
+                     "(M.DEFAULT_FAMILY_MODE ещё не выбран)")
+        solver_name = num_mode
+    else:
+        num_mode = None
+        solver_name = args.solver
     checkpoint = Path(M.RUN) / f"cmb11b_checkpoint_{args.tag}.npz"
     final = Path(M.RUN) / f"cmb11b_cl_{args.tag}.npz"
     report_id = datetime.now().astimezone().strftime("%Y%m%dT%H%M%S")
@@ -490,6 +524,10 @@ def main():
         f"lensed_lmax={args.lensed_lmax}; "
         f"bg_tag={bg_tag}; physical_bg={args.physical_bg}; "
         f"workers={args.workers}; solver={solver_name}; "
+        f"num_mode={num_mode}; "
+        f"mode_cfg={M.NUMERICAL_MODES.get(num_mode) if num_mode else None}; "
+        f"jac_sparse={args.jac_sparse}; "
+        f"point_retries={args.point_retries}; "
         f"n_uniform={args.n_uniform}; grid_file={args.grid_file}; "
         f"a_tc={a_tc!r}; a_start={args.a_start!r}; ztc={args.ztc}; "
         f"reuse_tag={args.reuse_tag}; "
@@ -577,50 +615,88 @@ def main():
     pool_breaks = 0
     last_heartbeat = time.monotonic()
     last_done = time.monotonic()
-    completed_since_sync = 0
-    completed_since_checkpoint = 0
     completed_since_report = 0
+    max_retries = args.point_retries
+    attempts = {}
+
+    def save_now():
+        save_checkpoint(
+            checkpoint, ks, TH, EH, PH, done, args.lmax, args.tag,
+            solver=solver_name, n_uniform=args.n_uniform,
+            nfev_tc=nfev_tc, nfev_full=nfev_full,
+            bg_sha256=bg_sha, grid_sha256=grid_sha)
+
     while pending:
+        round_failed = set()
         try:
             with ProcessPoolExecutor(
                     max_workers=workers,
                     initializer=initialize_worker,
                     initargs=(bg_tag, N, args.n_uniform, solver_name, a_tc,
-                              args.physical_bg, args.a_start)
+                              args.physical_bg, args.a_start, num_mode,
+                              args.jac_sparse)
             ) as pool:
                 futures = {pool.submit(compute_one, item): item
                            for item in pending}
                 unfinished = set(futures)
                 while unfinished:
                     completed, unfinished = wait(
-                        unfinished, timeout=60, return_when=FIRST_COMPLETED)
+                        unfinished, timeout=30, return_when=FIRST_COMPLETED)
+                    now = time.monotonic()
+                    if now - last_heartbeat >= 300:
+                        append_run_log(
+                            report_path,
+                            f"Расчёт продолжается; прошло {now-start:.1f} с; "
+                            f"завершено {int(done.sum())}/{args.nk}; "
+                            f"ожидают индексы="
+                            f"{[futures[f][0] for f in unfinished]}; "
+                            f"повторы после ошибок="
+                            f"{sorted(round_failed)}.",
+                        )
+                        print(f"pulse elapsed={now-start:.1f}s "
+                              f"done={int(done.sum())}/{args.nk} "
+                              f"pending={[futures[f][0] for f in unfinished]}",
+                              flush=True)
+                        last_heartbeat = now
+                    if (args.stall_timeout > 0
+                            and now - last_done >= args.stall_timeout):
+                        exc = TimeoutError(
+                            f"нет завершённых точек {now-last_done:.0f} с "
+                            f"(stall-timeout={args.stall_timeout:.0f}); "
+                            f"незавершённые индексы="
+                            f"{[futures[f][0] for f in unfinished]}")
+                        append_run_log(
+                            report_path,
+                            "Сторож: " + str(exc) +
+                            "; чекпоинт сохранён, выход.", exc=exc)
+                        save_now()
+                        raise exc
                     if not completed:
-                        now = time.monotonic()
-                        if (args.stall_timeout > 0
-                                and now - last_done >= args.stall_timeout):
-                            exc = TimeoutError(
-                                f"нет завершённых точек {now-last_done:.0f} с "
-                                f"(stall-timeout={args.stall_timeout:.0f}); "
-                                f"незавершённые индексы="
-                                f"{[futures[f][0] for f in unfinished]}")
-                            append_run_log(
-                                report_path,
-                                "Сторож: " + str(exc) +
-                                "; чекпоинт сохранён, выход.", exc=exc)
-                            raise exc
-                        if now - last_heartbeat >= 300:
-                            append_run_log(
-                                report_path,
-                                f"Расчёт продолжается; прошло "
-                                f"{now-start:.1f} с; "
-                                f"ожидают индексы="
-                                f"{[futures[f][0] for f in unfinished]}.",
-                            )
-                            last_heartbeat = now
                         continue
                     for future in completed:
-                        (i, theta, e_red, phi, n_tc, n_full,
-                         elapsed) = future.result()
+                        item = futures[future]
+                        i = item[0]
+                        try:
+                            (i, theta, e_red, phi, n_tc, n_full,
+                             elapsed) = future.result()
+                        except Exception as exc:
+                            round_failed.add(i)
+                            attempts[i] = attempts.get(i, 0) + 1
+                            append_run_log(
+                                report_path,
+                                f"Точка упала: индекс={i}; "
+                                f"k_mpc_inv={item[1]:.12g}; "
+                                f"попытка={attempts[i]}/{max_retries+1}; "
+                                f"остальные точки продолжаются; "
+                                f"чекпоинт сохранён.",
+                                exc=exc)
+                            save_now()
+                            print(f"WARNING: point index={i} failed "
+                                  f"attempt {attempts[i]}/{max_retries+1}: "
+                                  f"{type(exc).__name__}: {exc}", flush=True)
+                            continue
+                        round_failed.discard(i)
+                        attempts.pop(i, None)
                         TH[i] = theta
                         EH[i] = e_red
                         PH[i] = phi
@@ -628,27 +704,13 @@ def main():
                         nfev_full[i] = n_full
                         done[i] = True
                         pool_breaks = 0
-                        pending = [item for item in pending if item[0] != i]
-                        completed_since_sync += 1
-                        completed_since_checkpoint += 1
-                        completed_since_report += 1
+                        pending = [it for it in pending if it[0] != i]
                         last_done = time.monotonic()
-                        sync_due = (not args.no_sync and (
-                            args.sync_every <= 0
-                            or completed_since_sync >= args.sync_every))
-                        checkpoint_due = (
-                            completed_since_checkpoint >= args.checkpoint_every)
-                        if sync_due or checkpoint_due:
-                            save_checkpoint(
-                                checkpoint, ks, TH, EH, PH, done, args.lmax,
-                                args.tag, solver=solver_name,
-                                n_uniform=args.n_uniform,
-                                nfev_tc=nfev_tc, nfev_full=nfev_full,
-                                bg_sha256=bg_sha, grid_sha256=grid_sha)
-                            completed_since_checkpoint = 0
-                        if sync_due:
-                            sync_to_phone(checkpoint)
-                            completed_since_sync = 0
+                        # Требование трассы: чекпоинт после каждой точки,
+                        # а не раз в N; иначе падение future.result() теряет
+                        # уже посчитанные точки.
+                        save_now()
+                        completed_since_report += 1
                         if completed_since_report >= args.report_every:
                             message = (f"Точка завершена: индекс={i}; "
                                        f"k_mpc_inv={ks[i]:.12g}; "
@@ -662,8 +724,37 @@ def main():
                               f"{np.count_nonzero(~done)} remain; "
                               f"elapsed {time.monotonic()-start:.1f}s",
                               flush=True)
+            if round_failed:
+                exhausted = sorted(
+                    i for i in round_failed
+                    if attempts.get(i, 0) > max_retries)
+                if exhausted:
+                    exc = RuntimeError(
+                        f"Точки не посчитаны после {max_retries+1} попыток: "
+                        f"индексы={exhausted}; чекпоинт сохранён; "
+                        f"остальные завершённые точки сохранены.")
+                    append_run_log(
+                        report_path,
+                        f"Ошибка расчёта: {exc}; workers={workers}; "
+                        f"незавершённые индексы="
+                        f"{[item[0] for item in pending]}; "
+                        f"чекпоинт содержит индексы="
+                        f"{np.flatnonzero(done).tolist()}.",
+                        exc=exc)
+                    save_now()
+                    raise exc
+                pending = [item for item in pending
+                           if item[0] in round_failed]
+                last_done = time.monotonic()
+                print(f"WARNING: retrying failed points "
+                      f"{[item[0] for item in pending]} "
+                      f"(attempts {[attempts[i] for i in round_failed]})",
+                      flush=True)
+                continue
         except BrokenProcessPool as exc:
             pool_breaks += 1
+            pending = [item for item in pending if not done[item[0]]]
+            save_now()
             append_run_log(
                 report_path,
                 f"Ошибка BrokenProcessPool; workers={workers}; "
@@ -685,14 +776,15 @@ def main():
                 )
                 print("WARNING: 3 pool breaks in a row without progress; "
                       "falling back to one worker", flush=True)
-            pending = [item for item in pending if not done[item[0]]]
             last_done = time.monotonic()
             print(f"WARNING: worker exited unexpectedly ({exc}); "
                   f"resuming {len(pending)} unfinished k with {workers} "
                   f"worker(s), attempt {pool_breaks}/3", flush=True)
         except TimeoutError:
+            save_now()
             raise
         except Exception as exc:
+            save_now()
             append_run_log(
                 report_path,
                 f"Ошибка расчёта; workers={workers}; "

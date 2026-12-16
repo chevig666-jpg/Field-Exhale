@@ -15,6 +15,7 @@ import numpy as np
 from scipy.integrate import solve_ivp
 from scipy.interpolate import CubicSpline, make_interp_spline
 from scipy.special import spherical_jn
+from scipy.sparse import csc_matrix
 
 RUN = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..",
                                    "Данные-КМВ"))
@@ -515,10 +516,131 @@ def rhs_full_fam(N, y, k, b):
                            [Hc*dchi, Hc*dchip, Phi_p]])/Hc
 
 
+# Замороженная матрица численных режимов для фиксированного теста 20 индексов
+# (15.12.2026, правило выбора — только сходимость, самый слабый сошедшийся).
+# Ключи совпадают с cmb_numtest_fixed20_20261215.py; канонический режим
+# выбирается после прогона и записывается в DEFAULT_FAMILY_MODE.
+NUMERICAL_MODES = {
+    "ref_bdf": dict(tc_method="DOP853", rtol1=1e-12, atol1=1e-18,
+                    full_method="BDF", full_rtol=1e-12, full_atol=1e-15),
+    "ref_radau": dict(tc_method="DOP853", rtol1=1e-12, atol1=1e-18,
+                      full_method="Radau", full_rtol=1e-8, full_atol=1e-17),
+    "ref_tc_radau": dict(tc_method="Radau", rtol1=1e-12, atol1=1e-18,
+                         full_method="BDF", full_rtol=1e-12,
+                         full_atol=1e-15),
+    "cand_R_tc1e10_a15": dict(tc_method="DOP853", rtol1=1e-10,
+                              atol1=1e-14, full_method="Radau",
+                              full_rtol=1e-8, full_atol=1e-15),
+    "cand_R_tc1e10_a17": dict(tc_method="DOP853", rtol1=1e-10,
+                              atol1=1e-14, full_method="Radau",
+                              full_rtol=1e-8, full_atol=1e-17),
+    "cand_R_tc1e12_a15": dict(tc_method="DOP853", rtol1=1e-12,
+                              atol1=1e-18, full_method="Radau",
+                              full_rtol=1e-8, full_atol=1e-15),
+    "cand_B_tc1e12_a16": dict(tc_method="DOP853", rtol1=1e-12,
+                              atol1=1e-18, full_method="BDF",
+                              full_rtol=1e-10, full_atol=1e-16),
+    "cand_B_tc1e12_5e10_a17": dict(tc_method="DOP853", rtol1=1e-12,
+                                   atol1=1e-18, full_method="BDF",
+                                   full_rtol=5e-10, full_atol=1e-17),
+    "cand_B_tc1e12_a17": dict(tc_method="DOP853", rtol1=1e-12,
+                              atol1=1e-18, full_method="BDF",
+                              full_rtol=1e-10, full_atol=1e-17),
+    "cand_B_tc1e10_a17": dict(tc_method="DOP853", rtol1=1e-10,
+                              atol1=1e-14, full_method="BDF",
+                              full_rtol=1e-10, full_atol=1e-17),
+    # Второй раунд (15.12.2026): изоляция tc при эталонной полной BDF
+    # 1e-12/1e-15 и независимая проверка полной стадии более тугой Radau.
+    "cand_B2_tc1e9": dict(tc_method="DOP853", rtol1=1e-9,
+                          atol1=1e-13, full_method="BDF",
+                          full_rtol=1e-12, full_atol=1e-15),
+    "cand_B2_tc1e10": dict(tc_method="DOP853", rtol1=1e-10,
+                           atol1=1e-14, full_method="BDF",
+                           full_rtol=1e-12, full_atol=1e-15),
+    "cand_B2_tc1e11": dict(tc_method="DOP853", rtol1=1e-11,
+                           atol1=1e-16, full_method="BDF",
+                           full_rtol=1e-12, full_atol=1e-15),
+    "ref_R9": dict(tc_method="DOP853", rtol1=1e-12, atol1=1e-18,
+                   full_method="Radau", full_rtol=1e-9, full_atol=1e-17),
+    "ref_R10": dict(tc_method="DOP853", rtol1=1e-12, atol1=1e-18,
+                    full_method="Radau", full_rtol=1e-10, full_atol=1e-17),
+    # Третий раунд (15.12.2026): 2266 показал, что полная BDF 1e-12/1e-15
+    # и Radau 1e-8 недоразрешают EH(l=2) на 6,2e-8; Radau 1e-9 и 1e-10
+    # совпадают до 1e-10.  Проверяем более тугую BDF и tc при Radau 1e-9.
+    "cand_R9_tc1e10": dict(tc_method="DOP853", rtol1=1e-10,
+                           atol1=1e-14, full_method="Radau",
+                           full_rtol=1e-9, full_atol=1e-17),
+    "cand_R9_tc1e11": dict(tc_method="DOP853", rtol1=1e-11,
+                           atol1=1e-16, full_method="Radau",
+                           full_rtol=1e-9, full_atol=1e-17),
+    "cand_B3_tc1e12_a16": dict(tc_method="DOP853", rtol1=1e-12,
+                               atol1=1e-18, full_method="BDF",
+                               full_rtol=1e-13, full_atol=1e-16),
+    "cand_B4_tc1e12_a17": dict(tc_method="DOP853", rtol1=1e-12,
+                               atol1=1e-18, full_method="BDF",
+                               full_rtol=1e-14, full_atol=1e-17),
+}
+DEFAULT_FAMILY_MODE = None
+
+
+def jac_pattern(lmax, extra=0):
+    """Разреженность rhs_full: плотные столбцы метрики + тридиагонали.
+
+    Состояние: [Dg,qg,Pg, J(3..lmax), Dc,vc,Db,vb, Dr,qr,Pr, G(3..lmax),
+    E(2..lmax)] и, у семейного фона (extra=3), [chi,chip,Phi] в конце.
+    Phi, Psi, Phi_p зависят ровно от Dg,qg,Dc,vc,Db,vb,Dr,qr,Pg,Pr, а у
+    семьи ещё от chi,chip,Phi — это 10+extra столбцов, плотных по всем
+    строкам.  Последние extra строк (dchi, dchip, dPhi) плотны по всем
+    столбцам: dchip зависит от E[0] через Psi_p (Pi_p -> dPg -> polter),
+    dchi = chip, а dPhi — от q_f и Phi.  J/G/E связаны только с соседями
+    по l.
+    """
+    n = 3 + (lmax - 2) + 4 + 3 + (lmax - 2) + (lmax - 1) + extra
+    j0 = 3
+    jend = j0 + (lmax - 2)
+    d0 = jend
+    g0 = d0 + 7
+    gend = g0 + (lmax - 2)
+    e0 = gend
+    rows = []
+    cols = []
+    idx = np.arange(n)
+    border = np.concatenate([np.arange(3), np.arange(d0, d0 + 7),
+                             np.arange(n - extra, n)])
+    rows.append(np.repeat(idx, len(border)))
+    cols.append(np.tile(border, n))
+    if extra:
+        tail = np.arange(n - extra, n)
+        rows.append(np.repeat(tail, n))
+        cols.append(np.tile(idx, extra))
+
+    def tri(a, b):
+        ii = np.arange(a, b)
+        for d in (-1, 0, 1):
+            jj = ii + d
+            m = (jj >= a) & (jj < b)
+            rows.append(ii[m])
+            cols.append(jj[m])
+
+    tri(j0, jend)
+    tri(g0, gend)
+    tri(e0, n - extra)
+    # Три одиночные связи вне блоков: dPg зависит от J0 и E0 (поляризация
+    # в polter), dPr — от G0.  Без них шаблон не является надмножеством
+    # истинного якобиана (Newton сходится, но медленнее и негарантированно).
+    pairs = [(2, j0), (2, e0), (d0 + 6, g0)]
+    rows.append(np.array([p[0] for p in pairs]))
+    cols.append(np.array([p[1] for p in pairs]))
+    r = np.concatenate(rows)
+    c = np.concatenate(cols)
+    return csc_matrix((np.ones(len(r)), (r, c)), shape=(n, n))
+
+
 def solve_k_fam(k, b, N=None, verbose=False, stats=None,
                 rtol1=1e-10, atol1=1e-14,
                 tc_method="DOP853", full_method="Radau",
-                full_rtol=1e-8, full_atol=1e-12):
+                full_rtol=1e-8, full_atol=1e-12,
+                jac_sparsity=None):
     if N is None:
         N = make_grid()
     N = np.asarray(N, dtype=float)
@@ -534,9 +656,14 @@ def solve_k_fam(k, b, N=None, verbose=False, stats=None,
     y1 = state_full_from_tc_fam(s1.y[:, -1], k, b)
     eval_full = np.unique(np.concatenate(
         ([Ntc], N[(N > Ntc) & (N < 0.0)], [0.0])))
+    kw = {}
+    if jac_sparsity is not None:
+        if full_method not in ("Radau", "BDF", "LSODA"):
+            raise ValueError("jac_sparsity требует неявный метод полной стадии")
+        kw["jac_sparsity"] = jac_sparsity
     s2 = solve_ivp(rhs_full_fam, (Ntc, 0.0), y1, method=full_method,
                    rtol=full_rtol, atol=full_atol, t_eval=eval_full,
-                   args=(k, b))
+                   args=(k, b), **kw)
     if not s2.success:
         raise RuntimeError("full: " + s2.message)
     Nsol = np.concatenate([s1.t, s2.t[1:]])
@@ -567,10 +694,31 @@ def state_full_from_tc(y, k, b):
 
 
 def solve_k(k, b, N=None, verbose=False, stats=None,
-            rtol1=1e-10, atol1=1e-14):
+            rtol1=1e-10, atol1=1e-14,
+            numerical_mode=None, tc_method=None, full_method=None,
+            full_rtol=None, full_atol=None, jac_sparsity=None):
     if getattr(b, "family", False):
+        if numerical_mode is None:
+            numerical_mode = DEFAULT_FAMILY_MODE
+        if numerical_mode is not None:
+            if numerical_mode not in NUMERICAL_MODES:
+                raise ValueError(f"неизвестный численный режим {numerical_mode!r}")
+            cfg = dict(NUMERICAL_MODES[numerical_mode])
+            return solve_k_fam(k, b, N, verbose, stats=stats,
+                               jac_sparsity=jac_sparsity, **cfg)
+        if tc_method is None:
+            tc_method = "DOP853"
+        if full_method is None:
+            full_method = "Radau"
+        if full_rtol is None:
+            full_rtol = 1e-8
+        if full_atol is None:
+            full_atol = 1e-12
         return solve_k_fam(k, b, N, verbose, stats=stats,
-                           rtol1=rtol1, atol1=atol1)
+                           rtol1=rtol1, atol1=atol1,
+                           tc_method=tc_method, full_method=full_method,
+                           full_rtol=full_rtol, full_atol=full_atol,
+                           jac_sparsity=jac_sparsity)
     if N is None:
         N = make_grid()
     N = np.asarray(N, dtype=float)

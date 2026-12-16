@@ -81,6 +81,26 @@ MODES = {
                    full_method="Radau", full_rtol=1e-9, full_atol=1e-17),
     "ref_R10": dict(tc_method="DOP853", rtol1=1e-12, atol1=1e-18,
                     full_method="Radau", full_rtol=1e-10, full_atol=1e-17),
+    # Третий раунд (15.12.2026): сертификация разреженного якобиана
+    # (sparse=True) и проверка сходимости более тугих BDF.
+    "cand_R9_sp": dict(tc_method="DOP853", rtol1=1e-12, atol1=1e-18,
+                       full_method="Radau", full_rtol=1e-9, full_atol=1e-17,
+                       sparse=True),
+    "cand_R9_tc1e11_sp": dict(tc_method="DOP853", rtol1=1e-11,
+                              atol1=1e-16, full_method="Radau",
+                              full_rtol=1e-9, full_atol=1e-17,
+                              sparse=True),
+    "cand_B3_tc1e12_a16": dict(tc_method="DOP853", rtol1=1e-12,
+                               atol1=1e-18, full_method="BDF",
+                               full_rtol=1e-13, full_atol=1e-16),
+    "cand_B3_tc1e12_a16_sp": dict(tc_method="DOP853", rtol1=1e-12,
+                                  atol1=1e-18, full_method="BDF",
+                                  full_rtol=1e-13, full_atol=1e-16,
+                                  sparse=True),
+    "cand_B4_tc1e12_a17_sp": dict(tc_method="DOP853", rtol1=1e-12,
+                                  atol1=1e-18, full_method="BDF",
+                                  full_rtol=1e-14, full_atol=1e-17,
+                                  sparse=True),
 }
 
 
@@ -120,8 +140,12 @@ def run_point(i: int, k_mpc: float, b, N, mode_name: str, mode: dict,
     thd = threading.Thread(target=pulse, daemon=True)
     thd.start()
     stats = {}
+    mode = dict(mode)
+    sparse = bool(mode.pop("sparse", False))
+    jac = M.jac_pattern(M.LMAX, 3) if sparse else None
     try:
-        Y = M.solve_k_fam(k, b, N, stats=stats, **mode)
+        Y = M.solve_k_fam(k, b, N, stats=stats, jac_sparsity=jac,
+                          **mode)
         src = M.source_grid_fam(k, Y, b, N)
         th = np.asarray(M.theta_l_uniform(
             src, LMAX_TEST, k, n_uniform=N_UNIFORM), dtype=np.float64)
@@ -134,7 +158,7 @@ def run_point(i: int, k_mpc: float, b, N, mode_name: str, mode: dict,
             out_path, status=np.array("ok"), mode=np.array(mode_name),
             index=np.array(i), k_mpc=np.array(k_mpc),
             k_h0=np.array(k), lmax=np.array(LMAX_TEST),
-            n_uniform=np.array(N_UNIFORM),
+            n_uniform=np.array(N_UNIFORM), sparse=np.array(sparse),
             th=th, eh=eh, ph=ph,
             nfev_tc=np.array(stats.get("nfev_tc", -1), dtype=np.int64),
             nfev_full=np.array(stats.get("nfev_full", -1),
