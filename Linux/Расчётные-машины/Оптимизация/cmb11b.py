@@ -580,7 +580,11 @@ NUMERICAL_MODES = {
                                atol1=1e-18, full_method="BDF",
                                full_rtol=1e-14, full_atol=1e-17),
 }
-DEFAULT_FAMILY_MODE = None
+# Выбран 16.12.2026 по фиксированному тесту 20 индексов (третий раунд):
+# Radau 1e-9/1e-17, tc DOP853 1e-11/1e-16; разреженный якобиан
+# (--jac-sparse) включён по умолчанию.  Самый слабый сошедшийся режим:
+# TH <= 4,07e-9, EH <= 1,63e-10, PH <= 5,46e-11 относительно ref_R10.
+DEFAULT_FAMILY_MODE = "cand_R9_tc1e11"
 
 
 def jac_pattern(lmax, extra=0):

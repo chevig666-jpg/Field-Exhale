@@ -35,6 +35,14 @@ on:
         description: "use M.Bg (needed for the family and its controls)"
         type: boolean
         default: false
+      num_mode:
+        description: "family numerical mode (M.NUMERICAL_MODES; empty for non-family)"
+        required: false
+        default: ""
+      jac_sparse:
+        description: "sparse Jacobian pattern for the family (certified by fixed-20 test)"
+        type: boolean
+        default: true
       exclude_indices:
         description: "comma-separated k-grid indices excluded from C_l (optional)"
         required: false
@@ -112,6 +120,8 @@ jobs:
           NUNIFORM: ${{ inputs.n_uniform }}
           BG: ${{ inputs.bg_tag }}
           PHYS: ${{ inputs.physical_bg && '--physical-bg' || '' }}
+          NMODE: ${{ inputs.num_mode }}
+          JAC: ${{ inputs.jac_sparse && '--jac-sparse' || '--no-jac-sparse' }}
           EXCLUDE: ${{ inputs.exclude_indices }}
           SHARD: ${{ matrix.shard }}
           ISTART: ${{ inputs.index_start }}
@@ -125,14 +135,17 @@ jobs:
           if [ -n "$EXCLUDE" ]; then
             for i in ${EXCLUDE//,/ }; do EXCL="$EXCL --exclude-index $i"; done
           fi
+          MODEARG=""
+          if [ -n "$NMODE" ]; then MODEARG="--num-mode $NMODE"; fi
           timeout 18000 python3 cmb11b_cl.py \
             --grid-file "$GRID" \
             --tag "$TAG" --bg-tag "$BG" $PHYS \
             --lmax "$LMAX" --workers 4 --solver LSODA \
+            $MODEARG $JAC --point-retries 2 \
             --n-uniform "$NUNIFORM" --ztc "$ZTC" --a-start "$ASTART" \
             --index-start "$((ISTART + SHARD))" \
             --index-stop "$ISTOP" --index-step "$NSHARDS" \
-            --checkpoint-every 5 --report-every 10 \
+            --checkpoint-every 1 --report-every 1 \
             --no-sync --stall-timeout "$STALL" $EXCL || test $? -eq 124
 
       - name: Upload shard checkpoint
@@ -187,6 +200,8 @@ jobs:
           NUNIFORM: ${{ inputs.n_uniform }}
           BG: ${{ inputs.bg_tag }}
           PHYS: ${{ inputs.physical_bg && '--physical-bg' || '' }}
+          NMODE: ${{ inputs.num_mode }}
+          JAC: ${{ inputs.jac_sparse && '--jac-sparse' || '--no-jac-sparse' }}
           EXCLUDE: ${{ inputs.exclude_indices }}
           ISTART: ${{ inputs.index_start }}
           ISTOP: ${{ inputs.index_stop }}
@@ -211,10 +226,13 @@ jobs:
           if [ -n "$EXCLUDE" ]; then
             for i in ${EXCLUDE//,/ }; do EXCL="$EXCL --exclude-index $i"; done
           fi
+          MODEARG=""
+          if [ -n "$NMODE" ]; then MODEARG="--num-mode $NMODE"; fi
           python3 cmb11b_cl.py \
             --grid-file "$GRID" \
             --tag "$TAG" --bg-tag "$BG" $PHYS \
             --lmax "$LMAX" --workers 1 --solver LSODA \
+            $MODEARG $JAC --point-retries 2 \
             --n-uniform "$NUNIFORM" --ztc "$ZTC" --a-start "$ASTART" \
             $RANGE --no-sync $EXCL
 

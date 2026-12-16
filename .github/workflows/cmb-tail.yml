@@ -36,6 +36,10 @@ on:
         description: "use M.Bg (family and its controls)"
         type: boolean
         default: false
+      num_mode:
+        description: "family numerical mode (M.NUMERICAL_MODES; empty for non-family)"
+        required: false
+        default: ""
       lmax:
         description: "projection lmax"
         required: true
@@ -125,6 +129,7 @@ jobs:
           GRID: ${{ inputs.grid_file }}
           BG: ${{ inputs.bg_tag }}
           PHYS: ${{ inputs.physical_bg && '--physical-bg' || '' }}
+          NMODE: ${{ inputs.num_mode }}
           LMAX: ${{ inputs.lmax }}
           HLMAX: ${{ inputs.hierarchy_lmax }}
           HFACTOR: ${{ inputs.hierarchy_factor }}
@@ -134,9 +139,11 @@ jobs:
           SHARD: ${{ matrix.shard }}
           STALL: ${{ inputs.stall_timeout }}
         run: |
+          MODEARG=""
+          if [ -n "$NMODE" ]; then MODEARG="--num-mode $NMODE"; fi
           python3 cmb11b_tail.py \
             --grid-file "$GRID" \
-            --tag "$TAG" --bg-tag "$BG" $PHYS \
+            --tag "$TAG" --bg-tag "$BG" $PHYS $MODEARG \
             --lmax "$LMAX" --hierarchy-lmax "$HLMAX" \
             --hierarchy-factor "$HFACTOR" \
             --n-uniform "$NUNIFORM" --ztc "$ZTC" --a-start "$ASTART" \
@@ -201,6 +208,7 @@ jobs:
           BLOCK_GRID: ${{ inputs.block_grid }}
           BG: ${{ inputs.bg_tag }}
           PHYS: ${{ inputs.physical_bg && '--physical-bg' || '' }}
+          NMODE: ${{ inputs.num_mode }}
           LMAX: ${{ inputs.lmax }}
           NUNIFORM: ${{ inputs.n_uniform }}
           BLOCK_NUNIFORM: ${{ inputs.block_n_uniform }}
@@ -218,9 +226,11 @@ jobs:
           TAIL="$GITHUB_WORKSPACE/Linux/Данные-КМВ/cmb11b_checkpoint_${TAG}.npz"
           ls -l "$TAIL"
           cd "Linux/Расчётные-машины/Оптимизация"
+          MODEARG=""
+          if [ -n "$NMODE" ]; then MODEARG="--num-mode $NMODE"; fi
           python3 cmb11b_cl.py \
             --grid-file "$BLOCK_GRID" \
-            --tag "$BLOCK" --bg-tag "$BG" $PHYS \
+            --tag "$BLOCK" --bg-tag "$BG" $PHYS $MODEARG \
             --lmax "$LMAX" --workers 1 --solver LSODA \
             --n-uniform "$BLOCK_NUNIFORM" --ztc "$ZTC" --a-start "$ASTART" \
             --lensing-tail "$TAIL" \
