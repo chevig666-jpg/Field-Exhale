@@ -36,6 +36,10 @@ on:
         description: "use M.Bg (family and its controls)"
         type: boolean
         default: false
+      exclude_indices:
+        description: "comma-separated k-grid indices excluded from C_l in merge (e.g. 87,88,89 for family)"
+        required: false
+        default: ""
       num_mode:
         description: "family numerical mode (M.NUMERICAL_MODES; empty for non-family)"
         required: false
@@ -209,6 +213,7 @@ jobs:
           BLOCK_GRID: ${{ inputs.block_grid }}
           BG: ${{ inputs.bg_tag }}
           PHYS: ${{ inputs.physical_bg && '--physical-bg' || '' }}
+          EXCLUDE: ${{ inputs.exclude_indices }}
           NMODE: ${{ inputs.num_mode }}
           LMAX: ${{ inputs.lmax }}
           NUNIFORM: ${{ inputs.n_uniform }}
@@ -229,12 +234,16 @@ jobs:
           cd "Linux/Расчётные-машины/Оптимизация"
           MODEARG=""
           if [ -n "$NMODE" ]; then MODEARG="--num-mode $NMODE"; fi
+          EXCL=""
+          if [ -n "$EXCLUDE" ]; then
+            for i in ${EXCLUDE//,/ }; do EXCL="$EXCL --exclude-index $i"; done
+          fi
           python3 cmb11b_cl.py \
             --grid-file "$BLOCK_GRID" \
             --tag "$BLOCK" --bg-tag "$BG" $PHYS $MODEARG \
             --lmax "$LMAX" --workers 1 --solver LSODA \
             --n-uniform "$BLOCK_NUNIFORM" --ztc "$ZTC" --a-start "$ASTART" \
-            --lensing-tail "$TAIL" \
+            --lensing-tail "$TAIL" $EXCL \
             --no-sync
 
       - name: Upload final products
