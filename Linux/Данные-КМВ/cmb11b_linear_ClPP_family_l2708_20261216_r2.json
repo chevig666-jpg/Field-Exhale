@@ -1,0 +1,50 @@
+{
+ "file": "cmb11b_linear_ClPP_family_l2708_20261216_r2.npz",
+ "size_bytes": 51008,
+ "sha256": "bd695bf767821f69d5796fb34a61c3a7dda5460284a6e8185a97ba79c538122a",
+ "md5": "6654637ad22bb98f2ab223d5d6901bcc",
+ "contents": {
+  "ls": [
+   2707
+  ],
+  "Cl_PP_dimless": [
+   2707
+  ],
+  "tag": "family_l2708_20261216_r2",
+  "lmax": 2708,
+  "solver": "cand_R9_tc1e11",
+  "n_uniform": 10000,
+  "a_tc": 4.999750012499375e-05,
+  "a_start": 1e-06,
+  "bg_sha256": "cc0646e575cfff485dbe1cd51ecd9fa1d914ed64721662aafdda3f05e3b02cf1",
+  "grid_sha256": "581b22d5d6c563b253218fb1e99cb9675311447aa059e7f052d0f60ff67e7fc3",
+  "excluded": [
+   3
+  ],
+  "source_product_sha256": "bb141c51496ebbd523e676a9c8602392da3fb753ce79ae05e6e0dec3880557ed",
+  "source_checkpoint_sha256": "8c5037227123536223f6d770e94b6e66a8b8279477f3748edf5b45c1c351ec7d",
+  "source_run_id": "49885767425",
+  "source_run_sha": "622e11355fea6c75f4e893ce961da4dd81995136f664caae9ed4f409cf5c481d",
+  "gate": "G4-r2_20261216 PASS",
+  "gate_verdict_sha256": "3786a52eedaf48f4ebd8bbe3479b4f71e0cc456d455fe8d18db39fe106bd1324",
+  "th_sha256": "09b29f517a0f584802a27ff1b0c0535d0c6120b2255f392a84b4b3ba39ba0062",
+  "proj_sha256": "c538daae31ac547d659807577febc578211aa67f06c353d7fca9cf0e77f3c10b",
+  "cmb_sha256": "424d957199707adae338c02a4489b367fae42b50b05271eb8bfcd15835693b08"
+ },
+ "source_product": {
+  "path": "Linux/Данные-КМВ/_run49885767425_final/Данные-КМВ/cmb11b_cl_family_l2708_20261216_r2.npz",
+  "size_bytes": 147731386,
+  "sha256": "bb141c51496ebbd523e676a9c8602392da3fb753ce79ae05e6e0dec3880557ed"
+ },
+ "source_checkpoint": {
+  "path": "Linux/Данные-КМВ/_run49885767425_final/Данные-КМВ/cmb11b_checkpoint_family_l2708_20261216_r2.npz",
+  "size_bytes": 147326879,
+  "sha256": "8c5037227123536223f6d770e94b6e66a8b8279477f3748edf5b45c1c351ec7d"
+ },
+ "gate_verdict": {
+  "path": "Linux/Данные-КМВ/_run49885767425_final/gate/weyl_gate_g4r2_family_l2708_20261216_r2_verdict.json",
+  "sha256": "3786a52eedaf48f4ebd8bbe3479b4f71e0cc456d455fe8d18db39fe106bd1324"
+ },
+ "created_utc": "2026-12-16T20:40:00Z",
+ "note": "linear C_phi_phi of the family block r2 after G4-r2 PASS; tail not applied"
+}

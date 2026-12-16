@@ -1,0 +1,121 @@
+{
+ "gate": "G4-r2_20261216",
+ "verdict": "PASS",
+ "problems": [],
+ "tag": "family_l2708_20261216_r2",
+ "meta": {
+  "tag": {
+   "actual": "family_l2708_20261216_r2",
+   "expected": "family_l2708_20261216_r2",
+   "ok": true
+  },
+  "solver": {
+   "actual": "cand_R9_tc1e11",
+   "expected": "cand_R9_tc1e11",
+   "ok": true
+  },
+  "bg_sha256": {
+   "actual": "cc0646e575cfff485dbe1cd51ecd9fa1d914ed64721662aafdda3f05e3b02cf1",
+   "expected": "cc0646e575cfff485dbe1cd51ecd9fa1d914ed64721662aafdda3f05e3b02cf1",
+   "ok": true
+  },
+  "grid_sha256": {
+   "actual": "581b22d5d6c563b253218fb1e99cb9675311447aa059e7f052d0f60ff67e7fc3",
+   "expected": "581b22d5d6c563b253218fb1e99cb9675311447aa059e7f052d0f60ff67e7fc3",
+   "ok": true
+  },
+  "th_sha256": {
+   "actual": "09b29f517a0f584802a27ff1b0c0535d0c6120b2255f392a84b4b3ba39ba0062",
+   "expected": "09b29f517a0f584802a27ff1b0c0535d0c6120b2255f392a84b4b3ba39ba0062",
+   "ok": true
+  },
+  "proj_sha256": {
+   "actual": "c538daae31ac547d659807577febc578211aa67f06c353d7fca9cf0e77f3c10b",
+   "expected": "c538daae31ac547d659807577febc578211aa67f06c353d7fca9cf0e77f3c10b",
+   "ok": true
+  },
+  "cmb_sha256": {
+   "actual": "424d957199707adae338c02a4489b367fae42b50b05271eb8bfcd15835693b08",
+   "expected": "424d957199707adae338c02a4489b367fae42b50b05271eb8bfcd15835693b08",
+   "ok": true
+  },
+  "lmax": {
+   "actual": 2708,
+   "expected": 2708,
+   "ok": true
+  },
+  "n_uniform": {
+   "actual": 10000,
+   "expected": 10000,
+   "ok": true
+  },
+  "a_tc": {
+   "actual": 4.999750012499375e-05,
+   "expected": 4.999750012499375e-05,
+   "ok": true
+  },
+  "a_start": {
+   "actual": 1e-06,
+   "expected": 1e-06,
+   "ok": true
+  },
+  "grid_file_sha256": {
+   "actual": "581b22d5d6c563b253218fb1e99cb9675311447aa059e7f052d0f60ff67e7fc3",
+   "expected": "581b22d5d6c563b253218fb1e99cb9675311447aa059e7f052d0f60ff67e7fc3",
+   "ok": true
+  },
+  "ref_sha256": {
+   "actual": "20b46cb493b33a850f4ebc7274222c1890c38a65aeed174203df77d00bd4a5d3",
+   "expected": "20b46cb493b33a850f4ebc7274222c1890c38a65aeed174203df77d00bd4a5d3",
+   "ok": true
+  }
+ },
+ "ref": {
+  "path": "Linux/Данные-КМВ/numtest_ref_R10_fixed20_20261216.npz",
+  "sha256": "20b46cb493b33a850f4ebc7274222c1890c38a65aeed174203df77d00bd4a5d3",
+  "mode": "ref_R10",
+  "lmax": 2508,
+  "n_indices": 20,
+  "n_columns": 2507
+ },
+ "numeric": {
+  "th": {
+   "max_rel": 4.071408199053056e-09,
+   "index": 37,
+   "threshold": 1e-08,
+   "pass_": true
+  },
+  "eh": {
+   "max_rel": 1.6778256804679074e-10,
+   "index": 101,
+   "threshold": 1e-08,
+   "pass_": true
+  },
+  "ph": {
+   "max_rel": 5.456070913307208e-11,
+   "index": 213,
+   "threshold": 0.0005,
+   "pass_": true
+  }
+ },
+ "excluded": [
+  87,
+  88,
+  89
+ ],
+ "rows": 2267,
+ "zones": {
+  "tag": "family_l2708_20261216_r2",
+  "n_points": 2264,
+  "median_nfev": 1005238.5,
+  "p90_nfev": 2017991.3,
+  "n_stable": 0,
+  "trigger_v2": true
+ },
+ "new_file": {
+  "path": "Linux/Данные-КМВ/_run49885767425_final/Данные-КМВ/cmb11b_checkpoint_family_l2708_20261216_r2.npz",
+  "sha256": "8c5037227123536223f6d770e94b6e66a8b8279477f3748edf5b45c1c351ec7d",
+  "size_bytes": 147326879
+ },
+ "elapsed_s": 0.548148125060834
+}

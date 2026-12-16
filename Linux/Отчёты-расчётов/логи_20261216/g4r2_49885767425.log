@@ -1,0 +1,19 @@
+G4-r2: cmb11b_checkpoint_family_l2708_20261216_r2.npz
+  meta tag: OK (family_l2708_20261216_r2…)
+  meta solver: OK (cand_R9_tc1e11…)
+  meta lmax: OK (2708…)
+  meta n_uniform: OK (10000…)
+  meta a_tc: OK (4.999750012499375e-05…)
+  meta a_start: OK (1e-06…)
+  meta bg_sha256: OK (cc0646e575cfff485dbe1cd5…)
+  meta grid_sha256: OK (581b22d5d6c563b253218fb1…)
+  meta th_sha256: OK (09b29f517a0f584802a27ff1…)
+  meta proj_sha256: OK (c538daae31ac547d65980757…)
+  meta cmb_sha256: OK (424d957199707adae338c02a…)
+  meta ref_sha256: OK (20b46cb493b33a850f4ebc72…)
+  эталон numtest_ref_R10_fixed20_20261216.npz: sha256=20b46cb493b33a85…, 20 индексов, 2507 столбцов l=2..2508
+  TH: max_rel=4.071e-09 (i=37), порог 1.0e-08 -> PASS
+  EH: max_rel=1.678e-10 (i=101), порог 1.0e-08 -> PASS
+  PH: max_rel=5.456e-11 (i=213), порог 5.0e-04 -> PASS
+ВЕРДИКТ: PASS
+выгрузка: Linux/Данные-КМВ/_run49885767425_final/gate/weyl_gate_g4r2_family_l2708_20261216_r2_verdict.json ; Linux/Данные-КМВ/_run49885767425_final/gate/weyl_gate_g4r2_family_l2708_20261216_r2_points.csv
