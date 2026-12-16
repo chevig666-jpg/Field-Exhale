@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
+from concurrent.futures.process import BrokenProcessPool
 from datetime import datetime
 import os
 import time
@@ -270,9 +271,16 @@ def main():
     ap.add_argument("--index-stop", type=int, default=None)
     ap.add_argument("--index-step", type=int, default=1)
     ap.add_argument("--checkpoint-every", type=int, default=1)
+    ap.add_argument("--point-retries", type=int, default=1,
+                    help="сколько раз повторить упавшую точку, не теряя "
+                         "остальные (по умолчанию 1)")
     ap.add_argument("--stall-timeout", type=float, default=10800.0)
     ap.add_argument("--no-sync", action="store_true")
     args = ap.parse_args()
+    if args.point_retries < 0:
+        ap.error("--point-retries must be >= 0")
+    if args.checkpoint_every < 1:
+        ap.error("--checkpoint-every must be >= 1")
 
     grid_path = Path(args.grid_file)
     ks = np.asarray(np.load(grid_path), dtype=float)
@@ -358,7 +366,8 @@ def main():
         f"ожидают {pending_indices}; num_mode={num_mode}; "
         f"solver={solver_label}; hierarchy_lmax={args.hierarchy_lmax}, "
         f"n_uniform={args.n_uniform}, "
-        f"factor={args.hierarchy_factor}, jac_sparse={args.jac_sparse}.",
+        f"factor={args.hierarchy_factor}, jac_sparse={args.jac_sparse}; "
+        f"point_retries={args.point_retries}.",
         sync=not args.no_sync)
 
     pending = [(i, float(ks[i]), lmax) for i in pending_indices]
@@ -366,10 +375,15 @@ def main():
     last_heartbeat = time.monotonic()
     last_done = time.monotonic()
     completed = 0
+    workers = args.workers
+    pool_breaks = 0
+    max_retries = args.point_retries
+    attempts = {}
     while pending:
+        round_failed = set()
         try:
             with ProcessPoolExecutor(
-                    max_workers=args.workers,
+                    max_workers=workers,
                     initializer=initialize_worker,
                     initargs=(args.bg_tag, args.n_uniform,
                               args.hierarchy_lmax,
@@ -388,32 +402,60 @@ def main():
                             report,
                             f"Хвост продолжается; прошло {now-start:.1f} с; "
                             f"ожидают индексы="
-                            f"{[futures[f][0] for f in unfinished]}.",
+                            f"{[futures[f][0] for f in unfinished]}; "
+                            f"повторы после ошибок="
+                            f"{sorted(round_failed)}.",
                             sync=not args.no_sync)
                         print(f"pulse tail elapsed={now-start:.1f}s "
-                              f"pending={[futures[f][0] for f in unfinished]}",
+                              f"pending={[futures[f][0] for f in unfinished]} "
+                              f"retry={sorted(round_failed)}",
                               flush=True)
                         last_heartbeat = now
                     if (args.stall_timeout > 0
                             and now - last_done >= args.stall_timeout):
                         exc = TimeoutError(
-                            f"нет завершённых точек {now-last_done:.0f} с; "
+                            f"нет завершённых точек {now-last_done:.0f} с "
+                            f"(stall-timeout={args.stall_timeout:.0f}); "
                             f"ожидают индексы="
                             f"{[futures[f][0] for f in unfinished]}")
-                        append_run_log(report, "Сторож: " + str(exc),
+                        append_run_log(report, "Сторож: " + str(exc) +
+                                       "; чекпоинт сохранён, выход.",
                                        exc=exc, sync=not args.no_sync)
                         save()
                         raise exc
                     if not done_set:
                         continue
                     for future in done_set:
-                        (i, phi, n_tc, n_full, lm, elapsed) = future.result()
+                        item = futures[future]
+                        i = item[0]
+                        try:
+                            (i, phi, n_tc, n_full, lm,
+                             elapsed) = future.result()
+                        except Exception as exc:
+                            round_failed.add(i)
+                            attempts[i] = attempts.get(i, 0) + 1
+                            append_run_log(
+                                report,
+                                f"Точка хвоста упала: индекс={i}; "
+                                f"k_mpc_inv={item[1]:.12g}; "
+                                f"попытка={attempts[i]}/{max_retries+1}; "
+                                f"остальные точки продолжаются; "
+                                f"чекпоинт сохранён.",
+                                exc=exc, sync=not args.no_sync)
+                            save()
+                            print(f"WARNING: tail point index={i} failed "
+                                  f"attempt {attempts[i]}/{max_retries+1}: "
+                                  f"{type(exc).__name__}: {exc}", flush=True)
+                            continue
+                        round_failed.discard(i)
+                        attempts.pop(i, None)
                         PH[i] = phi
                         nfev_tc[i] = n_tc
                         nfev_full[i] = n_full
                         hierarchy_used[i] = lm
                         done[i] = True
                         completed += 1
+                        pool_breaks = 0
                         pending = [item for item in pending
                                    if item[0] != i]
                         last_done = time.monotonic()
@@ -421,6 +463,61 @@ def main():
                         print(f"  [{completed}] k={ks[i]:.5f} Mpc^-1: "
                               f"LMAX={lm}, tc {n_tc} f, full {n_full} f, "
                               f"{elapsed:.1f} s", flush=True)
+            if round_failed:
+                exhausted = sorted(
+                    i for i in round_failed
+                    if attempts.get(i, 0) > max_retries)
+                if exhausted:
+                    exc = RuntimeError(
+                        f"Точки хвоста не посчитаны после "
+                        f"{max_retries+1} попыток: индексы={exhausted}; "
+                        f"чекпоинт сохранён; остальные завершённые точки "
+                        f"сохранены.")
+                    append_run_log(
+                        report,
+                        f"Ошибка хвоста: {exc}; workers={workers}; "
+                        f"незавершённые индексы="
+                        f"{[item[0] for item in pending]}; "
+                        f"чекпоинт содержит индексы="
+                        f"{np.flatnonzero(done).tolist()}.",
+                        exc=exc, sync=not args.no_sync)
+                    save()
+                    raise exc
+                pending = [item for item in pending
+                           if item[0] in round_failed]
+                last_done = time.monotonic()
+                print(f"WARNING: retrying failed tail points "
+                      f"{[item[0] for item in pending]} "
+                      f"(attempts {[attempts[i] for i in round_failed]})",
+                      flush=True)
+                continue
+        except BrokenProcessPool as exc:
+            pool_breaks += 1
+            pending = [item for item in pending if not done[item[0]]]
+            save()
+            append_run_log(
+                report,
+                f"Ошибка BrokenProcessPool; workers={workers}; "
+                f"попытка {pool_breaks}/3; "
+                f"незавершённые индексы={[item[0] for item in pending]}; "
+                f"чекпоинт содержит индексы="
+                f"{np.flatnonzero(done).tolist()}.",
+                exc=exc, sync=not args.no_sync)
+            if workers == 1:
+                raise
+            if pool_breaks >= 3:
+                workers = 1
+                append_run_log(
+                    report,
+                    "Три разрыва пула подряд без завершённых точек; "
+                    "откат на один воркер (сторож поднимет пул заново).",
+                    sync=not args.no_sync)
+                print("WARNING: 3 pool breaks in a row without progress; "
+                      "falling back to one worker", flush=True)
+            last_done = time.monotonic()
+            print(f"WARNING: worker exited unexpectedly ({exc}); "
+                  f"resuming {len(pending)} unfinished tail point(s) with "
+                  f"{workers} worker(s), attempt {pool_breaks}/3", flush=True)
         except TimeoutError:
             save()
             raise

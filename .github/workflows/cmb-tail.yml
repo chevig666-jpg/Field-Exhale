@@ -148,6 +148,7 @@ jobs:
             --hierarchy-factor "$HFACTOR" \
             --n-uniform "$NUNIFORM" --ztc "$ZTC" --a-start "$ASTART" \
             --workers 4 --index-start "$SHARD" --index-step "$NSHARDS" \
+            --point-retries 2 \
             --checkpoint-every 1 --no-sync --stall-timeout "$STALL" \
             || test $? -eq 124
 
