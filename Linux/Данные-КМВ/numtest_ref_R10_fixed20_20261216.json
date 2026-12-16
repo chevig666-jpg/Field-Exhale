@@ -1,0 +1,142 @@
+{
+ "description": "Замороженный 20-точечный эталон сходимости ref_R10 (третий раунд cmb-numtest, 16.12.2026 до выбора режима)",
+ "mode": "ref_R10",
+ "indices": [
+  0,
+  5,
+  21,
+  37,
+  53,
+  69,
+  85,
+  86,
+  90,
+  101,
+  117,
+  133,
+  149,
+  165,
+  181,
+  197,
+  213,
+  500,
+  1000,
+  2266
+ ],
+ "lmax": 2508,
+ "n_uniform": 10000,
+ "bg_sha256": "cc0646e575cfff485dbe1cd51ecd9fa1d914ed64721662aafdda3f05e3b02cf1",
+ "grid_sha256": "581b22d5d6c563b253218fb1e99cb9675311447aa059e7f052d0f60ff67e7fc3",
+ "tc_method": "DOP853",
+ "rtol1": 1e-12,
+ "atol1": 1e-18,
+ "full_method": "Radau",
+ "full_rtol": 1e-10,
+ "full_atol": 1e-17,
+ "file": "numtest_ref_R10_fixed20_20261216.npz",
+ "size_bytes": 1217664,
+ "sha256": "20b46cb493b33a850f4ebc7274222c1890c38a65aeed174203df77d00bd4a5d3",
+ "md5": "0d0cdfb664d8f1418dfeb5fb7e8d4621",
+ "source_files": [
+  {
+   "path": "/tmp/opencode/numtest_runs/ref_R10/numtest-ref_R10-shard-0/numtest_ref_R10_i0000.npz",
+   "sha256": "9384cd0c749753419039912f00e9905ad1da5ad0c9a6691d37202bbdc0163cf2",
+   "md5": "498dbe6b140dc5f60a99ee982946eab0"
+  },
+  {
+   "path": "/tmp/opencode/numtest_runs/ref_R10/numtest-ref_R10-shard-1/numtest_ref_R10_i0005.npz",
+   "sha256": "7df2437b8ce4c86bda1da4a38ffb61fb329d5ec65f77d3ecd392e76d3391affc",
+   "md5": "2bfae8d701e1795e9fd86a93cd8c738b"
+  },
+  {
+   "path": "/tmp/opencode/numtest_runs/ref_R10/numtest-ref_R10-shard-2/numtest_ref_R10_i0021.npz",
+   "sha256": "3213f6927279da0aadbae581e873dfe0b3cdfbb61ca021a427e94c4df1736b2b",
+   "md5": "ac465d5886ede645d1fa67d75576eb31"
+  },
+  {
+   "path": "/tmp/opencode/numtest_runs/ref_R10/numtest-ref_R10-shard-3/numtest_ref_R10_i0037.npz",
+   "sha256": "d5baa3a0fbc6e3870a6179ac4769cdafffebb9e8f26913bcd32b1bc364913fe8",
+   "md5": "683d2f4f07c4033dd33b397da6b7f1cb"
+  },
+  {
+   "path": "/tmp/opencode/numtest_runs/ref_R10/numtest-ref_R10-shard-4/numtest_ref_R10_i0053.npz",
+   "sha256": "f37b90790a6e57feaa590057703fc777b2117187a7a775a4874fc7fee494e06e",
+   "md5": "46ab6b05fd45a7c98f4f16078bf67c30"
+  },
+  {
+   "path": "/tmp/opencode/numtest_runs/ref_R10/numtest-ref_R10-shard-5/numtest_ref_R10_i0069.npz",
+   "sha256": "297caacf4c256385e89c171bcc11a6c8a7bf5c5e1f70bc211e5561d27b5553b8",
+   "md5": "5359c1e466f32a54dd6c24e019680f54"
+  },
+  {
+   "path": "/tmp/opencode/numtest_runs/ref_R10/numtest-ref_R10-shard-6/numtest_ref_R10_i0085.npz",
+   "sha256": "165c0bb19788bf28805abb52cebcc85fc4d98b11004238abc53d19ef8d531bbe",
+   "md5": "2e4c9357ddc12e5762c7a79d9b160f33"
+  },
+  {
+   "path": "/tmp/opencode/numtest_runs/ref_R10/numtest-ref_R10-shard-7/numtest_ref_R10_i0086.npz",
+   "sha256": "9fcb278a21bd5b03b9ac4aa66c9bfe7591be7a073265addee9b5fb8e959705b4",
+   "md5": "c3b054f5dd49560287615c3e76bb5692"
+  },
+  {
+   "path": "/tmp/opencode/numtest_runs/ref_R10/numtest-ref_R10-shard-8/numtest_ref_R10_i0090.npz",
+   "sha256": "d4c9f359807347d1401b13df918ec8634e4d3deccfdddf5706d8bfb4f98dcb28",
+   "md5": "e2bf7b30c8aaed830e212f6cd5fc11ea"
+  },
+  {
+   "path": "/tmp/opencode/numtest_runs/ref_R10/numtest-ref_R10-shard-9/numtest_ref_R10_i0101.npz",
+   "sha256": "4dfe4e89c1ebe99d61c47111f60a0cff2c5561d3e47ece5e419ebcc10780cedc",
+   "md5": "494080a4f572438db896fe82a47811ac"
+  },
+  {
+   "path": "/tmp/opencode/numtest_runs/ref_R10/numtest-ref_R10-shard-10/numtest_ref_R10_i0117.npz",
+   "sha256": "d1155d6571df3512e12bc4336036f118bf98b5c1cb7c7d6ddb4264c1043fb598",
+   "md5": "f2274626a73292f527753523aa8fe67a"
+  },
+  {
+   "path": "/tmp/opencode/numtest_runs/ref_R10/numtest-ref_R10-shard-11/numtest_ref_R10_i0133.npz",
+   "sha256": "c3c6dfad99129eeb5e0946e69c0b78e0ed26b15fb55a63ece741045db92af906",
+   "md5": "26a105703089a351e28f363058873dbf"
+  },
+  {
+   "path": "/tmp/opencode/numtest_runs/ref_R10/numtest-ref_R10-shard-12/numtest_ref_R10_i0149.npz",
+   "sha256": "b604b4395fad5e4aecb8b8e8ac42e70b6d14cf942b28be4ff2612c6509312904",
+   "md5": "d30cf106093531067bdcdcc94d843764"
+  },
+  {
+   "path": "/tmp/opencode/numtest_runs/ref_R10/numtest-ref_R10-shard-13/numtest_ref_R10_i0165.npz",
+   "sha256": "113bc75c333402680a814655a36cd4ec2135caeb9e4bd3d852f897ba2a8f32de",
+   "md5": "5cbf5b14d7e4b859dd74996845858f5e"
+  },
+  {
+   "path": "/tmp/opencode/numtest_runs/ref_R10/numtest-ref_R10-shard-14/numtest_ref_R10_i0181.npz",
+   "sha256": "c93e569b0dfeae6f643ca0baa89f7d1681be3fd4f815f2609c883b859251b29b",
+   "md5": "ad16cb2a8599d89dd6ce809f47eca8f6"
+  },
+  {
+   "path": "/tmp/opencode/numtest_runs/ref_R10/numtest-ref_R10-shard-15/numtest_ref_R10_i0197.npz",
+   "sha256": "a9620f078ef6c36900133db456bae150c1eedd3aff2631ee97c3ca8cf5bda532",
+   "md5": "ca114c1f9251b4f40e27d1f67035f423"
+  },
+  {
+   "path": "/tmp/opencode/numtest_runs/ref_R10/numtest-ref_R10-shard-0/numtest_ref_R10_i0213.npz",
+   "sha256": "cc79a5d001280ab1a4e8e151f8db876f6dac1bc6d1582fc1607ceba52ab24747",
+   "md5": "d639bc3887b00fe299c151030426797d"
+  },
+  {
+   "path": "/tmp/opencode/numtest_runs/ref_R10/numtest-ref_R10-shard-1/numtest_ref_R10_i0500.npz",
+   "sha256": "29984a049eb4563c57a68a5fc459fddd23a9b480da29aa2bd2d9f6ee2f30024e",
+   "md5": "88eb6f207a5918b553d879ace63133d7"
+  },
+  {
+   "path": "/tmp/opencode/numtest_runs/ref_R10/numtest-ref_R10-shard-2/numtest_ref_R10_i1000.npz",
+   "sha256": "6af9d5b8ce2e903050238fb763745bed2fd0c724dc7fcaacf8eb1a7849ec7510",
+   "md5": "294498eca1d6f35765297b681609ca61"
+  },
+  {
+   "path": "/tmp/opencode/numtest_runs/ref_R10/numtest-ref_R10-shard-3/numtest_ref_R10_i2266.npz",
+   "sha256": "ada445cb36a6a9dfb935798f30208c94f0c1389c3332bcbc8d41b52b9dfb07cc",
+   "md5": "9ea649c9696ff6a23f1162d817d0c69a"
+  }
+ ]
+}
