@@ -67,9 +67,14 @@ on:
         description: "seconds without a finished point before the shard gives up"
         required: false
         default: "10800"
+      resume_run_id:
+        description: "recovery only: run id whose shard artifacts preload the checkpoint (empty = fresh run)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: cmb-${{ inputs.tag }}
@@ -97,7 +102,7 @@ jobs:
         run: |
           git init -q --object-format=sha256 .
           git config core.sparseCheckout true
-          printf 'Linux/Расчётные-машины/Оптимизация/\nLinux/Данные-КМВ/cmb_bg_*.npz\n' > .git/info/sparse-checkout
+          printf 'Linux/Расчётные-машины/Оптимизация/\nLinux/Данные-КМВ/cmb_bg_*.npz\ntools/\n' > .git/info/sparse-checkout
           git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
           git fetch -q --depth=1 --filter=blob:none origin "$GITHUB_SHA"
           git checkout -q FETCH_HEAD
@@ -109,6 +114,26 @@ jobs:
 
       - name: Install pinned dependencies
         run: pip install numpy==2.5.5 scipy==1.18.1
+
+      - name: Download previous shards for recovery
+        if: inputs.resume_run_id != ''
+        uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.resume_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          pattern: shard-*
+          path: prev_shards
+
+      - name: Merge recovered partial checkpoint
+        if: inputs.resume_run_id != ''
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          mapfile -t CKPTS < <(find prev_shards -name "cmb11b_checkpoint_*.npz" | sort)
+          echo "previous checkpoint files: ${#CKPTS[@]}"
+          python3 tools/merge_checkpoint_shards.py \
+            --output "Linux/Данные-КМВ/cmb11b_checkpoint_${TAG}.npz" \
+            --expect-tag "$TAG" --allow-incomplete "${CKPTS[@]}"
 
       - name: Compute shard
         env:

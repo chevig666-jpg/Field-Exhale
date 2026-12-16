@@ -49,6 +49,9 @@ def main():
                     help="first row of the expected block (default 0)")
     ap.add_argument("--expect-stop", type=int, default=None,
                     help="stop row of the expected block (default: all rows)")
+    ap.add_argument("--allow-incomplete", action="store_true",
+                    help="merge a partial block; missing rows stay zero and "
+                         "are reported (recovery only)")
     args = ap.parse_args()
 
     base = None
@@ -106,9 +109,12 @@ def main():
     expected[start:stop] = True
     missing = np.flatnonzero(expected & ~out_done)
     if len(missing):
-        raise SystemExit(
-            f"incomplete block [{start}, {stop}): {len(missing)} rows "
-            f"missing, first indices {missing[:10].tolist()}")
+        msg = (f"incomplete block [{start}, {stop}): {len(missing)} rows "
+               f"missing, first indices {missing[:10].tolist()}")
+        if not args.allow_incomplete:
+            raise SystemExit(msg)
+        print(f"WARNING recovery: {msg}; missing rows stay zero",
+              flush=True)
 
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
