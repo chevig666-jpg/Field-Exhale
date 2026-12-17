@@ -1,0 +1,40 @@
+file cmb_bg_family_m09_dc000_ai1e8.npz size 969174 sha256 5fb6e479efebb3a3dfca5e016678da1651148f14c49b4a2cb1541a67460ceb12
+grid 2267 k_min 1e-05 k_max 0.3 sha256 581b22d5d6c563b253218fb1e99cb9675311447aa059e7f052d0f60ff67e7fc3
+a 6001 a_min 9.99999000001e-07 a_max 1.0
+x_range -0.2024191336811558 3.2231954190018835e-15
+x_sign_changes 1
+k_pole_min 1.504039561980967e-14 at a 7.625894383741531e-06
+k_pole_max 0.3506002239647887 at a 1.0
+k_pole_at_a1 0.3506002239647887
+idx=0 k=1.000000000e-05 crossings=1 exact=0
+  a_cross~0.0125545683 (between a=0.012499845 and 0.012585428)
+idx=1 k=1.042038811e-05 crossings=1 exact=0
+  a_cross~0.012761911 (between a=0.012758333 and 0.0128456627)
+idx=40 k=5.192252347e-05 crossings=1 exact=0
+  a_cross~0.0241922463 (between a=0.0241462245 and 0.024309584)
+idx=80 k=2.695948443e-04 crossings=1 exact=0
+  a_cross~0.0466836589 (between a=0.0464418696 and 0.0467488425)
+idx=86 k=3.451556217e-04 crossings=1 exact=0
+  a_cross~0.0515257407 (between a=0.0512539686 and 0.0515910278)
+idx=87 k=3.596655537e-04 crossings=1 exact=0
+  a_cross~0.0523802287 (between a=0.0522714435 and 0.0526148229)
+idx=88 k=3.747854660e-04 crossings=1 exact=0
+  a_cross~0.0532491531 (between a=0.0529603319 and 0.0533079821)
+idx=89 k=3.905410015e-04 crossings=1 exact=0
+  a_cross~0.0541322356 (between a=0.0540097526 and 0.0543638961)
+idx=90 k=4.069588810e-04 crossings=1 exact=0
+  a_cross~0.0550303404 (between a=0.0547202275 and 0.0550787584)
+idx=100 k=6.560367362e-04 crossings=1 exact=0
+  a_cross~0.06659884 (between a=0.0664871675 and 0.0669173384)
+idx=1133 k=1.288599929e-01 crossings=1 exact=0
+  a_cross~0.585032192 (between a=0.584967529 and 0.586644165)
+idx=2000 k=2.597579425e-01 crossings=1 exact=0
+  a_cross~0.837733365 (between a=0.836905387 and 0.837846379)
+idx=2266 k=3.000000000e-01 crossings=1 exact=0
+  a_cross~0.910044685 (between a=0.90991244 and 0.910477268)
+rows_total 2267 rows_crossed 2267 crossings_sum 2267 uniquidx 1
+rows_not_crossed []
+rows_multi []
+row_first_cross 0 0.012499845015966108
+row_first_cross 1133 0.5849675288908914
+row_first_cross 2266 0.9099124399970367

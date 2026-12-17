@@ -1,0 +1,376 @@
+﻿2026-12-16T19:33:18.8573570Z Current runner version: '2.338.2'
+2026-12-16T19:33:18.8590779Z ##[group]Runner Image Provisioner
+2026-12-16T19:33:18.8591302Z Hosted Compute Agent
+2026-12-16T19:33:18.8591755Z Version: 20261111.635
+2026-12-16T19:33:18.8592136Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-16T19:33:18.8592558Z Build Date: 2026-11-11T01:49:01Z
+2026-12-16T19:33:18.8592999Z Worker ID: {be64d47f-1317-4611-9376-fb4ef35a2f56}
+2026-12-16T19:33:18.8593418Z Region: westcentralus
+2026-12-16T19:33:18.8594030Z Cloud: Azure
+2026-12-16T19:33:18.8594396Z ##[endgroup]
+2026-12-16T19:33:18.8595124Z ##[group]Operating System
+2026-12-16T19:33:18.8595529Z Ubuntu
+2026-12-16T19:33:18.8595839Z 26.04.1
+2026-12-16T19:33:18.8596428Z LTS
+2026-12-16T19:33:18.8596752Z ##[endgroup]
+2026-12-16T19:33:18.8597079Z ##[group]Runner Image
+2026-12-16T19:33:18.8597473Z Image: ubuntu-26.04
+2026-12-16T19:33:18.8597812Z Version: 20261129.15.1
+2026-12-16T19:33:18.8598611Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-16T19:33:18.8599482Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-16T19:33:18.8600242Z ##[endgroup]
+2026-12-16T19:33:18.8601294Z ##[group]GITHUB_TOKEN Permissions
+2026-12-16T19:33:18.8603013Z Actions: read
+2026-12-16T19:33:18.8603424Z Contents: read
+2026-12-16T19:33:18.8603798Z Metadata: read
+2026-12-16T19:33:18.8604141Z ##[endgroup]
+2026-12-16T19:33:18.8605500Z Secret source: Actions
+2026-12-16T19:33:18.8606266Z Cache mode: write
+2026-12-16T19:33:18.8606715Z Prepare workflow directory
+2026-12-16T19:33:18.8924026Z Prepare all required actions
+2026-12-16T19:33:18.8955784Z Getting action download info
+2026-12-16T19:33:19.2653720Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-16T19:33:19.3950980Z Download action repository 'actions/download-artifact@v4' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+2026-12-16T19:33:19.9239672Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-16T19:33:20.1046777Z Complete job name: shard (1)
+2026-12-16T19:33:20.1562344Z ##[group]Run git init -q --object-format=sha256 .
+2026-12-16T19:33:20.1563223Z [36;1mgit init -q --object-format=sha256 .[0m
+2026-12-16T19:33:20.1563989Z [36;1mgit config core.sparseCheckout true[0m
+2026-12-16T19:33:20.1565154Z [36;1mprintf 'Linux/Расчётные-машины/Оптимизация/\nLinux/Данные-КМВ/cmb_bg_*.npz\ntools/\n' > .git/info/sparse-checkout[0m
+2026-12-16T19:33:20.1566582Z [36;1mgit remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"[0m
+2026-12-16T19:33:20.1567633Z [36;1mgit fetch -q --depth=1 --filter=blob:none origin "$GITHUB_SHA"[0m
+2026-12-16T19:33:20.1568507Z [36;1mgit checkout -q FETCH_HEAD[0m
+2026-12-16T19:33:20.1599659Z shell: /usr/bin/bash -e {0}
+2026-12-16T19:33:20.1600358Z env:
+2026-12-16T19:33:20.1600824Z   GIT_DEFAULT_HASH: sha256
+2026-12-16T19:33:20.1601404Z   OMP_NUM_THREADS: 1
+2026-12-16T19:33:20.1601937Z   OPENBLAS_NUM_THREADS: 1
+2026-12-16T19:33:20.1602521Z   MKL_NUM_THREADS: 1
+2026-12-16T19:33:20.1603025Z   NSHARDS: 16
+2026-12-16T19:33:20.1603552Z ##[endgroup]
+2026-12-16T19:33:21.2536434Z ##[group]Run actions/setup-python@v5
+2026-12-16T19:33:21.2537106Z with:
+2026-12-16T19:33:21.2537832Z   python-version: 3.14
+2026-12-16T19:33:21.2538380Z   check-latest: false
+2026-12-16T19:33:21.2542968Z   token: ***
+2026-12-16T19:33:21.2543477Z   update-environment: true
+2026-12-16T19:33:21.2544071Z   allow-prereleases: false
+2026-12-16T19:33:21.2544641Z   freethreaded: false
+2026-12-16T19:33:21.2545153Z env:
+2026-12-16T19:33:21.2545619Z   GIT_DEFAULT_HASH: sha256
+2026-12-16T19:33:21.2546277Z   OMP_NUM_THREADS: 1
+2026-12-16T19:33:21.2546848Z   OPENBLAS_NUM_THREADS: 1
+2026-12-16T19:33:21.2547398Z   MKL_NUM_THREADS: 1
+2026-12-16T19:33:21.2547913Z   NSHARDS: 16
+2026-12-16T19:33:21.2548385Z ##[endgroup]
+2026-12-16T19:33:21.4580232Z ##[group]Installed versions
+2026-12-16T19:33:21.4673179Z (node:2088) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-16T19:33:21.4675121Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-16T19:33:21.4676249Z Successfully set up CPython (3.14.10)
+2026-12-16T19:33:21.4677279Z ##[endgroup]
+2026-12-16T19:33:21.4875840Z ##[group]Run pip install numpy==2.5.5 scipy==1.18.1
+2026-12-16T19:33:21.4876826Z [36;1mpip install numpy==2.5.5 scipy==1.18.1[0m
+2026-12-16T19:33:21.4999791Z shell: /usr/bin/bash -e {0}
+2026-12-16T19:33:21.5000551Z env:
+2026-12-16T19:33:21.5001274Z   GIT_DEFAULT_HASH: sha256
+2026-12-16T19:33:21.5002164Z   OMP_NUM_THREADS: 1
+2026-12-16T19:33:21.5003097Z   OPENBLAS_NUM_THREADS: 1
+2026-12-16T19:33:21.5004229Z   MKL_NUM_THREADS: 1
+2026-12-16T19:33:21.5005086Z   NSHARDS: 16
+2026-12-16T19:33:21.5005859Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-16T19:33:21.5007720Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib/pkgconfig
+2026-12-16T19:33:21.5009508Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-16T19:33:21.5010813Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-16T19:33:21.5012062Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-16T19:33:21.5013416Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib
+2026-12-16T19:33:21.5014564Z ##[endgroup]
+2026-12-16T19:33:24.0315494Z Collecting numpy==2.5.5
+2026-12-16T19:33:24.1060617Z   Downloading numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+2026-12-16T19:33:24.1879134Z Collecting scipy==1.18.1
+2026-12-16T19:33:24.2066817Z   Downloading scipy-1.18.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+2026-12-16T19:33:24.2679431Z Downloading numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+2026-12-16T19:33:24.5273803Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 67.4 MB/s  0:00:00
+2026-12-16T19:33:24.5545163Z Downloading scipy-1.18.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+2026-12-16T19:33:24.9609210Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 87.0 MB/s  0:00:00
+2026-12-16T19:33:25.2251843Z Installing collected packages: numpy, scipy
+2026-12-16T19:33:30.0597123Z 
+2026-12-16T19:33:30.0605080Z Successfully installed numpy-2.5.5 scipy-1.18.1
+2026-12-16T19:33:30.0611317Z 
+2026-12-16T19:33:30.0611559Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+2026-12-16T19:33:30.0611980Z [notice] To update, run: pip install --upgrade pip
+2026-12-16T19:33:30.1430439Z ##[group]Run actions/download-artifact@v4
+2026-12-16T19:33:30.1430638Z with:
+2026-12-16T19:33:30.1430758Z   run-id: 49698793726
+2026-12-16T19:33:30.1432195Z   github-token: ***
+2026-12-16T19:33:30.1432324Z   pattern: shard-*
+2026-12-16T19:33:30.1432445Z   path: prev_shards
+2026-12-16T19:33:30.1432575Z   merge-multiple: false
+2026-12-16T19:33:30.1432720Z   repository: chevig666-jpg/Field-Exhale
+2026-12-16T19:33:30.1432875Z env:
+2026-12-16T19:33:30.1433021Z   GIT_DEFAULT_HASH: sha256
+2026-12-16T19:33:30.1433156Z   OMP_NUM_THREADS: 1
+2026-12-16T19:33:30.1433287Z   OPENBLAS_NUM_THREADS: 1
+2026-12-16T19:33:30.1433419Z   MKL_NUM_THREADS: 1
+2026-12-16T19:33:30.1433540Z   NSHARDS: 16
+2026-12-16T19:33:30.1433702Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-16T19:33:30.1433964Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib/pkgconfig
+2026-12-16T19:33:30.1434212Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-16T19:33:30.1434456Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-16T19:33:30.1434714Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-16T19:33:30.1434935Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib
+2026-12-16T19:33:30.1435125Z ##[endgroup]
+2026-12-16T19:33:30.2456560Z Fetching artifact list for workflow run 49698793726 in repository chevig666-jpg/Field-Exhale
+2026-12-16T19:33:30.2514436Z (node:2127) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-16T19:33:30.2515467Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-16T19:33:30.2702075Z (node:2127) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-16T19:33:30.6654325Z Found 16 artifact(s)
+2026-12-16T19:33:30.6654967Z Filtering artifacts by pattern 'shard-*'
+2026-12-16T19:33:30.6671212Z Preparing to download the following artifacts:
+2026-12-16T19:33:30.6671746Z - shard-12 (ID: 16973000274, Size: 6530880, Expected Digest: sha256:343a78f230ebddfccd00b1a558ade57ac18b41616ab7a57978959bc8be4e36ac)
+2026-12-16T19:33:30.6672479Z - shard-11 (ID: 16971597715, Size: 6590286, Expected Digest: sha256:8d6224643f9593de9aa25151fc868926b70181b942bed9128bf9c245d603fa81)
+2026-12-16T19:33:30.6674007Z - shard-4 (ID: 16971545737, Size: 7139175, Expected Digest: sha256:b9d4026739bf4832956ba48030900444d9c5b466c6e06a10eced3989cdbc5a4a)
+2026-12-16T19:33:30.6674749Z - shard-7 (ID: 16971464712, Size: 6568762, Expected Digest: sha256:e232c373d8a98fd5ff5e8f6b0792321f98b79c376dae0e72f22ebe866e2daef1)
+2026-12-16T19:33:30.6675548Z - shard-9 (ID: 16970472361, Size: 7151466, Expected Digest: sha256:d7eef4bec1588ba514f791edfd1dcea0994ecc8de8e2f72948ab116250cee5a5)
+2026-12-16T19:33:30.6676428Z - shard-15 (ID: 16969300651, Size: 7117480, Expected Digest: sha256:f6eb7bacf567d78393410043145f7948183540d012131c80629aabb93710cce6)
+2026-12-16T19:33:30.6677128Z - shard-3 (ID: 16969256765, Size: 7135481, Expected Digest: sha256:38d8912fe29e18d81f8beb714363cbd121de73e58ac9ae103a4c3637b0297add)
+2026-12-16T19:33:30.6677824Z - shard-6 (ID: 16968367746, Size: 7144182, Expected Digest: sha256:3eb248f94174da037a69b80a6268379a101539d7265570072a5061cf0af40465)
+2026-12-16T19:33:30.6678523Z - shard-10 (ID: 16967804490, Size: 7161094, Expected Digest: sha256:504a5da86a256a0723bd04879836152d8f52603b9faae6934a14132aba64c504)
+2026-12-16T19:33:30.6679235Z - shard-0 (ID: 16967584050, Size: 7121430, Expected Digest: sha256:5f170a99229811968129bb0c79623e0e43f261e5a173c24d8999b1847ea78f5f)
+2026-12-16T19:33:30.6679941Z - shard-2 (ID: 16967286817, Size: 7129701, Expected Digest: sha256:5dc96bbb79a902ff1f3842bd48d5c3fdd6e4299110db799f5a3a89d0b0646075)
+2026-12-16T19:33:30.6680673Z - shard-14 (ID: 16966751825, Size: 7111618, Expected Digest: sha256:2b1c5deae0570280fbabff302555a383263bfccbf98e3b1457046ea6e82f16a9)
+2026-12-16T19:33:30.6681942Z - shard-1 (ID: 16966013366, Size: 7126130, Expected Digest: sha256:f53a540ca5a5c8a5ce1d04b473fd57cfb34cfa25e731a097148bb4f5bdb2b4ae)
+2026-12-16T19:33:30.6682714Z - shard-13 (ID: 16965524786, Size: 7107537, Expected Digest: sha256:a2fbb686fc03ce4d56dc9b3d2bff95e7d1684e1cff7883f06fa3f62cc57e20c8)
+2026-12-16T19:33:30.6683475Z - shard-5 (ID: 16965002018, Size: 7142159, Expected Digest: sha256:aaf15a19f1c8d374d7bfed4df009435cd08cb05bdeca789c6e9a9c7922656927)
+2026-12-16T19:33:30.6684256Z - shard-8 (ID: 16964731888, Size: 7147325, Expected Digest: sha256:c9f87b4a9ea2a7efe44aae1893059db35f633bafd66088861906a18ccb506d04)
+2026-12-16T19:33:30.6726624Z Downloading artifact '16973000274' from 'chevig666-jpg/Field-Exhale'
+2026-12-16T19:33:30.6766591Z Downloading artifact '16971597715' from 'chevig666-jpg/Field-Exhale'
+2026-12-16T19:33:30.6803623Z Downloading artifact '16969300651' from 'chevig666-jpg/Field-Exhale'
+2026-12-16T19:33:30.6842930Z Downloading artifact '16971464712' from 'chevig666-jpg/Field-Exhale'
+2026-12-16T19:33:30.6900445Z Downloading artifact '16969256765' from 'chevig666-jpg/Field-Exhale'
+2026-12-16T19:33:30.6932212Z Downloading artifact '16968367746' from 'chevig666-jpg/Field-Exhale'
+2026-12-16T19:33:30.6973896Z Downloading artifact '16967804490' from 'chevig666-jpg/Field-Exhale'
+2026-12-16T19:33:30.6993010Z Downloading artifact '16967286817' from 'chevig666-jpg/Field-Exhale'
+2026-12-16T19:33:30.7012230Z Downloading artifact '16970472361' from 'chevig666-jpg/Field-Exhale'
+2026-12-16T19:33:30.7058756Z Downloading artifact '16967584050' from 'chevig666-jpg/Field-Exhale'
+2026-12-16T19:33:30.7077647Z Downloading artifact '16966013366' from 'chevig666-jpg/Field-Exhale'
+2026-12-16T19:33:30.7093874Z Downloading artifact '16965524786' from 'chevig666-jpg/Field-Exhale'
+2026-12-16T19:33:30.7115658Z Downloading artifact '16965002018' from 'chevig666-jpg/Field-Exhale'
+2026-12-16T19:33:30.7145264Z Downloading artifact '16964731888' from 'chevig666-jpg/Field-Exhale'
+2026-12-16T19:33:30.7198904Z Downloading artifact '16971545737' from 'chevig666-jpg/Field-Exhale'
+2026-12-16T19:33:30.7236803Z Downloading artifact '16966751825' from 'chevig666-jpg/Field-Exhale'
+2026-12-16T19:33:30.9687850Z Redirecting to blob download url: https://productionresultssa7.blob.core.windows.net/actions-results/e53d6a3b-df9f-4c37-8b01-6c58794ee641/workflow-job-run-d137b3a3-6759-5cc7-8f86-d1bf13d1bb58/artifacts/c07e337f24419b75f09c8e54f1469d2a89bdfedd380cebba36b28b5621c7efb0.zip
+2026-12-16T19:33:30.9689221Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-12
+2026-12-16T19:33:31.0768892Z Redirecting to blob download url: https://productionresultssa7.blob.core.windows.net/actions-results/e53d6a3b-df9f-4c37-8b01-6c58794ee641/workflow-job-run-9560c6b9-cef7-55e8-a2a2-f47283834e22/artifacts/a35ad9bb8c4833e0c134ac39a77c67c2c704ecccb17ac0fafab6c124f835bba1.zip
+2026-12-16T19:33:31.0770051Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-6
+2026-12-16T19:33:31.0935329Z Redirecting to blob download url: https://productionresultssa7.blob.core.windows.net/actions-results/e53d6a3b-df9f-4c37-8b01-6c58794ee641/workflow-job-run-c4c22e3b-bb02-5675-b4ce-b8fdc97a7210/artifacts/54c1042f7ee7fb24abb709d2c440a7cc2d21ab0f53fc1fc9e29fcea4c4b69d27.zip
+2026-12-16T19:33:31.0936898Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-2
+2026-12-16T19:33:31.0989813Z Redirecting to blob download url: https://productionresultssa7.blob.core.windows.net/actions-results/e53d6a3b-df9f-4c37-8b01-6c58794ee641/workflow-job-run-4a8b21c7-b2e6-5b6d-956d-676c48b0ca75/artifacts/2438493f0412194e65da7951c621c65912027720770d9f2eef104fe35e32faa1.zip
+2026-12-16T19:33:31.0990559Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-7
+2026-12-16T19:33:31.1090612Z Redirecting to blob download url: https://productionresultssa7.blob.core.windows.net/actions-results/e53d6a3b-df9f-4c37-8b01-6c58794ee641/workflow-job-run-5ee6df46-bb5c-5810-ab13-6067cdba124c/artifacts/683c9aa1434e18580e92c6f32e43d25f03c4914797d3d8f0793a9aef00c227df.zip
+2026-12-16T19:33:31.1091341Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-4
+2026-12-16T19:33:31.1108228Z Redirecting to blob download url: https://productionresultssa7.blob.core.windows.net/actions-results/e53d6a3b-df9f-4c37-8b01-6c58794ee641/workflow-job-run-0b95605b-e292-54d7-b785-79b4ee77bdd9/artifacts/4c863e2bcf3a6c808df8d3a1408ca38d4b8ba99401698e65adee3f208cbc95c4.zip
+2026-12-16T19:33:31.1109438Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-3
+2026-12-16T19:33:31.1188478Z Redirecting to blob download url: https://productionresultssa7.blob.core.windows.net/actions-results/e53d6a3b-df9f-4c37-8b01-6c58794ee641/workflow-job-run-3acd42f6-0a46-5e12-9e81-be1aa5c4dcb6/artifacts/27f753da3d1d028053a879c9310bbc4131a5b6a76ffb3c8ed1734ba6e13912a3.zip
+2026-12-16T19:33:31.1189700Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-0
+2026-12-16T19:33:31.1199019Z Redirecting to blob download url: https://productionresultssa7.blob.core.windows.net/actions-results/e53d6a3b-df9f-4c37-8b01-6c58794ee641/workflow-job-run-ab70f45a-ef92-5792-abae-c5ef4eaecbe5/artifacts/306c826b56b335416506c4bf399f5e9cd50ffcf0355d87dd14a31abf6b896a6d.zip
+2026-12-16T19:33:31.1199960Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-11
+2026-12-16T19:33:31.1207591Z Redirecting to blob download url: https://productionresultssa7.blob.core.windows.net/actions-results/e53d6a3b-df9f-4c37-8b01-6c58794ee641/workflow-job-run-15feb71e-c29e-5be4-957f-34956be20c5a/artifacts/81dd70723e115fb0f7c490925a1b5229e06017e582889059e6a9b2e8dfff29e9.zip
+2026-12-16T19:33:31.1208297Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-9
+2026-12-16T19:33:31.1225038Z Redirecting to blob download url: https://productionresultssa7.blob.core.windows.net/actions-results/e53d6a3b-df9f-4c37-8b01-6c58794ee641/workflow-job-run-b177cd6f-c858-59de-8f33-2aef90f92f22/artifacts/6d3b1ed7841219c9034436460a45f2c34c3b0a0fa91dbad262d8bbb9126e7b21.zip
+2026-12-16T19:33:31.1225746Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-1
+2026-12-16T19:33:31.1240807Z Redirecting to blob download url: https://productionresultssa7.blob.core.windows.net/actions-results/e53d6a3b-df9f-4c37-8b01-6c58794ee641/workflow-job-run-a9b69926-a72c-58e2-8d99-a432e848d55e/artifacts/bb82e5b84178ea32f99515321a1475e51320def28386942a4e8df0b41a0621ce.zip
+2026-12-16T19:33:31.1242026Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-14
+2026-12-16T19:33:31.1249615Z Redirecting to blob download url: https://productionresultssa7.blob.core.windows.net/actions-results/e53d6a3b-df9f-4c37-8b01-6c58794ee641/workflow-job-run-4f46cac6-969f-5020-a381-05e0abc00d2f/artifacts/5f7b06fe481e1711ed5102610e757a56c7deaced1a33475f52770811b8cbc8fc.zip
+2026-12-16T19:33:31.1250937Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-8
+2026-12-16T19:33:31.1378362Z Redirecting to blob download url: https://productionresultssa7.blob.core.windows.net/actions-results/e53d6a3b-df9f-4c37-8b01-6c58794ee641/workflow-job-run-aafa81b9-286c-5026-bd28-28e9aa90797f/artifacts/3626a66d0ae8e51c5687859438248b77b36087defcd6c003ce3e8fa4172d07bd.zip
+2026-12-16T19:33:31.1379101Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-15
+2026-12-16T19:33:31.1651999Z Redirecting to blob download url: https://productionresultssa7.blob.core.windows.net/actions-results/e53d6a3b-df9f-4c37-8b01-6c58794ee641/workflow-job-run-45c8ef32-7bcf-50f8-b47f-88955592c6ab/artifacts/320678109840cbe628b6babd3f236d756c2836448557dfa38f2ee810bcf34272.zip
+2026-12-16T19:33:31.1653160Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-13
+2026-12-16T19:33:31.1717828Z Redirecting to blob download url: https://productionresultssa7.blob.core.windows.net/actions-results/e53d6a3b-df9f-4c37-8b01-6c58794ee641/workflow-job-run-6a694a55-e119-577a-8ffc-c3a0858f78ae/artifacts/a46fa3a659ca21955460e018bcb69714fdb1a42402e0f10b5fdbdf5357011434.zip
+2026-12-16T19:33:31.1718573Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-5
+2026-12-16T19:33:31.2451067Z (node:2127) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-16T19:33:31.2475387Z Redirecting to blob download url: https://productionresultssa7.blob.core.windows.net/actions-results/e53d6a3b-df9f-4c37-8b01-6c58794ee641/workflow-job-run-ce26cf7c-9056-5523-b3f2-0b43e5a607ec/artifacts/aa977fa73f5b8db13ea579e4e82a36f2f1f9d922324e6d317941e878873773fb.zip
+2026-12-16T19:33:31.2476812Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-10
+2026-12-16T19:33:32.5678414Z SHA256 digest of downloaded artifact is 343a78f230ebddfccd00b1a558ade57ac18b41616ab7a57978959bc8be4e36ac
+2026-12-16T19:33:32.5679002Z Artifact download completed successfully.
+2026-12-16T19:33:32.6475462Z SHA256 digest of downloaded artifact is 3eb248f94174da037a69b80a6268379a101539d7265570072a5061cf0af40465
+2026-12-16T19:33:32.6483729Z Artifact download completed successfully.
+2026-12-16T19:33:32.7150101Z SHA256 digest of downloaded artifact is 5dc96bbb79a902ff1f3842bd48d5c3fdd6e4299110db799f5a3a89d0b0646075
+2026-12-16T19:33:32.7150928Z Artifact download completed successfully.
+2026-12-16T19:33:32.7245588Z SHA256 digest of downloaded artifact is e232c373d8a98fd5ff5e8f6b0792321f98b79c376dae0e72f22ebe866e2daef1
+2026-12-16T19:33:32.7246181Z Artifact download completed successfully.
+2026-12-16T19:33:32.7508789Z SHA256 digest of downloaded artifact is f53a540ca5a5c8a5ce1d04b473fd57cfb34cfa25e731a097148bb4f5bdb2b4ae
+2026-12-16T19:33:32.7509676Z Artifact download completed successfully.
+2026-12-16T19:33:32.7596926Z SHA256 digest of downloaded artifact is 38d8912fe29e18d81f8beb714363cbd121de73e58ac9ae103a4c3637b0297add
+2026-12-16T19:33:32.7597536Z Artifact download completed successfully.
+2026-12-16T19:33:32.7598125Z SHA256 digest of downloaded artifact is b9d4026739bf4832956ba48030900444d9c5b466c6e06a10eced3989cdbc5a4a
+2026-12-16T19:33:32.7603449Z Artifact download completed successfully.
+2026-12-16T19:33:32.7782572Z SHA256 digest of downloaded artifact is 2b1c5deae0570280fbabff302555a383263bfccbf98e3b1457046ea6e82f16a9
+2026-12-16T19:33:32.7783232Z Artifact download completed successfully.
+2026-12-16T19:33:32.7947427Z SHA256 digest of downloaded artifact is f6eb7bacf567d78393410043145f7948183540d012131c80629aabb93710cce6
+2026-12-16T19:33:32.7948120Z Artifact download completed successfully.
+2026-12-16T19:33:32.7987001Z SHA256 digest of downloaded artifact is c9f87b4a9ea2a7efe44aae1893059db35f633bafd66088861906a18ccb506d04
+2026-12-16T19:33:32.7987627Z Artifact download completed successfully.
+2026-12-16T19:33:32.8048261Z SHA256 digest of downloaded artifact is a2fbb686fc03ce4d56dc9b3d2bff95e7d1684e1cff7883f06fa3f62cc57e20c8
+2026-12-16T19:33:32.8048788Z Artifact download completed successfully.
+2026-12-16T19:33:32.8125600Z SHA256 digest of downloaded artifact is aaf15a19f1c8d374d7bfed4df009435cd08cb05bdeca789c6e9a9c7922656927
+2026-12-16T19:33:32.8126483Z Artifact download completed successfully.
+2026-12-16T19:33:32.8144651Z SHA256 digest of downloaded artifact is d7eef4bec1588ba514f791edfd1dcea0994ecc8de8e2f72948ab116250cee5a5
+2026-12-16T19:33:32.8145078Z Artifact download completed successfully.
+2026-12-16T19:33:32.8287993Z SHA256 digest of downloaded artifact is 5f170a99229811968129bb0c79623e0e43f261e5a173c24d8999b1847ea78f5f
+2026-12-16T19:33:32.8288482Z Artifact download completed successfully.
+2026-12-16T19:33:32.8554704Z SHA256 digest of downloaded artifact is 504a5da86a256a0723bd04879836152d8f52603b9faae6934a14132aba64c504
+2026-12-16T19:33:32.8555236Z Artifact download completed successfully.
+2026-12-16T19:33:35.0529615Z SHA256 digest of downloaded artifact is 8d6224643f9593de9aa25151fc868926b70181b942bed9128bf9c245d603fa81
+2026-12-16T19:33:35.0530101Z Artifact download completed successfully.
+2026-12-16T19:33:35.0530297Z Total of 16 artifact(s) downloaded
+2026-12-16T19:33:35.0534612Z Download artifact has finished successfully
+2026-12-16T19:33:35.1204754Z ##[group]Run mapfile -t CKPTS < <(find prev_shards -name "cmb11b_checkpoint_*.npz" | sort)
+2026-12-16T19:33:35.1205139Z [36;1mmapfile -t CKPTS < <(find prev_shards -name "cmb11b_checkpoint_*.npz" | sort)[0m
+2026-12-16T19:33:35.1205394Z [36;1mecho "previous checkpoint files: ${#CKPTS[@]}"[0m
+2026-12-16T19:33:35.1205594Z [36;1mpython3 tools/merge_checkpoint_shards.py \[0m
+2026-12-16T19:33:35.1205858Z [36;1m  --output "Linux/Данные-КМВ/cmb11b_checkpoint_${TAG}.npz" \[0m
+2026-12-16T19:33:35.1206230Z [36;1m  --expect-tag "$TAG" --allow-incomplete "${CKPTS[@]}"[0m
+2026-12-16T19:33:35.1234266Z shell: /usr/bin/bash -e {0}
+2026-12-16T19:33:35.1234405Z env:
+2026-12-16T19:33:35.1234523Z   GIT_DEFAULT_HASH: sha256
+2026-12-16T19:33:35.1234676Z   OMP_NUM_THREADS: 1
+2026-12-16T19:33:35.1234804Z   OPENBLAS_NUM_THREADS: 1
+2026-12-16T19:33:35.1234937Z   MKL_NUM_THREADS: 1
+2026-12-16T19:33:35.1235054Z   NSHARDS: 16
+2026-12-16T19:33:35.1235258Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-16T19:33:35.1235499Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib/pkgconfig
+2026-12-16T19:33:35.1235864Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-16T19:33:35.1236163Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-16T19:33:35.1236377Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-16T19:33:35.1236593Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib
+2026-12-16T19:33:35.1236779Z   TAG: family_l2708_20261216_r2
+2026-12-16T19:33:35.1236919Z ##[endgroup]
+2026-12-16T19:33:35.1891351Z previous checkpoint files: 16
+2026-12-16T19:33:35.3137527Z cmb11b_checkpoint_family_l2708_20261216_r2.npz: 145 done, 145 new, 145 total
+2026-12-16T19:33:35.3629123Z cmb11b_checkpoint_family_l2708_20261216_r2.npz: 145 done, 142 new, 287 total
+2026-12-16T19:33:35.4123467Z cmb11b_checkpoint_family_l2708_20261216_r2.npz: 145 done, 142 new, 429 total
+2026-12-16T19:33:35.4594319Z cmb11b_checkpoint_family_l2708_20261216_r2.npz: 136 done, 133 new, 562 total
+2026-12-16T19:33:35.5076456Z cmb11b_checkpoint_family_l2708_20261216_r2.npz: 135 done, 132 new, 694 total
+2026-12-16T19:33:35.5560993Z cmb11b_checkpoint_family_l2708_20261216_r2.npz: 144 done, 141 new, 835 total
+2026-12-16T19:33:35.6042870Z cmb11b_checkpoint_family_l2708_20261216_r2.npz: 144 done, 141 new, 976 total
+2026-12-16T19:33:35.6526295Z cmb11b_checkpoint_family_l2708_20261216_r2.npz: 144 done, 141 new, 1117 total
+2026-12-16T19:33:35.7015857Z cmb11b_checkpoint_family_l2708_20261216_r2.npz: 145 done, 142 new, 1259 total
+2026-12-16T19:33:35.7506136Z cmb11b_checkpoint_family_l2708_20261216_r2.npz: 145 done, 142 new, 1401 total
+2026-12-16T19:33:35.7990821Z cmb11b_checkpoint_family_l2708_20261216_r2.npz: 145 done, 142 new, 1543 total
+2026-12-16T19:33:35.8473482Z cmb11b_checkpoint_family_l2708_20261216_r2.npz: 145 done, 142 new, 1685 total
+2026-12-16T19:33:35.8959496Z cmb11b_checkpoint_family_l2708_20261216_r2.npz: 145 done, 142 new, 1827 total
+2026-12-16T19:33:35.9439229Z cmb11b_checkpoint_family_l2708_20261216_r2.npz: 135 done, 132 new, 1959 total
+2026-12-16T19:33:35.9919334Z cmb11b_checkpoint_family_l2708_20261216_r2.npz: 144 done, 141 new, 2100 total
+2026-12-16T19:33:36.0400889Z cmb11b_checkpoint_family_l2708_20261216_r2.npz: 144 done, 141 new, 2241 total
+2026-12-16T19:33:36.0401405Z WARNING recovery: incomplete block [0, 2267): 26 rows missing, first indices [2124, 2135, 2139, 2140, 2151, 2155, 2156, 2167, 2171, 2172]; missing rows stay zero
+2026-12-16T19:33:37.4715228Z merged: Linux/Данные-КМВ/cmb11b_checkpoint_family_l2708_20261216_r2.npz (2267 rows)
+2026-12-16T19:33:37.6302082Z ##[group]Run cd "Linux/Расчётные-машины/Оптимизация"
+2026-12-16T19:33:37.6302340Z [36;1mcd "Linux/Расчётные-машины/Оптимизация"[0m
+2026-12-16T19:33:37.6302600Z [36;1mNK=$(python3 -c "import numpy as np,sys; print(len(np.load(sys.argv[1])))" "$GRID")[0m
+2026-12-16T19:33:37.6302858Z [36;1mif [ -z "$ISTOP" ]; then ISTOP="$NK"; fi[0m
+2026-12-16T19:33:37.6303023Z [36;1mEXCL=""[0m
+2026-12-16T19:33:37.6303146Z [36;1mif [ -n "$EXCLUDE" ]; then[0m
+2026-12-16T19:33:37.6303352Z [36;1m  for i in ${EXCLUDE//,/ }; do EXCL="$EXCL --exclude-index $i"; done[0m
+2026-12-16T19:33:37.6303573Z [36;1mfi[0m
+2026-12-16T19:33:37.6303686Z [36;1mMODEARG=""[0m
+2026-12-16T19:33:37.6303846Z [36;1mif [ -n "$NMODE" ]; then MODEARG="--num-mode $NMODE"; fi[0m
+2026-12-16T19:33:37.6304054Z [36;1mtimeout 18000 python3 cmb11b_cl.py \[0m
+2026-12-16T19:33:37.6304224Z [36;1m  --grid-file "$GRID" \[0m
+2026-12-16T19:33:37.6304383Z [36;1m  --tag "$TAG" --bg-tag "$BG" $PHYS \[0m
+2026-12-16T19:33:37.6304598Z [36;1m  --lmax "$LMAX" --workers 4 --solver LSODA \[0m
+2026-12-16T19:33:37.6304780Z [36;1m  $MODEARG $JAC --point-retries 2 \[0m
+2026-12-16T19:33:37.6304985Z [36;1m  --n-uniform "$NUNIFORM" --ztc "$ZTC" --a-start "$ASTART" \[0m
+2026-12-16T19:33:37.6305192Z [36;1m  --index-start "$((ISTART + SHARD))" \[0m
+2026-12-16T19:33:37.6305383Z [36;1m  --index-stop "$ISTOP" --index-step "$NSHARDS" \[0m
+2026-12-16T19:33:37.6305582Z [36;1m  --checkpoint-every 1 --report-every 1 \[0m
+2026-12-16T19:33:37.6305795Z [36;1m  --no-sync --stall-timeout "$STALL" $EXCL || test $? -eq 124[0m
+2026-12-16T19:33:37.6333973Z shell: /usr/bin/bash -e {0}
+2026-12-16T19:33:37.6334111Z env:
+2026-12-16T19:33:37.6334227Z   GIT_DEFAULT_HASH: sha256
+2026-12-16T19:33:37.6334360Z   OMP_NUM_THREADS: 1
+2026-12-16T19:33:37.6334485Z   OPENBLAS_NUM_THREADS: 1
+2026-12-16T19:33:37.6334616Z   MKL_NUM_THREADS: 1
+2026-12-16T19:33:37.6334733Z   NSHARDS: 16
+2026-12-16T19:33:37.6334889Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-16T19:33:37.6335129Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib/pkgconfig
+2026-12-16T19:33:37.6335364Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-16T19:33:37.6335580Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-16T19:33:37.6335789Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-16T19:33:37.6336100Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib
+2026-12-16T19:33:37.6336289Z   TAG: family_l2708_20261216_r2
+2026-12-16T19:33:37.6336449Z   GRID: grid_step1_khybrid_lowk_k03_2267.npy
+2026-12-16T19:33:37.6336605Z   ZTC: 20000
+2026-12-16T19:33:37.6336716Z   ASTART: 1e-6
+2026-12-16T19:33:37.6336825Z   LMAX: 2708
+2026-12-16T19:33:37.6336934Z   NUNIFORM: 10000
+2026-12-16T19:33:37.6337063Z   BG: family_m09_dc006_ai1e8
+2026-12-16T19:33:37.6337202Z   PHYS: --physical-bg
+2026-12-16T19:33:37.6337328Z   NMODE: cand_R9_tc1e11
+2026-12-16T19:33:37.6337454Z   JAC: --jac-sparse
+2026-12-16T19:33:37.6337575Z   EXCLUDE: 87,88,89
+2026-12-16T19:33:37.6337717Z   SHARD: 1
+2026-12-16T19:33:37.6337827Z   ISTART: 0
+2026-12-16T19:33:37.6337933Z   ISTOP: 
+2026-12-16T19:33:37.6338039Z   STALL: 10800
+2026-12-16T19:33:37.6338154Z ##[endgroup]
+2026-12-16T19:33:38.8094986Z omalauncher не найден: зеркало журнала и чекпоинтов на телефон выключено
+2026-12-16T19:33:39.1218204Z TT start: 0/2267 k remain; 4 workers; checkpoint=/home/runner/work/Field-Exhale/Field-Exhale/Linux/Данные-КМВ/cmb11b_checkpoint_family_l2708_20261216_r2.npz; requested indices=[]
+2026-12-16T19:33:40.7013619Z G4 zones: median nfev=989662, p90=1986843, stable=0/2238, trigger_v2=True; /home/runner/work/Field-Exhale/Field-Exhale/Linux/Данные-КМВ/weyl_zones_family_l2708_20261216_r2.json
+2026-12-16T19:33:40.7610677Z Shard complete; full C_l calculation skipped.
+2026-12-16T19:33:40.8251156Z ##[group]Run actions/upload-artifact@v4
+2026-12-16T19:33:40.8251335Z with:
+2026-12-16T19:33:40.8251454Z   name: shard-1
+2026-12-16T19:33:40.8251782Z   path: Linux/Данные-КМВ/cmb11b_checkpoint_family_l2708_20261216_r2.npz
+Linux/Чекпоинт/cmb11b_run_family_l2708_20261216_r2_*.md
+
+2026-12-16T19:33:40.8252090Z   if-no-files-found: warn
+2026-12-16T19:33:40.8252229Z   compression-level: 6
+2026-12-16T19:33:40.8252355Z   overwrite: false
+2026-12-16T19:33:40.8252480Z   include-hidden-files: false
+2026-12-16T19:33:40.8252625Z env:
+2026-12-16T19:33:40.8252737Z   GIT_DEFAULT_HASH: sha256
+2026-12-16T19:33:40.8252869Z   OMP_NUM_THREADS: 1
+2026-12-16T19:33:40.8252996Z   OPENBLAS_NUM_THREADS: 1
+2026-12-16T19:33:40.8253149Z   MKL_NUM_THREADS: 1
+2026-12-16T19:33:40.8253269Z   NSHARDS: 16
+2026-12-16T19:33:40.8253422Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-16T19:33:40.8253669Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib/pkgconfig
+2026-12-16T19:33:40.8253938Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-16T19:33:40.8254152Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-16T19:33:40.8254370Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-16T19:33:40.8254587Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib
+2026-12-16T19:33:40.8254772Z ##[endgroup]
+2026-12-16T19:33:40.9450486Z (node:2163) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-16T19:33:40.9474123Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-16T19:33:40.9529666Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-16T19:33:40.9531269Z The least common ancestor is /home/runner/work/Field-Exhale/Field-Exhale/Linux. This will be the root directory of the artifact
+2026-12-16T19:33:40.9531906Z With the provided path, there will be 2 files uploaded
+2026-12-16T19:33:40.9535119Z Artifact name is valid!
+2026-12-16T19:33:40.9535720Z Root directory input is valid!
+2026-12-16T19:33:41.2672656Z Beginning upload of artifact content to blob storage
+2026-12-16T19:33:41.4751131Z (node:2163) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-16T19:33:42.1537061Z Uploaded bytes 8388608
+2026-12-16T19:33:42.3736651Z Uploaded bytes 16777216
+2026-12-16T19:33:42.4860460Z Uploaded bytes 25165824
+2026-12-16T19:33:42.5391626Z Uploaded bytes 33554432
+2026-12-16T19:33:42.6888543Z Uploaded bytes 41943040
+2026-12-16T19:33:42.7488700Z Uploaded bytes 50331648
+2026-12-16T19:33:42.9319285Z Uploaded bytes 58720256
+2026-12-16T19:33:43.0597890Z Uploaded bytes 67108864
+2026-12-16T19:33:43.2788513Z Uploaded bytes 75497472
+2026-12-16T19:33:43.4986268Z Uploaded bytes 83886080
+2026-12-16T19:33:43.6309590Z Uploaded bytes 92274688
+2026-12-16T19:33:43.8343216Z Uploaded bytes 100663296
+2026-12-16T19:33:43.9906944Z Uploaded bytes 105925203
+2026-12-16T19:33:44.0493763Z Finished uploading artifact content to blob storage!
+2026-12-16T19:33:44.0495000Z SHA256 digest of uploaded artifact zip is f6c407ac667933f0ad4fd061bbcebe440f5c111cdfc03dd5aaa259d0f679f03a
+2026-12-16T19:33:44.0496952Z Finalizing artifact upload
+2026-12-16T19:33:44.4237942Z Artifact shard-1.zip successfully finalized. Artifact ID 17040007913
+2026-12-16T19:33:44.4238320Z Artifact shard-1 has been successfully uploaded! Final size is 105925203 bytes. Artifact ID is 17040007913
+2026-12-16T19:33:44.4243758Z Artifact download URL: https://github.com/chevig666-jpg/Field-Exhale/actions/runs/49885767425/artifacts/17040007913
+2026-12-16T19:33:44.4457425Z Post job cleanup.
+2026-12-16T19:33:44.5280137Z (node:2180) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-16T19:33:44.5280759Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-16T19:33:44.5383594Z Cleaning up orphan processes
+2026-12-16T19:33:44.5706646Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/download-artifact@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

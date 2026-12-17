@@ -1,0 +1,105 @@
+idx=0 k=1.000000000e-05 solve=14.36s weyl=4.79s stats={'nfev_tc': 317, 'nfev_full': 7249} finite=True nonzero=108/2507
+  L=   2 our=-3.869301e-04 ref=-3.888882e-04 ratio=+0.994965
+  L=   3 our=-3.936969e-06 ref=-3.586001e-06 ratio=+1.097871
+  L=   5 our=-3.169104e-10 ref=-0.000000e+00 ratio=nan
+  L=  10 our=-3.603963e-21 ref=-0.000000e+00 ratio=nan
+  L=  50 our=-6.470674e-127 ref=-0.000000e+00 ratio=nan
+  L= 150 our=+0.000000e+00 ref=-0.000000e+00 ratio=nan
+  L= 300 our=+0.000000e+00 ref=-0.000000e+00 ratio=nan
+  L= 500 our=+0.000000e+00 ref=-0.000000e+00 ratio=nan
+  L=1000 our=+0.000000e+00 ref=-0.000000e+00 ratio=nan
+  L=1500 our=+0.000000e+00 ref=-0.000000e+00 ratio=nan
+  L=2000 our=+0.000000e+00 ref=-0.000000e+00 ratio=nan
+  L=2500 our=+0.000000e+00 ref=-0.000000e+00 ratio=nan
+idx=40 k=5.192252347e-05 solve=20.25s weyl=4.65s stats={'nfev_tc': 317, 'nfev_full': 8945} finite=True nonzero=139/2507
+  L=   2 our=-1.031458e-02 ref=-1.031929e-02 ratio=+0.999543
+  L=   3 our=-5.447665e-04 ref=-5.447420e-04 ratio=+1.000045
+  L=   5 our=-1.183280e-06 ref=-9.433156e-07 ratio=+1.254384
+  L=  10 our=-5.092130e-14 ref=-0.000000e+00 ratio=nan
+  L=  50 our=-3.782063e-91 ref=-0.000000e+00 ratio=nan
+  L= 150 our=+0.000000e+00 ref=-0.000000e+00 ratio=nan
+  L= 300 our=+0.000000e+00 ref=-0.000000e+00 ratio=nan
+  L= 500 our=+0.000000e+00 ref=-0.000000e+00 ratio=nan
+  L=1000 our=+0.000000e+00 ref=-0.000000e+00 ratio=nan
+  L=1500 our=+0.000000e+00 ref=-0.000000e+00 ratio=nan
+  L=2000 our=+0.000000e+00 ref=-0.000000e+00 ratio=nan
+  L=2500 our=+0.000000e+00 ref=-0.000000e+00 ratio=nan
+idx=80 k=2.695948443e-04 solve=23.34s weyl=5.09s stats={'nfev_tc': 317, 'nfev_full': 11888} finite=True nonzero=191/2507
+  L=   2 our=-2.075589e-01 ref=-2.075748e-01 ratio=+0.999923
+  L=   3 our=-5.613448e-02 ref=-5.615571e-02 ratio=+0.999622
+  L=   5 our=-3.352290e-03 ref=-3.357362e-03 ratio=+0.998489
+  L=  10 our=-5.854866e-07 ref=-5.535265e-07 ratio=+1.057739
+  L=  50 our=-2.081360e-55 ref=-0.000000e+00 ratio=nan
+  L= 150 our=-4.372991e-227 ref=-0.000000e+00 ratio=nan
+  L= 300 our=+0.000000e+00 ref=-0.000000e+00 ratio=nan
+  L= 500 our=+0.000000e+00 ref=-0.000000e+00 ratio=nan
+  L=1000 our=+0.000000e+00 ref=-0.000000e+00 ratio=nan
+  L=1500 our=+0.000000e+00 ref=-0.000000e+00 ratio=nan
+  L=2000 our=+0.000000e+00 ref=-0.000000e+00 ratio=nan
+  L=2500 our=+0.000000e+00 ref=-0.000000e+00 ratio=nan
+idx=87 k=3.596655537e-04 solve=23.49s weyl=5.05s stats={'nfev_tc': 317, 'nfev_full': 12763} finite=True nonzero=203/2507
+  L=   2 our=-2.966462e-01 ref=-2.966421e-01 ratio=+1.000014
+  L=   3 our=-1.048959e-01 ref=-1.048942e-01 ratio=+1.000017
+  L=   5 our=-1.124273e-02 ref=-1.124259e-02 ratio=+1.000013
+  L=  10 our=-8.783819e-06 ref=-8.736906e-06 ratio=+1.005369
+  L=  50 our=-3.594890e-49 ref=-0.000000e+00 ratio=nan
+  L= 150 our=-2.576179e-208 ref=-0.000000e+00 ratio=nan
+  L= 300 our=+0.000000e+00 ref=-0.000000e+00 ratio=nan
+  L= 500 our=+0.000000e+00 ref=-0.000000e+00 ratio=nan
+  L=1000 our=+0.000000e+00 ref=-0.000000e+00 ratio=nan
+  L=1500 our=+0.000000e+00 ref=-0.000000e+00 ratio=nan
+  L=2000 our=+0.000000e+00 ref=-0.000000e+00 ratio=nan
+  L=2500 our=+0.000000e+00 ref=-0.000000e+00 ratio=nan
+idx=88 k=3.747854660e-04 solve=23.74s weyl=5.09s stats={'nfev_tc': 317, 'nfev_full': 12931} finite=True nonzero=205/2507
+  L=   2 our=-3.091810e-01 ref=-3.091572e-01 ratio=+1.000077
+  L=   3 our=-1.133677e-01 ref=-1.133794e-01 ratio=+0.999897
+  L=   5 our=-1.320354e-02 ref=-1.321873e-02 ratio=+0.998851
+  L=  10 our=-1.281281e-05 ref=-1.286219e-05 ratio=+0.996161
+  L=  50 our=-2.789735e-48 ref=-0.000000e+00 ratio=nan
+  L= 150 our=-1.235987e-205 ref=-0.000000e+00 ratio=nan
+  L= 300 our=+0.000000e+00 ref=-0.000000e+00 ratio=nan
+  L= 500 our=+0.000000e+00 ref=-0.000000e+00 ratio=nan
+  L=1000 our=+0.000000e+00 ref=-0.000000e+00 ratio=nan
+  L=1500 our=+0.000000e+00 ref=-0.000000e+00 ratio=nan
+  L=2000 our=+0.000000e+00 ref=-0.000000e+00 ratio=nan
+  L=2500 our=+0.000000e+00 ref=-0.000000e+00 ratio=nan
+idx=89 k=3.905410015e-04 solve=24.79s weyl=5.07s stats={'nfev_tc': 317, 'nfev_full': 13009} finite=True nonzero=207/2507
+  L=   2 our=-3.213634e-01 ref=-3.213551e-01 ratio=+1.000026
+  L=   3 our=-1.220947e-01 ref=-1.220938e-01 ratio=+1.000007
+  L=   5 our=-1.544753e-02 ref=-1.544956e-02 ratio=+0.999869
+  L=  10 our=-1.863425e-05 ref=-1.860389e-05 ratio=+1.001632
+  L=  50 our=-2.163062e-47 ref=-0.000000e+00 ratio=nan
+  L= 150 our=-5.928147e-203 ref=-0.000000e+00 ratio=nan
+  L= 300 our=+0.000000e+00 ref=-0.000000e+00 ratio=nan
+  L= 500 our=+0.000000e+00 ref=-0.000000e+00 ratio=nan
+  L=1000 our=+0.000000e+00 ref=-0.000000e+00 ratio=nan
+  L=1500 our=+0.000000e+00 ref=-0.000000e+00 ratio=nan
+  L=2000 our=+0.000000e+00 ref=-0.000000e+00 ratio=nan
+  L=2500 our=+0.000000e+00 ref=-0.000000e+00 ratio=nan
+idx=1133 k=1.288599929e-01 solve=286.74s weyl=76.53s stats={'nfev_tc': 644, 'nfev_full': 1010911} finite=True nonzero=2507/2507
+  L=   2 our=-2.531288e-02 ref=-2.381712e-02 ratio=+1.062802
+  L=   3 our=-1.491519e-02 ref=-1.490218e-02 ratio=+1.000873
+  L=   5 our=-7.462434e-03 ref=-7.455463e-03 ratio=+1.000935
+  L=  10 our=-2.811333e-03 ref=-2.809255e-03 ratio=+1.000740
+  L=  50 our=-2.682294e-04 ref=-2.680045e-04 ratio=+1.000839
+  L= 150 our=-5.246281e-05 ref=-5.241831e-05 ratio=+1.000849
+  L= 300 our=-1.810187e-05 ref=-1.808644e-05 ratio=+1.000853
+  L= 500 our=-7.698033e-06 ref=-7.691709e-06 ratio=+1.000822
+  L=1000 our=-1.752843e-06 ref=-1.751361e-06 ratio=+1.000846
+  L=1500 our=-3.689007e-07 ref=-3.685139e-07 ratio=+1.001050
+  L=2000 our=-8.930675e-36 ref=-0.000000e+00 ratio=nan
+  L=2500 our=-1.588360e-182 ref=-0.000000e+00 ratio=nan
+idx=2266 k=3.000000000e-01 solve=470.83s weyl=219.78s stats={'nfev_tc': 872, 'nfev_full': 2284157} finite=True nonzero=2507/2507
+  L=   2 our=-7.280133e-03 ref=-4.633438e-03 ratio=+1.571216
+  L=   3 our=-4.289044e-03 ref=-4.286543e-03 ratio=+1.000583
+  L=   5 our=-2.145119e-03 ref=-2.143735e-03 ratio=+1.000646
+  L=  10 our=-8.076852e-04 ref=-8.070465e-04 ratio=+1.000791
+  L=  50 our=-7.671157e-05 ref=-7.666616e-05 ratio=+1.000592
+  L= 150 our=-1.503285e-05 ref=-1.502415e-05 ratio=+1.000579
+  L= 300 our=-5.352398e-06 ref=-5.349157e-06 ratio=+1.000606
+  L= 500 our=-2.472432e-06 ref=-2.470895e-06 ratio=+1.000622
+  L=1000 our=-8.140076e-07 ref=-8.135442e-07 ratio=+1.000570
+  L=1500 our=-3.875784e-07 ref=-3.873558e-07 ratio=+1.000575
+  L=2000 our=-2.085265e-07 ref=-2.084067e-07 ratio=+1.000575
+  L=2500 our=-1.162275e-07 ref=-1.161604e-07 ratio=+1.000578
+JSON [{"idx": 0, "k": 1e-05, "solve_sec": 14.363, "weyl_sec": 4.791, "nfev_tc": 317, "nfev_full": 7249, "finite": true, "n_nonzero_phi": 108, "phi_len": 2507, "ratios": {"2": 0.9949649612348899, "3": 1.0978714639550258, "5": null, "10": null, "50": null, "150": null, "300": null, "500": null, "1000": null, "1500": null, "2000": null, "2500": null}}, {"idx": 40, "k": 5.192252346839353e-05, "solve_sec": 20.254, "weyl_sec": 4.649, "nfev_tc": 317, "nfev_full": 8945, "finite": true, "n_nonzero_phi": 139, "phi_len": 2507, "ratios": {"2": 0.9995434593881881, "3": 1.0000450957552334, "5": 1.2543835395486718, "10": null, "50": null, "150": null, "300": null, "500": null, "1000": null, "1500": null, "2000": null, "2500": null}}, {"idx": 80, "k": 0.00026959484433258823, "solve_sec": 23.343, "weyl_sec": 5.089, "nfev_tc": 317, "nfev_full": 11888, "finite": true, "n_nonzero_phi": 191, "phi_len": 2507, "ratios": {"2": 0.9999233714956319, "3": 0.999621868487096, "5": 0.9984892882607461, "10": 1.0577389065067369, "50": null, "150": null, "300": null, "500": null, "1000": null, "1500": null, "2000": null, "2500": null}}, {"idx": 87, "k": 0.00035966555371067096, "solve_sec": 23.495, "weyl_sec": 5.052, "nfev_tc": 317, "nfev_full": 12763, "finite": true, "n_nonzero_phi": 203, "phi_len": 2507, "ratios": {"2": 1.0000140734470362, "3": 1.0000166495558576, "5": 1.000012998906793, "10": 1.0053694922933991, "50": null, "150": null, "300": null, "500": null, "1000": null, "1500": null, "2000": null, "2500": null}}, {"idx": 88, "k": 0.0003747854660408494, "solve_sec": 23.739, "weyl_sec": 5.089, "nfev_tc": 317, "nfev_full": 12931, "finite": true, "n_nonzero_phi": 205, "phi_len": 2507, "ratios": {"2": 1.000077132002057, "3": 0.9998965521473592, "5": 0.9988508535584957, "10": 0.9961608697751074, "50": null, "150": null, "300": null, "500": null, "1000": null, "1500": null, "2000": null, "2500": null}}, {"idx": 89, "k": 0.0003905410015117865, "solve_sec": 24.785, "weyl_sec": 5.068, "nfev_tc": 317, "nfev_full": 13009, "finite": true, "n_nonzero_phi": 207, "phi_len": 2507, "ratios": {"2": 1.0000259258893263, "3": 1.000007420037386, "5": 0.9998688030373117, "10": 1.0016318477538204, "50": null, "150": null, "300": null, "500": null, "1000": null, "1500": null, "2000": null, "2500": null}}, {"idx": 1133, "k": 0.12885999285920263, "solve_sec": 286.743, "weyl_sec": 76.529, "nfev_tc": 644, "nfev_full": 1010911, "finite": true, "n_nonzero_phi": 2507, "phi_len": 2507, "ratios": {"2": 1.0628021065053699, "3": 1.0008726096971217, "5": 1.0009349810164294, "10": 1.0007397471411157, "50": 1.0008391762009428, "150": 1.0008487879995782, "300": 1.000853066048127, "500": 1.000822126763867, "1000": 1.000846187183614, "1500": 1.0010496333111911, "2000": null, "2500": null}}, {"idx": 2266, "k": 0.3, "solve_sec": 470.83, "weyl_sec": 219.778, "nfev_tc": 872, "nfev_full": 2284157, "finite": true, "n_nonzero_phi": 2507, "phi_len": 2507, "ratios": {"2": 1.5712161947954066, "3": 1.0005834516267007, "5": 1.0006459007827464, "10": 1.000791426907521, "50": 1.000592338806286, "150": 1.0005790200992495, "300": 1.0006058919760545, "500": 1.000622090953258, "1000": 1.0005696663739392, "1500": 1.000574678838461, "2000": 1.0005751187191538, "2500": 1.000578146524352}}]

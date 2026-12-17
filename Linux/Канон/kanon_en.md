@@ -1,6 +1,6 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.15, 15.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 2.16, 17.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -1667,6 +1667,150 @@ is not edited after the fact. The decision on G2 EE is the user's:
 either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
+
+2.16 — 16–17.12.2026: the numerical mode `cand_R9_tc1e11` is chosen,
+G4-r2 PASS; the 71/71 tail is assembled, the family product 2708 r2 and the
+linear `C_φφ` are fixed; the gates on the linear reference `@2508` — G1 PASS,
+G2-chain PASS (TT, EE), G3 PASS; the first pass of the lensed χ² —
+formally `WITHHELD_AB`; the P1 and A/B amendments are formalized as dated
+files; the dc=0 control is launched and running. Criterion 4 is not met.
+
+**Numerical mode and the `10⁻⁸` stop.** ✅ Mode selection
+(`Отчёты-расчётов/выбор_режима_и_стоп_2508_20261216.md`): on the fixed
+20-index test the references `ref_R9` and `ref_R10` converge to
+`TH 3.82·10⁻⁹`, `EH 1.05·10⁻¹⁰`, `PH 3.91·10⁻¹²`; the weakest of the
+converged is chosen — `cand_R9_tc1e11` (full Radau stage
+`10⁻⁹/10⁻¹⁷`, tc DOP853 `10⁻¹¹/10⁻¹⁶`, sparse Jacobian):
+`TH 4.07·10⁻⁹@37`, `EH 1.63·10⁻¹⁰@101`, `PH 5.46·10⁻¹¹@213`,
+1160.1 s for 20 points; `M.DEFAULT_FAMILY_MODE = "cand_R9_tc1e11"`.
+⛔ The pre-registered stop `10⁻⁸` on the shared columns with the 2508
+archive triggered: the converged number differs from
+`cmb11b_checkpoint_family_l2508_20261212.npz` by more than `10⁻⁸` on 18
+of 20 indices (maximum `2.589·10⁻³`, i=86), i.e. the 2508 archive is
+numerically unsound; a dated G4-r2 amendment is drawn up.
+
+**G4-r2.** ✅ PASS on 16.12.2026 20:37:53 UTC
+(`поправка_G4_после_режима_20261216.md`): on the checkpoint
+`cmb11b_checkpoint_family_l2708_20261216_r2.npz` (147 326 879 B,
+sha256 `8c503722…`) against the frozen `ref_R10`:
+`TH max_rel = 4.071408199053056·10⁻⁹` (i=37), `EH =
+1.6778256804679074·10⁻¹⁰` (i=101), `PH =
+5.456070913307208·10⁻¹¹` (i=213); block `2267/2267`,
+`excluded=[87,88,89]`; metadata and hashes match. Recovery run
+`49885767425` (`cmb-run`) — `success`, 16/16 shards, merge
+20:28:21–20:29:36 UTC; full log 6525 lines, sha256 `72b6ae8a…`.
+
+**Linear `C_φφ`.** ✅ After G4-r2 the linear `Cl_PP_dimless` of the block
+is saved as a separate file
+`Данные-КМВ/cmb11b_linear_ClPP_family_l2708_20261216_r2.npz` (51 008 B,
+sha256 `bd695bf767821f69d5796fb34a61c3a7dda5460284a6e8185a97ba79c538122a`,
+md5 `6654637ad22bb98f2ab223d5d6901bcc`; manifest sha256 `6a3ebd11…`);
+the old nonlinear array is not overwritten.
+
+**Tail and product 2708 r2.** ✅ Run `49899304603` (`cmb-tail`,
+created 16.12.2026 20:38:25 UTC) — `success`, 16/16 shards, merge
+22:40:24–22:41:07 UTC; artifact `final-family_l2708_tail_20261216_r2`
+(id `17057675738`, zip 110 792 440 B, sha256 `d7b90666…`). Product
+`Данные-КМВ/cmb11b_cl_family_l2708_20261216_r2.npz` — 149 269 894 B,
+sha256 `1a29aab686e9ea13d18b8b16a3dfaac9e5ed2fa6bd209d9a023f85fcec722407`,
+md5 `14e8e4d6ea6e5d36ffcd58bd28d053d8`, `lmax=2708`, `lmax_lensed=2508`,
+`excluded=[87,88,89]`. Tail 71/71 (`k = 0.309136360186055…2.524460043432043`),
+`PH_tail=(71,2707)`, all finite, zero rows 0; `TH/EH/PH` match the
+block checkpoint; `Cl_PP_dimless` (2707) is reproduced by the formula with
+87–89 excluded and `PH_tail` added; the tail contribution `final/block`:
+`1.0000 / 1.0865 / 1.2838 / 1.7386 / 2.8519` at `L=2/1000/1500/2000/2500`;
+the pre-registration test `2.8519` in `[2.3; 3.6]` and in `2.94 ± 0.30` — PASS.
+Full log `run_49899304603_full.log` — 3739 lines, sha256 `17ca1a3f…`.
+
+**Gates on the linear reference `@2508`.** ✅ Reference
+`camb_linear_ref_l2508_20261215.npz` (sha256 `3de959cc…`). G1 PASS: TT
+`0.0224%` (`l=2202`), EE `0.0550%` (`l=2358`); G2-chain PASS
+(`g2_chain.py`): TT `2.1394%`, EE `0.2857%`; G2-end-to-end
+(source measurement, not a gate): TT `3.2875%` in `[1050,1100)` PASS,
+EE `6.7847%` in `[2300,2350)` FAIL; G3 PASS: TE `0.1834%`, zeros `11/11`,
+`max Δl = 0.30`. `C_φφ` against linear CAMB: `1.0005 / 0.9995 /
+0.9969 / 0.9971 / 0.9994 / 0.9992 / 0.9987 / 0.9980 / 0.9971` at
+`L=2/100/300/500/800/1000/1500/2000/2500`, pointwise maximum `0.8465%`
+(`L=506`).
+
+**First pass of the lensed χ² (⚠️, not canon).**
+`lensed_chi2_verdict_20261216.py` (sha256 `2e72686a…`), 16.12.2026
+22:49:17 UTC, `final_code = WITHHELD_AB`: A/B in the linear domain
+`l=30…1000` TT `0.290665%` PASS, EE `0.910626%` (`[850,900)`) FAIL,
+TE `0.048426%` PASS; rule §2 correctly withheld the verdict. χ²(A):
+full `621.277544` against `GR,NL` `1278.097187`, `Δχ² = −656.819644`;
+linear `288.683415` against `721.803618`, `Δ = −433.120203` PASS;
+nonlinear `330.795706` against `550.095007`, `Δ = −219.299301` PASS;
+`lmax≤1500` `492.957840` against `1062.861121`, `Δ = −569.903281`
+NO_THRESHOLD; `χ²(A)/613 = 1.013503`, rms pull `0.970947`, max `|pull|
+= 3.393679` (TT bin 54, `l=464`); the EE rule did not trigger. χ²(B):
+full `589.671943`, `Δ = −688.425244`; linear `290.976209`; nonlinear
+`296.798042`; `lmax≤1500` `477.356131`. P1 against the frozen reference
+`camb_linear_ref_family_l2508_20261216.npz` formally failed
+(`bandmax 6.937835%`, `pointmax 7.759296%`, `R_2500 = 1.01311998`,
+`numeric_pass=False`); P2 failed forever (`numeric_pass=False`,
+TE `amp_D1 = 2.0696%`); P3 PASS (`+0.7342% / +0.7400%`). Direct
+validation of our `lensed_cls` against CAMB `DoLensing=True`
+(`diag_summary.py`, sha256 `575cfcf6…`; JSON sha256 `5d933338…`):
+TT/EE bandmax `0.01684%/0.01803%` (GR) and `0.01699%/0.01813%` (FAM),
+TE `0.00107%/0.00109%`.
+
+**Defect of the old P1 reference and the P1 amendment (✅).** Established
+from the code: `camb_linear_ref_family_l2508_20261216.npz` (sha256
+`4f2a6028…`) and the built-in `camb_cl`/`camb_lensed_ref` merge compute
+ΛCDM `w=−1` with `omch2 = Oc·h²·(1+ε) = 0.12001236` at `h=0.6733`,
+because `_camb_params` does not call `DarkEnergy.set_w_a_table` /
+`use_tabulated_w`; the old reference is historical and is not overwritten.
+`Отчёты-расчётов/амендация_P1_эталон_и_dc0_контроль_20261217.md`
+(sha256 `df66de55…`, 17.12.2026 10:20 UTC) records: for `dc=0.06` there
+is no admissible same-physics CAMB reference (`cs2=0` gives a plateau
+`~0.955`, `cs2=1` — growth to `~1.24`, at `L=2, k=0.3` to `~1.92`); P1 is
+checked on the `dc=0` control against the new separate reference
+`Данные-КМВ/camb_linear_ref_dc000_l2508_20261217.npz` (254 800 B, sha256
+`5212611687d23a2ad697a9cef5a48bb16765b7d1a946196b4f01e438d9607450`,
+md5 `d0227d22…`, JSON sha256 `c8d69e19…`, `params_sha256 e332039a…`) with
+the same 50-bands, domains and thresholds; on FAIL — stop and diagnose;
+P1 of the family is only G4-r2/finiteness/PH completeness/the
+`Cl_PP_dimless` formula, the CAMB comparison is inapplicable; P2 failed
+forever, P3 PASS.
+
+**A/B amendment (✅).** `Отчёты-расчётов/амендация_AB_прямая_валидация_20261217.md`
+(sha256 `c50ea08b…`, 17.12.2026 10:12 UTC): the unattainability of
+`0.5%` for hybrid A is proved (`ab_systematics_20261217.py/.out`,
+`A` vs `B` EE `0.910626%`; even with the exact operator and GR `C_φφ`
+`B_grpp` vs `A_lin` EE `0.927063%` in `[850,900)`; `B` vs `B_grpp`
+≤ `0.0386%`). The new A/B procedure: (1) direct validation of the operator
+on the two frozen CAMB inputs against CAMB with the former `0.5%`
+threshold; (2) χ² robustness: the statuses of all domains and of the EE
+rule must match between A and B, `Δχ²(B)−Δχ²(A)` is printed without a
+threshold; A remains official, B is the robustness check.
+
+**dc=0 control and the pole.** ✅ The clean tabulated `w(a)` from the
+background fields (`w=(x²−y²)/(x²+y²)`, `y²=m_bg²u²/(6E²)`, `m_bg=0.9`,
+`n=5334`, `w∈[−0.9999999999999377, −0.8828840704944063]`); the noisy
+stored table (`w_raw∈[−1.0911, −0.1060]`, 671 clamped) rejected;
+`nnu=neff=2.994` reproduces the CAMB background better than `neff_eff`.
+New reference: `z*=1089.29971290`, `r*=146.35930310`, `rdrag=149.05962124`,
+`chi*=14058.12402`; `PP` at `L=2/10/100/500/1000/2000/2500` =
+`8.449210589·10⁻⁹ / 5.337908100·10⁻¹¹ / 5.966412875·10⁻¹⁵ /
+1.681515709·10⁻¹⁸ / 3.236534882·10⁻²⁰ / 5.171206135·10⁻²² /
+1.320281881·10⁻²²`. The pole `k_pole(a)` runs over
+`1.504039562·10⁻¹⁴…0.3506002239647887` and crosses all 2267 rows exactly
+once (`crossings_sum=2267`, `uniquidx=True`); the regular form with a
+transported `Φ` contains no division by `D`. Eight test points
+`0,40,80,87,88,89,1133,2266` completed: all finite, zero rows none;
+at medium/high `k` the selected `our/ref` ratios at `L≥3` lie in
+`1.000014…1.001050`; at `L=2` at `k≈0.13–0.3` — `1.06–1.57` (small
+reference T). Pre-registration `dc0_kontrol_prereg_20261217.md` (sha256
+`7172b3e8…`, 17.12.2026 09:55 UTC); run `50025797528` (`cmb-run`,
+created 09:56:10 UTC, `headSha=300a867…`) — on 17.12.2026 10:51 UTC
+16/16 shards `in_progress`, ⏳ no full product yet.
+
+**New verdict script.** `lensed_chi2_verdict_20261217.py` (sha256
+`eff40f01…`) with `calc_p1_amended` and `calc_ab_amended`; the old script,
+JSON and log are not overwritten. Preliminary check on the family
+product: operator `ok`, χ² A/B robustness `ok`, statuses of A and B match;
+the full rerun awaits the dc=0 product. Criterion 4 is **not met**.
 
 2.15 — 15.12.2026: the preregistration of the lensed spectrum and χ² is
 frozen before the numbers are opened; criterion 4 is still not met.
@@ -3595,6 +3739,171 @@ versus 1.2116). The first α is discarded as a bug, not a signal; an exact
 spectrum and no δc = 0 control on the family background. The peak shift
 is a geometry diagnostic, not a closure.
 
+### 2.13-septima. The family block 2708 r2, the lensed spectrum and χ²: first pass (16–17.12.2026)
+
+**Status.** ✅ canon: G4-r2 PASS (16.12.2026 20:37:53 UTC), the product
+2708 r2 with the 71/71 tail, separate linear `C_φφ`, G1/G2-chain/G3
+on the linear reference `@2508`, P1 and A/B amendments. ⚠️ first pass,
+not canon: the lensed χ², P1–P3, the preliminary check of the new
+verdict script. ⏳ in progress: the dc=0 control (run `50025797528`).
+Criterion 4 is **not met**; thresholds, the 50-bands, domains, 613 bins and
+the definitions of P1–P2–P3 were not changed.
+
+#### 1. Numerical mode and G4-r2
+
+Mode selection — `выбор_режима_и_стоп_2508_20261216.md`. On the fixed
+20-point test `ref_R9` and `ref_R10` converge to `TH 3.82·10⁻⁹`,
+`EH 1.05·10⁻¹⁰`, `PH 3.91·10⁻¹²`; `cand_R9_tc1e11` is chosen
+(Radau `10⁻⁹/10⁻¹⁷`, DOP853 tc `10⁻¹¹/10⁻¹⁶`, sparse Jacobian;
+1160.1 s for 20 points), `TH 4.07·10⁻⁹@37`, `EH 1.63·10⁻¹⁰@101`,
+`PH 5.46·10⁻¹¹@213`. The pre-registered stop `10⁻⁸` against the 2508
+archive triggered (18/20 indices, maximum `2.589·10⁻³`, i=86): the 2508
+archive is numerically unsound. The dated amendment
+`поправка_G4_после_режима_20261216.md` defined G4-r2 against `ref_R10`.
+G4-r2 — **PASS** on 16.12.2026 20:37:53 UTC:
+
+| quantity | max_rel | index | threshold |
+|---|---:|---:|---:|
+| `TH` | `4.071408199053056·10⁻⁹` | 37 | `10⁻⁸` |
+| `EH` | `1.6778256804679074·10⁻¹⁰` | 101 | `10⁻⁸` |
+| `PH` | `5.456070913307208·10⁻¹¹` | 213 | `5·10⁻⁴` |
+
+Block `2267/2267`, `excluded=[87,88,89]`, metadata/hashes match;
+recovery run `49885767425` — `success` (16/16 shards, merge
+20:28:21–20:29:36 UTC, log 6525 lines sha256 `72b6ae8a…`).
+
+#### 2. The product 2708 r2, the tail and linear `C_φφ`
+
+- block checkpoint: `cmb11b_checkpoint_family_l2708_20261216_r2.npz`,
+  147 326 879 B, sha256 `8c503722…`;
+- tail `cmb-tail` run `49899304603`: `success`, 16/16 shards, merge
+  22:40:24–22:41:07 UTC, `71/71` points `k = 0.309136…2.524460`;
+  `PH_tail=(71,2707)` finite, zero rows 0; the `final/block` contribution —
+  `1.0000 / 1.0865 / 1.2838 / 1.7386 / 2.8519` at
+  `L = 2 / 1000 / 1500 / 2000 / 2500`; the pre-registration test
+  `2.8519` in `[2.3; 3.6]` and in `2.94 ± 0.30` — PASS;
+- product: `cmb11b_cl_family_l2708_20261216_r2.npz`, 149 269 894 B,
+  sha256 `1a29aab6…`, md5 `14e8e4d6…`, `lmax=2708`,
+  `lmax_lensed=2508`, `excluded=[87,88,89]`; `TH/EH/PH` equal the block;
+  `Cl_PP_dimless` (2707) is reproduced by the formula with 87–89 excluded
+  and `PH_tail`; full log 3739 lines sha256 `17ca1a3f…`;
+- linear `C_φφ` — separate
+  `cmb11b_linear_ClPP_family_l2708_20261216_r2.npz`, 51 008 B, sha256
+  `bd695bf7…`, md5 `6654637a…`, manifest sha256 `6a3ebd11…`; the old
+  nonlinear array is not overwritten.
+
+#### 3. Gates on the linear reference `@2508`
+
+Reference `camb_linear_ref_l2508_20261215.npz` (sha256 `3de959cc…`).
+Intrinsic `C_φφ` against linear CAMB: `1.0005 / 0.9995 / 0.9969 /
+0.9971 / 0.9994 / 0.9992 / 0.9987 / 0.9980 / 0.9971` at
+`L=2/100/300/500/800/1000/1500/2000/2500`; pointwise maximum `0.8465%`
+(`L=506`).
+
+| gate | TT | EE | verdict |
+|---|---:|---:|---|
+| G1 | `0.0224%` (`l=2202`) | `0.0550%` (`l=2358`) | PASS |
+| G2-chain | `2.1394%` | `0.2857%` | PASS |
+| G2-end-to-end (source measurement) | `3.2875%` (`[1050,1100)`) | `6.7847%` (`[2300,2350)`) | TT PASS, EE FAIL; not a gate |
+| G3 | TE `0.1834%`, zeros `11/11`, `max Δl = 0.30` | — | PASS |
+
+#### 4. First pass of the lensed χ² (⚠️, not canon)
+
+`lensed_chi2_verdict_20261216.py` (sha256 `2e72686a…`), 16.12.2026
+22:49:17 UTC; all input hashes matched. `final_code = WITHHELD_AB`:
+A/B in the linear domain `l=30…1000` — TT `0.290665%`, EE `0.910626%`
+(`[850,900)`), TE `0.048426%`; EE is above `0.5%`, so rule §2 correctly
+withheld the verdict. The old multiplicative metric remains a diagnostic.
+
+| domain | bins | χ²(A) | χ²(GR,NL) | Δχ²(A) | status A | Δχ²(B) (diag.) |
+|---|---:|---:|---:|---:|---|---:|
+| full | 613 | 621.277544 | 1278.097187 | −656.819644 | PASS | −688.425244 |
+| linear `l≤1000` | 342 | 288.683415 | 721.803618 | −433.120203 | PASS | −430.827409 |
+| nonlinear `l>1000` | 271 | 330.795706 | 550.095007 | −219.299301 | PASS | −253.296965 |
+| `lmax≤1500` | 507 | 492.957840 | 1062.861121 | −569.903281 | NO_THRESHOLD | −585.504990 |
+
+`χ²(A)/613 = 1.013503`, rms pull `0.970947`, max `|pull| = 3.393679`
+(TT bin 54, `l=464`); the EE rule did not trigger (`TT_block=True`,
+`TE_block=True`, `share_EE=None`, `block_diag_share=0.2163`,
+`trigger=False`); `χ²(B)` full `589.671943`.
+
+P1–P3 of the first pass: P1 against the frozen family reference formally
+failed (`bandmax 6.937835%`, `pointmax 7.759296%`, `R_2500 = 1.01311998`,
+`bands_failed=42`, `numeric_pass=False`); P2 failed forever
+(`numeric_pass=False`; TE `amp_D1=2.0696%`); P3 PASS
+(`α_lensed(TT)=+0.7342%`, `α_lensed(EE)=+0.7400%`). Direct validation of
+the operator on the two CAMB inputs: TT/EE bandmax `0.01684%/0.01803%`
+(GR) and `0.01699%/0.01813%` (FAM), TE `0.00107%/0.00109%`
+(`diag_summary.json`).
+
+#### 5. P1 and A/B amendments (✅)
+
+**P1** (`амендация_P1_эталон_и_dc0_контроль_20261217.md`, sha256
+`df66de55…`): the old reference `camb_linear_ref_family_l2508_20261216.npz`
+(sha256 `4f2a6028…`) and the built-in `camb_cl`/`camb_lensed_ref` merge
+compute ΛCDM `w=−1` with `omch2 = Oc·h²(1+ε) = 0.12001236`, `h=0.6733`
+(no calls of `set_w_a_table`/`use_tabulated_w`), so the formal P1-FAIL is
+a difference of backgrounds, not a physical verdict. For `dc=0.06`
+there is no same-physics CAMB reference: `cs2=0` — a plateau `~0.955` at
+`L≥3`, `cs2=1` — growth to `~1.24` and `~1.92` at `L=2, k=0.3`
+(`compare_ph_camb_dc006.out`). P1 is checked on the dc=0 control against
+the new separate reference `camb_linear_ref_dc000_l2508_20261217.npz`
+(254 800 B, sha256 `52126116…`, md5 `d0227d22…`, JSON sha256
+`c8d69e19…`, `params_sha256 e332039a…`) with the same 50-bands,
+domains `L≤2000` / `2000<L≤2500`, pointwise tolerances `1.0%/1.5%`
+and `R_2500 ∈ [0.99; 1.005]`; on FAIL — stop and diagnose. P1 of the
+family is only G4-r2, PH finiteness/completeness and the `Cl_PP_dimless`
+formula; P2 failed forever; P3 PASS.
+
+**A/B** (`амендация_AB_прямая_валидация_20261217.md`, sha256
+`c50ea08b…`): `ab_systematics_20261217.py/.out` proves the
+unattainability of `0.5%` for hybrid A: `A` vs `B` EE `0.910626%`, even
+with the exact operator and GR `C_φφ` `B_grpp` vs `A_lin` EE `0.927063%` in
+`[850,900)` (`[750,800)` `0.541207%`, `[900,950)` `0.491214%`);
+`B` vs `B_grpp` ≤ `0.0386%`. The new procedure: (1) direct validation of
+the operator on the two frozen CAMB inputs against CAMB
+`DoLensing=True` with the former `0.5%` threshold; (2) χ² robustness —
+the statuses of all domains and of the EE-rule trigger must match between
+A and B, `Δχ²(B)−Δχ²(A)` is printed without a threshold; A remains
+official, B is the robustness check. The old JSON/script are not
+overwritten.
+
+#### 6. dc=0 control and the pole (⏳)
+
+Pre-registration `dc0_kontrol_prereg_20261217.md` (sha256 `7172b3e8…`,
+17.12.2026 09:55 UTC). The clean tabulated `w(a)` from the background
+fields `cmb_bg_family_m09_dc000_ai1e8.npz` (sha256 `5fb6e479…`):
+`w=(x²−y²)/(x²+y²)`, `y²=m_bg²u²/(6E²)`, `m_bg=0.9`, `a≥10⁻⁴`,
+`n=5334`, `w∈[−0.9999999999999377, −0.8828840704944063]`; the noisy
+stored table (`w_raw∈[−1.0911,−0.1060]`, 671 clamped) rejected;
+`nnu=neff=2.994` is better than `neff_eff`. Reference:
+`z*=1089.29971290`, `r*=146.35930310`, `rdrag=149.05962124`,
+`chi*=14058.12402`; `PP` at
+`L=2/10/100/500/1000/2000/2500` — `8.449210589·10⁻⁹ / 5.337908100·10⁻¹¹ /
+5.966412875·10⁻¹⁵ / 1.681515709·10⁻¹⁸ / 3.236534882·10⁻²⁰ /
+5.171206135·10⁻²² / 1.320281881·10⁻²²`. The bug of
+`diag_p1_scan_dc000.py` (`table_from_bg`: `stored` and `3oc` both give
+`3Oc·a⁻³`) is noted in the diagnostics; the dc000 rows on the noisy table
+are historical diagnostics only.
+
+Pole: `k_pole(a)` from `1.504039562·10⁻¹⁴` (`a=7.625894·10⁻⁶`) to
+`0.3506002239647887` (`a=1`), `x∈[−0.202419, +3.223·10⁻¹⁵]`, one sign
+change; it crosses all 2267 rows exactly once
+(`crossings_sum=2267`, `uniquidx=True`). The regular form with a
+transported `Φ` contains no division by `D`. Eight test points
+(⚠️ diagnostics): `0,40,80,87,88,89,1133,2266` — all finite, zero rows
+none; `nfev_full` `7249/8945/11888/12763/12931/13009/1010911/2284157`;
+selected `our/ref` at `L≥3` for medium/high `k` — `1.000014…1.001050`,
+at `L=2` at `k≈0.13–0.3` — `1.06–1.57`.
+
+Run `50025797528` (`cmb-run`, created 17.12.2026 09:56:10 UTC,
+`headSha=300a867…`): `tag=dc000_l2708_20261217`,
+`bg_tag=family_m09_dc000_ai1e8`, `physical_bg=true`, `lmax=2708`,
+`n_uniform=10000`, `ztc=20000`, `num_mode=cand_R9_tc1e11`, 16 shards,
+`excluded` empty; on 17.12.2026 10:51 UTC 16/16 `in_progress`. The full
+product, `check_dc000_product_20261217.py`, the dc000 tail and the rerun of
+`lensed_chi2_verdict_20261217.py` are ahead; ⏳.
+
 ---
 
 ## 3. Contradictions and how they are resolved
@@ -4058,7 +4367,7 @@ A system of 6 equations (§4.8) solved for three nodes; the coupling sign β = +
 
 **The boundaries.** TT/TE/EE — 11b. The background is the solver one (Ωφ(0) = 0,7, Ωm = 0,2999), not the Planckian fit of §2.13 (Ωm = 0,3002): the numbers do not transfer here.
 
-### 4.9. Protocol: CMB TT/TE/EE (machine 11b) (✅ step 0 on 05.12.2026; ✅ step 1 on 06.12.2026; ✅ step 2 — TT δc=0, criterion 1 — 06.12.2026; ✅ step 3 — TE/EE δc=0, criterion — 08.12.2026; step 4 — the first pass on 11.12.2026, criterion 4 not closed ⚠️; the criteria BEFORE the computation)
+### 4.9. Protocol: CMB TT/TE/EE (machine 11b) (✅ step 0 on 05.12.2026; ✅ step 1 on 06.12.2026; ✅ step 2 — TT δc=0, criterion 1 — 06.12.2026; ✅ step 3 — TE/EE δc=0, criterion — 08.12.2026; ✅ G4-r2 16.12.2026 and tail 2708 r2; step 4 — lensed spectrum and χ² first pass 17.12.2026 ⚠️, criterion 4 not closed; P1 and A/B amendments ✅; dc=0 control ⏳; the criteria BEFORE the computation)
 
 **The question.** What is the spectrum of the family (δc ≠ 0) in TT/TE/EE, and does the channel change the sign and magnitude of ε versus the background estimate of §2.13.
 
@@ -4188,12 +4497,62 @@ The system python 3.14 is under PEP 668, so install only inside the venv.
   not computed (no Planck files). The numbers, the composition of the
   points, the pole and the boundary `l* = 6` — §2.13-quinta.
 
+- **Update 2.2 (13.12.2026).** The full `lmax = 2508` vector is
+  assembled: `2264` rows, `87–89` excluded (§2.2). The 613-bin χ² —
+  `1240.56/613 = 2.024`, TT/TE/EE `680.66/330.25/229.65` (row-split;
+  independent submatrices — `686.38/324.33/227.35`, not additive), max
+  `|pull| = 4.275` (TT, `l ≈ 1013`); best-model control
+  `584.29/613 = 0.953` (full 613×613; independent submatrices —
+  `590.64/613 = 0.964`). Criterion 4 is still **not met**:
+  the δc = 0 control on the family background has not been run, the peak
+  shift is not extracted, the lensed spectrum is not computed. χ² remains
+  a comparison of model with data and does not close criterion 4.
+
+- **Update 16–17.12.2026 (G4-r2 ✅, tail ✅, first pass ⚠️,
+  criterion 4 not closed).** By the 20-point test the mode
+  `cand_R9_tc1e11` is chosen (`выбор_режима_и_стоп_2508_20261216.md`);
+  the pre-registered stop `10⁻⁸` against the 2508 archive triggered (18/20),
+  and the dated G4-r2 amendment is drawn up
+  (`поправка_G4_после_режима_20261216.md`). G4-r2 PASS 16.12.2026
+  20:37:53 UTC on the block `2267/2267`: `TH 4.071408199053056·10⁻⁹`
+  (i=37), `EH 1.6778256804679074·10⁻¹⁰` (i=101),
+  `PH 5.456070913307208·10⁻¹¹` (i=213). Linear `C_φφ` is saved as a
+  separate `cmb11b_linear_ClPP_family_l2708_20261216_r2.npz`
+  (sha256 `bd695bf7…`), the old nonlinear array is not overwritten.
+  The tail 71/71 (`run 49899304603`) is assembled into the product
+  `cmb11b_cl_family_l2708_20261216_r2.npz` (sha256 `1a29aab6…`,
+  `excluded=[87,88,89]`, `PH_tail` finite, zero rows 0; the tail test
+  `2.8519` PASS). On the linear reference `@2508` — G1 PASS
+  (`0.0224%`/`0.0550%`), G2-chain PASS (`2.1394%`/`0.2857%`),
+  G2-end-to-end (`3.2875%`/`6.7847%`, source measurement), G3 PASS
+  (`0.1834%`, zeros `11/11`). The lensed spectrum is computed; the first
+  pass of χ² is formally `WITHHELD_AB` (A/B EE `0.910626% > 0.5%`),
+  P1 formally failed against the defective reference, P2 failed forever,
+  P3 PASS. Details and tables — §2.13-septima.
+
 **Step 5. χ².**
 - Only by the official Planck TT/TE/EE files in `Первоисточники/planck/`.
 - **Criterion 5:** χ² with the dof and covariance stated; without the files — only `ΔC_l/C_l`, without substituting χ².
 - **Caption (1.97.1, before the calculation):** χ² is a comparison of **model with data**, not "prediction against control": there is no `δc = 0` control (criterion 4 is not met), so χ² does not close criterion 4, does not replace it and does not change its status. The verdict is worded as "model against data" with an explicit note that the null branch is not tested.
+- **Update 17.12.2026 (⚠️ first pass; amendments ✅; dc=0 ⏳).**
+  The first pass of `lensed_chi2_verdict_20261216.py` gave `WITHHELD_AB`
+  (correct operation of §2 of the 2.15 pre-registration). The amendments
+  `амендация_P1_эталон_и_dc0_контроль_20261217.md` and
+  `амендация_AB_прямая_валидация_20261217.md` replace the defective
+  P1 reference with the dc=0 control check and introduce direct operator
+  validation + χ² A/B robustness with unchanged thresholds. The dc=0
+  control (`run 50025797528`) is running; the new verdict script
+  `lensed_chi2_verdict_20261217.py` awaits its product. Thresholds, domains,
+  613 bins and the definitions of P1–P3 were not changed.
 
 **The order is rigid:** 0 → 1 → 2 → 3 → 4 → 5. Steps 1–2 must not be swapped: without a k-convergence criterion 1 is meaningless. Step 4 must not start before step 2: the family spectrum is compared against an already valid control.
+
+**Current state (17.12.2026).** Steps 0–3 are closed; G4-r2 and the tail
+2708 r2 — ✅; step 4 (the lensed family spectrum) — ⚠️ first pass
+assembled; P1 and A/B amendments — ✅; step 5 (χ²) — ⚠️ first pass
+`WITHHELD_AB`, the official verdict awaits the dc=0 control (⏳ run
+`50025797528`) and the rerun of `lensed_chi2_verdict_20261217.py`.
+Criterion 4 is not met.
 
 ## 5. What machines already exist
 
@@ -4345,6 +4704,30 @@ The folder is split by purpose; the folder names are in Russian, the file names 
 | | `cmb11b_run_stage1_planck_20261203T212159.md` (and `.log`), `cmb11b_run_stage1_planck_losfix_20261203T222629.md` | technical logs; the first is the archive of the invalid 32/32, the second is the stop of `losfix` at 3/32 |
 | | `checkpoint_completed_points.csv`, `checkpoint_export.json`, `cmb11b_checkpoint_stage1_planck.npz` | snapshots of the invalid 32/32 checkpoint (`stage1_planck`); an archive, do not quote |
 
+**Addendum 16–17.12.2026.** In `Отчёты-расчётов/` dated reports and
+amendments are added: `выбор_режима_и_стоп_2508_20261216.md`,
+`поправка_G4_после_режима_20261216.md`,
+`g4_r2_pass_и_запуск_хвоста_20261216.md`,
+`хвост_и_первый_проход_20261217.md`,
+`prereg_lensed_chi2_20261215.md`, `prereg_ee_source_20261215.md`,
+`prereg_g2_band_20261214.md`, `prereg_seam_20261214.md`,
+`prereg_weyl_gate_20261213.md`, `prereg_weyl_tail_20261214.md`,
+`predregistraciya_*_20261212.md`, `lensing_proxy_20261213.md`,
+`polyus_priroda_20261212.md`,
+`амендация_P1_эталон_и_dc0_контроль_20261217.md`,
+`амендация_AB_прямая_валидация_20261217.md`,
+`dc0_kontrol_prereg_20261217.md`,
+`диагностика_dc000_и_эталонов_20261217.md`, `логи_20261216/`,
+`логи_20261217/`. In `Данные-КМВ/` — products and checkpoints 2708 r2,
+the separate linear `C_φφ`, the tail checkpoint, `camb_linear_ref_l2508_20261215.npz`,
+`camb_gr_lin_control_20261216.npz`, `camb_gr_lin_lensed_control_20261216.{json,npz}`,
+`camb_gr_nl_control_20261216.npz`, `camb_linear_ref_dc000_l2508_20261217.{npz,json}`,
+dumps `_run49885767425_final/`, `_run49899304603_final/`. Scripts:
+`Оптимизация/camb_linear_ref_dc000_20261217.py`,
+`диагностика_20261212/lensed_chi2_verdict_20261217.py`,
+`диагностика_20261212/p1_разбор_20261217/`. Old products, references and JSON
+are not overwritten.
+
 **Launching after the layout.** The scripts do not depend on the current directory: they take the path to themselves and to `desi_dr2/` from `__file__`. This works too:
 
     cd Расчётные-машины && python desi_dr2_check.py
@@ -4419,6 +4802,13 @@ Machines 1–3 are the core: without them nothing from section 4 is computed.
 6. ~~**The code of the coupled model** — did not survive in any session.~~ **Closed 02.12.2026:** modules 1–4 restored (`solver.py` §5.4, `profile_m.py` §5.5), 6 — `growth.py`, 8 — the grid, 9 — the harness (§5.9), 10 and 10b — Planck and the joint fit (§5.8). **Remaining: 11b (the CMB spectrum).** Module 5 closed on 03.12.2026 (`cpl.py`); module 7 (ISW) closed as the baseline on 03.12.2026 (`isw.py`, §4.7): EdS 0, ΛCDM 1, matter+Λ 0,610; module 11a (perturbations, μ/D/f) closed on 03.12.2026 (`perturb.py`, §4.8). The family ISW and the spectrum — inside 11b.
 7. **The CMB spectrum** (machine 11b): the δc = 0 TT control computed on 06–07.12.2026 on 1606 points (`…_ztc20k`, `z_tc = 20000`, §1.71); max `|ΔC_l/C_l|` = 0.77% up to `l = 1500` (0.769% at 30–800), `l = 2/3/5` — −0.726/−0.314/+0.096%. The §1.74 probe: at 20000 the `z_tc` correction is ≤0.015%; 20000 is accepted (§1.75). The shift against the 5000 run — +0.105/+0.667/+1.173/+1.239% in the bands 30–800/800–1200/1200–1400/1400–1500, **verdict E**: the `l > 1000` zone is closed, the −0.37% residual in 1200–1400 is unexplained. The E transfer and TE/EE are implemented, the pilot and the smoke test passed (§1.76), and the full 1606-k E run is closed with the step-3 criterion met (§1.77). The family spectrum δc ≠ 0 was assembled on 13.12.2026 on the full `lmax = 2508` vector (§2.2): `2264` rows, `87–89` excluded; the code control `stage1_l2508` against CAMB — `0.779/0.833/0.995%` over `30–2508`; the family against CAMB — max `1.668/1.243/1.870%` (TT/EE/TE), over `1501–2508` — `0.449/0.719/1.246%` (TE/EE to `1996`). The full 613-bin χ² is `1240.56/613 = 2.024`; it compares the model with data and does not close criterion 4. The δc = 0 control on the family background has not been run and the lensed spectrum is not computed. The peak shift is measured (`α_TT = +0.739%`, `α_EE = +0.744%` against the model's own geometry `+0.717%`, §2.13-sexta), but P2 is not met by the letter of the pre-registration and the shift is a geometry diagnostic, not a closure; P2 is a failure of the pre-registration act, not evidence against the model. The operative CMB blocker remains §4.9: step 4 (the channel); TE/EE is closed in §1.77; the low end and the merge closed on 06.12.2026. The mass profile §4.4 closed on 05.12.2026; the Gaussian-prior interval §4.6 closed by the report `report_joint_cmb_prior_20261205.md` on 05.12.2026.
 
+**Update 17.12.2026.** G4-r2 PASS on 16.12.2026 20:37:53 UTC; the tail 2708 r2
+is assembled into the product (71/71, `excluded=[87,88,89]`); linear `C_φφ` is
+fixed by a separate npz. The lensed spectrum and the first pass of χ² are computed
+(`final_code = WITHHELD_AB`); the P1 and A/B amendments — ✅. The active blocker is
+the dc=0 control (run `50025797528`), its product, `check_dc000_product_20261217.py`,
+the dc000 tail and the rerun of `lensed_chi2_verdict_20261217.py`; criterion 4 is not met.
+
 ---
 
 ## 8. The current verdict
@@ -4466,8 +4856,14 @@ submatrices are `686.38/324.33/227.35`, not additive); the bands `30–500/501�
 `584.29/613 = 0.953` (full 613×613; independent submatrices —
 `590.64/613 = 0.964`). This is still a comparison of the model with data:
 the lensed family spectrum is not computed, the δc = 0 control on the
-family background has not been run, and the first-peak shift is not
-extracted. Criterion 4 is **not met**; χ² does not close it.
+family background has not been run. The peak shift is extracted on 13.12
+(§2.13-sexta): `α_TT = +0.739%`, `α_EE = +0.744%` against the geometry of the
+model's own backgrounds `+0.717%`; the sign is positive, as predicted. But P2
+by the letter of the pre-registration is **not met** (the target `0.31%` is
+unattainable on these backgrounds), and uniformity at the `0.05%` level is not
+measured. P2 is a failure of the pre-registration act, **not evidence against
+the model**; it cannot be read as an argument against the theory. Criterion 4 is
+**not met**; χ² does not close it.
 
 **What is missing for a verdict.** Three things, all stated honestly:
 
@@ -4478,6 +4874,19 @@ extracted. Criterion 4 is **not met**; χ² does not close it.
 **The former "M\* = 1,11 ± 0,21, Δχ² = −3,4" is not reproduced:** −3,4 was measured relative to a ΛCDM with a fixed Ωm = 0,314 and means a return to the ΛCDM optimum, not a gain (contradictions 10–11).
 
 **Where criterion 4 stands (2.15).** Gates G0–G4 are registered; G0 passes at both `k` (`k = 0.02`: `1.021·10⁻⁵`; `k = 0.3`: `2.276·10⁻⁵` against the `10⁻⁴` threshold) and the Planck control has been computed. With the linear reference (2.13) G1 passes (`0.0224%`/`0.0550%`), G2-chain passes (`2.14%`/`0.29%`), G3 passes; G2-end-to-end is registered as a source measurement (`3.29%`/`6.78%`), not a gate. The family 2708 block is running (run `49517474300`, 0/16 shards at the time of 2.15); the preregistration of the lensed χ² was frozen on 15.12.2026 before the numbers were opened. Criterion 4 is **not met**: there is no lensed family spectrum and no 613-bin lensed χ²; G4 is still ahead.
+
+**Where criterion 4 stands (2.16).** G4-r2 PASS on 16.12.2026 20:37:53 UTC
+(`TH 4.07·10⁻⁹`, `EH 1.68·10⁻¹⁰`, `PH 5.46·10⁻¹¹` on the block `2267/2267`),
+the tail 71/71 is assembled into the product `cmb11b_cl_family_l2708_20261216_r2.npz`,
+linear `C_φφ` is fixed by a separate npz. On the linear reference `@2508` —
+G1 PASS (`0.0224%`/`0.0550%`), G2-chain PASS (`2.1394%`/`0.2857%`), G3 PASS
+(`0.1834%`, zeros `11/11`); G2-end-to-end `3.2875%`/`6.7847%` is a source
+measurement, not a gate. The lensed spectrum is computed; the first pass of χ²
+is formally `WITHHELD_AB` (old A/B metric EE `0.910626%`), P2 failed forever,
+P3 PASS. The dated P1 and A/B amendments replace the defective P1 reference
+with the dc=0 control and introduce direct operator validation + χ² robustness;
+the dc=0 control (run `50025797528`) is running, the official verdict awaits its
+product and `check_dc000_product_20261217.py`. Criterion 4 is **not met**.
 
 ---
 

@@ -1,0 +1,37 @@
+
+ cur n 5334 a 0.00010037455389349364 1.0 rho_de/3 at a=1,1e-4,1e-6 0.6997084999576679 15315691436.623861 1.5769518587036322e+16
+ rho_de min/max 2.099125499873004 45947074309.87158 w raw min/max -0.9072150423180952 0.050990435561629965 clamped 0 w at 1e-4,1 0.005546583473191591 -0.8625789574307386
+   a=0.0001004 w=0.00555 rho_de=4.595e+10
+   a=0.001317 w=0.02633 rho_de=1.817e+07
+   a=1 w=-0.86258 rho_de=2.099
+  cs2 1.0 PP L=2,100,500,1000,2500 [7.496676489408717e-09, 4.648636077408917e-15, 1.27548082640573e-18, 2.450669212883303e-20, 9.984398229347573e-23] TT L=220 0.785873092174445 z*,r*,rdrag 1089.8583882963094 144.59447068276404 147.25489623268282
+  cs2 0.0 PP L=2,100,500,1000,2500 [8.798715183795749e-09, 6.348050195712762e-15, 1.8698062689795827e-18, 3.6631405210742776e-20, 1.5199386212939577e-22] TT L=220 0.7390330827728947 z*,r*,rdrag 1089.8583882963094 144.59447068276404 147.25489623268282
+  cs2 0.0001 PP L=2,100,500,1000,2500 [8.745914670129158e-09, 6.166482457957931e-15, 1.7036399667832192e-18, 3.1830623596798265e-20, 1.22146432394789e-22] TT L=220 0.7390694271995678 z*,r*,rdrag 1089.8583882963094 144.59447068276404 147.25489623268282
+
+ early n 3744 a 0.00010037455389349364 1.0 rho_de/3 at a=1,1e-4,1e-6 0.6858294627150493 1591446610.0572917 1890480773686452.0
+ rho_de min/max 0.03903627940545129 4774339830.171875 w raw min/max -43.572905573499916 510.8079569925985 clamped 236 w at 1e-4,1 0.053405437955095 -0.8800579019287151
+   a=0.0001004 w=0.05341 rho_de=4.774e+09
+   a=0.0009665 w=1.25499 rho_de=8.735e+05
+   a=1 w=-0.88006 rho_de=2.057
+Traceback (most recent call last):
+  File "/tmp/opencode/test_p1_candidates.py", line 28, in <module>
+    res=camb.get_results(p)
+  File "/usr/lib/python3.14/site-packages/camb/camb.py", line 59, in get_results
+    res.calc_power_spectra(params)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/usr/lib/python3.14/site-packages/camb/results.py", line 379, in calc_power_spectra
+    self.calc_transfers(params, only_transfers=False)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/site-packages/camb/results.py", line 361, in calc_transfers
+    config.check_global_error("calc_transfer")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/site-packages/camb/_config.py", line 69, in check_global_error
+    raise CAMBError(reference + f"{err}")
+camb.baseconfig.CAMBError: Error in Fortran called from calc_transfer:
+Reionization did not converge to optical depth
+ Warning: Integrate_Romberg failed to converge; 
+ integral, error, tol:   7264.8294651716215       -5.8132843272495904E-007   3.6787944117144240E-008
+ TBaseTauWithHeReionization_zreFromOptDepth: Did not converge to optical depth
+ tau =   2.2260475233007442E-002 optical_depth =    5.3999999999999999E-002
+   50.000000000000000        0.0000000000000000     
+ (If running a chain, have you put a constraint on tau?)

@@ -1,0 +1,14 @@
+
+k_mpc 0.01 q 0.009990375796031582 elapsed 165.47679686546326
+ L=   2 our=+2.60918407e-02 camb=+2.14014834e-01 ratio=+0.121916
+ L=   3 our=+1.54102670e-02 camb=+1.26567126e-01 ratio=+0.121756
+ L=  10 our=+2.91641524e-03 camb=+2.39526233e-02 ratio=+0.121758
+ L=  50 our=+2.17323503e-04 camb=+1.78406405e-03 ratio=+0.121814
+/tmp/opencode/test_transfer2.py:26: RuntimeWarning: divide by zero encountered in scalar divide
+  print(f' L={L:4d} our={ph[L-2]:+.8e} camb={ref:+.8e} ratio={ph[L-2]/ref:+.6f}')
+ L= 500 our=+1.01008181e-226 camb=+0.00000000e+00 ratio=+inf
+/tmp/opencode/test_transfer2.py:26: RuntimeWarning: invalid value encountered in scalar divide
+  print(f' L={L:4d} our={ph[L-2]:+.8e} camb={ref:+.8e} ratio={ph[L-2]/ref:+.6f}')
+ L=1000 our=+0.00000000e+00 camb=+0.00000000e+00 ratio=+nan
+ L=2000 our=+0.00000000e+00 camb=+0.00000000e+00 ratio=+nan
+ L=2500 our=+0.00000000e+00 camb=+0.00000000e+00 ratio=+nan

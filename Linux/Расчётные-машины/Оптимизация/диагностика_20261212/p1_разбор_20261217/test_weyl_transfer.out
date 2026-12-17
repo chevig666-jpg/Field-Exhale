@@ -1,0 +1,29 @@
+/tmp/opencode/test_weyl_transfer.py:33: RuntimeWarning: divide by zero encountered in divide
+  rat = ph[L2-2] / ref2
+/tmp/opencode/test_weyl_transfer.py:33: RuntimeWarning: invalid value encountered in divide
+  rat = ph[L2-2] / ref2
+bg h 0.689 family False
+k=0.001 (iq=90, q=0.00102251) ratio median=0.01190644 std=2.103e-04 min=0.011372 max=0.012035
+  L=   2 our= 3.591930e-03 camb= 2.984604e-01 ratio=0.01203486
+  L=   3 our= 1.990149e-03 camb= 1.659631e-01 ratio=0.01199151
+  L=  10 our= 1.173688e-04 camb= 1.058001e-02 ratio=0.01109345
+  L= 500 our= 0.000000e+00 camb= 0.000000e+00 ratio=nan
+  L=1000 our= 0.000000e+00 camb= 0.000000e+00 ratio=nan
+  L=2000 our= 0.000000e+00 camb= 0.000000e+00 ratio=nan
+  L=2500 our= 0.000000e+00 camb= 0.000000e+00 ratio=nan
+k=0.01 (iq=217, q=0.00999038) ratio median=0.12175773 std=3.822e-05 min=0.121756 max=0.121916
+  L=   2 our= 2.609176e-02 camb= 2.140148e-01 ratio=0.12191565
+  L=   3 our= 1.541025e-02 camb= 1.265671e-01 ratio=0.12175558
+  L=  10 our= 2.916415e-03 camb= 2.395262e-02 ratio=0.12175765
+  L= 500 our= 1.009867e-226 camb= 0.000000e+00 ratio=inf
+  L=1000 our= 0.000000e+00 camb= 0.000000e+00 ratio=nan
+  L=2000 our= 0.000000e+00 camb= 0.000000e+00 ratio=nan
+  L=2500 our= 0.000000e+00 camb= 0.000000e+00 ratio=nan
+k=0.05 (iq=732, q=0.0499505) ratio median=-0.55150043 std=4.642e-03 min=-0.570661 max=-0.551332
+  L=   2 our=-3.308597e-02 camb= 5.797835e-02 ratio=-0.57066081
+  L=   3 our=-1.950348e-02 camb= 3.536598e-02 ratio=-0.55147558
+  L=  10 our=-3.686485e-03 camb= 6.684462e-03 ratio=-0.55150071
+  L= 500 our=-3.942288e-06 camb= 7.130965e-06 ratio=-0.55284070
+  L=1000 our=-3.626060e-93 camb= 0.000000e+00 ratio=-inf
+  L=2000 our= 0.000000e+00 camb= 0.000000e+00 ratio=nan
+  L=2500 our= 0.000000e+00 camb= 0.000000e+00 ratio=nan
