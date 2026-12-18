@@ -1,6 +1,6 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.16, 17.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 2.17, 18.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -1667,6 +1667,50 @@ is not edited after the fact. The decision on G2 EE is the user's:
 either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
+
+2.17 — 18.12.2026: run `50025797528` of the dc=0 control ended in `failure`
+(9/16 shards, 21 indices, `Factor is exactly singular` in Radau); the cause is
+the adaptive `num_jac` on the structurally zero columns `Db`/`Dc`; the exact
+pattern `jac_pattern_family` (13 groups) and an explicit sparse Jacobian were
+introduced; all 21 failed indices and `idx=131` pass, the dc=0.06 physics is
+reproduced; the full dc=0 block was restarted as run `50287540779` (tag
+`dc000_l2708_20261218`). Criterion 4 is not met.
+
+**dc=0 control: failure of run `50025797528`, diagnosis and fix (18.12.2026).**
+⛔ Run `50025797528` (`cmb-run`, created 17.12.2026 09:56:10 UTC,
+`headSha=300a867…`) — `failure`: 9/16 shards (0,3,4,5,8,9,12,13,14),
+merge skipped, 21 indices `131…165` (`k = 2.0897·10⁻³…4.0580·10⁻³` Mpc⁻¹);
+full log 4259 lines sha256 `d92f2fd7…` (`логи_20261217/run_50025797528_failed.log`).
+The error — `RuntimeError: Factor is exactly singular` in Radau
+(`LU_real = self.lu(MU_REAL/h·I − J)`), preceded by overflow in
+`delta_f = rg·Dg + rn·Dr + rb·Db + rc·Dc` and `−3·dc·Oc·Dc`.
+Diagnosis: `rhs_full_fam` is linear (`max|f(y1)−(J y1+f0)|=5.629·10⁻¹³` at
+`max|f|=4.327·10⁻²`); the adaptive `num_jac` of scipy on the structurally zero
+columns `Db` (always) and `Dc` (at `dc=0`) inflates `factor` to `inf`
+(`1.4901161·10³⁰⁸`, columns `[121,123]`; at `dc=0.06` — column 123);
+the old `jac_pattern(LMAX,3)` is a dense superset (6911 nnz, 368 groups
+at `LMAX=120`), and zeroing the columns in the pattern does not help.
+✅ Fix (commit `307aa0f`, workflow branch `fix-radau-jac-20261218`,
+`a1a4a7b9…`): `jac_pattern_family(lmax)` is the exact structural pattern
+(1143 nnz, 13 groups at `LMAX=120`; actual nonzeros 1022 at `dc=0`,
+1025 at `dc=0.06`), `make_sparse_family_jac` is an explicit sparse Jacobian
+by grouped finite differences with a unit perturbation
+(`f(t,e_group)−f(t,0)`), `solve_k_fam` passes `jac=` instead of
+`jac_sparsity=`; the tolerances of `cand_R9_tc1e11` were not changed
+(`tc 10⁻¹¹/10⁻¹⁶`, Radau `10⁻⁹/10⁻¹⁷`). Hashes: `cmb11b.py` `ded97d94…`,
+`cmb11b_cl.py` `f06f24ac…`, `cmb11b_tail.py` `19e5c03b…`.
+The pattern was checked against the dense Jacobian: 48/48 points, `maxdiff=0`;
+`idx=131`: `nfev_tc=317`, `nfev_full=24604`, `max|Y|=127.0727`, differences
+from `ref_R10` `TH 6.29·10⁻¹¹`, `EH 1.47·10⁻¹⁵`, `PH 3.42·10⁻¹⁰`, from BDF
+`TH 2.55·10⁻¹¹`, `EH 1.62·10⁻¹⁵`, `PH 2.55·10⁻¹¹`; all 21 failed indices —
+`failed=0/21`, `nfev_full=24604…38853`; at dc=0.06 five control indices
+reproduce the r2 checkpoint: `TH≤6.15·10⁻⁹`, `EH≤2.69·10⁻¹¹`,
+`PH≤6.16·10⁻¹³`. Report —
+`Отчёты-расчётов/диагностика_и_фикс_dc0_radau_якобиан_20261218.md`.
+Full restart: run `50287540779` (`cmb-run`, branch
+`fix-radau-jac-20261218`, created 18.12.2026 11:39:02 UTC),
+`tag=dc000_l2708_20261218`, 16 shards, inputs unchanged; on 18.12.2026
+11:44 UTC 16/16 `in_progress`. ⏳ No dc=0 product yet.
 
 2.16 — 16–17.12.2026: the numerical mode `cand_R9_tc1e11` is chosen,
 G4-r2 PASS; the 71/71 tail is assembled, the family product 2708 r2 and the
@@ -3745,9 +3789,12 @@ is a geometry diagnostic, not a closure.
 2708 r2 with the 71/71 tail, separate linear `C_φφ`, G1/G2-chain/G3
 on the linear reference `@2508`, P1 and A/B amendments. ⚠️ first pass,
 not canon: the lensed χ², P1–P3, the preliminary check of the new
-verdict script. ⏳ in progress: the dc=0 control (run `50025797528`).
-Criterion 4 is **not met**; thresholds, the 50-bands, domains, 613 bins and
-the definitions of P1–P2–P3 were not changed.
+verdict script. ⏳ in progress: the dc=0 control — run `50025797528` failed
+on 17.12.2026 (9/16 shards, 21 indices, `Factor is exactly singular` in
+Radau), the cause was fixed on 18.12.2026 (explicit sparse Jacobian,
+`jac_pattern_family`), the full restart is run `50287540779` (tag
+`dc000_l2708_20261218`). Criterion 4 is **not met**; thresholds, the
+50-bands, domains, 613 bins and the definitions of P1–P2–P3 were not changed.
 
 #### 1. Numerical mode and G4-r2
 
@@ -3900,8 +3947,23 @@ Run `50025797528` (`cmb-run`, created 17.12.2026 09:56:10 UTC,
 `headSha=300a867…`): `tag=dc000_l2708_20261217`,
 `bg_tag=family_m09_dc000_ai1e8`, `physical_bg=true`, `lmax=2708`,
 `n_uniform=10000`, `ztc=20000`, `num_mode=cand_R9_tc1e11`, 16 shards,
-`excluded` empty; on 17.12.2026 10:51 UTC 16/16 `in_progress`. The full
-product, `check_dc000_product_20261217.py`, the dc000 tail and the rerun of
+`excluded` empty; it ended in `failure` (9/16 shards, 21 indices
+`131…165`, `Factor is exactly singular` in Radau; full log
+`логи_20261217/run_50025797528_failed.log`, sha256 `d92f2fd7…`).
+The cause is the adaptive `num_jac` on the structurally zero columns
+`Db`/`Dc`; on 18.12.2026 the exact pattern `jac_pattern_family` (13 groups;
+1143 nnz at `LMAX=120`) and the explicit sparse Jacobian
+(`make_sparse_family_jac`) were introduced, the tolerances not changed;
+locally `idx=131` passes (`nfev_full=24604`, `max|Y|=127.0727`, differences
+from `ref_R10`/BDF in TH/EH/PH ≤ `3.42·10⁻¹⁰`/`2.43·10⁻⁷`/`7.80·10⁻¹⁰`
+rel.) and all 21 failed indices pass (`failed=0/21`); the dc=0.06 physics on
+5 indices matches r2 to `6.15·10⁻⁹` (TH). Report —
+`диагностика_и_фикс_dc0_radau_якобиан_20261218.md`, commit `307aa0f`.
+Full restart of the dc=0 block: run `50287540779` (`cmb-run`, branch
+`fix-radau-jac-20261218`, created 18.12.2026 11:39:02 UTC),
+`tag=dc000_l2708_20261218`, 16 shards, the same inputs; on 18.12.2026
+11:44 UTC 16/16 `in_progress`. The full product,
+`check_dc000_product_20261217.py`, the dc000 tail and the rerun of
 `lensed_chi2_verdict_20261217.py` are ahead; ⏳.
 
 ---
@@ -4367,7 +4429,7 @@ A system of 6 equations (§4.8) solved for three nodes; the coupling sign β = +
 
 **The boundaries.** TT/TE/EE — 11b. The background is the solver one (Ωφ(0) = 0,7, Ωm = 0,2999), not the Planckian fit of §2.13 (Ωm = 0,3002): the numbers do not transfer here.
 
-### 4.9. Protocol: CMB TT/TE/EE (machine 11b) (✅ step 0 on 05.12.2026; ✅ step 1 on 06.12.2026; ✅ step 2 — TT δc=0, criterion 1 — 06.12.2026; ✅ step 3 — TE/EE δc=0, criterion — 08.12.2026; ✅ G4-r2 16.12.2026 and tail 2708 r2; step 4 — lensed spectrum and χ² first pass 17.12.2026 ⚠️, criterion 4 not closed; P1 and A/B amendments ✅; dc=0 control ⏳; the criteria BEFORE the computation)
+### 4.9. Protocol: CMB TT/TE/EE (machine 11b) (✅ step 0 on 05.12.2026; ✅ step 1 on 06.12.2026; ✅ step 2 — TT δc=0, criterion 1 — 06.12.2026; ✅ step 3 — TE/EE δc=0, criterion — 08.12.2026; ✅ G4-r2 16.12.2026 and tail 2708 r2; step 4 — lensed spectrum and χ² first pass 17.12.2026 ⚠️, criterion 4 not closed; P1 and A/B amendments ✅; dc=0 control ⏳: run 50025797528 — failure, fix 18.12.2026, restart 50287540779; the criteria BEFORE the computation)
 
 **The question.** What is the spectrum of the family (δc ≠ 0) in TT/TE/EE, and does the channel change the sign and magnitude of ε versus the background estimate of §2.13.
 
@@ -4544,15 +4606,25 @@ The system python 3.14 is under PEP 668, so install only inside the venv.
   control (`run 50025797528`) is running; the new verdict script
   `lensed_chi2_verdict_20261217.py` awaits its product. Thresholds, domains,
   613 bins and the definitions of P1–P3 were not changed.
+- **Update 18.12.2026 (⚠️ failure and fix; dc=0 ⏳).** Run `50025797528`
+  ended in `failure` (9/16 shards, 21 indices, `Factor is exactly singular`
+  in Radau); the cause is the adaptive `num_jac` on the structurally zero
+  columns `Db`/`Dc`. The exact pattern `jac_pattern_family` (13 groups) and
+  an explicit sparse Jacobian (`make_sparse_family_jac`) were introduced,
+  the tolerances not changed; `idx=131` and all 21 failed indices pass, the
+  dc=0.06 physics is reproduced. Full restart — run `50287540779` (tag
+  `dc000_l2708_20261218`, branch `fix-radau-jac-20261218`), 16 shards
+  running. Thresholds, domains, 613 bins and the definitions of P1–P3 were
+  not changed.
 
 **The order is rigid:** 0 → 1 → 2 → 3 → 4 → 5. Steps 1–2 must not be swapped: without a k-convergence criterion 1 is meaningless. Step 4 must not start before step 2: the family spectrum is compared against an already valid control.
 
-**Current state (17.12.2026).** Steps 0–3 are closed; G4-r2 and the tail
+**Current state (18.12.2026).** Steps 0–3 are closed; G4-r2 and the tail
 2708 r2 — ✅; step 4 (the lensed family spectrum) — ⚠️ first pass
 assembled; P1 and A/B amendments — ✅; step 5 (χ²) — ⚠️ first pass
-`WITHHELD_AB`, the official verdict awaits the dc=0 control (⏳ run
-`50025797528`) and the rerun of `lensed_chi2_verdict_20261217.py`.
-Criterion 4 is not met.
+`WITHHELD_AB`, the official verdict awaits the dc=0 control (⏳ restart run
+`50287540779`; run `50025797528` — `failure`, fix 18.12.2026) and the rerun
+of `lensed_chi2_verdict_20261217.py`. Criterion 4 is not met.
 
 ## 5. What machines already exist
 
@@ -4728,6 +4800,15 @@ dumps `_run49885767425_final/`, `_run49899304603_final/`. Scripts:
 `диагностика_20261212/p1_разбор_20261217/`. Old products, references and JSON
 are not overwritten.
 
+**Addition 18.12.2026.** In `Отчёты-расчётов/` added
+`диагностика_и_фикс_dc0_radau_якобиан_20261218.md`; in `логи_20261217/` —
+`test_dc000_failed_indices_20261218.out`, `diag_pattern_family_20261218.out`,
+`diag_idx131_ref_compare_20261218.out` and `SHA256SUMS_20261218.txt`;
+in `p1_разбор_20261217/` — the scripts `test_dc000_failed_indices_20261218.py`,
+`diag_pattern_family_20261218.py`, `diag_idx131_ref_compare_20261218.py`
+and `SHA256SUMS_20261218.txt`. In `Оптимизация/cmb11b.py`, `cmb11b_cl.py`,
+`cmb11b_tail.py` — the Jacobian fix (commit `307aa0f`).
+
 **Launching after the layout.** The scripts do not depend on the current directory: they take the path to themselves and to `desi_dr2/` from `__file__`. This works too:
 
     cd Расчётные-машины && python desi_dr2_check.py
@@ -4809,6 +4890,18 @@ fixed by a separate npz. The lensed spectrum and the first pass of χ² are comp
 the dc=0 control (run `50025797528`), its product, `check_dc000_product_20261217.py`,
 the dc000 tail and the rerun of `lensed_chi2_verdict_20261217.py`; criterion 4 is not met.
 
+**Update 18.12.2026.** Run `50025797528` of the dc=0 control — `failure`
+(9/16 shards, 21 indices, `Factor is exactly singular` in Radau). The cause
+was found and fixed: the adaptive `num_jac` of scipy inflated the step on
+the structurally zero columns `Db`/`Dc`; the exact pattern
+`jac_pattern_family` (13 groups) and an explicit sparse Jacobian were
+introduced, the tolerances not changed. `idx=131` and all 21 failed indices
+pass, the dc=0.06 physics is reproduced. Full restart — run `50287540779`
+(tag `dc000_l2708_20261218`, branch `fix-radau-jac-20261218`), 16/16 shards
+running. The active blocker is its product, `check_dc000_product_20261217.py`,
+the dc000 tail and the rerun of `lensed_chi2_verdict_20261217.py`;
+criterion 4 is not met.
+
 ---
 
 ## 8. The current verdict
@@ -4887,6 +4980,19 @@ P3 PASS. The dated P1 and A/B amendments replace the defective P1 reference
 with the dc=0 control and introduce direct operator validation + χ² robustness;
 the dc=0 control (run `50025797528`) is running, the official verdict awaits its
 product and `check_dc000_product_20261217.py`. Criterion 4 is **not met**.
+
+**Where criterion 4 stands (2.17).** Run `50025797528` of the dc=0 control —
+`failure` (9/16 shards, 21 indices, `Factor is exactly singular` in Radau);
+the cause is the adaptive `num_jac` on the structurally zero columns
+`Db`/`Dc`. On 18.12.2026 the exact pattern `jac_pattern_family` (13 groups)
+and an explicit sparse Jacobian (`make_sparse_family_jac`, commit `307aa0f`)
+were introduced, the tolerances of `cand_R9_tc1e11` not changed; all 21 failed
+indices and `idx=131` pass, the dc=0.06 physics on 5 control indices matches
+r2 to within `6.15·10⁻⁹` (TH). The full dc=0 block was restarted as run
+`50287540779` (branch `fix-radau-jac-20261218`, tag `dc000_l2708_20261218`);
+on 18.12.2026 11:44 UTC 16/16 shards `in_progress`. The official verdict
+awaits its product, `check_dc000_product_20261217.py`, the dc000 tail and
+the rerun of `lensed_chi2_verdict_20261217.py`. Criterion 4 is **not met**.
 
 ---
 

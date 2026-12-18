@@ -1,0 +1,25 @@
+/root/Field-Exhale/Linux/Расчётные-машины/Оптимизация/cmb11b.py:317: RuntimeWarning: overflow encountered in scalar multiply
+  delta_f = rg*Dg + rn*Dr + rb*Db + rc*Dc
+/usr/lib/python3.14/site-packages/scipy/integrate/_ivp/common.py:409: RuntimeWarning: overflow encountered in multiply
+  h_new = (y[ind] + new_factor * y_scale[ind]) - y[ind]
+/usr/lib/python3.14/site-packages/scipy/integrate/_ivp/common.py:418: RuntimeWarning: invalid value encountered in multiply
+  h_vecs[k] = h_new_all * e
+/root/Field-Exhale/Linux/Расчётные-машины/Оптимизация/cmb11b.py:344: RuntimeWarning: invalid value encountered in scalar multiply
+  - 3.0*dc*Oc*Dc
+/usr/lib/python3.14/site-packages/scipy/integrate/_ivp/common.py:326: RuntimeWarning: overflow encountered in multiply
+  h = (y + factor * y_scale) - y
+/usr/lib/python3.14/site-packages/scipy/integrate/_ivp/common.py:391: RuntimeWarning: invalid value encountered in multiply
+  h_vecs[group] = h * e
+step 200 t -9.667345568745931 max factor 1.4901161193847654e+17 argmax 121 nfev 1510 njev 25
+step 400 t -8.38362768481013 max factor 1.4901161193847664e+157 argmax 121 nfev 3426 njev 165
+step 600 t -7.385805572704418 max factor 1.490116119384766e+269 argmax 121 nfev 5282 njev 277
+step 800 t -6.961852419926259 max factor 1.4901161193847655e+302 argmax 121 nfev 6799 njev 310
+step 1000 t -6.3268817010122955 max factor 1.4901161193847656e+305 argmax 121 nfev 8208 njev 313
+step 1200 t -5.3932062823756715 max factor 1.4901161193847657e+306 argmax 121 nfev 9611 njev 314
+step 1400 t -4.461439232411009 max factor 1.4901161193847657e+307 argmax 121 nfev 11014 njev 315
+step 1600 t -3.627736794748406 max factor 1.4901161193847656e+308 argmax 121 nfev 12417 njev 316
+FAIL step 1692 t -3.2750803203313623 exc RuntimeError Factor is exactly singular
+factor finite True max 1.4901161193847656e+308 argmax 121
+bad factor cols [121, 123] count 2
+factor of 121,123 1.4901161193847656e+308 1.4901161193847656e+308
+top10 [(1.4901161193847656e+308, 123), (1.4901161193847656e+308, 121), (1.4901161193847656e-06, 246), (1.4901161193847656e-06, 135), (1.4901161193847656e-06, 134), (1.4901161193847656e-06, 133), (1.4901161193847656e-06, 132), (1.4901161193847656e-06, 131), (1.4901161193847656e-06, 130), (1.4901161193847656e-06, 129)]

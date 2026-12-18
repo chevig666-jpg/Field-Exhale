@@ -1,0 +1,21 @@
+/root/Field-Exhale/Linux/Расчётные-машины/Оптимизация/cmb11b.py:317: RuntimeWarning: overflow encountered in scalar multiply
+  delta_f = rg*Dg + rn*Dr + rb*Db + rc*Dc
+/usr/lib/python3.14/site-packages/scipy/integrate/_ivp/common.py:326: RuntimeWarning: overflow encountered in multiply
+  h = (y + factor * y_scale) - y
+/usr/lib/python3.14/site-packages/scipy/integrate/_ivp/common.py:391: RuntimeWarning: invalid value encountered in multiply
+  h_vecs[group] = h * e
+/usr/lib/python3.14/site-packages/scipy/integrate/_ivp/common.py:409: RuntimeWarning: overflow encountered in multiply
+  h_new = (y[ind] + new_factor * y_scale[ind]) - y[ind]
+/usr/lib/python3.14/site-packages/scipy/integrate/_ivp/common.py:418: RuntimeWarning: invalid value encountered in multiply
+  h_vecs[k] = h_new_all * e
+/usr/lib/python3.14/site-packages/scipy/integrate/_ivp/common.py:408: RuntimeWarning: overflow encountered in multiply
+  new_factor = NUM_JAC_FACTOR_INCREASE * factor[ind]
+/usr/lib/python3.14/site-packages/scipy/integrate/_ivp/common.py:447: RuntimeWarning: overflow encountered in multiply
+  factor[max_diff < NUM_JAC_DIFF_SMALL * scale] *= NUM_JAC_FACTOR_INCREASE
+family_m09_dc006_ai1e8 step 500 t -7.766479387647102 max factor 1.4901161193847657e+227 argmax 123 nfev 4402 njev 235 time 18.9
+family_m09_dc006_ai1e8 step 1000 t -6.306616091313395 max factor 1.4901161193847656e+303 argmax 123 nfev 8214 njev 311 time 25.6
+family_m09_dc006_ai1e8 step 1500 t -3.979018644615179 max factor 1.4901161193847657e+306 argmax 123 nfev 11726 njev 314 time 26.8
+family_m09_dc006_ai1e8 step 2000 t -2.2974566584930494 max factor 1.4901161193847656e+308 argmax 123 nfev 15265 njev 316 time 27.9
+family_m09_dc006_ai1e8 step 2500 t -1.2560274712881316 max factor inf argmax 123 nfev 18918 njev 318 time 29.1
+family_m09_dc006_ai1e8 step 3000 t -0.4635326771951467 max factor inf argmax 123 nfev 22682 njev 318 time 30.2
+family_m09_dc006_ai1e8 FINISHED step 3308 t 0.0 max factor inf argmax 123 nfev 25015 njev 319 time 30.9

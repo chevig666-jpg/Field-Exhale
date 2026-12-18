@@ -1,0 +1,16 @@
+/root/Field-Exhale/Linux/Расчётные-машины/Оптимизация/cmb11b.py:317: RuntimeWarning: overflow encountered in scalar multiply
+  delta_f = rg*Dg + rn*Dr + rb*Db + rc*Dc
+/usr/lib/python3.14/site-packages/scipy/integrate/_ivp/common.py:357: RuntimeWarning: overflow encountered in multiply
+  h_new = (y[ind] + new_factor * y_scale[ind]) - y[ind]
+/root/Field-Exhale/Linux/Расчётные-машины/Оптимизация/cmb11b.py:344: RuntimeWarning: invalid value encountered in scalar multiply
+  - 3.0*dc*Oc*Dc
+/usr/lib/python3.14/site-packages/scipy/integrate/_ivp/common.py:326: RuntimeWarning: overflow encountered in multiply
+  h = (y + factor * y_scale) - y
+/usr/lib/python3.14/site-packages/scipy/integrate/_ivp/common.py:356: RuntimeWarning: overflow encountered in multiply
+  new_factor = NUM_JAC_FACTOR_INCREASE * factor[ind]
+/usr/lib/python3.14/site-packages/scipy/integrate/_ivp/common.py:378: RuntimeWarning: overflow encountered in multiply
+  factor[max_diff < NUM_JAC_DIFF_SMALL * scale] *= NUM_JAC_FACTOR_INCREASE
+k=9.304784696321e+00 h0=2.245887052969e-04
+dense Radau: FAIL 27.6s ValueError: array must not contain infs or NaNs
+BDF dense: OK 8.9s nfev_tc=317 nfev_full=7520 finite=True max|Y|=1.270727e+02
+LSODA: OK 10.8s nfev_tc=317 nfev_full=81382 finite=True max|Y|=1.270727e+02

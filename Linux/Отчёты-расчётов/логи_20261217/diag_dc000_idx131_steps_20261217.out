@@ -1,0 +1,23 @@
+/root/Field-Exhale/Linux/Расчётные-машины/Оптимизация/cmb11b.py:317: RuntimeWarning: overflow encountered in scalar multiply
+  delta_f = rg*Dg + rn*Dr + rb*Db + rc*Dc
+/usr/lib/python3.14/site-packages/scipy/integrate/_ivp/common.py:409: RuntimeWarning: overflow encountered in multiply
+  h_new = (y[ind] + new_factor * y_scale[ind]) - y[ind]
+/usr/lib/python3.14/site-packages/scipy/integrate/_ivp/common.py:418: RuntimeWarning: invalid value encountered in multiply
+  h_vecs[k] = h_new_all * e
+/root/Field-Exhale/Linux/Расчётные-машины/Оптимизация/cmb11b.py:344: RuntimeWarning: invalid value encountered in scalar multiply
+  - 3.0*dc*Oc*Dc
+/usr/lib/python3.14/site-packages/scipy/integrate/_ivp/common.py:326: RuntimeWarning: overflow encountered in multiply
+  h = (y + factor * y_scale) - y
+/usr/lib/python3.14/site-packages/scipy/integrate/_ivp/common.py:391: RuntimeWarning: invalid value encountered in multiply
+  h_vecs[group] = h * e
+tc success=True nfev=317; k=9.304784696321e+00; max|y1|=1.852205e+00
+start t=-9.903537551286e+00 max|y|=1.852205e+00 max|f|=4.326883e-02
+step 500: t=-7.773266399e+00 max|y|=2.078425e+00 nfev=4378 njev=234 nlu=630
+step 1000: t=-6.326881701e+00 max|y|=2.483768e+00 nfev=8208 njev=313 nlu=876
+step 1500: t=-4.019107203e+00 max|y|=4.623573e+00 nfev=11714 njev=315 nlu=882
+FAIL step=1692 t=-3.275080320331e+00 max|y|=7.876372e+00 finite=True nfev=13057 njev=317 nlu=885 EXC RuntimeError: Factor is exactly singular
+  f finite=True max|f|=6.176738e+00
+  J finite=False max|J|=4.385203e+00
+  non-finite J at [[366, 0], [366, 1], [366, 2], [366, 121], [366, 122], [366, 123], [366, 124], [366, 125], [366, 126], [366, 127]]
+  y first7=[-3.450164 -0.323989 -0.199915  0.069981  0.202672  0.18418   0.112873]
+  chi/chip/Phi=-2.879565e-05 -7.485489e-05 8.526115e-01

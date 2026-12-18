@@ -1,0 +1,22 @@
+idx=131 k=2.089749548013e-03 8.00s nfev_tc=317 nfev_full=24604 finite=True max|Y|=1.270727e+02
+idx=132 k=2.128531904873e-03 7.83s nfev_tc=317 nfev_full=24735 finite=True max|Y|=1.315484e+02
+idx=133 k=2.165451907443e-03 8.00s nfev_tc=317 nfev_full=24725 finite=True max|Y|=1.358753e+02
+idx=136 k=2.330234078250e-03 8.22s nfev_tc=317 nfev_full=26051 finite=True max|Y|=1.559645e+02
+idx=137 k=2.392558985730e-03 8.20s nfev_tc=317 nfev_full=25972 finite=True max|Y|=1.638894e+02
+idx=140 k=2.551049785538e-03 8.65s nfev_tc=317 nfev_full=27403 finite=True max|Y|=1.848347e+02
+idx=141 k=2.619666064018e-03 8.79s nfev_tc=317 nfev_full=27921 finite=True max|Y|=1.942504e+02
+idx=142 k=2.695368423447e-03 8.97s nfev_tc=317 nfev_full=28537 finite=True max|Y|=2.048786e+02
+idx=144 k=2.792790247570e-03 8.97s nfev_tc=317 nfev_full=28708 finite=True max|Y|=2.189224e+02
+idx=147 k=2.998177861164e-03 9.58s nfev_tc=317 nfev_full=30293 finite=True max|Y|=2.498546e+02
+idx=148 k=3.057438318586e-03 10.15s nfev_tc=317 nfev_full=32026 finite=True max|Y|=2.591075e+02
+idx=149 k=3.073880220593e-03 9.77s nfev_tc=317 nfev_full=31463 finite=True max|Y|=2.617003e+02
+idx=152 k=3.300987298881e-03 10.01s nfev_tc=317 nfev_full=32320 finite=True max|Y|=2.986372e+02
+idx=153 k=3.347164750411e-03 9.85s nfev_tc=317 nfev_full=32342 finite=True max|Y|=3.063998e+02
+idx=156 k=3.528094377168e-03 10.85s nfev_tc=332 nfev_full=34505 finite=True max|Y|=3.376167e+02
+idx=157 k=3.603796736598e-03 10.55s nfev_tc=332 nfev_full=34871 finite=True max|Y|=3.510513e+02
+idx=158 k=3.664345997853e-03 7.72s nfev_tc=332 nfev_full=35502 finite=True max|Y|=3.619526e+02
+idx=160 k=3.755201455456e-03 6.49s nfev_tc=332 nfev_full=35154 finite=True max|Y|=3.785669e+02
+idx=163 k=3.982308533744e-03 7.51s nfev_tc=332 nfev_full=37303 finite=True max|Y|=4.214175e+02
+idx=164 k=4.011583711358e-03 7.62s nfev_tc=332 nfev_full=37956 finite=True max|Y|=4.270758e+02
+idx=165 k=4.058010893173e-03 7.79s nfev_tc=332 nfev_full=38853 finite=True max|Y|=4.361113e+02
+failed=0/21

@@ -1,0 +1,52 @@
+/root/Field-Exhale/Linux/Расчётные-машины/Оптимизация/cmb11b.py:317: RuntimeWarning: overflow encountered in scalar multiply
+  delta_f = rg*Dg + rn*Dr + rb*Db + rc*Dc
+/usr/lib/python3.14/site-packages/scipy/integrate/_ivp/common.py:409: RuntimeWarning: overflow encountered in multiply
+  h_new = (y[ind] + new_factor * y_scale[ind]) - y[ind]
+/usr/lib/python3.14/site-packages/scipy/integrate/_ivp/common.py:418: RuntimeWarning: invalid value encountered in multiply
+  h_vecs[k] = h_new_all * e
+/root/Field-Exhale/Linux/Расчётные-машины/Оптимизация/cmb11b.py:344: RuntimeWarning: invalid value encountered in scalar multiply
+  - 3.0*dc*Oc*Dc
+/usr/lib/python3.14/site-packages/scipy/integrate/_ivp/common.py:326: RuntimeWarning: overflow encountered in multiply
+  h = (y + factor * y_scale) - y
+/usr/lib/python3.14/site-packages/scipy/integrate/_ivp/common.py:391: RuntimeWarning: invalid value encountered in multiply
+  h_vecs[group] = h * e
+h0=0.000224588705 k=9.304784696321452e+00 A_TC=4.999750012499e-05 A_START=1.000e-06 LMAX=120
+initial_tc_fam: 0.00 s
+y0: shape=(128,) finite=True max|y|=2.000000e+00
+  first7=[-2.000000e+00  6.474304e-04 -1.500000e+00  4.855728e-04 -2.000000e+00
+  6.474304e-04  0.000000e+00]
+  chi/chip/Phi=0.000000e+00 0.000000e+00 1.000000e+00
+  Phi0=1.000000000226002e+00
+tc: success=True msg='The solver successfully reached the end of the integration interval.' nfev=317 t[-1]=-9.903538e+00 0.02 s
+y(tc end): shape=(128,) finite=True max|y|=1.852205e+00
+  first7=[-1.852205e+00  2.780967e-02 -1.389154e+00  2.086129e-02 -1.852205e+00
+  2.780677e-02  2.612963e-04]
+  chi/chip/Phi=-1.056034e-14 -4.244618e-14 1.037112e+00
+y1 (full start): shape=(368,) finite=True max|y|=1.852205e+00
+  first7=[-1.852205  0.02781   0.        0.        0.        0.        0.      ]
+  chi/chip/Phi=-1.056034e-14 -4.244618e-14 1.037112e+00
+Traceback (most recent call last):
+  File "/root/Field-Exhale/Linux/Расчётные-машины/Оптимизация/диагностика_20261212/p1_разбор_20261217/diag_dc000_idx131_20261217.py", line 93, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/root/Field-Exhale/Linux/Расчётные-машины/Оптимизация/диагностика_20261212/p1_разбор_20261217/diag_dc000_idx131_20261217.py", line 80, in main
+    s2 = solve_ivp(M.rhs_full_fam, (Ntc, 0.0), y1, method="Radau",
+                   rtol=1e-9, atol=1e-17, t_eval=eval_full, args=(k, b),
+                   jac_sparsity=jac)
+  File "/usr/lib/python3.14/site-packages/scipy/integrate/_ivp/ivp.py", line 660, in solve_ivp
+    message = solver.step()
+  File "/usr/lib/python3.14/site-packages/scipy/integrate/_ivp/base.py", line 201, in step
+    success, message = self._step_impl()
+                       ~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/site-packages/scipy/integrate/_ivp/radau.py", line 461, in _step_impl
+    LU_real = self.lu(MU_REAL / h * self.I - J)
+  File "/usr/lib/python3.14/site-packages/scipy/integrate/_ivp/radau.py", line 323, in lu
+    return splu(A)
+  File "/usr/lib/python3.14/site-packages/scipy/sparse/linalg/_dsolve/linsolve.py", line 444, in splu
+    return _superlu.gstrf(N, A.nnz, A.data, indices, indptr,
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                          csc_construct_func=csc_construct_func,
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                          ilu=False, options=_options)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Factor is exactly singular

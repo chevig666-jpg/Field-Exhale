@@ -1,0 +1,14 @@
+cand_R9_tc1e11: 5.23s nfev_tc=317 nfev_full=24604 finite=True max|Y|=1.270726628750e+02
+ref_R10: 8.06s nfev_tc=422 nfev_full=40227 finite=True max|Y|=1.270726629697e+02
+BDF dense: 9.85s nfev_tc=317 nfev_full=7520 finite=True max|Y|=1.270726628679e+02
+ref_R10 vs cand_R9: max|dY|=9.497275e-08 at (np.int64(123), np.int64(2497))
+BDF vs cand_R9: max|dY|=7.060322e-09 at (np.int64(123), np.int64(2493))
+new max|TH|=2.995671181813e-02 max|EH|=1.373482618622e-06 max|PH|=4.404032294993e-01
+ref_R10 max|TH|=2.995671187343e-02 max|EH|=1.373482620095e-06 max|PH|=4.404032298411e-01
+BDF max|TH|=2.995671180006e-02 max|EH|=1.373482617871e-06 max|PH|=4.404032294738e-01
+ref_R10 TH: maxabs=6.290344e-11 maxrel=9.983865e-08 arg=11 argabs=24
+ref_R10 EH: maxabs=1.473500e-15 maxrel=6.773027e-08 arg=10 argabs=0
+ref_R10 PH: maxabs=3.418508e-10 maxrel=7.799659e-10 arg=20 argabs=0
+BDF TH: maxabs=2.549698e-11 maxrel=4.048160e-08 arg=11 argabs=24
+BDF EH: maxabs=1.619551e-15 maxrel=2.425423e-07 arg=10 argabs=1
+BDF PH: maxabs=2.549599e-11 maxrel=5.789239e-11 arg=0 argabs=0

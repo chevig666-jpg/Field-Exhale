@@ -1,0 +1,5 @@
+linearity check: max|f(y1)-(J y1 + f0)|=5.629e-13 max|f|=4.327e-02 njev=1
+Radau+jac: success=True msg='The solver successfully reached the end of the integration interval.' nfev=24604 njev=319 30.0s
+Y finite=True max|Y|=1.270727e+02
+BDF: 15.5s nfev_full=7520
+Radau+jac vs BDF: max|diff|=7.060e-09 max rel=9.227e-01 @ (np.int64(229), np.int64(74))
