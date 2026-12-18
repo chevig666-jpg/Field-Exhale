@@ -1,0 +1,1541 @@
+shard (9)	Set up job	﻿2026-12-18T17:41:04.2660718Z Current runner version: '2.338.2'
+shard (9)	Set up job	2026-12-18T17:41:04.2685606Z ##[group]Runner Image Provisioner
+shard (9)	Set up job	2026-12-18T17:41:04.2686540Z Hosted Compute Agent
+shard (9)	Set up job	2026-12-18T17:41:04.2687136Z Version: 20261207.648
+shard (9)	Set up job	2026-12-18T17:41:04.2687751Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+shard (9)	Set up job	2026-12-18T17:41:04.2688560Z Build Date: 2026-12-07T12:11:09Z
+shard (9)	Set up job	2026-12-18T17:41:04.2689239Z Worker ID: {d58ec0ab-274b-46fc-80d2-8efb516af21e}
+shard (9)	Set up job	2026-12-18T17:41:04.2690392Z Region: centralus
+shard (9)	Set up job	2026-12-18T17:41:04.2691001Z Cloud: Azure
+shard (9)	Set up job	2026-12-18T17:41:04.2691569Z ##[endgroup]
+shard (9)	Set up job	2026-12-18T17:41:04.2693089Z ##[group]Operating System
+shard (9)	Set up job	2026-12-18T17:41:04.2693810Z Ubuntu
+shard (9)	Set up job	2026-12-18T17:41:04.2694306Z 26.04.1
+shard (9)	Set up job	2026-12-18T17:41:04.2695021Z LTS
+shard (9)	Set up job	2026-12-18T17:41:04.2695575Z ##[endgroup]
+shard (9)	Set up job	2026-12-18T17:41:04.2696156Z ##[group]Runner Image
+shard (9)	Set up job	2026-12-18T17:41:04.2696751Z Image: ubuntu-26.04
+shard (9)	Set up job	2026-12-18T17:41:04.2697320Z Version: 20261214.36.1
+shard (9)	Set up job	2026-12-18T17:41:04.2698411Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+shard (9)	Set up job	2026-12-18T17:41:04.2700156Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+shard (9)	Set up job	2026-12-18T17:41:04.2701124Z ##[endgroup]
+shard (9)	Set up job	2026-12-18T17:41:04.2702348Z ##[group]GITHUB_TOKEN Permissions
+shard (9)	Set up job	2026-12-18T17:41:04.2704279Z Actions: read
+shard (9)	Set up job	2026-12-18T17:41:04.2705079Z Contents: read
+shard (9)	Set up job	2026-12-18T17:41:04.2705759Z Metadata: read
+shard (9)	Set up job	2026-12-18T17:41:04.2706301Z ##[endgroup]
+shard (9)	Set up job	2026-12-18T17:41:04.2708440Z Secret source: Actions
+shard (9)	Set up job	2026-12-18T17:41:04.2709442Z Cache mode: write
+shard (9)	Set up job	2026-12-18T17:41:04.2710208Z Prepare workflow directory
+shard (9)	Set up job	2026-12-18T17:41:04.3449386Z Prepare all required actions
+shard (9)	Set up job	2026-12-18T17:41:04.3525668Z Getting action download info
+shard (9)	Set up job	2026-12-18T17:41:04.7068779Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+shard (9)	Set up job	2026-12-18T17:41:04.8550014Z Download action repository 'actions/download-artifact@v4' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+shard (9)	Set up job	2026-12-18T17:41:05.2684780Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+shard (9)	Set up job	2026-12-18T17:41:05.4504950Z Complete job name: shard (9)
+shard (9)	Fetch repository (sha256 repo, shallow, sparse)	﻿2026-12-18T17:41:05.5277363Z ##[group]Run git init -q --object-format=sha256 .
+shard (9)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:05.5278527Z ^[[36;1mgit init -q --object-format=sha256 .^[[0m
+shard (9)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:05.5279537Z ^[[36;1mgit config core.sparseCheckout true^[[0m
+shard (9)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:05.5281146Z ^[[36;1mprintf 'Linux/Расчётные-машины/Оптимизация/\nLinux/Данные-КМВ/cmb_bg_*.npz\ntools/\n' > .git/info/sparse-checkout^[[0m
+shard (9)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:05.5282985Z ^[[36;1mgit remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"^[[0m
+shard (9)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:05.5284451Z ^[[36;1mgit fetch -q --depth=1 --filter=blob:none origin "$GITHUB_SHA"^[[0m
+shard (9)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:05.5285779Z ^[[36;1mgit checkout -q FETCH_HEAD^[[0m
+shard (9)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:05.5327093Z shell: /usr/bin/bash -e {0}
+shard (9)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:05.5328099Z env:
+shard (9)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:05.5328638Z   GIT_DEFAULT_HASH: sha256
+shard (9)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:05.5329312Z   OMP_NUM_THREADS: 1
+shard (9)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:05.5329933Z   OPENBLAS_NUM_THREADS: 1
+shard (9)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:05.5330631Z   MKL_NUM_THREADS: 1
+shard (9)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:05.5331214Z   NSHARDS: 16
+shard (9)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:05.5331736Z ##[endgroup]
+shard (9)	Set up Python	﻿2026-12-18T17:41:06.5662605Z ##[group]Run actions/setup-python@v5
+shard (9)	Set up Python	2026-12-18T17:41:06.5663973Z with:
+shard (9)	Set up Python	2026-12-18T17:41:06.5665244Z   python-version: 3.14
+shard (9)	Set up Python	2026-12-18T17:41:06.5666383Z   check-latest: false
+shard (9)	Set up Python	2026-12-18T17:41:06.5675260Z   token: ***
+shard (9)	Set up Python	2026-12-18T17:41:06.5676370Z   update-environment: true
+shard (9)	Set up Python	2026-12-18T17:41:06.5677624Z   allow-prereleases: false
+shard (9)	Set up Python	2026-12-18T17:41:06.5678826Z   freethreaded: false
+shard (9)	Set up Python	2026-12-18T17:41:06.5679859Z env:
+shard (9)	Set up Python	2026-12-18T17:41:06.5680806Z   GIT_DEFAULT_HASH: sha256
+shard (9)	Set up Python	2026-12-18T17:41:06.5681936Z   OMP_NUM_THREADS: 1
+shard (9)	Set up Python	2026-12-18T17:41:06.5683013Z   OPENBLAS_NUM_THREADS: 1
+shard (9)	Set up Python	2026-12-18T17:41:06.5684099Z   MKL_NUM_THREADS: 1
+shard (9)	Set up Python	2026-12-18T17:41:06.5685248Z   NSHARDS: 16
+shard (9)	Set up Python	2026-12-18T17:41:06.5686198Z ##[endgroup]
+shard (9)	Set up Python	2026-12-18T17:41:06.7104032Z ##[group]Installed versions
+shard (9)	Set up Python	2026-12-18T17:41:06.7241205Z (node:2375) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+shard (9)	Set up Python	2026-12-18T17:41:06.7245051Z (Use `node --trace-deprecation ...` to show where the warning was created)
+shard (9)	Set up Python	2026-12-18T17:41:06.7247949Z Successfully set up CPython (3.14.11)
+shard (9)	Set up Python	2026-12-18T17:41:06.7251203Z ##[endgroup]
+shard (9)	Install pinned dependencies	﻿2026-12-18T17:41:06.7458037Z ##[group]Run pip install numpy==2.5.5 scipy==1.18.1
+shard (9)	Install pinned dependencies	2026-12-18T17:41:06.7459989Z ^[[36;1mpip install numpy==2.5.5 scipy==1.18.1^[[0m
+shard (9)	Install pinned dependencies	2026-12-18T17:41:06.7531068Z shell: /usr/bin/bash -e {0}
+shard (9)	Install pinned dependencies	2026-12-18T17:41:06.7532261Z env:
+shard (9)	Install pinned dependencies	2026-12-18T17:41:06.7533144Z   GIT_DEFAULT_HASH: sha256
+shard (9)	Install pinned dependencies	2026-12-18T17:41:06.7534797Z   OMP_NUM_THREADS: 1
+shard (9)	Install pinned dependencies	2026-12-18T17:41:06.7536700Z   OPENBLAS_NUM_THREADS: 1
+shard (9)	Install pinned dependencies	2026-12-18T17:41:06.7538351Z   MKL_NUM_THREADS: 1
+shard (9)	Install pinned dependencies	2026-12-18T17:41:06.7539908Z   NSHARDS: 16
+shard (9)	Install pinned dependencies	2026-12-18T17:41:06.7541582Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (9)	Install pinned dependencies	2026-12-18T17:41:06.7544516Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib/pkgconfig
+shard (9)	Install pinned dependencies	2026-12-18T17:41:06.7547166Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (9)	Install pinned dependencies	2026-12-18T17:41:06.7549048Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (9)	Install pinned dependencies	2026-12-18T17:41:06.7551165Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (9)	Install pinned dependencies	2026-12-18T17:41:06.7553221Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib
+shard (9)	Install pinned dependencies	2026-12-18T17:41:06.7555067Z ##[endgroup]
+shard (9)	Install pinned dependencies	2026-12-18T17:41:08.4745457Z Collecting numpy==2.5.5
+shard (9)	Install pinned dependencies	2026-12-18T17:41:08.5258978Z   Downloading numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+shard (9)	Install pinned dependencies	2026-12-18T17:41:08.6551369Z Collecting scipy==1.18.1
+shard (9)	Install pinned dependencies	2026-12-18T17:41:08.6687389Z   Downloading scipy-1.18.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+shard (9)	Install pinned dependencies	2026-12-18T17:41:08.7065250Z Downloading numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+shard (9)	Install pinned dependencies	2026-12-18T17:41:08.8120005Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 177.5 MB/s  0:00:00
+shard (9)	Install pinned dependencies	2026-12-18T17:41:08.8254271Z Downloading scipy-1.18.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+shard (9)	Install pinned dependencies	2026-12-18T17:41:08.9191470Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 384.4 MB/s  0:00:00
+shard (9)	Install pinned dependencies	2026-12-18T17:41:09.0393230Z Installing collected packages: numpy, scipy
+shard (9)	Install pinned dependencies	2026-12-18T17:41:16.9085686Z 
+shard (9)	Install pinned dependencies	2026-12-18T17:41:16.9097250Z Successfully installed numpy-2.5.5 scipy-1.18.1
+shard (9)	Download previous shards for recovery	﻿2026-12-18T17:41:16.9989419Z ##[group]Run actions/download-artifact@v4
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:16.9989759Z with:
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:16.9989956Z   run-id: 50287540779
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:16.9992475Z   github-token: ***
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:16.9992735Z   pattern: shard-*
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:16.9992965Z   path: prev_shards
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:16.9993188Z   merge-multiple: false
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:16.9993433Z   repository: chevig666-jpg/Field-Exhale
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:16.9993701Z env:
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:16.9993892Z   GIT_DEFAULT_HASH: sha256
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:16.9994117Z   OMP_NUM_THREADS: 1
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:16.9994331Z   OPENBLAS_NUM_THREADS: 1
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:16.9994551Z   MKL_NUM_THREADS: 1
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:16.9994772Z   NSHARDS: 16
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:16.9995334Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:16.9995772Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib/pkgconfig
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:16.9996204Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:16.9996588Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:16.9997038Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:16.9997439Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:16.9997790Z ##[endgroup]
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.1537947Z Fetching artifact list for workflow run 50287540779 in repository chevig666-jpg/Field-Exhale
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.1633062Z (node:2412) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.1634426Z (Use `node --trace-deprecation ...` to show where the warning was created)
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.1825086Z (node:2412) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.4636928Z Found 16 artifact(s)
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.4638554Z Filtering artifacts by pattern 'shard-*'
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.4670046Z Preparing to download the following artifacts:
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.4671726Z - shard-7 (ID: 17246855640, Size: 6652911, Expected Digest: sha256:8d7ae5adc0253da0061aab3008e7b25f20f648caee43c871a9b16088d1558210)
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.4674209Z - shard-8 (ID: 17246226686, Size: 6594715, Expected Digest: sha256:76aa5c4ec2a4c0f71f8282de4135b8edeff593241203616686a8575fde85bd51)
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.4679186Z - shard-9 (ID: 17246128758, Size: 6660177, Expected Digest: sha256:06b7a079dd0ca936b7226883be1631bac5d12c14532a6a777954772fa06027b2)
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.4681125Z - shard-0 (ID: 17245307319, Size: 7138387, Expected Digest: sha256:996cedd6678555d0cf6e035963451a10d976602fefd45b35dd35c798480b88d6)
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.4683787Z - shard-14 (ID: 17244499246, Size: 7126761, Expected Digest: sha256:7d46ba54b398e2bcecbcad8be2b68c80f92fd27a47219390e79494a0792f30e7)
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.4685851Z - shard-4 (ID: 17242357786, Size: 7154105, Expected Digest: sha256:b70ee2925a2acf1fb3543eb07d85a86cafd39c05aede7356ddd8a8c348122e3a)
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.4687491Z - shard-3 (ID: 17239913487, Size: 7148382, Expected Digest: sha256:780867be5dafaa9a4ec949eb6849d3c3d8a3164cfe9cdef501a33a7e21238e4a)
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.4689149Z - shard-15 (ID: 17237964072, Size: 7130551, Expected Digest: sha256:5ba7acb3619690592252fe108aef5d38348b0c182f497e5467d13383c040792b)
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.4690655Z - shard-2 (ID: 17237957122, Size: 7142874, Expected Digest: sha256:2031a628fe34c5c7837b779b118e054e96a6a892ffffd1a42def8cf96fba609d)
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.4692191Z - shard-5 (ID: 17237717066, Size: 7156458, Expected Digest: sha256:33c97bbcea9dfd9c4582a49ec7485caf05f264eea0891d3d2a8fe582dd87319d)
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.4693622Z - shard-12 (ID: 17237656836, Size: 7117791, Expected Digest: sha256:f8ebdfe87e43eff06b1d0a518a264c7bba6d1ce053a6569c000cd4bbb5b7c353)
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.4694521Z - shard-13 (ID: 17237169419, Size: 7121299, Expected Digest: sha256:18653933af45a9eb57fe405447923ae16a5687922a481b22cda68b980e0ee9c2)
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.4695628Z - shard-6 (ID: 17237149749, Size: 7160503, Expected Digest: sha256:d5c174672c7db36274fca3ed4718cc4308ab2f02e6207c91c14981914d17dce7)
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.4697665Z - shard-10 (ID: 17236271298, Size: 7175527, Expected Digest: sha256:09dc7d3d1b8e12d4ede50a25eb2eb985d48403861bed6523717154bce20254e1)
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.4699165Z - shard-1 (ID: 17236101769, Size: 7141107, Expected Digest: sha256:bc3458af926fdf48a2c9fe15ae38ac09fe57ecdc73251c2e98fbcc2aae2e1a0e)
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.4700854Z - shard-11 (ID: 17234684792, Size: 7115449, Expected Digest: sha256:64f76804c3b8eaefa315502acbf86576a7238103c62fd08349a83039c99d00b9)
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.4756770Z Downloading artifact '17246226686' from 'chevig666-jpg/Field-Exhale'
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.4803853Z Downloading artifact '17246128758' from 'chevig666-jpg/Field-Exhale'
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.4865789Z Downloading artifact '17245307319' from 'chevig666-jpg/Field-Exhale'
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.4928998Z Downloading artifact '17244499246' from 'chevig666-jpg/Field-Exhale'
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.4975083Z Downloading artifact '17242357786' from 'chevig666-jpg/Field-Exhale'
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.5026399Z Downloading artifact '17239913487' from 'chevig666-jpg/Field-Exhale'
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.5087561Z Downloading artifact '17237964072' from 'chevig666-jpg/Field-Exhale'
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.5118342Z Downloading artifact '17237957122' from 'chevig666-jpg/Field-Exhale'
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.5149491Z Downloading artifact '17237717066' from 'chevig666-jpg/Field-Exhale'
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.5209504Z Downloading artifact '17237656836' from 'chevig666-jpg/Field-Exhale'
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.5235661Z Downloading artifact '17237169419' from 'chevig666-jpg/Field-Exhale'
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.5258787Z Downloading artifact '17237149749' from 'chevig666-jpg/Field-Exhale'
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.5295877Z Downloading artifact '17236271298' from 'chevig666-jpg/Field-Exhale'
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.5344265Z Downloading artifact '17236101769' from 'chevig666-jpg/Field-Exhale'
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.5397164Z Downloading artifact '17234684792' from 'chevig666-jpg/Field-Exhale'
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.5493631Z Downloading artifact '17246855640' from 'chevig666-jpg/Field-Exhale'
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.8313632Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-57e1bc66-9a5f-50e2-a567-d2e3844a84f6/artifacts/5f7b06fe481e1711ed5102610e757a56c7deaced1a33475f52770811b8cbc8fc.zip
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.8316454Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-8
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.8834167Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-766de9f2-cbf6-5c70-8714-f00bf4a409a4/artifacts/27f753da3d1d028053a879c9310bbc4131a5b6a76ffb3c8ed1734ba6e13912a3.zip
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.8837748Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-0
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.8854673Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-80695d56-87ba-56f7-ba4e-fbf2e6adc3f4/artifacts/a35ad9bb8c4833e0c134ac39a77c67c2c704ecccb17ac0fafab6c124f835bba1.zip
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.8857487Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-6
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.8870504Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-8d70b2bc-6a14-58d1-9500-b608d2df4f2b/artifacts/4c863e2bcf3a6c808df8d3a1408ca38d4b8ba99401698e65adee3f208cbc95c4.zip
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.8872511Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-3
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.8987763Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-a4e7d01d-1f04-5545-9f3b-a4555eb38420/artifacts/3626a66d0ae8e51c5687859438248b77b36087defcd6c003ce3e8fa4172d07bd.zip
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.8989885Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-15
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.9102012Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-b56be27a-9c36-58fb-b68f-d926bbe7c4c7/artifacts/c07e337f24419b75f09c8e54f1469d2a89bdfedd380cebba36b28b5621c7efb0.zip
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.9104143Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-12
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.9139265Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-c0606634-5b55-5be8-896b-a51435b50786/artifacts/a46fa3a659ca21955460e018bcb69714fdb1a42402e0f10b5fdbdf5357011434.zip
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.9142132Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-5
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.9161537Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-9a62e78e-951d-5f50-a035-cbf2ae000807/artifacts/306c826b56b335416506c4bf399f5e9cd50ffcf0355d87dd14a31abf6b896a6d.zip
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.9164132Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-11
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.9195539Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-16c3aea2-8446-51d8-b480-be110c31d0d0/artifacts/6d3b1ed7841219c9034436460a45f2c34c3b0a0fa91dbad262d8bbb9126e7b21.zip
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.9198535Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-1
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.9230563Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-96822d25-cab3-5519-9770-1bff1fc0cfa4/artifacts/54c1042f7ee7fb24abb709d2c440a7cc2d21ab0f53fc1fc9e29fcea4c4b69d27.zip
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.9233099Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-2
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.9268551Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-23195a36-9051-5838-abed-45fc76010a6b/artifacts/683c9aa1434e18580e92c6f32e43d25f03c4914797d3d8f0793a9aef00c227df.zip
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.9271244Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-4
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.9839101Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-cc3a6c9c-eae6-501b-be89-6223fcf9c667/artifacts/320678109840cbe628b6babd3f236d756c2836448557dfa38f2ee810bcf34272.zip
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.9841605Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-13
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.9877207Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-13dd8fed-90df-5f65-8f6b-432cf1908869/artifacts/81dd70723e115fb0f7c490925a1b5229e06017e582889059e6a9b2e8dfff29e9.zip
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.9880124Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-9
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.9914293Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-1ebe60d4-623a-5d95-961d-4e955413f89d/artifacts/2438493f0412194e65da7951c621c65912027720770d9f2eef104fe35e32faa1.zip
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.9917043Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-7
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.9943064Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-6a88e23c-0c9e-586d-b333-fe542246505c/artifacts/aa977fa73f5b8db13ea579e4e82a36f2f1f9d922324e6d317941e878873773fb.zip
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:17.9945385Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-10
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:18.0421330Z (node:2412) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:18.0461533Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-33e6f5d8-9c39-5a7d-a1e6-04d8c87a784d/artifacts/bb82e5b84178ea32f99515321a1475e51320def28386942a4e8df0b41a0621ce.zip
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:18.0464236Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-14
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:21.1645693Z SHA256 digest of downloaded artifact is 780867be5dafaa9a4ec949eb6849d3c3d8a3164cfe9cdef501a33a7e21238e4a
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:21.1646733Z Artifact download completed successfully.
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:21.1981440Z SHA256 digest of downloaded artifact is 76aa5c4ec2a4c0f71f8282de4135b8edeff593241203616686a8575fde85bd51
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:21.1983888Z Artifact download completed successfully.
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:21.2237191Z SHA256 digest of downloaded artifact is 5ba7acb3619690592252fe108aef5d38348b0c182f497e5467d13383c040792b
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:21.2237872Z Artifact download completed successfully.
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:21.2619112Z SHA256 digest of downloaded artifact is 33c97bbcea9dfd9c4582a49ec7485caf05f264eea0891d3d2a8fe582dd87319d
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:21.2620154Z Artifact download completed successfully.
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:21.2670641Z SHA256 digest of downloaded artifact is b70ee2925a2acf1fb3543eb07d85a86cafd39c05aede7356ddd8a8c348122e3a
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:21.2671629Z Artifact download completed successfully.
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:21.2687736Z SHA256 digest of downloaded artifact is 2031a628fe34c5c7837b779b118e054e96a6a892ffffd1a42def8cf96fba609d
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:21.2688651Z Artifact download completed successfully.
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:21.2759985Z SHA256 digest of downloaded artifact is bc3458af926fdf48a2c9fe15ae38ac09fe57ecdc73251c2e98fbcc2aae2e1a0e
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:21.2760972Z Artifact download completed successfully.
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:21.2857086Z SHA256 digest of downloaded artifact is 06b7a079dd0ca936b7226883be1631bac5d12c14532a6a777954772fa06027b2
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:21.2866041Z Artifact download completed successfully.
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:21.2966255Z SHA256 digest of downloaded artifact is f8ebdfe87e43eff06b1d0a518a264c7bba6d1ce053a6569c000cd4bbb5b7c353
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:21.2967720Z Artifact download completed successfully.
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:21.3015368Z SHA256 digest of downloaded artifact is 64f76804c3b8eaefa315502acbf86576a7238103c62fd08349a83039c99d00b9
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:21.3021148Z Artifact download completed successfully.
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:21.3022453Z SHA256 digest of downloaded artifact is 8d7ae5adc0253da0061aab3008e7b25f20f648caee43c871a9b16088d1558210
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:21.3025746Z Artifact download completed successfully.
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:21.3026845Z SHA256 digest of downloaded artifact is 18653933af45a9eb57fe405447923ae16a5687922a481b22cda68b980e0ee9c2
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:21.3027888Z Artifact download completed successfully.
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:21.3028634Z SHA256 digest of downloaded artifact is 09dc7d3d1b8e12d4ede50a25eb2eb985d48403861bed6523717154bce20254e1
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:21.3029154Z Artifact download completed successfully.
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:21.3125932Z SHA256 digest of downloaded artifact is d5c174672c7db36274fca3ed4718cc4308ab2f02e6207c91c14981914d17dce7
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:21.3127054Z Artifact download completed successfully.
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:21.3157058Z SHA256 digest of downloaded artifact is 7d46ba54b398e2bcecbcad8be2b68c80f92fd27a47219390e79494a0792f30e7
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:21.3158059Z Artifact download completed successfully.
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:21.3311368Z SHA256 digest of downloaded artifact is 996cedd6678555d0cf6e035963451a10d976602fefd45b35dd35c798480b88d6
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:21.3312106Z Artifact download completed successfully.
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:21.3312666Z Total of 16 artifact(s) downloaded
+shard (9)	Download previous shards for recovery	2026-12-18T17:41:21.3320015Z Download artifact has finished successfully
+shard (9)	Merge recovered partial checkpoint	﻿2026-12-18T17:41:21.4432288Z ##[group]Run mapfile -t CKPTS < <(find prev_shards -name "cmb11b_checkpoint_*.npz" | sort)
+shard (9)	Merge recovered partial checkpoint	2026-12-18T17:41:21.4433175Z ^[[36;1mmapfile -t CKPTS < <(find prev_shards -name "cmb11b_checkpoint_*.npz" | sort)^[[0m
+shard (9)	Merge recovered partial checkpoint	2026-12-18T17:41:21.4433836Z ^[[36;1mecho "previous checkpoint files: ${#CKPTS[@]}"^[[0m
+shard (9)	Merge recovered partial checkpoint	2026-12-18T17:41:21.4434376Z ^[[36;1mpython3 tools/merge_checkpoint_shards.py \^[[0m
+shard (9)	Merge recovered partial checkpoint	2026-12-18T17:41:21.4435151Z ^[[36;1m  --output "Linux/Данные-КМВ/cmb11b_checkpoint_${TAG}.npz" \^[[0m
+shard (9)	Merge recovered partial checkpoint	2026-12-18T17:41:21.4435966Z ^[[36;1m  --expect-tag "$TAG" --allow-incomplete "${CKPTS[@]}"^[[0m
+shard (9)	Merge recovered partial checkpoint	2026-12-18T17:41:21.4473824Z shell: /usr/bin/bash -e {0}
+shard (9)	Merge recovered partial checkpoint	2026-12-18T17:41:21.4474104Z env:
+shard (9)	Merge recovered partial checkpoint	2026-12-18T17:41:21.4474316Z   GIT_DEFAULT_HASH: sha256
+shard (9)	Merge recovered partial checkpoint	2026-12-18T17:41:21.4474569Z   OMP_NUM_THREADS: 1
+shard (9)	Merge recovered partial checkpoint	2026-12-18T17:41:21.4474953Z   OPENBLAS_NUM_THREADS: 1
+shard (9)	Merge recovered partial checkpoint	2026-12-18T17:41:21.4475212Z   MKL_NUM_THREADS: 1
+shard (9)	Merge recovered partial checkpoint	2026-12-18T17:41:21.4475446Z   NSHARDS: 16
+shard (9)	Merge recovered partial checkpoint	2026-12-18T17:41:21.4475731Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (9)	Merge recovered partial checkpoint	2026-12-18T17:41:21.4476274Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib/pkgconfig
+shard (9)	Merge recovered partial checkpoint	2026-12-18T17:41:21.4476759Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (9)	Merge recovered partial checkpoint	2026-12-18T17:41:21.4477190Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (9)	Merge recovered partial checkpoint	2026-12-18T17:41:21.4477808Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (9)	Merge recovered partial checkpoint	2026-12-18T17:41:21.4478236Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib
+shard (9)	Merge recovered partial checkpoint	2026-12-18T17:41:21.4478597Z   TAG: dc000_l2708_20261218
+shard (9)	Merge recovered partial checkpoint	2026-12-18T17:41:21.4478849Z ##[endgroup]
+shard (9)	Merge recovered partial checkpoint	2026-12-18T17:41:21.5182048Z previous checkpoint files: 16
+shard (9)	Merge recovered partial checkpoint	2026-12-18T17:41:21.7163225Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 142 done, 142 new, 142 total
+shard (9)	Merge recovered partial checkpoint	2026-12-18T17:41:21.7946967Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 142 done, 142 new, 284 total
+shard (9)	Merge recovered partial checkpoint	2026-12-18T17:41:21.8748051Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 142 done, 142 new, 426 total
+shard (9)	Merge recovered partial checkpoint	2026-12-18T17:41:21.9551044Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 141 done, 141 new, 567 total
+shard (9)	Merge recovered partial checkpoint	2026-12-18T17:41:22.0328212Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 141 done, 141 new, 708 total
+shard (9)	Merge recovered partial checkpoint	2026-12-18T17:41:22.1126566Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 141 done, 141 new, 849 total
+shard (9)	Merge recovered partial checkpoint	2026-12-18T17:41:22.1900136Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 141 done, 141 new, 990 total
+shard (9)	Merge recovered partial checkpoint	2026-12-18T17:41:22.2693068Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 141 done, 141 new, 1131 total
+shard (9)	Merge recovered partial checkpoint	2026-12-18T17:41:22.3473912Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 142 done, 142 new, 1273 total
+shard (9)	Merge recovered partial checkpoint	2026-12-18T17:41:22.4257478Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 142 done, 142 new, 1415 total
+shard (9)	Merge recovered partial checkpoint	2026-12-18T17:41:22.5036087Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 142 done, 142 new, 1557 total
+shard (9)	Merge recovered partial checkpoint	2026-12-18T17:41:22.5809165Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 142 done, 142 new, 1699 total
+shard (9)	Merge recovered partial checkpoint	2026-12-18T17:41:22.6582750Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 142 done, 142 new, 1841 total
+shard (9)	Merge recovered partial checkpoint	2026-12-18T17:41:22.7369476Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 134 done, 134 new, 1975 total
+shard (9)	Merge recovered partial checkpoint	2026-12-18T17:41:22.8174399Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 133 done, 133 new, 2108 total
+shard (9)	Merge recovered partial checkpoint	2026-12-18T17:41:22.8950486Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 134 done, 134 new, 2242 total
+shard (9)	Merge recovered partial checkpoint	2026-12-18T17:41:22.8951934Z WARNING recovery: incomplete block [0, 2267): 25 rows missing, first indices [2136, 2151, 2152, 2153, 2167, 2168, 2169, 2183, 2184, 2185]; missing rows stay zero
+shard (9)	Merge recovered partial checkpoint	2026-12-18T17:41:23.7136686Z merged: Linux/Данные-КМВ/cmb11b_checkpoint_dc000_l2708_20261218.npz (2267 rows)
+shard (9)	Compute shard	﻿2026-12-18T17:41:23.7345720Z ##[group]Run cd "Linux/Расчётные-машины/Оптимизация"
+shard (9)	Compute shard	2026-12-18T17:41:23.7346189Z ^[[36;1mcd "Linux/Расчётные-машины/Оптимизация"^[[0m
+shard (9)	Compute shard	2026-12-18T17:41:23.7346649Z ^[[36;1mNK=$(python3 -c "import numpy as np,sys; print(len(np.load(sys.argv[1])))" "$GRID")^[[0m
+shard (9)	Compute shard	2026-12-18T17:41:23.7347110Z ^[[36;1mif [ -z "$ISTOP" ]; then ISTOP="$NK"; fi^[[0m
+shard (9)	Compute shard	2026-12-18T17:41:23.7347400Z ^[[36;1mEXCL=""^[[0m
+shard (9)	Compute shard	2026-12-18T17:41:23.7347610Z ^[[36;1mif [ -n "$EXCLUDE" ]; then^[[0m
+shard (9)	Compute shard	2026-12-18T17:41:23.7347967Z ^[[36;1m  for i in ${EXCLUDE//,/ }; do EXCL="$EXCL --exclude-index $i"; done^[[0m
+shard (9)	Compute shard	2026-12-18T17:41:23.7348325Z ^[[36;1mfi^[[0m
+shard (9)	Compute shard	2026-12-18T17:41:23.7348519Z ^[[36;1mMODEARG=""^[[0m
+shard (9)	Compute shard	2026-12-18T17:41:23.7348796Z ^[[36;1mif [ -n "$NMODE" ]; then MODEARG="--num-mode $NMODE"; fi^[[0m
+shard (9)	Compute shard	2026-12-18T17:41:23.7349186Z ^[[36;1mtimeout 18000 python3 cmb11b_cl.py \^[[0m
+shard (9)	Compute shard	2026-12-18T17:41:23.7349479Z ^[[36;1m  --grid-file "$GRID" \^[[0m
+shard (9)	Compute shard	2026-12-18T17:41:23.7349753Z ^[[36;1m  --tag "$TAG" --bg-tag "$BG" $PHYS \^[[0m
+shard (9)	Compute shard	2026-12-18T17:41:23.7350075Z ^[[36;1m  --lmax "$LMAX" --workers 4 --solver LSODA \^[[0m
+shard (9)	Compute shard	2026-12-18T17:41:23.7350433Z ^[[36;1m  $MODEARG $JAC --point-retries 2 \^[[0m
+shard (9)	Compute shard	2026-12-18T17:41:23.7350797Z ^[[36;1m  --n-uniform "$NUNIFORM" --ztc "$ZTC" --a-start "$ASTART" \^[[0m
+shard (9)	Compute shard	2026-12-18T17:41:23.7351186Z ^[[36;1m  --index-start "$((ISTART + SHARD))" \^[[0m
+shard (9)	Compute shard	2026-12-18T17:41:23.7351529Z ^[[36;1m  --index-stop "$ISTOP" --index-step "$NSHARDS" \^[[0m
+shard (9)	Compute shard	2026-12-18T17:41:23.7351882Z ^[[36;1m  --checkpoint-every 1 --report-every 1 \^[[0m
+shard (9)	Compute shard	2026-12-18T17:41:23.7352263Z ^[[36;1m  --no-sync --stall-timeout "$STALL" $EXCL || test $? -eq 124^[[0m
+shard (9)	Compute shard	2026-12-18T17:41:23.7389490Z shell: /usr/bin/bash -e {0}
+shard (9)	Compute shard	2026-12-18T17:41:23.7389737Z env:
+shard (9)	Compute shard	2026-12-18T17:41:23.7389933Z   GIT_DEFAULT_HASH: sha256
+shard (9)	Compute shard	2026-12-18T17:41:23.7390164Z   OMP_NUM_THREADS: 1
+shard (9)	Compute shard	2026-12-18T17:41:23.7390550Z   OPENBLAS_NUM_THREADS: 1
+shard (9)	Compute shard	2026-12-18T17:41:23.7390766Z   MKL_NUM_THREADS: 1
+shard (9)	Compute shard	2026-12-18T17:41:23.7391104Z   NSHARDS: 16
+shard (9)	Compute shard	2026-12-18T17:41:23.7391473Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (9)	Compute shard	2026-12-18T17:41:23.7391931Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib/pkgconfig
+shard (9)	Compute shard	2026-12-18T17:41:23.7392355Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (9)	Compute shard	2026-12-18T17:41:23.7392861Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (9)	Compute shard	2026-12-18T17:41:23.7393361Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (9)	Compute shard	2026-12-18T17:41:23.7393950Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib
+shard (9)	Compute shard	2026-12-18T17:41:23.7394284Z   TAG: dc000_l2708_20261218
+shard (9)	Compute shard	2026-12-18T17:41:23.7394606Z   GRID: grid_step1_khybrid_lowk_k03_2267.npy
+shard (9)	Compute shard	2026-12-18T17:41:23.7395206Z   ZTC: 20000
+shard (9)	Compute shard	2026-12-18T17:41:23.7395408Z   ASTART: 1e-6
+shard (9)	Compute shard	2026-12-18T17:41:23.7395598Z   LMAX: 2708
+shard (9)	Compute shard	2026-12-18T17:41:23.7395783Z   NUNIFORM: 10000
+shard (9)	Compute shard	2026-12-18T17:41:23.7395991Z   BG: family_m09_dc000_ai1e8
+shard (9)	Compute shard	2026-12-18T17:41:23.7396342Z   PHYS: --physical-bg
+shard (9)	Compute shard	2026-12-18T17:41:23.7396660Z   NMODE: cand_R9_tc1e11
+shard (9)	Compute shard	2026-12-18T17:41:23.7396874Z   JAC: --jac-sparse
+shard (9)	Compute shard	2026-12-18T17:41:23.7397161Z   EXCLUDE: 
+shard (9)	Compute shard	2026-12-18T17:41:23.7397437Z   SHARD: 9
+shard (9)	Compute shard	2026-12-18T17:41:23.7397624Z   ISTART: 0
+shard (9)	Compute shard	2026-12-18T17:41:23.7397802Z   ISTOP: 
+shard (9)	Compute shard	2026-12-18T17:41:23.7397974Z   STALL: 10800
+shard (9)	Compute shard	2026-12-18T17:41:23.7398267Z ##[endgroup]
+shard (9)	Compute shard	2026-12-18T17:41:24.6977966Z omalauncher не найден: зеркало журнала и чекпоинтов на телефон выключено
+shard (9)	Compute shard	2026-12-18T17:41:24.9346156Z TT start: 8/2267 k remain; 4 workers; checkpoint=/home/runner/work/Field-Exhale/Field-Exhale/Linux/Данные-КМВ/cmb11b_checkpoint_dc000_l2708_20261218.npz; requested indices=[2153, 2169, 2185, 2201, 2217, 2233, 2249, 2265]
+shard (9)	Compute shard	2026-12-18T17:41:25.3914133Z omalauncher не найден: зеркало журнала и чекпоинтов на телефон выключено
+shard (9)	Compute shard	2026-12-18T17:46:25.4696247Z pulse elapsed=300.5s done=2242/2267 pending=[2169, 2201, 2233, 2249, 2153, 2217, 2185, 2265]
+shard (9)	Compute shard	2026-12-18T17:51:25.4875954Z pulse elapsed=600.5s done=2242/2267 pending=[2169, 2201, 2233, 2249, 2153, 2217, 2185, 2265]
+shard (9)	Compute shard	2026-12-18T17:56:25.4956069Z pulse elapsed=900.6s done=2242/2267 pending=[2169, 2201, 2233, 2249, 2153, 2217, 2185, 2265]
+shard (9)	Compute shard	2026-12-18T18:01:25.5005833Z pulse elapsed=1200.6s done=2242/2267 pending=[2169, 2201, 2233, 2249, 2153, 2217, 2185, 2265]
+shard (9)	Compute shard	2026-12-18T18:01:32.5346085Z k 2154/2267 (0.282905 Mpc^-1) done in 1206.7s; 24 remain; elapsed 1207.6s
+shard (9)	Compute shard	2026-12-18T18:01:40.1345987Z k 2170/2267 (0.285325 Mpc^-1) done in 1214.3s; 23 remain; elapsed 1215.2s
+shard (9)	Compute shard	2026-12-18T18:01:47.1856059Z k 2186/2267 (0.287746 Mpc^-1) done in 1221.3s; 22 remain; elapsed 1222.2s
+shard (9)	Compute shard	2026-12-18T18:01:55.7315992Z k 2202/2267 (0.290166 Mpc^-1) done in 1229.9s; 21 remain; elapsed 1230.8s
+shard (9)	Compute shard	2026-12-18T18:06:25.7395710Z pulse elapsed=1500.8s done=2246/2267 pending=[2233, 2249, 2217, 2265]
+shard (9)	Compute shard	2026-12-18T18:11:25.7405680Z pulse elapsed=1800.8s done=2246/2267 pending=[2233, 2249, 2217, 2265]
+shard (9)	Compute shard	2026-12-18T18:16:25.7437703Z pulse elapsed=2100.8s done=2246/2267 pending=[2233, 2249, 2217, 2265]
+shard (9)	Compute shard	2026-12-18T18:21:25.7525728Z pulse elapsed=2400.8s done=2246/2267 pending=[2233, 2249, 2217, 2265]
+shard (9)	Compute shard	2026-12-18T18:21:53.6228012Z k 2218/2267 (0.292587 Mpc^-1) done in 1221.2s; 20 remain; elapsed 2428.7s
+shard (9)	Compute shard	2026-12-18T18:22:16.5145079Z k 2234/2267 (0.295008 Mpc^-1) done in 1236.6s; 19 remain; elapsed 2451.6s
+shard (9)	Compute shard	2026-12-18T18:22:26.7077069Z k 2250/2267 (0.297428 Mpc^-1) done in 1239.7s; 18 remain; elapsed 2461.8s
+shard (9)	Compute shard	2026-12-18T18:22:38.2574212Z k 2266/2267 (0.299849 Mpc^-1) done in 1242.7s; 17 remain; elapsed 2473.3s
+shard (9)	Compute shard	2026-12-18T18:22:38.6230810Z G4 zones: median nfev=1002718, p90=2022856, stable=0/2250, trigger_v2=True; /home/runner/work/Field-Exhale/Field-Exhale/Linux/Данные-КМВ/weyl_zones_dc000_l2708_20261218.json
+shard (9)	Compute shard	2026-12-18T18:22:38.6233658Z Shard complete; full C_l calculation skipped.
+shard (9)	Upload shard checkpoint	﻿2026-12-18T18:22:38.7429899Z ##[group]Run actions/upload-artifact@v4
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:38.7430260Z with:
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:38.7430445Z   name: shard-9
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:38.7430945Z   path: Linux/Данные-КМВ/cmb11b_checkpoint_dc000_l2708_20261218.npz
+shard (9)	Upload shard checkpoint	Linux/Чекпоинт/cmb11b_run_dc000_l2708_20261218_*.md
+shard (9)	Upload shard checkpoint	
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:38.7431675Z   if-no-files-found: warn
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:38.7431908Z   compression-level: 6
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:38.7432120Z   overwrite: false
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:38.7432332Z   include-hidden-files: false
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:38.7432562Z env:
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:38.7432750Z   GIT_DEFAULT_HASH: sha256
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:38.7432968Z   OMP_NUM_THREADS: 1
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:38.7433175Z   OPENBLAS_NUM_THREADS: 1
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:38.7433388Z   MKL_NUM_THREADS: 1
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:38.7433587Z   NSHARDS: 16
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:38.7433848Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:38.7434278Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib/pkgconfig
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:38.7434699Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:38.7435398Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:38.7435790Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:38.7436181Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:38.7436736Z ##[endgroup]
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:38.9214961Z (node:2881) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:38.9215809Z (Use `node --trace-deprecation ...` to show where the warning was created)
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:38.9296873Z Multiple search paths detected. Calculating the least common ancestor of all paths
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:38.9298988Z The least common ancestor is /home/runner/work/Field-Exhale/Field-Exhale/Linux. This will be the root directory of the artifact
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:38.9300190Z With the provided path, there will be 2 files uploaded
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:38.9302147Z Artifact name is valid!
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:38.9302709Z Root directory input is valid!
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:39.2317864Z Beginning upload of artifact content to blob storage
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:39.5762258Z (node:2881) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:40.0514721Z Uploaded bytes 8388608
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:40.3521254Z Uploaded bytes 16777216
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:40.3852516Z Uploaded bytes 25165824
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:40.6582648Z Uploaded bytes 33554432
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:41.1221152Z Uploaded bytes 41943040
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:41.3369246Z Uploaded bytes 50331648
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:41.5897707Z Uploaded bytes 58720256
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:41.8529087Z Uploaded bytes 67108864
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:42.1012191Z Uploaded bytes 75497472
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:42.4085922Z Uploaded bytes 83886080
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:42.6755712Z Uploaded bytes 92274688
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:42.9445187Z Uploaded bytes 100663296
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:43.1296457Z Uploaded bytes 106726597
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:43.1749196Z Finished uploading artifact content to blob storage!
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:43.1753010Z SHA256 digest of uploaded artifact zip is 8d30ec738930d06e38ff5339af17f69d6a74c52921abfdb8bf88f2e3bd8147d7
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:43.1755704Z Finalizing artifact upload
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:43.5531289Z Artifact shard-9.zip successfully finalized. Artifact ID 17254578372
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:43.5532506Z Artifact shard-9 has been successfully uploaded! Final size is 106726597 bytes. Artifact ID is 17254578372
+shard (9)	Upload shard checkpoint	2026-12-18T18:22:43.5540529Z Artifact download URL: https://github.com/chevig666-jpg/Field-Exhale/actions/runs/50352039693/artifacts/17254578372
+shard (9)	Post Set up Python	﻿2026-12-18T18:22:43.5782541Z Post job cleanup.
+shard (9)	Post Set up Python	2026-12-18T18:22:43.7009190Z (node:2895) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+shard (9)	Post Set up Python	2026-12-18T18:22:43.7010225Z (Use `node --trace-deprecation ...` to show where the warning was created)
+shard (9)	Complete job	﻿2026-12-18T18:22:43.7185503Z Cleaning up orphan processes
+shard (9)	Complete job	2026-12-18T18:22:43.7662744Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/download-artifact@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+shard (7)	Set up job	﻿2026-12-18T17:41:04.7384446Z Current runner version: '2.338.2'
+shard (7)	Set up job	2026-12-18T17:41:04.7412524Z ##[group]Runner Image Provisioner
+shard (7)	Set up job	2026-12-18T17:41:04.7413468Z Hosted Compute Agent
+shard (7)	Set up job	2026-12-18T17:41:04.7414096Z Version: 20261207.648
+shard (7)	Set up job	2026-12-18T17:41:04.7414764Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+shard (7)	Set up job	2026-12-18T17:41:04.7415459Z Build Date: 2026-12-07T12:11:09Z
+shard (7)	Set up job	2026-12-18T17:41:04.7416592Z Worker ID: {822f7376-937a-4574-a5b2-f8812f58063d}
+shard (7)	Set up job	2026-12-18T17:41:04.7417307Z Region: westus2
+shard (7)	Set up job	2026-12-18T17:41:04.7418228Z Cloud: Azure
+shard (7)	Set up job	2026-12-18T17:41:04.7418826Z ##[endgroup]
+shard (7)	Set up job	2026-12-18T17:41:04.7420259Z ##[group]Operating System
+shard (7)	Set up job	2026-12-18T17:41:04.7420914Z Ubuntu
+shard (7)	Set up job	2026-12-18T17:41:04.7421425Z 26.04.1
+shard (7)	Set up job	2026-12-18T17:41:04.7421919Z LTS
+shard (7)	Set up job	2026-12-18T17:41:04.7422464Z ##[endgroup]
+shard (7)	Set up job	2026-12-18T17:41:04.7423037Z ##[group]Runner Image
+shard (7)	Set up job	2026-12-18T17:41:04.7423648Z Image: ubuntu-26.04
+shard (7)	Set up job	2026-12-18T17:41:04.7424199Z Version: 20261214.36.1
+shard (7)	Set up job	2026-12-18T17:41:04.7425199Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+shard (7)	Set up job	2026-12-18T17:41:04.7427083Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+shard (7)	Set up job	2026-12-18T17:41:04.7428079Z ##[endgroup]
+shard (7)	Set up job	2026-12-18T17:41:04.7429211Z ##[group]GITHUB_TOKEN Permissions
+shard (7)	Set up job	2026-12-18T17:41:04.7431749Z Actions: read
+shard (7)	Set up job	2026-12-18T17:41:04.7432335Z Contents: read
+shard (7)	Set up job	2026-12-18T17:41:04.7432894Z Metadata: read
+shard (7)	Set up job	2026-12-18T17:41:04.7433478Z ##[endgroup]
+shard (7)	Set up job	2026-12-18T17:41:04.7435727Z Secret source: Actions
+shard (7)	Set up job	2026-12-18T17:41:04.7436873Z Cache mode: write
+shard (7)	Set up job	2026-12-18T17:41:04.7437580Z Prepare workflow directory
+shard (7)	Set up job	2026-12-18T17:41:04.7997476Z Prepare all required actions
+shard (7)	Set up job	2026-12-18T17:41:04.8048281Z Getting action download info
+shard (7)	Set up job	2026-12-18T17:41:05.2547995Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+shard (7)	Set up job	2026-12-18T17:41:05.3983499Z Download action repository 'actions/download-artifact@v4' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+shard (7)	Set up job	2026-12-18T17:41:05.6224674Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+shard (7)	Set up job	2026-12-18T17:41:05.8056585Z Complete job name: shard (7)
+shard (7)	Fetch repository (sha256 repo, shallow, sparse)	﻿2026-12-18T17:41:05.8755728Z ##[group]Run git init -q --object-format=sha256 .
+shard (7)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:05.8757048Z ^[[36;1mgit init -q --object-format=sha256 .^[[0m
+shard (7)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:05.8757911Z ^[[36;1mgit config core.sparseCheckout true^[[0m
+shard (7)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:05.8759133Z ^[[36;1mprintf 'Linux/Расчётные-машины/Оптимизация/\nLinux/Данные-КМВ/cmb_bg_*.npz\ntools/\n' > .git/info/sparse-checkout^[[0m
+shard (7)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:05.8760431Z ^[[36;1mgit remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"^[[0m
+shard (7)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:05.8761540Z ^[[36;1mgit fetch -q --depth=1 --filter=blob:none origin "$GITHUB_SHA"^[[0m
+shard (7)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:05.8762442Z ^[[36;1mgit checkout -q FETCH_HEAD^[[0m
+shard (7)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:05.8791554Z shell: /usr/bin/bash -e {0}
+shard (7)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:05.8792530Z env:
+shard (7)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:05.8793164Z   GIT_DEFAULT_HASH: sha256
+shard (7)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:05.8793825Z   OMP_NUM_THREADS: 1
+shard (7)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:05.8794461Z   OPENBLAS_NUM_THREADS: 1
+shard (7)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:05.8795165Z   MKL_NUM_THREADS: 1
+shard (7)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:05.8795780Z   NSHARDS: 16
+shard (7)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:05.8796466Z ##[endgroup]
+shard (7)	Set up Python	﻿2026-12-18T17:41:06.8169853Z ##[group]Run actions/setup-python@v5
+shard (7)	Set up Python	2026-12-18T17:41:06.8171510Z with:
+shard (7)	Set up Python	2026-12-18T17:41:06.8172701Z   python-version: 3.14
+shard (7)	Set up Python	2026-12-18T17:41:06.8173958Z   check-latest: false
+shard (7)	Set up Python	2026-12-18T17:41:06.8184351Z   token: ***
+shard (7)	Set up Python	2026-12-18T17:41:06.8185675Z   update-environment: true
+shard (7)	Set up Python	2026-12-18T17:41:06.8187290Z   allow-prereleases: false
+shard (7)	Set up Python	2026-12-18T17:41:06.8188625Z   freethreaded: false
+shard (7)	Set up Python	2026-12-18T17:41:06.8189860Z env:
+shard (7)	Set up Python	2026-12-18T17:41:06.8190961Z   GIT_DEFAULT_HASH: sha256
+shard (7)	Set up Python	2026-12-18T17:41:06.8192297Z   OMP_NUM_THREADS: 1
+shard (7)	Set up Python	2026-12-18T17:41:06.8193520Z   OPENBLAS_NUM_THREADS: 1
+shard (7)	Set up Python	2026-12-18T17:41:06.8194767Z   MKL_NUM_THREADS: 1
+shard (7)	Set up Python	2026-12-18T17:41:06.8196091Z   NSHARDS: 16
+shard (7)	Set up Python	2026-12-18T17:41:06.8197397Z ##[endgroup]
+shard (7)	Set up Python	2026-12-18T17:41:06.9690919Z ##[group]Installed versions
+shard (7)	Set up Python	2026-12-18T17:41:06.9788674Z (node:2222) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+shard (7)	Set up Python	2026-12-18T17:41:06.9793447Z (Use `node --trace-deprecation ...` to show where the warning was created)
+shard (7)	Set up Python	2026-12-18T17:41:06.9796401Z Successfully set up CPython (3.14.11)
+shard (7)	Set up Python	2026-12-18T17:41:06.9799540Z ##[endgroup]
+shard (7)	Install pinned dependencies	﻿2026-12-18T17:41:07.0025115Z ##[group]Run pip install numpy==2.5.5 scipy==1.18.1
+shard (7)	Install pinned dependencies	2026-12-18T17:41:07.0027117Z ^[[36;1mpip install numpy==2.5.5 scipy==1.18.1^[[0m
+shard (7)	Install pinned dependencies	2026-12-18T17:41:07.0074316Z shell: /usr/bin/bash -e {0}
+shard (7)	Install pinned dependencies	2026-12-18T17:41:07.0076226Z env:
+shard (7)	Install pinned dependencies	2026-12-18T17:41:07.0077648Z   GIT_DEFAULT_HASH: sha256
+shard (7)	Install pinned dependencies	2026-12-18T17:41:07.0079130Z   OMP_NUM_THREADS: 1
+shard (7)	Install pinned dependencies	2026-12-18T17:41:07.0080659Z   OPENBLAS_NUM_THREADS: 1
+shard (7)	Install pinned dependencies	2026-12-18T17:41:07.0082198Z   MKL_NUM_THREADS: 1
+shard (7)	Install pinned dependencies	2026-12-18T17:41:07.0083463Z   NSHARDS: 16
+shard (7)	Install pinned dependencies	2026-12-18T17:41:07.0084761Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (7)	Install pinned dependencies	2026-12-18T17:41:07.0086907Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib/pkgconfig
+shard (7)	Install pinned dependencies	2026-12-18T17:41:07.0089023Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (7)	Install pinned dependencies	2026-12-18T17:41:07.0090843Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (7)	Install pinned dependencies	2026-12-18T17:41:07.0092635Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (7)	Install pinned dependencies	2026-12-18T17:41:07.0095681Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib
+shard (7)	Install pinned dependencies	2026-12-18T17:41:07.0099491Z ##[endgroup]
+shard (7)	Install pinned dependencies	2026-12-18T17:41:09.7494536Z Collecting numpy==2.5.5
+shard (7)	Install pinned dependencies	2026-12-18T17:41:09.7934344Z   Downloading numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+shard (7)	Install pinned dependencies	2026-12-18T17:41:10.0254064Z Collecting scipy==1.18.1
+shard (7)	Install pinned dependencies	2026-12-18T17:41:10.0328245Z   Downloading scipy-1.18.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+shard (7)	Install pinned dependencies	2026-12-18T17:41:10.0605764Z Downloading numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+shard (7)	Install pinned dependencies	2026-12-18T17:41:10.1961797Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 125.1 MB/s  0:00:00
+shard (7)	Install pinned dependencies	2026-12-18T17:41:10.2038594Z Downloading scipy-1.18.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+shard (7)	Install pinned dependencies	2026-12-18T17:41:10.4869357Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 125.2 MB/s  0:00:00
+shard (7)	Install pinned dependencies	2026-12-18T17:41:10.6672280Z Installing collected packages: numpy, scipy
+shard (7)	Install pinned dependencies	2026-12-18T17:41:18.1107571Z 
+shard (7)	Install pinned dependencies	2026-12-18T17:41:18.1119112Z Successfully installed numpy-2.5.5 scipy-1.18.1
+shard (7)	Download previous shards for recovery	﻿2026-12-18T17:41:18.2226275Z ##[group]Run actions/download-artifact@v4
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.2226710Z with:
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.2227054Z   run-id: 50287540779
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.2229787Z   github-token: ***
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.2230175Z   pattern: shard-*
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.2230491Z   path: prev_shards
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.2230789Z   merge-multiple: false
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.2231172Z   repository: chevig666-jpg/Field-Exhale
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.2231559Z env:
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.2231864Z   GIT_DEFAULT_HASH: sha256
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.2232210Z   OMP_NUM_THREADS: 1
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.2232535Z   OPENBLAS_NUM_THREADS: 1
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.2232929Z   MKL_NUM_THREADS: 1
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.2233286Z   NSHARDS: 16
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.2233657Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.2234179Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib/pkgconfig
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.2234691Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.2235181Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.2235812Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.2236423Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.2236870Z ##[endgroup]
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.3755839Z Fetching artifact list for workflow run 50287540779 in repository chevig666-jpg/Field-Exhale
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.3865630Z (node:2262) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.3866824Z (Use `node --trace-deprecation ...` to show where the warning was created)
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.4058332Z (node:2262) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.6217795Z Found 16 artifact(s)
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.6219615Z Filtering artifacts by pattern 'shard-*'
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.6240325Z Preparing to download the following artifacts:
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.6241781Z - shard-7 (ID: 17246855640, Size: 6652911, Expected Digest: sha256:8d7ae5adc0253da0061aab3008e7b25f20f648caee43c871a9b16088d1558210)
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.6243768Z - shard-8 (ID: 17246226686, Size: 6594715, Expected Digest: sha256:76aa5c4ec2a4c0f71f8282de4135b8edeff593241203616686a8575fde85bd51)
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.6245407Z - shard-9 (ID: 17246128758, Size: 6660177, Expected Digest: sha256:06b7a079dd0ca936b7226883be1631bac5d12c14532a6a777954772fa06027b2)
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.6247210Z - shard-0 (ID: 17245307319, Size: 7138387, Expected Digest: sha256:996cedd6678555d0cf6e035963451a10d976602fefd45b35dd35c798480b88d6)
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.6248915Z - shard-14 (ID: 17244499246, Size: 7126761, Expected Digest: sha256:7d46ba54b398e2bcecbcad8be2b68c80f92fd27a47219390e79494a0792f30e7)
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.6250656Z - shard-4 (ID: 17242357786, Size: 7154105, Expected Digest: sha256:b70ee2925a2acf1fb3543eb07d85a86cafd39c05aede7356ddd8a8c348122e3a)
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.6252458Z - shard-3 (ID: 17239913487, Size: 7148382, Expected Digest: sha256:780867be5dafaa9a4ec949eb6849d3c3d8a3164cfe9cdef501a33a7e21238e4a)
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.6254134Z - shard-15 (ID: 17237964072, Size: 7130551, Expected Digest: sha256:5ba7acb3619690592252fe108aef5d38348b0c182f497e5467d13383c040792b)
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.6255786Z - shard-2 (ID: 17237957122, Size: 7142874, Expected Digest: sha256:2031a628fe34c5c7837b779b118e054e96a6a892ffffd1a42def8cf96fba609d)
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.6257618Z - shard-5 (ID: 17237717066, Size: 7156458, Expected Digest: sha256:33c97bbcea9dfd9c4582a49ec7485caf05f264eea0891d3d2a8fe582dd87319d)
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.6259174Z - shard-12 (ID: 17237656836, Size: 7117791, Expected Digest: sha256:f8ebdfe87e43eff06b1d0a518a264c7bba6d1ce053a6569c000cd4bbb5b7c353)
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.6260865Z - shard-13 (ID: 17237169419, Size: 7121299, Expected Digest: sha256:18653933af45a9eb57fe405447923ae16a5687922a481b22cda68b980e0ee9c2)
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.6262563Z - shard-6 (ID: 17237149749, Size: 7160503, Expected Digest: sha256:d5c174672c7db36274fca3ed4718cc4308ab2f02e6207c91c14981914d17dce7)
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.6264797Z - shard-10 (ID: 17236271298, Size: 7175527, Expected Digest: sha256:09dc7d3d1b8e12d4ede50a25eb2eb985d48403861bed6523717154bce20254e1)
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.6266637Z - shard-1 (ID: 17236101769, Size: 7141107, Expected Digest: sha256:bc3458af926fdf48a2c9fe15ae38ac09fe57ecdc73251c2e98fbcc2aae2e1a0e)
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.6268277Z - shard-11 (ID: 17234684792, Size: 7115449, Expected Digest: sha256:64f76804c3b8eaefa315502acbf86576a7238103c62fd08349a83039c99d00b9)
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.6295769Z Downloading artifact '17246855640' from 'chevig666-jpg/Field-Exhale'
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.6356484Z Downloading artifact '17246226686' from 'chevig666-jpg/Field-Exhale'
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.6430225Z Downloading artifact '17246128758' from 'chevig666-jpg/Field-Exhale'
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.6506021Z Downloading artifact '17245307319' from 'chevig666-jpg/Field-Exhale'
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.6559863Z Downloading artifact '17244499246' from 'chevig666-jpg/Field-Exhale'
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.6616470Z Downloading artifact '17242357786' from 'chevig666-jpg/Field-Exhale'
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.6697137Z Downloading artifact '17239913487' from 'chevig666-jpg/Field-Exhale'
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.6728494Z Downloading artifact '17237964072' from 'chevig666-jpg/Field-Exhale'
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.6761349Z Downloading artifact '17237957122' from 'chevig666-jpg/Field-Exhale'
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.6828360Z Downloading artifact '17237717066' from 'chevig666-jpg/Field-Exhale'
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.6857384Z Downloading artifact '17237656836' from 'chevig666-jpg/Field-Exhale'
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.6883531Z Downloading artifact '17237169419' from 'chevig666-jpg/Field-Exhale'
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.6927637Z Downloading artifact '17237149749' from 'chevig666-jpg/Field-Exhale'
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.6964831Z Downloading artifact '17236101769' from 'chevig666-jpg/Field-Exhale'
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.7001016Z Downloading artifact '17234684792' from 'chevig666-jpg/Field-Exhale'
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.7046956Z Downloading artifact '17236271298' from 'chevig666-jpg/Field-Exhale'
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.8691402Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-1ebe60d4-623a-5d95-961d-4e955413f89d/artifacts/2438493f0412194e65da7951c621c65912027720770d9f2eef104fe35e32faa1.zip
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.8693141Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-7
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.9785713Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-b56be27a-9c36-58fb-b68f-d926bbe7c4c7/artifacts/c07e337f24419b75f09c8e54f1469d2a89bdfedd380cebba36b28b5621c7efb0.zip
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.9788140Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-12
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.9947732Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-cc3a6c9c-eae6-501b-be89-6223fcf9c667/artifacts/320678109840cbe628b6babd3f236d756c2836448557dfa38f2ee810bcf34272.zip
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.9950460Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-13
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:18.9998357Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-9a62e78e-951d-5f50-a035-cbf2ae000807/artifacts/306c826b56b335416506c4bf399f5e9cd50ffcf0355d87dd14a31abf6b896a6d.zip
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:19.0000411Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-11
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:19.0016116Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-16c3aea2-8446-51d8-b480-be110c31d0d0/artifacts/6d3b1ed7841219c9034436460a45f2c34c3b0a0fa91dbad262d8bbb9126e7b21.zip
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:19.0018702Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-1
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:19.0077529Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-13dd8fed-90df-5f65-8f6b-432cf1908869/artifacts/81dd70723e115fb0f7c490925a1b5229e06017e582889059e6a9b2e8dfff29e9.zip
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:19.0079649Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-9
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:19.0120331Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-a4e7d01d-1f04-5545-9f3b-a4555eb38420/artifacts/3626a66d0ae8e51c5687859438248b77b36087defcd6c003ce3e8fa4172d07bd.zip
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:19.0122741Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-15
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:19.0139198Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-766de9f2-cbf6-5c70-8714-f00bf4a409a4/artifacts/27f753da3d1d028053a879c9310bbc4131a5b6a76ffb3c8ed1734ba6e13912a3.zip
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:19.0141572Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-0
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:19.0155578Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-23195a36-9051-5838-abed-45fc76010a6b/artifacts/683c9aa1434e18580e92c6f32e43d25f03c4914797d3d8f0793a9aef00c227df.zip
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:19.0158601Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-4
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:19.0170899Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-96822d25-cab3-5519-9770-1bff1fc0cfa4/artifacts/54c1042f7ee7fb24abb709d2c440a7cc2d21ab0f53fc1fc9e29fcea4c4b69d27.zip
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:19.0173135Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-2
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:19.0224603Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-80695d56-87ba-56f7-ba4e-fbf2e6adc3f4/artifacts/a35ad9bb8c4833e0c134ac39a77c67c2c704ecccb17ac0fafab6c124f835bba1.zip
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:19.0226267Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-6
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:19.0257282Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-33e6f5d8-9c39-5a7d-a1e6-04d8c87a784d/artifacts/bb82e5b84178ea32f99515321a1475e51320def28386942a4e8df0b41a0621ce.zip
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:19.0258859Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-14
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:19.0473671Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-8d70b2bc-6a14-58d1-9500-b608d2df4f2b/artifacts/4c863e2bcf3a6c808df8d3a1408ca38d4b8ba99401698e65adee3f208cbc95c4.zip
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:19.0475347Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-3
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:19.0492433Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-6a88e23c-0c9e-586d-b333-fe542246505c/artifacts/aa977fa73f5b8db13ea579e4e82a36f2f1f9d922324e6d317941e878873773fb.zip
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:19.0494308Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-10
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:19.0800309Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-c0606634-5b55-5be8-896b-a51435b50786/artifacts/a46fa3a659ca21955460e018bcb69714fdb1a42402e0f10b5fdbdf5357011434.zip
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:19.0802508Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-5
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:19.1134280Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-57e1bc66-9a5f-50e2-a567-d2e3844a84f6/artifacts/5f7b06fe481e1711ed5102610e757a56c7deaced1a33475f52770811b8cbc8fc.zip
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:19.1136737Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-8
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:19.1873976Z (node:2262) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:22.5381314Z SHA256 digest of downloaded artifact is 8d7ae5adc0253da0061aab3008e7b25f20f648caee43c871a9b16088d1558210
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:22.5382422Z Artifact download completed successfully.
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:22.9678344Z SHA256 digest of downloaded artifact is bc3458af926fdf48a2c9fe15ae38ac09fe57ecdc73251c2e98fbcc2aae2e1a0e
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:22.9679033Z Artifact download completed successfully.
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:23.0449793Z SHA256 digest of downloaded artifact is 64f76804c3b8eaefa315502acbf86576a7238103c62fd08349a83039c99d00b9
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:23.0450750Z Artifact download completed successfully.
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:23.0604286Z SHA256 digest of downloaded artifact is 06b7a079dd0ca936b7226883be1631bac5d12c14532a6a777954772fa06027b2
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:23.0605470Z Artifact download completed successfully.
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:23.0669316Z SHA256 digest of downloaded artifact is b70ee2925a2acf1fb3543eb07d85a86cafd39c05aede7356ddd8a8c348122e3a
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:23.0670246Z Artifact download completed successfully.
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:23.1034265Z SHA256 digest of downloaded artifact is 18653933af45a9eb57fe405447923ae16a5687922a481b22cda68b980e0ee9c2
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:23.1035642Z Artifact download completed successfully.
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:23.1070427Z SHA256 digest of downloaded artifact is 5ba7acb3619690592252fe108aef5d38348b0c182f497e5467d13383c040792b
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:23.1071413Z Artifact download completed successfully.
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:23.1108928Z SHA256 digest of downloaded artifact is f8ebdfe87e43eff06b1d0a518a264c7bba6d1ce053a6569c000cd4bbb5b7c353
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:23.1109611Z Artifact download completed successfully.
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:23.1304646Z SHA256 digest of downloaded artifact is 7d46ba54b398e2bcecbcad8be2b68c80f92fd27a47219390e79494a0792f30e7
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:23.1306203Z Artifact download completed successfully.
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:23.1581761Z SHA256 digest of downloaded artifact is d5c174672c7db36274fca3ed4718cc4308ab2f02e6207c91c14981914d17dce7
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:23.1582944Z Artifact download completed successfully.
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:23.1718740Z SHA256 digest of downloaded artifact is 996cedd6678555d0cf6e035963451a10d976602fefd45b35dd35c798480b88d6
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:23.1719454Z Artifact download completed successfully.
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:23.1735786Z SHA256 digest of downloaded artifact is 2031a628fe34c5c7837b779b118e054e96a6a892ffffd1a42def8cf96fba609d
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:23.2052572Z Artifact download completed successfully.
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:23.2053548Z SHA256 digest of downloaded artifact is 780867be5dafaa9a4ec949eb6849d3c3d8a3164cfe9cdef501a33a7e21238e4a
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:23.2054535Z Artifact download completed successfully.
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:23.2157201Z SHA256 digest of downloaded artifact is 33c97bbcea9dfd9c4582a49ec7485caf05f264eea0891d3d2a8fe582dd87319d
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:23.2158165Z Artifact download completed successfully.
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:23.2210581Z SHA256 digest of downloaded artifact is 76aa5c4ec2a4c0f71f8282de4135b8edeff593241203616686a8575fde85bd51
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:23.2212992Z Artifact download completed successfully.
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:23.2312998Z SHA256 digest of downloaded artifact is 09dc7d3d1b8e12d4ede50a25eb2eb985d48403861bed6523717154bce20254e1
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:23.2313689Z Artifact download completed successfully.
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:23.2314292Z Total of 16 artifact(s) downloaded
+shard (7)	Download previous shards for recovery	2026-12-18T17:41:23.2320606Z Download artifact has finished successfully
+shard (7)	Merge recovered partial checkpoint	﻿2026-12-18T17:41:23.2944930Z ##[group]Run mapfile -t CKPTS < <(find prev_shards -name "cmb11b_checkpoint_*.npz" | sort)
+shard (7)	Merge recovered partial checkpoint	2026-12-18T17:41:23.2945733Z ^[[36;1mmapfile -t CKPTS < <(find prev_shards -name "cmb11b_checkpoint_*.npz" | sort)^[[0m
+shard (7)	Merge recovered partial checkpoint	2026-12-18T17:41:23.2946611Z ^[[36;1mecho "previous checkpoint files: ${#CKPTS[@]}"^[[0m
+shard (7)	Merge recovered partial checkpoint	2026-12-18T17:41:23.2947062Z ^[[36;1mpython3 tools/merge_checkpoint_shards.py \^[[0m
+shard (7)	Merge recovered partial checkpoint	2026-12-18T17:41:23.2947636Z ^[[36;1m  --output "Linux/Данные-КМВ/cmb11b_checkpoint_${TAG}.npz" \^[[0m
+shard (7)	Merge recovered partial checkpoint	2026-12-18T17:41:23.2948144Z ^[[36;1m  --expect-tag "$TAG" --allow-incomplete "${CKPTS[@]}"^[[0m
+shard (7)	Merge recovered partial checkpoint	2026-12-18T17:41:23.2972873Z shell: /usr/bin/bash -e {0}
+shard (7)	Merge recovered partial checkpoint	2026-12-18T17:41:23.2973976Z env:
+shard (7)	Merge recovered partial checkpoint	2026-12-18T17:41:23.2974308Z   GIT_DEFAULT_HASH: sha256
+shard (7)	Merge recovered partial checkpoint	2026-12-18T17:41:23.2974648Z   OMP_NUM_THREADS: 1
+shard (7)	Merge recovered partial checkpoint	2026-12-18T17:41:23.2974994Z   OPENBLAS_NUM_THREADS: 1
+shard (7)	Merge recovered partial checkpoint	2026-12-18T17:41:23.2975339Z   MKL_NUM_THREADS: 1
+shard (7)	Merge recovered partial checkpoint	2026-12-18T17:41:23.2975619Z   NSHARDS: 16
+shard (7)	Merge recovered partial checkpoint	2026-12-18T17:41:23.2976117Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (7)	Merge recovered partial checkpoint	2026-12-18T17:41:23.2976883Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib/pkgconfig
+shard (7)	Merge recovered partial checkpoint	2026-12-18T17:41:23.2977417Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (7)	Merge recovered partial checkpoint	2026-12-18T17:41:23.2977905Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (7)	Merge recovered partial checkpoint	2026-12-18T17:41:23.2978591Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (7)	Merge recovered partial checkpoint	2026-12-18T17:41:23.2979051Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib
+shard (7)	Merge recovered partial checkpoint	2026-12-18T17:41:23.2979439Z   TAG: dc000_l2708_20261218
+shard (7)	Merge recovered partial checkpoint	2026-12-18T17:41:23.2979815Z ##[endgroup]
+shard (7)	Merge recovered partial checkpoint	2026-12-18T17:41:23.3398389Z previous checkpoint files: 16
+shard (7)	Merge recovered partial checkpoint	2026-12-18T17:41:23.5572976Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 142 done, 142 new, 142 total
+shard (7)	Merge recovered partial checkpoint	2026-12-18T17:41:23.6506900Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 142 done, 142 new, 284 total
+shard (7)	Merge recovered partial checkpoint	2026-12-18T17:41:23.7440432Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 142 done, 142 new, 426 total
+shard (7)	Merge recovered partial checkpoint	2026-12-18T17:41:23.8370055Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 141 done, 141 new, 567 total
+shard (7)	Merge recovered partial checkpoint	2026-12-18T17:41:23.9302576Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 141 done, 141 new, 708 total
+shard (7)	Merge recovered partial checkpoint	2026-12-18T17:41:24.0224669Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 141 done, 141 new, 849 total
+shard (7)	Merge recovered partial checkpoint	2026-12-18T17:41:24.1136939Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 141 done, 141 new, 990 total
+shard (7)	Merge recovered partial checkpoint	2026-12-18T17:41:24.2060017Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 141 done, 141 new, 1131 total
+shard (7)	Merge recovered partial checkpoint	2026-12-18T17:41:24.2972359Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 142 done, 142 new, 1273 total
+shard (7)	Merge recovered partial checkpoint	2026-12-18T17:41:24.3899984Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 142 done, 142 new, 1415 total
+shard (7)	Merge recovered partial checkpoint	2026-12-18T17:41:24.4814341Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 142 done, 142 new, 1557 total
+shard (7)	Merge recovered partial checkpoint	2026-12-18T17:41:24.5744762Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 142 done, 142 new, 1699 total
+shard (7)	Merge recovered partial checkpoint	2026-12-18T17:41:24.6659184Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 142 done, 142 new, 1841 total
+shard (7)	Merge recovered partial checkpoint	2026-12-18T17:41:24.7575038Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 134 done, 134 new, 1975 total
+shard (7)	Merge recovered partial checkpoint	2026-12-18T17:41:24.8488199Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 133 done, 133 new, 2108 total
+shard (7)	Merge recovered partial checkpoint	2026-12-18T17:41:24.9406582Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 134 done, 134 new, 2242 total
+shard (7)	Merge recovered partial checkpoint	2026-12-18T17:41:24.9407764Z WARNING recovery: incomplete block [0, 2267): 25 rows missing, first indices [2136, 2151, 2152, 2153, 2167, 2168, 2169, 2183, 2184, 2185]; missing rows stay zero
+shard (7)	Merge recovered partial checkpoint	2026-12-18T17:41:27.0942892Z merged: Linux/Данные-КМВ/cmb11b_checkpoint_dc000_l2708_20261218.npz (2267 rows)
+shard (7)	Compute shard	﻿2026-12-18T17:41:27.2946393Z ##[group]Run cd "Linux/Расчётные-машины/Оптимизация"
+shard (7)	Compute shard	2026-12-18T17:41:27.2947248Z ^[[36;1mcd "Linux/Расчётные-машины/Оптимизация"^[[0m
+shard (7)	Compute shard	2026-12-18T17:41:27.2948099Z ^[[36;1mNK=$(python3 -c "import numpy as np,sys; print(len(np.load(sys.argv[1])))" "$GRID")^[[0m
+shard (7)	Compute shard	2026-12-18T17:41:27.2948946Z ^[[36;1mif [ -z "$ISTOP" ]; then ISTOP="$NK"; fi^[[0m
+shard (7)	Compute shard	2026-12-18T17:41:27.2949487Z ^[[36;1mEXCL=""^[[0m
+shard (7)	Compute shard	2026-12-18T17:41:27.2949959Z ^[[36;1mif [ -n "$EXCLUDE" ]; then^[[0m
+shard (7)	Compute shard	2026-12-18T17:41:27.2950600Z ^[[36;1m  for i in ${EXCLUDE//,/ }; do EXCL="$EXCL --exclude-index $i"; done^[[0m
+shard (7)	Compute shard	2026-12-18T17:41:27.2951433Z ^[[36;1mfi^[[0m
+shard (7)	Compute shard	2026-12-18T17:41:27.2951849Z ^[[36;1mMODEARG=""^[[0m
+shard (7)	Compute shard	2026-12-18T17:41:27.2952383Z ^[[36;1mif [ -n "$NMODE" ]; then MODEARG="--num-mode $NMODE"; fi^[[0m
+shard (7)	Compute shard	2026-12-18T17:41:27.2953189Z ^[[36;1mtimeout 18000 python3 cmb11b_cl.py \^[[0m
+shard (7)	Compute shard	2026-12-18T17:41:27.2953721Z ^[[36;1m  --grid-file "$GRID" \^[[0m
+shard (7)	Compute shard	2026-12-18T17:41:27.2954210Z ^[[36;1m  --tag "$TAG" --bg-tag "$BG" $PHYS \^[[0m
+shard (7)	Compute shard	2026-12-18T17:41:27.2954890Z ^[[36;1m  --lmax "$LMAX" --workers 4 --solver LSODA \^[[0m
+shard (7)	Compute shard	2026-12-18T17:41:27.2955630Z ^[[36;1m  $MODEARG $JAC --point-retries 2 \^[[0m
+shard (7)	Compute shard	2026-12-18T17:41:27.2956573Z ^[[36;1m  --n-uniform "$NUNIFORM" --ztc "$ZTC" --a-start "$ASTART" \^[[0m
+shard (7)	Compute shard	2026-12-18T17:41:27.2957295Z ^[[36;1m  --index-start "$((ISTART + SHARD))" \^[[0m
+shard (7)	Compute shard	2026-12-18T17:41:27.2957975Z ^[[36;1m  --index-stop "$ISTOP" --index-step "$NSHARDS" \^[[0m
+shard (7)	Compute shard	2026-12-18T17:41:27.2958594Z ^[[36;1m  --checkpoint-every 1 --report-every 1 \^[[0m
+shard (7)	Compute shard	2026-12-18T17:41:27.2959252Z ^[[36;1m  --no-sync --stall-timeout "$STALL" $EXCL || test $? -eq 124^[[0m
+shard (7)	Compute shard	2026-12-18T17:41:27.2995453Z shell: /usr/bin/bash -e {0}
+shard (7)	Compute shard	2026-12-18T17:41:27.2996345Z env:
+shard (7)	Compute shard	2026-12-18T17:41:27.2996774Z   GIT_DEFAULT_HASH: sha256
+shard (7)	Compute shard	2026-12-18T17:41:27.2997211Z   OMP_NUM_THREADS: 1
+shard (7)	Compute shard	2026-12-18T17:41:27.2998022Z   OPENBLAS_NUM_THREADS: 1
+shard (7)	Compute shard	2026-12-18T17:41:27.2998515Z   MKL_NUM_THREADS: 1
+shard (7)	Compute shard	2026-12-18T17:41:27.2998972Z   NSHARDS: 16
+shard (7)	Compute shard	2026-12-18T17:41:27.2999488Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (7)	Compute shard	2026-12-18T17:41:27.3000271Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib/pkgconfig
+shard (7)	Compute shard	2026-12-18T17:41:27.3001084Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (7)	Compute shard	2026-12-18T17:41:27.3001794Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (7)	Compute shard	2026-12-18T17:41:27.3002503Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (7)	Compute shard	2026-12-18T17:41:27.3003241Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib
+shard (7)	Compute shard	2026-12-18T17:41:27.3003779Z   TAG: dc000_l2708_20261218
+shard (7)	Compute shard	2026-12-18T17:41:27.3004310Z   GRID: grid_step1_khybrid_lowk_k03_2267.npy
+shard (7)	Compute shard	2026-12-18T17:41:27.3004845Z   ZTC: 20000
+shard (7)	Compute shard	2026-12-18T17:41:27.3005246Z   ASTART: 1e-6
+shard (7)	Compute shard	2026-12-18T17:41:27.3005725Z   LMAX: 2708
+shard (7)	Compute shard	2026-12-18T17:41:27.3006323Z   NUNIFORM: 10000
+shard (7)	Compute shard	2026-12-18T17:41:27.3006810Z   BG: family_m09_dc000_ai1e8
+shard (7)	Compute shard	2026-12-18T17:41:27.3007309Z   PHYS: --physical-bg
+shard (7)	Compute shard	2026-12-18T17:41:27.3007735Z   NMODE: cand_R9_tc1e11
+shard (7)	Compute shard	2026-12-18T17:41:27.3008255Z   JAC: --jac-sparse
+shard (7)	Compute shard	2026-12-18T17:41:27.3008664Z   EXCLUDE: 
+shard (7)	Compute shard	2026-12-18T17:41:27.3009074Z   SHARD: 7
+shard (7)	Compute shard	2026-12-18T17:41:27.3009502Z   ISTART: 0
+shard (7)	Compute shard	2026-12-18T17:41:27.3009865Z   ISTOP: 
+shard (7)	Compute shard	2026-12-18T17:41:27.3010319Z   STALL: 10800
+shard (7)	Compute shard	2026-12-18T17:41:27.3010725Z ##[endgroup]
+shard (7)	Compute shard	2026-12-18T17:41:29.6996922Z omalauncher не найден: зеркало журнала и чекпоинтов на телефон выключено
+shard (7)	Compute shard	2026-12-18T17:41:30.1822144Z TT start: 8/2267 k remain; 4 workers; checkpoint=/home/runner/work/Field-Exhale/Field-Exhale/Linux/Данные-КМВ/cmb11b_checkpoint_dc000_l2708_20261218.npz; requested indices=[2151, 2167, 2183, 2199, 2215, 2231, 2247, 2263]
+shard (7)	Compute shard	2026-12-18T17:41:31.0848730Z omalauncher не найден: зеркало журнала и чекпоинтов на телефон выключено
+shard (7)	Compute shard	2026-12-18T17:46:31.1617933Z pulse elapsed=301.0s done=2242/2267 pending=[2167, 2199, 2231, 2247, 2151, 2215, 2183, 2263]
+shard (7)	Compute shard	2026-12-18T17:51:31.1647255Z pulse elapsed=601.0s done=2242/2267 pending=[2167, 2199, 2231, 2247, 2151, 2215, 2183, 2263]
+shard (7)	Compute shard	2026-12-18T17:56:31.1677420Z pulse elapsed=901.0s done=2242/2267 pending=[2167, 2199, 2231, 2247, 2151, 2215, 2183, 2263]
+shard (7)	Compute shard	2026-12-18T17:59:08.3437245Z k 2152/2267 (0.282602 Mpc^-1) done in 1056.1s; 24 remain; elapsed 1058.2s
+shard (7)	Compute shard	2026-12-18T17:59:16.8297651Z k 2168/2267 (0.285023 Mpc^-1) done in 1064.6s; 23 remain; elapsed 1066.6s
+shard (7)	Compute shard	2026-12-18T17:59:28.3067570Z k 2184/2267 (0.287443 Mpc^-1) done in 1076.2s; 22 remain; elapsed 1078.1s
+shard (7)	Compute shard	2026-12-18T17:59:32.8037968Z k 2200/2267 (0.289864 Mpc^-1) done in 1080.7s; 21 remain; elapsed 1082.6s
+shard (7)	Compute shard	2026-12-18T18:01:32.8097495Z pulse elapsed=1202.6s done=2246/2267 pending=[2231, 2247, 2215, 2263]
+shard (7)	Compute shard	2026-12-18T18:06:32.8117707Z pulse elapsed=1502.6s done=2246/2267 pending=[2231, 2247, 2215, 2263]
+shard (7)	Compute shard	2026-12-18T18:11:32.8177226Z pulse elapsed=1802.6s done=2246/2267 pending=[2231, 2247, 2215, 2263]
+shard (7)	Compute shard	2026-12-18T18:16:32.8247499Z pulse elapsed=2102.6s done=2246/2267 pending=[2231, 2247, 2215, 2263]
+shard (7)	Compute shard	2026-12-18T18:16:47.3672079Z k 2216/2267 (0.292284 Mpc^-1) done in 1059.2s; 20 remain; elapsed 2117.2s
+shard (7)	Compute shard	2026-12-18T18:17:07.2449157Z k 2232/2267 (0.294705 Mpc^-1) done in 1070.7s; 19 remain; elapsed 2137.1s
+shard (7)	Compute shard	2026-12-18T18:17:19.5833917Z k 2248/2267 (0.297126 Mpc^-1) done in 1071.4s; 18 remain; elapsed 2149.4s
+shard (7)	Compute shard	2026-12-18T18:17:33.6719412Z k 2264/2267 (0.299546 Mpc^-1) done in 1081.1s; 17 remain; elapsed 2163.5s
+shard (7)	Compute shard	2026-12-18T18:17:34.5452168Z G4 zones: median nfev=1002718, p90=2022856, stable=0/2250, trigger_v2=True; /home/runner/work/Field-Exhale/Field-Exhale/Linux/Данные-КМВ/weyl_zones_dc000_l2708_20261218.json
+shard (7)	Compute shard	2026-12-18T18:17:34.5456822Z Shard complete; full C_l calculation skipped.
+shard (7)	Upload shard checkpoint	﻿2026-12-18T18:17:34.6999588Z ##[group]Run actions/upload-artifact@v4
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:34.7000024Z with:
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:34.7000315Z   name: shard-7
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:34.7000934Z   path: Linux/Данные-КМВ/cmb11b_checkpoint_dc000_l2708_20261218.npz
+shard (7)	Upload shard checkpoint	Linux/Чекпоинт/cmb11b_run_dc000_l2708_20261218_*.md
+shard (7)	Upload shard checkpoint	
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:34.7001663Z   if-no-files-found: warn
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:34.7002017Z   compression-level: 6
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:34.7002332Z   overwrite: false
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:34.7002623Z   include-hidden-files: false
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:34.7003003Z env:
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:34.7003291Z   GIT_DEFAULT_HASH: sha256
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:34.7003661Z   OMP_NUM_THREADS: 1
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:34.7003965Z   OPENBLAS_NUM_THREADS: 1
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:34.7004254Z   MKL_NUM_THREADS: 1
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:34.7004609Z   NSHARDS: 16
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:34.7004963Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:34.7005479Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib/pkgconfig
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:34.7006100Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:34.7006710Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:34.7007176Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:34.7007641Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:34.7008106Z ##[endgroup]
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:34.8731266Z (node:2719) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:34.8732317Z (Use `node --trace-deprecation ...` to show where the warning was created)
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:34.8812377Z Multiple search paths detected. Calculating the least common ancestor of all paths
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:34.8814763Z The least common ancestor is /home/runner/work/Field-Exhale/Field-Exhale/Linux. This will be the root directory of the artifact
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:34.8815833Z With the provided path, there will be 2 files uploaded
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:34.8819686Z Artifact name is valid!
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:34.8820662Z Root directory input is valid!
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:35.2570477Z Beginning upload of artifact content to blob storage
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:35.5878273Z (node:2719) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:36.5979535Z Uploaded bytes 8388608
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:36.8867262Z Uploaded bytes 16777216
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:37.1496974Z Uploaded bytes 25165824
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:37.1798855Z Uploaded bytes 33554432
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:37.4191766Z Uploaded bytes 41943040
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:37.5483272Z Uploaded bytes 50331648
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:37.6849579Z Uploaded bytes 58720256
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:38.0356505Z Uploaded bytes 67108864
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:38.5067410Z Uploaded bytes 75497472
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:38.7359192Z Uploaded bytes 83886080
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:38.9513304Z Uploaded bytes 92274688
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:39.2959806Z Uploaded bytes 100663296
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:39.4974804Z Uploaded bytes 106726640
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:39.5796611Z Finished uploading artifact content to blob storage!
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:39.5800435Z SHA256 digest of uploaded artifact zip is c2f15cdaa61f07b08465670ed55851c4dbf3bc5a2c298fcb22f98045f4db0e20
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:39.5801665Z Finalizing artifact upload
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:40.0028386Z Artifact shard-7.zip successfully finalized. Artifact ID 17253373990
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:40.0029657Z Artifact shard-7 has been successfully uploaded! Final size is 106726640 bytes. Artifact ID is 17253373990
+shard (7)	Upload shard checkpoint	2026-12-18T18:17:40.0036106Z Artifact download URL: https://github.com/chevig666-jpg/Field-Exhale/actions/runs/50352039693/artifacts/17253373990
+shard (7)	Post Set up Python	﻿2026-12-18T18:17:40.0262997Z Post job cleanup.
+shard (7)	Post Set up Python	2026-12-18T18:17:40.1513530Z (node:2731) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+shard (7)	Post Set up Python	2026-12-18T18:17:40.1514650Z (Use `node --trace-deprecation ...` to show where the warning was created)
+shard (7)	Complete job	﻿2026-12-18T18:17:40.1736310Z Cleaning up orphan processes
+shard (7)	Complete job	2026-12-18T18:17:40.2205655Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/download-artifact@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+shard (8)	Set up job	﻿2026-12-18T17:41:19.9486986Z Current runner version: '2.338.2'
+shard (8)	Set up job	2026-12-18T17:41:19.9506561Z ##[group]Runner Image Provisioner
+shard (8)	Set up job	2026-12-18T17:41:19.9507321Z Hosted Compute Agent
+shard (8)	Set up job	2026-12-18T17:41:19.9507747Z Version: 20261207.648
+shard (8)	Set up job	2026-12-18T17:41:19.9508221Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+shard (8)	Set up job	2026-12-18T17:41:19.9508749Z Build Date: 2026-12-07T12:11:09Z
+shard (8)	Set up job	2026-12-18T17:41:19.9509233Z Worker ID: {455d2af0-ced6-428e-b4dc-93c970d8fb74}
+shard (8)	Set up job	2026-12-18T17:41:19.9509798Z Region: us-west-2
+shard (8)	Set up job	2026-12-18T17:41:19.9510182Z Cloud: AWS
+shard (8)	Set up job	2026-12-18T17:41:19.9510794Z ##[endgroup]
+shard (8)	Set up job	2026-12-18T17:41:19.9511711Z ##[group]Operating System
+shard (8)	Set up job	2026-12-18T17:41:19.9512141Z Ubuntu
+shard (8)	Set up job	2026-12-18T17:41:19.9512524Z 26.04.1
+shard (8)	Set up job	2026-12-18T17:41:19.9513174Z LTS
+shard (8)	Set up job	2026-12-18T17:41:19.9513601Z ##[endgroup]
+shard (8)	Set up job	2026-12-18T17:41:19.9514019Z ##[group]Runner Image
+shard (8)	Set up job	2026-12-18T17:41:19.9514439Z Image: ubuntu-26.04
+shard (8)	Set up job	2026-12-18T17:41:19.9514838Z Version: 20261214.36.1
+shard (8)	Set up job	2026-12-18T17:41:19.9515640Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+shard (8)	Set up job	2026-12-18T17:41:19.9516902Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+shard (8)	Set up job	2026-12-18T17:41:19.9517576Z ##[endgroup]
+shard (8)	Set up job	2026-12-18T17:41:19.9518435Z ##[group]GITHUB_TOKEN Permissions
+shard (8)	Set up job	2026-12-18T17:41:19.9520200Z Actions: read
+shard (8)	Set up job	2026-12-18T17:41:19.9520664Z Contents: read
+shard (8)	Set up job	2026-12-18T17:41:19.9521056Z Metadata: read
+shard (8)	Set up job	2026-12-18T17:41:19.9521430Z ##[endgroup]
+shard (8)	Set up job	2026-12-18T17:41:19.9523231Z Secret source: Actions
+shard (8)	Set up job	2026-12-18T17:41:19.9523907Z Cache mode: write
+shard (8)	Set up job	2026-12-18T17:41:19.9524439Z Prepare workflow directory
+shard (8)	Set up job	2026-12-18T17:41:19.9875894Z Prepare all required actions
+shard (8)	Set up job	2026-12-18T17:41:19.9913743Z Getting action download info
+shard (8)	Set up job	2026-12-18T17:41:20.4867924Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+shard (8)	Set up job	2026-12-18T17:41:21.9051243Z Download action repository 'actions/download-artifact@v4' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+shard (8)	Set up job	2026-12-18T17:41:22.2324750Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+shard (8)	Set up job	2026-12-18T17:41:22.6097000Z Complete job name: shard (8)
+shard (8)	Fetch repository (sha256 repo, shallow, sparse)	﻿2026-12-18T17:41:22.6588727Z ##[group]Run git init -q --object-format=sha256 .
+shard (8)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:22.6589293Z ^[[36;1mgit init -q --object-format=sha256 .^[[0m
+shard (8)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:22.6589727Z ^[[36;1mgit config core.sparseCheckout true^[[0m
+shard (8)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:22.6590291Z ^[[36;1mprintf 'Linux/Расчётные-машины/Оптимизация/\nLinux/Данные-КМВ/cmb_bg_*.npz\ntools/\n' > .git/info/sparse-checkout^[[0m
+shard (8)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:22.6590869Z ^[[36;1mgit remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"^[[0m
+shard (8)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:22.6591321Z ^[[36;1mgit fetch -q --depth=1 --filter=blob:none origin "$GITHUB_SHA"^[[0m
+shard (8)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:22.6591708Z ^[[36;1mgit checkout -q FETCH_HEAD^[[0m
+shard (8)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:23.1252122Z shell: /usr/bin/bash -e {0}
+shard (8)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:23.1253090Z env:
+shard (8)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:23.1253483Z   GIT_DEFAULT_HASH: sha256
+shard (8)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:23.1253815Z   OMP_NUM_THREADS: 1
+shard (8)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:23.1254111Z   OPENBLAS_NUM_THREADS: 1
+shard (8)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:23.1254460Z   MKL_NUM_THREADS: 1
+shard (8)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:23.1254732Z   NSHARDS: 16
+shard (8)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T17:41:23.1254988Z ##[endgroup]
+shard (8)	Set up Python	﻿2026-12-18T17:41:24.5565393Z ##[group]Run actions/setup-python@v5
+shard (8)	Set up Python	2026-12-18T17:41:24.5565786Z with:
+shard (8)	Set up Python	2026-12-18T17:41:24.5566018Z   python-version: 3.14
+shard (8)	Set up Python	2026-12-18T17:41:24.5566296Z   check-latest: false
+shard (8)	Set up Python	2026-12-18T17:41:24.5568028Z   token: ***
+shard (8)	Set up Python	2026-12-18T17:41:24.5568267Z   update-environment: true
+shard (8)	Set up Python	2026-12-18T17:41:24.5568522Z   allow-prereleases: false
+shard (8)	Set up Python	2026-12-18T17:41:24.5568806Z   freethreaded: false
+shard (8)	Set up Python	2026-12-18T17:41:24.5569041Z env:
+shard (8)	Set up Python	2026-12-18T17:41:24.5569274Z   GIT_DEFAULT_HASH: sha256
+shard (8)	Set up Python	2026-12-18T17:41:24.5569527Z   OMP_NUM_THREADS: 1
+shard (8)	Set up Python	2026-12-18T17:41:24.5569780Z   OPENBLAS_NUM_THREADS: 1
+shard (8)	Set up Python	2026-12-18T17:41:24.5570010Z   MKL_NUM_THREADS: 1
+shard (8)	Set up Python	2026-12-18T17:41:24.5570234Z   NSHARDS: 16
+shard (8)	Set up Python	2026-12-18T17:41:24.5570432Z ##[endgroup]
+shard (8)	Set up Python	2026-12-18T17:41:24.6605566Z ##[group]Installed versions
+shard (8)	Set up Python	2026-12-18T17:41:25.0970295Z (node:2205) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+shard (8)	Set up Python	2026-12-18T17:41:25.0971463Z Successfully set up CPython (3.14.11)
+shard (8)	Set up Python	2026-12-18T17:41:25.0972659Z (Use `node --trace-deprecation ...` to show where the warning was created)
+shard (8)	Set up Python	2026-12-18T17:41:25.0974028Z ##[endgroup]
+shard (8)	Install pinned dependencies	﻿2026-12-18T17:41:25.1081552Z ##[group]Run pip install numpy==2.5.5 scipy==1.18.1
+shard (8)	Install pinned dependencies	2026-12-18T17:41:25.1082029Z ^[[36;1mpip install numpy==2.5.5 scipy==1.18.1^[[0m
+shard (8)	Install pinned dependencies	2026-12-18T17:41:25.1445396Z shell: /usr/bin/bash -e {0}
+shard (8)	Install pinned dependencies	2026-12-18T17:41:25.1445785Z env:
+shard (8)	Install pinned dependencies	2026-12-18T17:41:25.1446015Z   GIT_DEFAULT_HASH: sha256
+shard (8)	Install pinned dependencies	2026-12-18T17:41:25.1446279Z   OMP_NUM_THREADS: 1
+shard (8)	Install pinned dependencies	2026-12-18T17:41:25.1446508Z   OPENBLAS_NUM_THREADS: 1
+shard (8)	Install pinned dependencies	2026-12-18T17:41:25.1446745Z   MKL_NUM_THREADS: 1
+shard (8)	Install pinned dependencies	2026-12-18T17:41:25.1447002Z   NSHARDS: 16
+shard (8)	Install pinned dependencies	2026-12-18T17:41:25.1447296Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (8)	Install pinned dependencies	2026-12-18T17:41:25.1447752Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib/pkgconfig
+shard (8)	Install pinned dependencies	2026-12-18T17:41:25.1448121Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (8)	Install pinned dependencies	2026-12-18T17:41:25.1448489Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (8)	Install pinned dependencies	2026-12-18T17:41:25.1448855Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (8)	Install pinned dependencies	2026-12-18T17:41:25.1449193Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib
+shard (8)	Install pinned dependencies	2026-12-18T17:41:25.1449606Z ##[endgroup]
+shard (8)	Install pinned dependencies	2026-12-18T17:41:31.0686569Z Collecting numpy==2.5.5
+shard (8)	Install pinned dependencies	2026-12-18T17:41:31.1064639Z   Downloading numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+shard (8)	Install pinned dependencies	2026-12-18T17:41:31.2238161Z Collecting scipy==1.18.1
+shard (8)	Install pinned dependencies	2026-12-18T17:41:31.2334261Z   Downloading scipy-1.18.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+shard (8)	Install pinned dependencies	2026-12-18T17:41:31.2571433Z Downloading numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+shard (8)	Install pinned dependencies	2026-12-18T17:41:31.3990366Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 189.4 MB/s  0:00:00
+shard (8)	Install pinned dependencies	2026-12-18T17:41:31.4092529Z Downloading scipy-1.18.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+shard (8)	Install pinned dependencies	2026-12-18T17:41:31.5557807Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 243.2 MB/s  0:00:00
+shard (8)	Install pinned dependencies	2026-12-18T17:41:32.0604558Z Installing collected packages: numpy, scipy
+shard (8)	Install pinned dependencies	2026-12-18T17:41:37.3858522Z 
+shard (8)	Install pinned dependencies	2026-12-18T17:41:37.3867866Z Successfully installed numpy-2.5.5 scipy-1.18.1
+shard (8)	Download previous shards for recovery	﻿2026-12-18T17:41:37.4689332Z ##[group]Run actions/download-artifact@v4
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.4689723Z with:
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.4689946Z   run-id: 50287540779
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.4691954Z   github-token: ***
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.4692200Z   pattern: shard-*
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.4692424Z   path: prev_shards
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.4692644Z   merge-multiple: false
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.4693183Z   repository: chevig666-jpg/Field-Exhale
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.4693481Z env:
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.4693715Z   GIT_DEFAULT_HASH: sha256
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.4693955Z   OMP_NUM_THREADS: 1
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.4694184Z   OPENBLAS_NUM_THREADS: 1
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.4694444Z   MKL_NUM_THREADS: 1
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.4694715Z   NSHARDS: 16
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.4694977Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.4695371Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib/pkgconfig
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.4695886Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.4696301Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.4696802Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.4697217Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.4697580Z ##[endgroup]
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.5813631Z Fetching artifact list for workflow run 50287540779 in repository chevig666-jpg/Field-Exhale
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.5881292Z (node:2238) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.5881970Z (Use `node --trace-deprecation ...` to show where the warning was created)
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.6059730Z (node:2238) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.8852642Z Found 16 artifact(s)
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.8853681Z Filtering artifacts by pattern 'shard-*'
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.8873357Z Preparing to download the following artifacts:
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.8874094Z - shard-7 (ID: 17246855640, Size: 6652911, Expected Digest: sha256:8d7ae5adc0253da0061aab3008e7b25f20f648caee43c871a9b16088d1558210)
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.8874974Z - shard-8 (ID: 17246226686, Size: 6594715, Expected Digest: sha256:76aa5c4ec2a4c0f71f8282de4135b8edeff593241203616686a8575fde85bd51)
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.8875908Z - shard-9 (ID: 17246128758, Size: 6660177, Expected Digest: sha256:06b7a079dd0ca936b7226883be1631bac5d12c14532a6a777954772fa06027b2)
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.8876992Z - shard-0 (ID: 17245307319, Size: 7138387, Expected Digest: sha256:996cedd6678555d0cf6e035963451a10d976602fefd45b35dd35c798480b88d6)
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.8878140Z - shard-14 (ID: 17244499246, Size: 7126761, Expected Digest: sha256:7d46ba54b398e2bcecbcad8be2b68c80f92fd27a47219390e79494a0792f30e7)
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.8879329Z - shard-4 (ID: 17242357786, Size: 7154105, Expected Digest: sha256:b70ee2925a2acf1fb3543eb07d85a86cafd39c05aede7356ddd8a8c348122e3a)
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.8880342Z - shard-3 (ID: 17239913487, Size: 7148382, Expected Digest: sha256:780867be5dafaa9a4ec949eb6849d3c3d8a3164cfe9cdef501a33a7e21238e4a)
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.8881283Z - shard-15 (ID: 17237964072, Size: 7130551, Expected Digest: sha256:5ba7acb3619690592252fe108aef5d38348b0c182f497e5467d13383c040792b)
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.8882349Z - shard-2 (ID: 17237957122, Size: 7142874, Expected Digest: sha256:2031a628fe34c5c7837b779b118e054e96a6a892ffffd1a42def8cf96fba609d)
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.8883870Z - shard-5 (ID: 17237717066, Size: 7156458, Expected Digest: sha256:33c97bbcea9dfd9c4582a49ec7485caf05f264eea0891d3d2a8fe582dd87319d)
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.8884791Z - shard-12 (ID: 17237656836, Size: 7117791, Expected Digest: sha256:f8ebdfe87e43eff06b1d0a518a264c7bba6d1ce053a6569c000cd4bbb5b7c353)
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.8885770Z - shard-13 (ID: 17237169419, Size: 7121299, Expected Digest: sha256:18653933af45a9eb57fe405447923ae16a5687922a481b22cda68b980e0ee9c2)
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.8886491Z - shard-6 (ID: 17237149749, Size: 7160503, Expected Digest: sha256:d5c174672c7db36274fca3ed4718cc4308ab2f02e6207c91c14981914d17dce7)
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.8887505Z - shard-10 (ID: 17236271298, Size: 7175527, Expected Digest: sha256:09dc7d3d1b8e12d4ede50a25eb2eb985d48403861bed6523717154bce20254e1)
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.8888187Z - shard-1 (ID: 17236101769, Size: 7141107, Expected Digest: sha256:bc3458af926fdf48a2c9fe15ae38ac09fe57ecdc73251c2e98fbcc2aae2e1a0e)
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.8888841Z - shard-11 (ID: 17234684792, Size: 7115449, Expected Digest: sha256:64f76804c3b8eaefa315502acbf86576a7238103c62fd08349a83039c99d00b9)
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.8924860Z Downloading artifact '17246855640' from 'chevig666-jpg/Field-Exhale'
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.8960146Z Downloading artifact '17246128758' from 'chevig666-jpg/Field-Exhale'
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.9008620Z Downloading artifact '17244499246' from 'chevig666-jpg/Field-Exhale'
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.9075291Z Downloading artifact '17246226686' from 'chevig666-jpg/Field-Exhale'
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.9114394Z Downloading artifact '17242357786' from 'chevig666-jpg/Field-Exhale'
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.9155499Z Downloading artifact '17239913487' from 'chevig666-jpg/Field-Exhale'
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.9217441Z Downloading artifact '17237964072' from 'chevig666-jpg/Field-Exhale'
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.9243740Z Downloading artifact '17237957122' from 'chevig666-jpg/Field-Exhale'
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.9271122Z Downloading artifact '17237717066' from 'chevig666-jpg/Field-Exhale'
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.9344287Z Downloading artifact '17237656836' from 'chevig666-jpg/Field-Exhale'
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.9369533Z Downloading artifact '17237149749' from 'chevig666-jpg/Field-Exhale'
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.9393480Z Downloading artifact '17236271298' from 'chevig666-jpg/Field-Exhale'
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.9440993Z Downloading artifact '17237169419' from 'chevig666-jpg/Field-Exhale'
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.9493703Z Downloading artifact '17234684792' from 'chevig666-jpg/Field-Exhale'
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.9524160Z Downloading artifact '17236101769' from 'chevig666-jpg/Field-Exhale'
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:37.9544009Z Downloading artifact '17245307319' from 'chevig666-jpg/Field-Exhale'
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:38.2416848Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-23195a36-9051-5838-abed-45fc76010a6b/artifacts/683c9aa1434e18580e92c6f32e43d25f03c4914797d3d8f0793a9aef00c227df.zip
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:38.2418090Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-4
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:38.2436460Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-6a88e23c-0c9e-586d-b333-fe542246505c/artifacts/aa977fa73f5b8db13ea579e4e82a36f2f1f9d922324e6d317941e878873773fb.zip
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:38.2437635Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-10
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:38.2464326Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-cc3a6c9c-eae6-501b-be89-6223fcf9c667/artifacts/320678109840cbe628b6babd3f236d756c2836448557dfa38f2ee810bcf34272.zip
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:38.2466261Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-13
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:38.2499151Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-766de9f2-cbf6-5c70-8714-f00bf4a409a4/artifacts/27f753da3d1d028053a879c9310bbc4131a5b6a76ffb3c8ed1734ba6e13912a3.zip
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:38.2500437Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-0
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:38.2508477Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-33e6f5d8-9c39-5a7d-a1e6-04d8c87a784d/artifacts/bb82e5b84178ea32f99515321a1475e51320def28386942a4e8df0b41a0621ce.zip
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:38.2509795Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-14
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:38.2516706Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-c0606634-5b55-5be8-896b-a51435b50786/artifacts/a46fa3a659ca21955460e018bcb69714fdb1a42402e0f10b5fdbdf5357011434.zip
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:38.2517802Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-5
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:38.2544458Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-b56be27a-9c36-58fb-b68f-d926bbe7c4c7/artifacts/c07e337f24419b75f09c8e54f1469d2a89bdfedd380cebba36b28b5621c7efb0.zip
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:38.2545690Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-12
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:38.2630636Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-a4e7d01d-1f04-5545-9f3b-a4555eb38420/artifacts/3626a66d0ae8e51c5687859438248b77b36087defcd6c003ce3e8fa4172d07bd.zip
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:38.2632328Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-15
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:38.2641420Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-9a62e78e-951d-5f50-a035-cbf2ae000807/artifacts/306c826b56b335416506c4bf399f5e9cd50ffcf0355d87dd14a31abf6b896a6d.zip
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:38.2643368Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-11
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:38.2650802Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-96822d25-cab3-5519-9770-1bff1fc0cfa4/artifacts/54c1042f7ee7fb24abb709d2c440a7cc2d21ab0f53fc1fc9e29fcea4c4b69d27.zip
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:38.2652196Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-2
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:38.2703440Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-16c3aea2-8446-51d8-b480-be110c31d0d0/artifacts/6d3b1ed7841219c9034436460a45f2c34c3b0a0fa91dbad262d8bbb9126e7b21.zip
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:38.2704639Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-1
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:38.2711300Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-8d70b2bc-6a14-58d1-9500-b608d2df4f2b/artifacts/4c863e2bcf3a6c808df8d3a1408ca38d4b8ba99401698e65adee3f208cbc95c4.zip
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:38.2712347Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-3
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:38.2720363Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-1ebe60d4-623a-5d95-961d-4e955413f89d/artifacts/2438493f0412194e65da7951c621c65912027720770d9f2eef104fe35e32faa1.zip
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:38.2721959Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-7
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:38.2819852Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-57e1bc66-9a5f-50e2-a567-d2e3844a84f6/artifacts/5f7b06fe481e1711ed5102610e757a56c7deaced1a33475f52770811b8cbc8fc.zip
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:38.2821578Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-8
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:38.3638994Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-80695d56-87ba-56f7-ba4e-fbf2e6adc3f4/artifacts/a35ad9bb8c4833e0c134ac39a77c67c2c704ecccb17ac0fafab6c124f835bba1.zip
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:38.3640640Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-6
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:38.3780933Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-13dd8fed-90df-5f65-8f6b-432cf1908869/artifacts/81dd70723e115fb0f7c490925a1b5229e06017e582889059e6a9b2e8dfff29e9.zip
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:38.3782575Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/prev_shards/shard-9
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:38.6145817Z (node:2238) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:40.5234422Z SHA256 digest of downloaded artifact is 64f76804c3b8eaefa315502acbf86576a7238103c62fd08349a83039c99d00b9
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:40.5263994Z Artifact download completed successfully.
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:40.5840366Z SHA256 digest of downloaded artifact is 8d7ae5adc0253da0061aab3008e7b25f20f648caee43c871a9b16088d1558210
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:40.5842730Z Artifact download completed successfully.
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:40.6328747Z SHA256 digest of downloaded artifact is 76aa5c4ec2a4c0f71f8282de4135b8edeff593241203616686a8575fde85bd51
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:40.6329671Z Artifact download completed successfully.
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:40.6348838Z SHA256 digest of downloaded artifact is f8ebdfe87e43eff06b1d0a518a264c7bba6d1ce053a6569c000cd4bbb5b7c353
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:40.6360940Z Artifact download completed successfully.
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:40.6380123Z SHA256 digest of downloaded artifact is d5c174672c7db36274fca3ed4718cc4308ab2f02e6207c91c14981914d17dce7
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:40.6380811Z Artifact download completed successfully.
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:40.6487330Z SHA256 digest of downloaded artifact is 18653933af45a9eb57fe405447923ae16a5687922a481b22cda68b980e0ee9c2
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:40.6491659Z Artifact download completed successfully.
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:40.6494189Z SHA256 digest of downloaded artifact is 33c97bbcea9dfd9c4582a49ec7485caf05f264eea0891d3d2a8fe582dd87319d
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:40.6503192Z Artifact download completed successfully.
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:40.6574294Z SHA256 digest of downloaded artifact is 2031a628fe34c5c7837b779b118e054e96a6a892ffffd1a42def8cf96fba609d
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:40.6575627Z Artifact download completed successfully.
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:40.6802623Z SHA256 digest of downloaded artifact is b70ee2925a2acf1fb3543eb07d85a86cafd39c05aede7356ddd8a8c348122e3a
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:40.6803492Z Artifact download completed successfully.
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:40.6887495Z SHA256 digest of downloaded artifact is 780867be5dafaa9a4ec949eb6849d3c3d8a3164cfe9cdef501a33a7e21238e4a
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:40.6909006Z Artifact download completed successfully.
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:40.7007347Z SHA256 digest of downloaded artifact is 5ba7acb3619690592252fe108aef5d38348b0c182f497e5467d13383c040792b
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:40.7008081Z Artifact download completed successfully.
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:40.7020605Z SHA256 digest of downloaded artifact is 7d46ba54b398e2bcecbcad8be2b68c80f92fd27a47219390e79494a0792f30e7
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:40.7021479Z Artifact download completed successfully.
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:40.7029097Z SHA256 digest of downloaded artifact is 06b7a079dd0ca936b7226883be1631bac5d12c14532a6a777954772fa06027b2
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:40.7029833Z Artifact download completed successfully.
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:40.7069225Z SHA256 digest of downloaded artifact is bc3458af926fdf48a2c9fe15ae38ac09fe57ecdc73251c2e98fbcc2aae2e1a0e
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:40.7070035Z Artifact download completed successfully.
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:40.7075219Z SHA256 digest of downloaded artifact is 996cedd6678555d0cf6e035963451a10d976602fefd45b35dd35c798480b88d6
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:40.7076059Z Artifact download completed successfully.
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:40.7083831Z SHA256 digest of downloaded artifact is 09dc7d3d1b8e12d4ede50a25eb2eb985d48403861bed6523717154bce20254e1
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:40.7084708Z Artifact download completed successfully.
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:40.7085166Z Total of 16 artifact(s) downloaded
+shard (8)	Download previous shards for recovery	2026-12-18T17:41:40.7085651Z Download artifact has finished successfully
+shard (8)	Merge recovered partial checkpoint	﻿2026-12-18T17:41:40.7280139Z ##[group]Run mapfile -t CKPTS < <(find prev_shards -name "cmb11b_checkpoint_*.npz" | sort)
+shard (8)	Merge recovered partial checkpoint	2026-12-18T17:41:40.7280831Z ^[[36;1mmapfile -t CKPTS < <(find prev_shards -name "cmb11b_checkpoint_*.npz" | sort)^[[0m
+shard (8)	Merge recovered partial checkpoint	2026-12-18T17:41:40.7281347Z ^[[36;1mecho "previous checkpoint files: ${#CKPTS[@]}"^[[0m
+shard (8)	Merge recovered partial checkpoint	2026-12-18T17:41:40.7281810Z ^[[36;1mpython3 tools/merge_checkpoint_shards.py \^[[0m
+shard (8)	Merge recovered partial checkpoint	2026-12-18T17:41:40.7282417Z ^[[36;1m  --output "Linux/Данные-КМВ/cmb11b_checkpoint_${TAG}.npz" \^[[0m
+shard (8)	Merge recovered partial checkpoint	2026-12-18T17:41:40.7283184Z ^[[36;1m  --expect-tag "$TAG" --allow-incomplete "${CKPTS[@]}"^[[0m
+shard (8)	Merge recovered partial checkpoint	2026-12-18T17:41:40.7317708Z shell: /usr/bin/bash -e {0}
+shard (8)	Merge recovered partial checkpoint	2026-12-18T17:41:40.7317971Z env:
+shard (8)	Merge recovered partial checkpoint	2026-12-18T17:41:40.7318270Z   GIT_DEFAULT_HASH: sha256
+shard (8)	Merge recovered partial checkpoint	2026-12-18T17:41:40.7318511Z   OMP_NUM_THREADS: 1
+shard (8)	Merge recovered partial checkpoint	2026-12-18T17:41:40.7318752Z   OPENBLAS_NUM_THREADS: 1
+shard (8)	Merge recovered partial checkpoint	2026-12-18T17:41:40.7319011Z   MKL_NUM_THREADS: 1
+shard (8)	Merge recovered partial checkpoint	2026-12-18T17:41:40.7319225Z   NSHARDS: 16
+shard (8)	Merge recovered partial checkpoint	2026-12-18T17:41:40.7319499Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (8)	Merge recovered partial checkpoint	2026-12-18T17:41:40.7319972Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib/pkgconfig
+shard (8)	Merge recovered partial checkpoint	2026-12-18T17:41:40.7320375Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (8)	Merge recovered partial checkpoint	2026-12-18T17:41:40.7320730Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (8)	Merge recovered partial checkpoint	2026-12-18T17:41:40.7321203Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (8)	Merge recovered partial checkpoint	2026-12-18T17:41:40.7321558Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib
+shard (8)	Merge recovered partial checkpoint	2026-12-18T17:41:40.7321857Z   TAG: dc000_l2708_20261218
+shard (8)	Merge recovered partial checkpoint	2026-12-18T17:41:40.7322431Z ##[endgroup]
+shard (8)	Merge recovered partial checkpoint	2026-12-18T17:41:40.7421292Z previous checkpoint files: 16
+shard (8)	Merge recovered partial checkpoint	2026-12-18T17:41:40.9156727Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 142 done, 142 new, 142 total
+shard (8)	Merge recovered partial checkpoint	2026-12-18T17:41:40.9983022Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 142 done, 142 new, 284 total
+shard (8)	Merge recovered partial checkpoint	2026-12-18T17:41:41.0807137Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 142 done, 142 new, 426 total
+shard (8)	Merge recovered partial checkpoint	2026-12-18T17:41:41.1652770Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 141 done, 141 new, 567 total
+shard (8)	Merge recovered partial checkpoint	2026-12-18T17:41:41.2483856Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 141 done, 141 new, 708 total
+shard (8)	Merge recovered partial checkpoint	2026-12-18T17:41:41.3314424Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 141 done, 141 new, 849 total
+shard (8)	Merge recovered partial checkpoint	2026-12-18T17:41:41.4142742Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 141 done, 141 new, 990 total
+shard (8)	Merge recovered partial checkpoint	2026-12-18T17:41:41.4971986Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 141 done, 141 new, 1131 total
+shard (8)	Merge recovered partial checkpoint	2026-12-18T17:41:41.5799943Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 142 done, 142 new, 1273 total
+shard (8)	Merge recovered partial checkpoint	2026-12-18T17:41:41.6626076Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 142 done, 142 new, 1415 total
+shard (8)	Merge recovered partial checkpoint	2026-12-18T17:41:41.7455475Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 142 done, 142 new, 1557 total
+shard (8)	Merge recovered partial checkpoint	2026-12-18T17:41:41.8286617Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 142 done, 142 new, 1699 total
+shard (8)	Merge recovered partial checkpoint	2026-12-18T17:41:41.9121710Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 142 done, 142 new, 1841 total
+shard (8)	Merge recovered partial checkpoint	2026-12-18T17:41:41.9947870Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 134 done, 134 new, 1975 total
+shard (8)	Merge recovered partial checkpoint	2026-12-18T17:41:42.0777934Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 133 done, 133 new, 2108 total
+shard (8)	Merge recovered partial checkpoint	2026-12-18T17:41:42.1606585Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 134 done, 134 new, 2242 total
+shard (8)	Merge recovered partial checkpoint	2026-12-18T17:41:42.1607490Z WARNING recovery: incomplete block [0, 2267): 25 rows missing, first indices [2136, 2151, 2152, 2153, 2167, 2168, 2169, 2183, 2184, 2185]; missing rows stay zero
+shard (8)	Merge recovered partial checkpoint	2026-12-18T17:41:43.7993578Z merged: Linux/Данные-КМВ/cmb11b_checkpoint_dc000_l2708_20261218.npz (2267 rows)
+shard (8)	Compute shard	﻿2026-12-18T17:41:43.8398202Z ##[group]Run cd "Linux/Расчётные-машины/Оптимизация"
+shard (8)	Compute shard	2026-12-18T17:41:43.8398621Z ^[[36;1mcd "Linux/Расчётные-машины/Оптимизация"^[[0m
+shard (8)	Compute shard	2026-12-18T17:41:43.8399024Z ^[[36;1mNK=$(python3 -c "import numpy as np,sys; print(len(np.load(sys.argv[1])))" "$GRID")^[[0m
+shard (8)	Compute shard	2026-12-18T17:41:43.8399453Z ^[[36;1mif [ -z "$ISTOP" ]; then ISTOP="$NK"; fi^[[0m
+shard (8)	Compute shard	2026-12-18T17:41:43.8399716Z ^[[36;1mEXCL=""^[[0m
+shard (8)	Compute shard	2026-12-18T17:41:43.8399935Z ^[[36;1mif [ -n "$EXCLUDE" ]; then^[[0m
+shard (8)	Compute shard	2026-12-18T17:41:43.8400266Z ^[[36;1m  for i in ${EXCLUDE//,/ }; do EXCL="$EXCL --exclude-index $i"; done^[[0m
+shard (8)	Compute shard	2026-12-18T17:41:43.8400595Z ^[[36;1mfi^[[0m
+shard (8)	Compute shard	2026-12-18T17:41:43.8400806Z ^[[36;1mMODEARG=""^[[0m
+shard (8)	Compute shard	2026-12-18T17:41:43.8401075Z ^[[36;1mif [ -n "$NMODE" ]; then MODEARG="--num-mode $NMODE"; fi^[[0m
+shard (8)	Compute shard	2026-12-18T17:41:43.8401399Z ^[[36;1mtimeout 18000 python3 cmb11b_cl.py \^[[0m
+shard (8)	Compute shard	2026-12-18T17:41:43.8401704Z ^[[36;1m  --grid-file "$GRID" \^[[0m
+shard (8)	Compute shard	2026-12-18T17:41:43.8402008Z ^[[36;1m  --tag "$TAG" --bg-tag "$BG" $PHYS \^[[0m
+shard (8)	Compute shard	2026-12-18T17:41:43.8402318Z ^[[36;1m  --lmax "$LMAX" --workers 4 --solver LSODA \^[[0m
+shard (8)	Compute shard	2026-12-18T17:41:43.8403142Z ^[[36;1m  $MODEARG $JAC --point-retries 2 \^[[0m
+shard (8)	Compute shard	2026-12-18T17:41:43.8403529Z ^[[36;1m  --n-uniform "$NUNIFORM" --ztc "$ZTC" --a-start "$ASTART" \^[[0m
+shard (8)	Compute shard	2026-12-18T17:41:43.8403874Z ^[[36;1m  --index-start "$((ISTART + SHARD))" \^[[0m
+shard (8)	Compute shard	2026-12-18T17:41:43.8404179Z ^[[36;1m  --index-stop "$ISTOP" --index-step "$NSHARDS" \^[[0m
+shard (8)	Compute shard	2026-12-18T17:41:43.8404522Z ^[[36;1m  --checkpoint-every 1 --report-every 1 \^[[0m
+shard (8)	Compute shard	2026-12-18T17:41:43.8404852Z ^[[36;1m  --no-sync --stall-timeout "$STALL" $EXCL || test $? -eq 124^[[0m
+shard (8)	Compute shard	2026-12-18T17:41:43.8432800Z shell: /usr/bin/bash -e {0}
+shard (8)	Compute shard	2026-12-18T17:41:43.8433246Z env:
+shard (8)	Compute shard	2026-12-18T17:41:43.8433476Z   GIT_DEFAULT_HASH: sha256
+shard (8)	Compute shard	2026-12-18T17:41:43.8433716Z   OMP_NUM_THREADS: 1
+shard (8)	Compute shard	2026-12-18T17:41:43.8434117Z   OPENBLAS_NUM_THREADS: 1
+shard (8)	Compute shard	2026-12-18T17:41:43.8434348Z   MKL_NUM_THREADS: 1
+shard (8)	Compute shard	2026-12-18T17:41:43.8434550Z   NSHARDS: 16
+shard (8)	Compute shard	2026-12-18T17:41:43.8434830Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (8)	Compute shard	2026-12-18T17:41:43.8435210Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib/pkgconfig
+shard (8)	Compute shard	2026-12-18T17:41:43.8435631Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (8)	Compute shard	2026-12-18T17:41:43.8435971Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (8)	Compute shard	2026-12-18T17:41:43.8436330Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (8)	Compute shard	2026-12-18T17:41:43.8436690Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib
+shard (8)	Compute shard	2026-12-18T17:41:43.8437008Z   TAG: dc000_l2708_20261218
+shard (8)	Compute shard	2026-12-18T17:41:43.8437262Z   GRID: grid_step1_khybrid_lowk_k03_2267.npy
+shard (8)	Compute shard	2026-12-18T17:41:43.8437530Z   ZTC: 20000
+shard (8)	Compute shard	2026-12-18T17:41:43.8439297Z   ASTART: 1e-6
+shard (8)	Compute shard	2026-12-18T17:41:43.8439653Z   LMAX: 2708
+shard (8)	Compute shard	2026-12-18T17:41:43.8440005Z   NUNIFORM: 10000
+shard (8)	Compute shard	2026-12-18T17:41:43.8440341Z   BG: family_m09_dc000_ai1e8
+shard (8)	Compute shard	2026-12-18T17:41:43.8440702Z   PHYS: --physical-bg
+shard (8)	Compute shard	2026-12-18T17:41:43.8440997Z   NMODE: cand_R9_tc1e11
+shard (8)	Compute shard	2026-12-18T17:41:43.8441234Z   JAC: --jac-sparse
+shard (8)	Compute shard	2026-12-18T17:41:43.8441458Z   EXCLUDE: 
+shard (8)	Compute shard	2026-12-18T17:41:43.8441642Z   SHARD: 8
+shard (8)	Compute shard	2026-12-18T17:41:43.8441873Z   ISTART: 0
+shard (8)	Compute shard	2026-12-18T17:41:43.8442064Z   ISTOP: 
+shard (8)	Compute shard	2026-12-18T17:41:43.8442260Z   STALL: 10800
+shard (8)	Compute shard	2026-12-18T17:41:43.8442514Z ##[endgroup]
+shard (8)	Compute shard	2026-12-18T17:41:45.0687725Z omalauncher не найден: зеркало журнала и чекпоинтов на телефон выключено
+shard (8)	Compute shard	2026-12-18T17:41:45.3624468Z TT start: 9/2267 k remain; 4 workers; checkpoint=/home/runner/work/Field-Exhale/Field-Exhale/Linux/Данные-КМВ/cmb11b_checkpoint_dc000_l2708_20261218.npz; requested indices=[2136, 2152, 2168, 2184, 2200, 2216, 2232, 2248, 2264]
+shard (8)	Compute shard	2026-12-18T17:41:45.7679210Z omalauncher не найден: зеркало журнала и чекпоинтов на телефон выключено
+shard (8)	Compute shard	2026-12-18T17:46:45.8294946Z pulse elapsed=300.5s done=2242/2267 pending=[2152, 2184, 2216, 2232, 2136, 2200, 2264, 2168, 2248]
+shard (8)	Compute shard	2026-12-18T17:51:45.8294344Z pulse elapsed=600.5s done=2242/2267 pending=[2152, 2184, 2216, 2232, 2136, 2200, 2264, 2168, 2248]
+shard (8)	Compute shard	2026-12-18T17:54:36.5794546Z k 2137/2267 (0.280333 Mpc^-1) done in 770.1s; 24 remain; elapsed 771.2s
+shard (8)	Compute shard	2026-12-18T17:54:42.7394445Z k 2153/2267 (0.282753 Mpc^-1) done in 776.6s; 23 remain; elapsed 777.4s
+shard (8)	Compute shard	2026-12-18T17:54:49.6477396Z k 2169/2267 (0.285174 Mpc^-1) done in 783.2s; 22 remain; elapsed 784.3s
+shard (8)	Compute shard	2026-12-18T17:54:52.6303448Z k 2185/2267 (0.287595 Mpc^-1) done in 786.6s; 21 remain; elapsed 787.3s
+shard (8)	Compute shard	2026-12-18T17:56:52.6334562Z pulse elapsed=907.3s done=2246/2267 pending=[2248, 2264, 2216, 2232, 2200]
+shard (8)	Compute shard	2026-12-18T18:01:52.6404812Z pulse elapsed=1207.3s done=2246/2267 pending=[2248, 2264, 2216, 2232, 2200]
+shard (8)	Compute shard	2026-12-18T18:06:52.6434420Z pulse elapsed=1507.3s done=2246/2267 pending=[2248, 2264, 2216, 2232, 2200]
+shard (8)	Compute shard	2026-12-18T18:07:43.0976865Z k 2201/2267 (0.290015 Mpc^-1) done in 786.6s; 20 remain; elapsed 1557.7s
+shard (8)	Compute shard	2026-12-18T18:07:54.6764326Z k 2217/2267 (0.292436 Mpc^-1) done in 792.0s; 19 remain; elapsed 1569.3s
+shard (8)	Compute shard	2026-12-18T18:08:02.7235046Z k 2233/2267 (0.294856 Mpc^-1) done in 793.5s; 18 remain; elapsed 1577.4s
+shard (8)	Compute shard	2026-12-18T18:08:12.5108698Z k 2249/2267 (0.297277 Mpc^-1) done in 800.0s; 17 remain; elapsed 1587.1s
+shard (8)	Compute shard	2026-12-18T18:12:12.5131453Z pulse elapsed=1827.2s done=2250/2267 pending=[2264]
+shard (8)	Compute shard	2026-12-18T18:17:12.5159343Z pulse elapsed=2127.2s done=2250/2267 pending=[2264]
+shard (8)	Compute shard	2026-12-18T18:18:03.2223439Z k 2265/2267 (0.299697 Mpc^-1) done in 620.6s; 16 remain; elapsed 2177.9s
+shard (8)	Compute shard	2026-12-18T18:18:03.3456694Z G4 zones: median nfev=1003503, p90=2023337, stable=0/2251, trigger_v2=True; /home/runner/work/Field-Exhale/Field-Exhale/Linux/Данные-КМВ/weyl_zones_dc000_l2708_20261218.json
+shard (8)	Compute shard	2026-12-18T18:18:03.3464011Z Shard complete; full C_l calculation skipped.
+shard (8)	Upload shard checkpoint	﻿2026-12-18T18:18:03.4676312Z ##[group]Run actions/upload-artifact@v4
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:03.4676624Z with:
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:03.4676826Z   name: shard-8
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:03.4677292Z   path: Linux/Данные-КМВ/cmb11b_checkpoint_dc000_l2708_20261218.npz
+shard (8)	Upload shard checkpoint	Linux/Чекпоинт/cmb11b_run_dc000_l2708_20261218_*.md
+shard (8)	Upload shard checkpoint	
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:03.4677909Z   if-no-files-found: warn
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:03.4678149Z   compression-level: 6
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:03.4678373Z   overwrite: false
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:03.4678652Z   include-hidden-files: false
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:03.4678878Z env:
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:03.4679098Z   GIT_DEFAULT_HASH: sha256
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:03.4679332Z   OMP_NUM_THREADS: 1
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:03.4679552Z   OPENBLAS_NUM_THREADS: 1
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:03.4679784Z   MKL_NUM_THREADS: 1
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:03.4680018Z   NSHARDS: 16
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:03.4680287Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:03.4680657Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib/pkgconfig
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:03.4681049Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:03.4681457Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:03.4681833Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:03.4682186Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:03.4682483Z ##[endgroup]
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:03.5933186Z (node:2567) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:03.5933901Z (Use `node --trace-deprecation ...` to show where the warning was created)
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:03.5987479Z Multiple search paths detected. Calculating the least common ancestor of all paths
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:03.6008309Z The least common ancestor is /home/runner/work/Field-Exhale/Field-Exhale/Linux. This will be the root directory of the artifact
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:03.6009572Z With the provided path, there will be 2 files uploaded
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:03.6010637Z Artifact name is valid!
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:03.6011005Z Root directory input is valid!
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:03.9846891Z Beginning upload of artifact content to blob storage
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:04.2421428Z (node:2567) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:05.4162024Z Uploaded bytes 8388608
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:05.6071505Z Uploaded bytes 16777216
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:05.8377164Z Uploaded bytes 25165824
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:05.9036356Z Uploaded bytes 33554432
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:05.9274469Z Uploaded bytes 41943040
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:06.0609544Z Uploaded bytes 50331648
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:06.1725939Z Uploaded bytes 58720256
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:06.3653299Z Uploaded bytes 67108864
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:06.6473769Z Uploaded bytes 75497472
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:06.8716193Z Uploaded bytes 83886080
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:07.0594528Z Uploaded bytes 92274688
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:07.3088554Z Uploaded bytes 100663296
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:07.5979058Z Uploaded bytes 106789850
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:07.6905155Z Finished uploading artifact content to blob storage!
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:07.6906878Z SHA256 digest of uploaded artifact zip is 5ded2bc7f613fd72e58d9512141023d84308f659c6e35634a59e62ff9fa3cf15
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:07.6908761Z Finalizing artifact upload
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:08.0943731Z Artifact shard-8.zip successfully finalized. Artifact ID 17254187479
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:08.0944579Z Artifact shard-8 has been successfully uploaded! Final size is 106789850 bytes. Artifact ID is 17254187479
+shard (8)	Upload shard checkpoint	2026-12-18T18:18:08.0950324Z Artifact download URL: https://github.com/chevig666-jpg/Field-Exhale/actions/runs/50352039693/artifacts/17254187479
+shard (8)	Post Set up Python	﻿2026-12-18T18:18:08.1139702Z Post job cleanup.
+shard (8)	Post Set up Python	2026-12-18T18:18:08.2076426Z (node:2580) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+shard (8)	Post Set up Python	2026-12-18T18:18:08.2077411Z (Use `node --trace-deprecation ...` to show where the warning was created)
+shard (8)	Complete job	﻿2026-12-18T18:18:08.2237052Z Cleaning up orphan processes
+shard (8)	Complete job	2026-12-18T18:18:08.2559266Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/download-artifact@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+merge	Set up job	﻿2026-12-18T18:22:54.4210704Z Current runner version: '2.338.2'
+merge	Set up job	2026-12-18T18:22:54.4235865Z ##[group]Runner Image Provisioner
+merge	Set up job	2026-12-18T18:22:54.4236946Z Hosted Compute Agent
+merge	Set up job	2026-12-18T18:22:54.4237569Z Version: 20261207.648
+merge	Set up job	2026-12-18T18:22:54.4238279Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+merge	Set up job	2026-12-18T18:22:54.4239306Z Build Date: 2026-12-07T12:11:09Z
+merge	Set up job	2026-12-18T18:22:54.4240045Z Worker ID: {2591ec0e-2d7e-480f-959f-2b403f82650a}
+merge	Set up job	2026-12-18T18:22:54.4240893Z Region: northcentralus
+merge	Set up job	2026-12-18T18:22:54.4241512Z Cloud: Azure
+merge	Set up job	2026-12-18T18:22:54.4242070Z ##[endgroup]
+merge	Set up job	2026-12-18T18:22:54.4243448Z ##[group]Operating System
+merge	Set up job	2026-12-18T18:22:54.4244147Z Ubuntu
+merge	Set up job	2026-12-18T18:22:54.4245215Z 26.04.1
+merge	Set up job	2026-12-18T18:22:54.4245757Z LTS
+merge	Set up job	2026-12-18T18:22:54.4246283Z ##[endgroup]
+merge	Set up job	2026-12-18T18:22:54.4246921Z ##[group]Runner Image
+merge	Set up job	2026-12-18T18:22:54.4247545Z Image: ubuntu-26.04
+merge	Set up job	2026-12-18T18:22:54.4248203Z Version: 20261214.36.1
+merge	Set up job	2026-12-18T18:22:54.4249466Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+merge	Set up job	2026-12-18T18:22:54.4251262Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+merge	Set up job	2026-12-18T18:22:54.4252278Z ##[endgroup]
+merge	Set up job	2026-12-18T18:22:54.4253591Z ##[group]GITHUB_TOKEN Permissions
+merge	Set up job	2026-12-18T18:22:54.4255658Z Actions: read
+merge	Set up job	2026-12-18T18:22:54.4256395Z Contents: read
+merge	Set up job	2026-12-18T18:22:54.4257003Z Metadata: read
+merge	Set up job	2026-12-18T18:22:54.4257664Z ##[endgroup]
+merge	Set up job	2026-12-18T18:22:54.4259981Z Secret source: Actions
+merge	Set up job	2026-12-18T18:22:54.4260934Z Cache mode: write
+merge	Set up job	2026-12-18T18:22:54.4261786Z Prepare workflow directory
+merge	Set up job	2026-12-18T18:22:54.4781864Z Prepare all required actions
+merge	Set up job	2026-12-18T18:22:54.4831460Z Getting action download info
+merge	Set up job	2026-12-18T18:22:54.8453914Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+merge	Set up job	2026-12-18T18:22:54.9648160Z Download action repository 'actions/download-artifact@v4' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+merge	Set up job	2026-12-18T18:22:55.2794522Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+merge	Set up job	2026-12-18T18:22:55.4502268Z Complete job name: merge
+merge	Fetch repository (sha256 repo, shallow, sparse)	﻿2026-12-18T18:22:55.5230375Z ##[group]Run git init -q --object-format=sha256 .
+merge	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T18:22:55.5231285Z ^[[36;1mgit init -q --object-format=sha256 .^[[0m
+merge	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T18:22:55.5232035Z ^[[36;1mgit config core.sparseCheckout true^[[0m
+merge	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T18:22:55.5233110Z ^[[36;1mprintf 'Linux/Расчётные-машины/Оптимизация/\nLinux/Данные-КМВ/cmb_bg_*.npz\ntools/\n' > .git/info/sparse-checkout^[[0m
+merge	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T18:22:55.5234277Z ^[[36;1mgit remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"^[[0m
+merge	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T18:22:55.5235223Z ^[[36;1mgit fetch -q --depth=1 --filter=blob:none origin "$GITHUB_SHA"^[[0m
+merge	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T18:22:55.5236028Z ^[[36;1mgit checkout -q FETCH_HEAD^[[0m
+merge	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T18:22:55.5284105Z shell: /usr/bin/bash -e {0}
+merge	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T18:22:55.5284970Z env:
+merge	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T18:22:55.5285456Z   GIT_DEFAULT_HASH: sha256
+merge	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T18:22:55.5286002Z   OMP_NUM_THREADS: 1
+merge	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T18:22:55.5286555Z   OPENBLAS_NUM_THREADS: 1
+merge	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T18:22:55.5287131Z   MKL_NUM_THREADS: 1
+merge	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T18:22:55.5287630Z   NSHARDS: 16
+merge	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T18:22:55.5288095Z ##[endgroup]
+merge	Set up Python	﻿2026-12-18T18:22:56.3639943Z ##[group]Run actions/setup-python@v5
+merge	Set up Python	2026-12-18T18:22:56.3641378Z with:
+merge	Set up Python	2026-12-18T18:22:56.3642415Z   python-version: 3.14
+merge	Set up Python	2026-12-18T18:22:56.3643567Z   check-latest: false
+merge	Set up Python	2026-12-18T18:22:56.3655196Z   token: ***
+merge	Set up Python	2026-12-18T18:22:56.3656269Z   update-environment: true
+merge	Set up Python	2026-12-18T18:22:56.3657492Z   allow-prereleases: false
+merge	Set up Python	2026-12-18T18:22:56.3658981Z   freethreaded: false
+merge	Set up Python	2026-12-18T18:22:56.3660123Z env:
+merge	Set up Python	2026-12-18T18:22:56.3661113Z   GIT_DEFAULT_HASH: sha256
+merge	Set up Python	2026-12-18T18:22:56.3662292Z   OMP_NUM_THREADS: 1
+merge	Set up Python	2026-12-18T18:22:56.3663419Z   OPENBLAS_NUM_THREADS: 1
+merge	Set up Python	2026-12-18T18:22:56.3664570Z   MKL_NUM_THREADS: 1
+merge	Set up Python	2026-12-18T18:22:56.3665633Z   NSHARDS: 16
+merge	Set up Python	2026-12-18T18:22:56.3666635Z ##[endgroup]
+merge	Set up Python	2026-12-18T18:22:56.5204708Z ##[group]Installed versions
+merge	Set up Python	2026-12-18T18:22:56.5281448Z (node:2236) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+merge	Set up Python	2026-12-18T18:22:56.5285673Z (Use `node --trace-deprecation ...` to show where the warning was created)
+merge	Set up Python	2026-12-18T18:22:56.5288144Z Successfully set up CPython (3.14.11)
+merge	Set up Python	2026-12-18T18:22:56.5290961Z ##[endgroup]
+merge	Install pinned dependencies and CAMB	﻿2026-12-18T18:22:56.5545403Z ##[group]Run sudo apt-get update
+merge	Install pinned dependencies and CAMB	2026-12-18T18:22:56.5547226Z ^[[36;1msudo apt-get update^[[0m
+merge	Install pinned dependencies and CAMB	2026-12-18T18:22:56.5549103Z ^[[36;1msudo apt-get install -y gfortran^[[0m
+merge	Install pinned dependencies and CAMB	2026-12-18T18:22:56.5551302Z ^[[36;1mpip install numpy==2.5.5 scipy==1.18.1 camb==2.0.5^[[0m
+merge	Install pinned dependencies and CAMB	2026-12-18T18:22:56.5762021Z shell: /usr/bin/bash -e {0}
+merge	Install pinned dependencies and CAMB	2026-12-18T18:22:56.5763723Z env:
+merge	Install pinned dependencies and CAMB	2026-12-18T18:22:56.5765061Z   GIT_DEFAULT_HASH: sha256
+merge	Install pinned dependencies and CAMB	2026-12-18T18:22:56.5766658Z   OMP_NUM_THREADS: 1
+merge	Install pinned dependencies and CAMB	2026-12-18T18:22:56.5768165Z   OPENBLAS_NUM_THREADS: 1
+merge	Install pinned dependencies and CAMB	2026-12-18T18:22:56.5769923Z   MKL_NUM_THREADS: 1
+merge	Install pinned dependencies and CAMB	2026-12-18T18:22:56.5771373Z   NSHARDS: 16
+merge	Install pinned dependencies and CAMB	2026-12-18T18:22:56.5773124Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.11/x64
+merge	Install pinned dependencies and CAMB	2026-12-18T18:22:56.5776029Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib/pkgconfig
+merge	Install pinned dependencies and CAMB	2026-12-18T18:22:56.5778995Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+merge	Install pinned dependencies and CAMB	2026-12-18T18:22:56.5781597Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+merge	Install pinned dependencies and CAMB	2026-12-18T18:22:56.5784205Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+merge	Install pinned dependencies and CAMB	2026-12-18T18:22:56.5786853Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib
+merge	Install pinned dependencies and CAMB	2026-12-18T18:22:56.5789314Z ##[endgroup]
+merge	Install pinned dependencies and CAMB	2026-12-18T18:22:56.8571765Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+merge	Install pinned dependencies and CAMB	2026-12-18T18:22:56.8856172Z Get:6 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease [3964 B]
+merge	Install pinned dependencies and CAMB	2026-12-18T18:22:56.9195298Z Hit:2 http://azure.archive.ubuntu.com/ubuntu resolute InRelease
+merge	Install pinned dependencies and CAMB	2026-12-18T18:22:56.9232124Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+merge	Install pinned dependencies and CAMB	2026-12-18T18:22:56.9332578Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+merge	Install pinned dependencies and CAMB	2026-12-18T18:22:56.9967355Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+merge	Install pinned dependencies and CAMB	2026-12-18T18:22:57.0717146Z Get:7 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [213 kB]
+merge	Install pinned dependencies and CAMB	2026-12-18T18:22:57.0940100Z Get:8 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [228 kB]
+merge	Install pinned dependencies and CAMB	2026-12-18T18:22:57.1536634Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [1021 kB]
+merge	Install pinned dependencies and CAMB	2026-12-18T18:22:57.1603502Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [228 kB]
+merge	Install pinned dependencies and CAMB	2026-12-18T18:22:57.1669016Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [822 kB]
+merge	Install pinned dependencies and CAMB	2026-12-18T18:22:57.1710345Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [186 kB]
+merge	Install pinned dependencies and CAMB	2026-12-18T18:22:57.1737880Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [147 kB]
+merge	Install pinned dependencies and CAMB	2026-12-18T18:22:57.1773719Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64v3 Packages [34.5 kB]
+merge	Install pinned dependencies and CAMB	2026-12-18T18:22:57.1818761Z Get:15 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [6780 B]
+merge	Install pinned dependencies and CAMB	2026-12-18T18:22:57.1845590Z Get:16 http://azure.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [864 kB]
+merge	Install pinned dependencies and CAMB	2026-12-18T18:22:57.1907561Z Get:17 http://azure.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [189 kB]
+merge	Install pinned dependencies and CAMB	2026-12-18T18:22:57.1943551Z Get:18 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [628 kB]
+merge	Install pinned dependencies and CAMB	2026-12-18T18:22:57.2406033Z Get:19 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe Translation-en [127 kB]
+merge	Install pinned dependencies and CAMB	2026-12-18T18:22:57.2427978Z Get:20 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted Translation-en [144 kB]
+merge	Install pinned dependencies and CAMB	2026-12-18T18:22:57.2450245Z Get:21 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse amd64v3 Packages [44.6 kB]
+merge	Install pinned dependencies and CAMB	2026-12-18T18:22:57.2464446Z Get:22 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [8320 B]
+merge	Install pinned dependencies and CAMB	2026-12-18T18:23:03.0158930Z Fetched 5307 kB in 1s (7974 kB/s)
+merge	Install pinned dependencies and CAMB	2026-12-18T18:23:03.7539991Z Reading package lists...
+merge	Install pinned dependencies and CAMB	2026-12-18T18:23:03.7878905Z Reading package lists...
+merge	Install pinned dependencies and CAMB	2026-12-18T18:23:03.9602429Z Building dependency tree...
+merge	Install pinned dependencies and CAMB	2026-12-18T18:23:03.9609930Z Reading state information...
+merge	Install pinned dependencies and CAMB	2026-12-18T18:23:03.9946933Z gfortran is already the newest version (4:15.2.0-5ubuntu1).
+merge	Install pinned dependencies and CAMB	2026-12-18T18:23:04.0552428Z Solving dependencies...
+merge	Install pinned dependencies and CAMB	2026-12-18T18:23:04.2225834Z 0 upgraded, 0 newly installed, 0 to remove and 51 not upgraded.
+merge	Install pinned dependencies and CAMB	2026-12-18T18:23:07.0611137Z Collecting numpy==2.5.5
+merge	Install pinned dependencies and CAMB	2026-12-18T18:23:07.0964353Z   Downloading numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+merge	Install pinned dependencies and CAMB	2026-12-18T18:23:07.1956148Z Collecting scipy==1.18.1
+merge	Install pinned dependencies and CAMB	2026-12-18T18:23:07.1989281Z   Downloading scipy-1.18.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+merge	Install pinned dependencies and CAMB	2026-12-18T18:23:07.2243017Z Collecting camb==2.0.5
+merge	Install pinned dependencies and CAMB	2026-12-18T18:23:07.2283386Z   Downloading camb-2.0.5-py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (3.3 kB)
+merge	Install pinned dependencies and CAMB	2026-12-18T18:23:07.2459166Z Collecting sympy>=1.0 (from camb==2.0.5)
+merge	Install pinned dependencies and CAMB	2026-12-18T18:23:07.2489338Z   Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+merge	Install pinned dependencies and CAMB	2026-12-18T18:23:07.2628645Z Collecting packaging>=24.2 (from camb==2.0.5)
+merge	Install pinned dependencies and CAMB	2026-12-18T18:23:07.2658897Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+merge	Install pinned dependencies and CAMB	2026-12-18T18:23:07.2866862Z Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.0->camb==2.0.5)
+merge	Install pinned dependencies and CAMB	2026-12-18T18:23:07.2899226Z   Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+merge	Install pinned dependencies and CAMB	2026-12-18T18:23:07.3048370Z Downloading numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+merge	Install pinned dependencies and CAMB	2026-12-18T18:23:07.3583951Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 363.1 MB/s  0:00:00
+merge	Install pinned dependencies and CAMB	2026-12-18T18:23:07.3616178Z Downloading scipy-1.18.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+merge	Install pinned dependencies and CAMB	2026-12-18T18:23:07.4546472Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 387.7 MB/s  0:00:00
+merge	Install pinned dependencies and CAMB	2026-12-18T18:23:07.4596530Z Downloading camb-2.0.5-py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (2.4 MB)
+merge	Install pinned dependencies and CAMB	2026-12-18T18:23:07.4696317Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.4/2.4 MB 271.2 MB/s  0:00:00
+merge	Install pinned dependencies and CAMB	2026-12-18T18:23:07.4728902Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+merge	Install pinned dependencies and CAMB	2026-12-18T18:23:07.4780925Z Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+merge	Install pinned dependencies and CAMB	2026-12-18T18:23:07.4966807Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 368.7 MB/s  0:00:00
+merge	Install pinned dependencies and CAMB	2026-12-18T18:23:07.5001514Z Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+merge	Install pinned dependencies and CAMB	2026-12-18T18:23:07.5053629Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 88.9 MB/s  0:00:00
+merge	Install pinned dependencies and CAMB	2026-12-18T18:23:07.7554865Z Installing collected packages: mpmath, sympy, packaging, numpy, scipy, camb
+merge	Install pinned dependencies and CAMB	2026-12-18T18:23:24.9474281Z 
+merge	Install pinned dependencies and CAMB	2026-12-18T18:23:24.9488046Z Successfully installed camb-2.0.5 mpmath-1.3.0 numpy-2.5.5 packaging-26.4 scipy-1.18.1 sympy-1.14.0
+merge	Download shards	﻿2026-12-18T18:23:25.0440989Z ##[group]Run actions/download-artifact@v4
+merge	Download shards	2026-12-18T18:23:25.0441331Z with:
+merge	Download shards	2026-12-18T18:23:25.0441538Z   path: shards
+merge	Download shards	2026-12-18T18:23:25.0441751Z   pattern: shard-*
+merge	Download shards	2026-12-18T18:23:25.0441970Z   merge-multiple: false
+merge	Download shards	2026-12-18T18:23:25.0442221Z   repository: chevig666-jpg/Field-Exhale
+merge	Download shards	2026-12-18T18:23:25.0442494Z   run-id: 50352039693
+merge	Download shards	2026-12-18T18:23:25.0442724Z env:
+merge	Download shards	2026-12-18T18:23:25.0442931Z   GIT_DEFAULT_HASH: sha256
+merge	Download shards	2026-12-18T18:23:25.0443166Z   OMP_NUM_THREADS: 1
+merge	Download shards	2026-12-18T18:23:25.0443395Z   OPENBLAS_NUM_THREADS: 1
+merge	Download shards	2026-12-18T18:23:25.0443623Z   MKL_NUM_THREADS: 1
+merge	Download shards	2026-12-18T18:23:25.0443830Z   NSHARDS: 16
+merge	Download shards	2026-12-18T18:23:25.0444102Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.11/x64
+merge	Download shards	2026-12-18T18:23:25.0444535Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib/pkgconfig
+merge	Download shards	2026-12-18T18:23:25.0444952Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+merge	Download shards	2026-12-18T18:23:25.0445327Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+merge	Download shards	2026-12-18T18:23:25.0445731Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+merge	Download shards	2026-12-18T18:23:25.0446308Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib
+merge	Download shards	2026-12-18T18:23:25.0446630Z ##[endgroup]
+merge	Download shards	2026-12-18T18:23:25.2077379Z (node:2423) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+merge	Download shards	2026-12-18T18:23:25.2079037Z (Use `node --trace-deprecation ...` to show where the warning was created)
+merge	Download shards	2026-12-18T18:23:25.3587826Z Found 3 artifact(s)
+merge	Download shards	2026-12-18T18:23:25.3588849Z Filtering artifacts by pattern 'shard-*'
+merge	Download shards	2026-12-18T18:23:25.3618177Z Preparing to download the following artifacts:
+merge	Download shards	2026-12-18T18:23:25.3619452Z - shard-9 (ID: 17254578372, Size: 106726597, Expected Digest: sha256:8d30ec738930d06e38ff5339af17f69d6a74c52921abfdb8bf88f2e3bd8147d7)
+merge	Download shards	2026-12-18T18:23:25.3620855Z - shard-8 (ID: 17254187479, Size: 106789850, Expected Digest: sha256:5ded2bc7f613fd72e58d9512141023d84308f659c6e35634a59e62ff9fa3cf15)
+merge	Download shards	2026-12-18T18:23:25.3622205Z - shard-7 (ID: 17253373990, Size: 106726640, Expected Digest: sha256:c2f15cdaa61f07b08465670ed55851c4dbf3bc5a2c298fcb22f98045f4db0e20)
+merge	Download shards	2026-12-18T18:23:25.5367386Z Redirecting to blob download url: https://productionresultssa30.blob.core.windows.net/actions-results/b069d8d1-01d5-47a4-a28b-586a3f73a97b/workflow-job-run-e4437f85-e9df-5649-9acf-dea324be64bf/artifacts/81dd70723e115fb0f7c490925a1b5229e06017e582889059e6a9b2e8dfff29e9.zip
+merge	Download shards	2026-12-18T18:23:25.5369795Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/shards/shard-9
+merge	Download shards	2026-12-18T18:23:25.6203154Z Redirecting to blob download url: https://productionresultssa30.blob.core.windows.net/actions-results/b069d8d1-01d5-47a4-a28b-586a3f73a97b/workflow-job-run-b04c882c-d246-56ce-961b-752157493b5c/artifacts/5f7b06fe481e1711ed5102610e757a56c7deaced1a33475f52770811b8cbc8fc.zip
+merge	Download shards	2026-12-18T18:23:25.6205453Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/shards/shard-8
+merge	Download shards	2026-12-18T18:23:25.6220309Z Redirecting to blob download url: https://productionresultssa30.blob.core.windows.net/actions-results/b069d8d1-01d5-47a4-a28b-586a3f73a97b/workflow-job-run-1f4f3c11-e66f-5aa6-a638-3e6dbce00f1a/artifacts/2438493f0412194e65da7951c621c65912027720770d9f2eef104fe35e32faa1.zip
+merge	Download shards	2026-12-18T18:23:25.6222968Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/shards/shard-7
+merge	Download shards	2026-12-18T18:23:25.7675214Z (node:2423) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+merge	Download shards	2026-12-18T18:23:28.4969240Z SHA256 digest of downloaded artifact is c2f15cdaa61f07b08465670ed55851c4dbf3bc5a2c298fcb22f98045f4db0e20
+merge	Download shards	2026-12-18T18:23:28.4970297Z Artifact download completed successfully.
+merge	Download shards	2026-12-18T18:23:28.6234579Z SHA256 digest of downloaded artifact is 5ded2bc7f613fd72e58d9512141023d84308f659c6e35634a59e62ff9fa3cf15
+merge	Download shards	2026-12-18T18:23:28.6235772Z Artifact download completed successfully.
+merge	Download shards	2026-12-18T18:23:28.6987238Z SHA256 digest of downloaded artifact is 8d30ec738930d06e38ff5339af17f69d6a74c52921abfdb8bf88f2e3bd8147d7
+merge	Download shards	2026-12-18T18:23:28.6988846Z Artifact download completed successfully.
+merge	Download shards	2026-12-18T18:23:28.6989357Z Total of 3 artifact(s) downloaded
+merge	Download shards	2026-12-18T18:23:28.6994791Z Download artifact has finished successfully
+merge	Merge checkpoints and finish C_l	﻿2026-12-18T18:23:28.7190089Z ##[group]Run NK=$(python3 -c "import numpy as np,sys; print(len(np.load(sys.argv[1])))" "Linux/Расчётные-машины/Оптимизация/$GRID")
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7191546Z ^[[36;1mNK=$(python3 -c "import numpy as np,sys; print(len(np.load(sys.argv[1])))" "Linux/Расчётные-машины/Оптимизация/$GRID")^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7192490Z ^[[36;1mif [ -z "$ISTOP" ]; then ISTOP="$NK"; fi^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7193213Z ^[[36;1mmapfile -t CKPTS < <(find shards -name "cmb11b_checkpoint_*.npz" | sort)^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7193951Z ^[[36;1mecho "checkpoint files: ${#CKPTS[@]}"^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7194470Z ^[[36;1mprintf '%s\n' "${CKPTS[@]}"^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7195012Z ^[[36;1mpython3 tools/merge_checkpoint_shards.py \^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7195922Z ^[[36;1m  --output "Linux/Данные-КМВ/cmb11b_checkpoint_${TAG}.npz" \^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7196585Z ^[[36;1m  --expect-tag "$TAG" \^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7197143Z ^[[36;1m  --expect-start "$ISTART" --expect-stop "$ISTOP" \^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7197716Z ^[[36;1m  "${CKPTS[@]}"^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7198204Z ^[[36;1mcd "Linux/Расчётные-машины/Оптимизация"^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7198955Z ^[[36;1mif [ "$ISTART" = "0" ] && [ "$ISTOP" = "$NK" ]; then^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7199498Z ^[[36;1m  RANGE=""^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7199864Z ^[[36;1melse^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7200387Z ^[[36;1m  RANGE="--index-start $ISTART --index-stop $ISTOP --index-step 1"^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7201017Z ^[[36;1mfi^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7201334Z ^[[36;1mEXCL=""^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7201696Z ^[[36;1mif [ -n "$EXCLUDE" ]; then^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7202288Z ^[[36;1m  for i in ${EXCLUDE//,/ }; do EXCL="$EXCL --exclude-index $i"; done^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7202892Z ^[[36;1mfi^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7203225Z ^[[36;1mMODEARG=""^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7203693Z ^[[36;1mif [ -n "$NMODE" ]; then MODEARG="--num-mode $NMODE"; fi^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7204270Z ^[[36;1mpython3 cmb11b_cl.py \^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7204701Z ^[[36;1m  --grid-file "$GRID" \^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7205173Z ^[[36;1m  --tag "$TAG" --bg-tag "$BG" $PHYS \^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7205735Z ^[[36;1m  --lmax "$LMAX" --workers 1 --solver LSODA \^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7206298Z ^[[36;1m  $MODEARG $JAC --point-retries 2 \^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7206922Z ^[[36;1m  --n-uniform "$NUNIFORM" --ztc "$ZTC" --a-start "$ASTART" \^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7207646Z ^[[36;1m  $RANGE --no-sync $EXCL^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7260778Z shell: /usr/bin/bash -e {0}
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7261200Z env:
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7261544Z   GIT_DEFAULT_HASH: sha256
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7261974Z   OMP_NUM_THREADS: 1
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7262361Z   OPENBLAS_NUM_THREADS: 1
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7262755Z   MKL_NUM_THREADS: 1
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7263111Z   NSHARDS: 16
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7263579Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.11/x64
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7264335Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib/pkgconfig
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7265099Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7265786Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7266469Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7267145Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7267717Z   TAG: dc000_l2708_20261218
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7268158Z   GRID: grid_step1_khybrid_lowk_k03_2267.npy
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7268790Z   ZTC: 20000
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7269104Z   ASTART: 1e-6
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7269438Z   LMAX: 2708
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7269747Z   NUNIFORM: 10000
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7270102Z   BG: family_m09_dc000_ai1e8
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7270502Z   PHYS: --physical-bg
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7270880Z   NMODE: cand_R9_tc1e11
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7271249Z   JAC: --jac-sparse
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7271596Z   EXCLUDE: 
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7271899Z   ISTART: 0
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7272205Z   ISTOP: 
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.7272509Z ##[endgroup]
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.8301664Z checkpoint files: 3
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.8302761Z shards/shard-7/Данные-КМВ/cmb11b_checkpoint_dc000_l2708_20261218.npz
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.8304102Z shards/shard-8/Данные-КМВ/cmb11b_checkpoint_dc000_l2708_20261218.npz
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:28.8304909Z shards/shard-9/Данные-КМВ/cmb11b_checkpoint_dc000_l2708_20261218.npz
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:29.0561061Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 2250 done, 2250 new, 2250 total
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:29.2324683Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 2251 done, 9 new, 2259 total
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:29.3826002Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 2250 done, 8 new, 2267 total
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:29.5869434Z merged: Linux/Данные-КМВ/cmb11b_checkpoint_dc000_l2708_20261218.npz (2267 rows)
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:30.6465121Z omalauncher не найден: зеркало журнала и чекпоинтов на телефон выключено
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:30.8894216Z TT start: 0/2267 k remain; 1 workers; checkpoint=/home/runner/work/Field-Exhale/Field-Exhale/Linux/Данные-КМВ/cmb11b_checkpoint_dc000_l2708_20261218.npz; requested indices=[]
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:31.0952198Z G4 zones: median nfev=1010537, p90=2041702, stable=0/2267, trigger_v2=True; /home/runner/work/Field-Exhale/Field-Exhale/Linux/Данные-КМВ/weyl_zones_dc000_l2708_20261218.json
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7133234Z TT 30-1500: max |Δ/T| = 4.7302%
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7133855Z EE 30-1500: max |Δ/T| = 10.6382%
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7134321Z TE 30-1500: corr = 0.9997; max |Δ|/max|CAMB| = 2.2697%
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7134680Z 
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7135009Z  l    TT own     TT CAMB    ratio    EE own     EE CAMB    ratio    TE own     TE CAMB    ratio
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7135881Z     2  1.1303e+03  1.0970e+03   1.0304   3.3503e-02  3.3319e-02   1.0055   2.7026e+00  2.7580e+00   0.9799
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7136806Z     5  1.9147e+02  1.8631e+02   1.0277   4.4714e-03  4.5901e-03   0.9741   4.8363e-01  4.8559e-01   0.9960
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7137707Z    10  4.8310e+01  4.7148e+01   1.0247   1.6488e-04  1.6628e-04   0.9916   4.7893e-02  4.7341e-02   1.0116
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7138660Z    20  1.3741e+01  1.3655e+01   1.0063   7.7093e-05  7.5006e-05   1.0278   1.9383e-02  1.9158e-02   1.0117
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7139470Z    30  7.2416e+00  7.1952e+00   1.0064   1.4571e-04  1.4214e-04   1.0252   1.2791e-02  1.2570e-02   1.0176
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7140229Z    50  3.5787e+00  3.5514e+00   1.0077   2.9535e-04  2.8947e-04   1.0203   1.0054e-03  1.2706e-03   0.7913
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7141015Z    80  2.1064e+00  2.0935e+00   1.0062   4.5753e-04  4.5053e-04   1.0155  -1.0679e-02 -1.0498e-02   1.0172
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7141811Z   100  1.7215e+00  1.7130e+00   1.0050   4.8535e-04  4.7908e-04   1.0131  -1.4793e-02 -1.4526e-02   1.0183
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7142704Z   150  1.2522e+00  1.2427e+00   1.0076   3.0346e-04  3.0452e-04   0.9965  -1.2985e-02 -1.2984e-02   1.0001
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7143576Z   200  8.9801e-01  8.9709e-01   1.0010   1.0588e-04  1.0591e-04   0.9997  -2.3182e-03 -2.5643e-03   0.9040
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7144474Z   250  5.5977e-01  5.6490e-01   0.9909   2.4679e-04  2.3368e-04   1.0561   6.5989e-03  6.3901e-03   1.0327
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7145344Z   300  2.9068e-01  2.9571e-01   0.9830   6.5540e-04  6.3213e-04   1.0368   8.5404e-03  8.5133e-03   1.0032
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7145966Z   400  6.9167e-02  6.9985e-02   0.9883   8.8051e-04  8.8141e-04   0.9990  -6.8063e-05  1.4936e-04  -0.4557
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7146539Z   500  6.3230e-02  6.2389e-02   1.0135   2.0881e-04  2.1993e-04   0.9495  -1.5575e-03 -1.6406e-03   0.9493
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7147092Z   600  3.9670e-02  4.0420e-02   0.9814   3.5058e-04  3.2837e-04   1.0677   6.0289e-04  6.0335e-04   0.9992
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7147637Z   700  2.3980e-02  2.3659e-02   1.0136   4.9888e-04  5.0214e-04   0.9935  -1.2720e-03 -1.1739e-03   1.0836
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7148169Z   800  2.5367e-02  2.5177e-02   1.0075   1.5020e-04  1.6145e-04   0.9303  -9.2728e-04 -1.0149e-03   0.9137
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7148991Z   900  1.5080e-02  1.5663e-02   0.9627   1.8661e-04  1.7189e-04   1.0856   4.8990e-04  4.6493e-04   1.0537
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7149537Z  1000  6.5509e-03  6.6468e-03   0.9856   2.7978e-04  2.8138e-04   0.9943  -1.5772e-04 -9.4801e-05   1.6637
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7150458Z  1200  4.6974e-03  4.8621e-03   0.9661   7.3809e-05  6.7333e-05   1.0962   4.1639e-05  2.4892e-05   1.6728
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7151047Z  1500  1.9866e-03  2.0769e-03   0.9565   3.2811e-05  3.0239e-05   1.0851   1.2987e-05 -1.3410e-06  -9.6845
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7151376Z 
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7151671Z --- G1 (приращение, l>=500) ---
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7152255Z TT: max|Δours−ΔCAMB|/C_unl = 2.3236%
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7152818Z EE: max|Δours−ΔCAMB|/C_unl = 6.2676%
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7153306Z --- G2 (отношение приращений, l>=1000) ---
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7153790Z TT: max|Δours/ΔCAMB−1| = 122544.1955%
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7154281Z EE: max|Δours/ΔCAMB−1| = 11519.3361%
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7155006Z --- G3 (TE) ---
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7155572Z TE: max|Δours−ΔCAMB| / max|ΔCAMB| = 9.8555%; max|Δ| = 6.623e-06 uK^2
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7156437Z TE нули: у CAMB 11 в 30<l<2400, у нас 11; max Δl = 10.56 при l=1512, медиана Δl = 5.91
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7157042Z --- C_L^phiphi: ours/CAMB ---
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7157509Z   L=    2   8.4559e-09   8.6579e-09    0.9767
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7157979Z   L=    5   5.2856e-10   5.4077e-10    0.9774
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7158441Z   L=   10   5.3424e-11   5.4546e-11    0.9794
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7159153Z   L=   30   9.7497e-13   9.9230e-13    0.9825
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7159611Z   L=  100   5.9687e-15   6.0736e-15    0.9827
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7160048Z   L=  300   2.5861e-17   2.6463e-17    0.9773
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7160481Z   L= 1000   2.9942e-20   3.3072e-20    0.9054
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.7160925Z   L= 2000   3.0389e-22   5.2895e-22    0.5745
+merge	Merge checkpoints and finish C_l	2026-12-18T18:23:49.8787742Z saved: /home/runner/work/Field-Exhale/Field-Exhale/Linux/Данные-КМВ/cmb11b_cl_dc000_l2708_20261218.npz
+merge	Upload final products	﻿2026-12-18T18:23:49.9733819Z ##[group]Run actions/upload-artifact@v4
+merge	Upload final products	2026-12-18T18:23:49.9734150Z with:
+merge	Upload final products	2026-12-18T18:23:49.9734386Z   name: final-dc000_l2708_20261218
+merge	Upload final products	2026-12-18T18:23:49.9735233Z   path: Linux/Данные-КМВ/cmb11b_cl_dc000_l2708_20261218.npz
+merge	Upload final products	Linux/Данные-КМВ/cmb11b_checkpoint_dc000_l2708_20261218.npz
+merge	Upload final products	Linux/Данные-КМВ/weyl_zones_dc000_l2708_20261218.json
+merge	Upload final products	Linux/Чекпоинт/cmb11b_run_dc000_l2708_20261218_*.md
+merge	Upload final products	
+merge	Upload final products	2026-12-18T18:23:49.9736088Z   if-no-files-found: warn
+merge	Upload final products	2026-12-18T18:23:49.9736353Z   compression-level: 6
+merge	Upload final products	2026-12-18T18:23:49.9736601Z   overwrite: false
+merge	Upload final products	2026-12-18T18:23:49.9736845Z   include-hidden-files: false
+merge	Upload final products	2026-12-18T18:23:49.9737108Z env:
+merge	Upload final products	2026-12-18T18:23:49.9737314Z   GIT_DEFAULT_HASH: sha256
+merge	Upload final products	2026-12-18T18:23:49.9737569Z   OMP_NUM_THREADS: 1
+merge	Upload final products	2026-12-18T18:23:49.9737807Z   OPENBLAS_NUM_THREADS: 1
+merge	Upload final products	2026-12-18T18:23:49.9738047Z   MKL_NUM_THREADS: 1
+merge	Upload final products	2026-12-18T18:23:49.9738274Z   NSHARDS: 16
+merge	Upload final products	2026-12-18T18:23:49.9738789Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.11/x64
+merge	Upload final products	2026-12-18T18:23:49.9739271Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib/pkgconfig
+merge	Upload final products	2026-12-18T18:23:49.9739762Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+merge	Upload final products	2026-12-18T18:23:49.9740166Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+merge	Upload final products	2026-12-18T18:23:49.9740578Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+merge	Upload final products	2026-12-18T18:23:49.9740995Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib
+merge	Upload final products	2026-12-18T18:23:49.9741341Z ##[endgroup]
+merge	Upload final products	2026-12-18T18:23:50.1459575Z (node:2458) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+merge	Upload final products	2026-12-18T18:23:50.1460397Z (Use `node --trace-deprecation ...` to show where the warning was created)
+merge	Upload final products	2026-12-18T18:23:50.1543326Z Multiple search paths detected. Calculating the least common ancestor of all paths
+merge	Upload final products	2026-12-18T18:23:50.1547009Z The least common ancestor is /home/runner/work/Field-Exhale/Field-Exhale/Linux. This will be the root directory of the artifact
+merge	Upload final products	2026-12-18T18:23:50.1547875Z With the provided path, there will be 4 files uploaded
+merge	Upload final products	2026-12-18T18:23:50.1552219Z Artifact name is valid!
+merge	Upload final products	2026-12-18T18:23:50.1553111Z Root directory input is valid!
+merge	Upload final products	2026-12-18T18:23:50.3877285Z Beginning upload of artifact content to blob storage
+merge	Upload final products	2026-12-18T18:23:50.7244236Z (node:2458) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+merge	Upload final products	2026-12-18T18:23:51.0830680Z Uploaded bytes 8388608
+merge	Upload final products	2026-12-18T18:23:51.4814589Z Uploaded bytes 16777216
+merge	Upload final products	2026-12-18T18:23:51.5407550Z Uploaded bytes 25165824
+merge	Upload final products	2026-12-18T18:23:51.7957661Z Uploaded bytes 33554432
+merge	Upload final products	2026-12-18T18:23:52.0999009Z Uploaded bytes 41943040
+merge	Upload final products	2026-12-18T18:23:52.4228804Z Uploaded bytes 50331648
+merge	Upload final products	2026-12-18T18:23:52.7340997Z Uploaded bytes 58720256
+merge	Upload final products	2026-12-18T18:23:53.0444957Z Uploaded bytes 67108864
+merge	Upload final products	2026-12-18T18:23:53.2886682Z Uploaded bytes 75497472
+merge	Upload final products	2026-12-18T18:23:53.5843728Z Uploaded bytes 83886080
+merge	Upload final products	2026-12-18T18:23:53.8915132Z Uploaded bytes 92274688
+merge	Upload final products	2026-12-18T18:23:54.2634084Z Uploaded bytes 100663296
+merge	Upload final products	2026-12-18T18:23:54.5054759Z Uploaded bytes 109051904
+merge	Upload final products	2026-12-18T18:23:54.8307739Z Uploaded bytes 117440512
+merge	Upload final products	2026-12-18T18:23:55.0944124Z Uploaded bytes 125829120
+merge	Upload final products	2026-12-18T18:23:55.3723502Z Uploaded bytes 134217728
+merge	Upload final products	2026-12-18T18:23:55.6935803Z Uploaded bytes 142606336
+merge	Upload final products	2026-12-18T18:23:56.0421419Z Uploaded bytes 150994944
+merge	Upload final products	2026-12-18T18:23:56.3584521Z Uploaded bytes 159383552
+merge	Upload final products	2026-12-18T18:23:56.5489583Z Uploaded bytes 167772160
+merge	Upload final products	2026-12-18T18:23:56.8665137Z Uploaded bytes 176160768
+merge	Upload final products	2026-12-18T18:23:57.2541589Z Uploaded bytes 184549376
+merge	Upload final products	2026-12-18T18:23:57.4841026Z Uploaded bytes 192937984
+merge	Upload final products	2026-12-18T18:23:57.7462342Z Uploaded bytes 201326592
+merge	Upload final products	2026-12-18T18:23:58.0637400Z Uploaded bytes 209715200
+merge	Upload final products	2026-12-18T18:23:58.2372925Z Uploaded bytes 215912624
+merge	Upload final products	2026-12-18T18:23:58.2857760Z Finished uploading artifact content to blob storage!
+merge	Upload final products	2026-12-18T18:23:58.2861501Z SHA256 digest of uploaded artifact zip is e7776bcc46045a3d1c3f2fbecceda0681606c36bb415db0b5bbe4d847740dcac
+merge	Upload final products	2026-12-18T18:23:58.2863501Z Finalizing artifact upload
+merge	Upload final products	2026-12-18T18:23:58.6786561Z Artifact final-dc000_l2708_20261218.zip successfully finalized. Artifact ID 17253968110
+merge	Upload final products	2026-12-18T18:23:58.6787439Z Artifact final-dc000_l2708_20261218 has been successfully uploaded! Final size is 215912624 bytes. Artifact ID is 17253968110
+merge	Upload final products	2026-12-18T18:23:58.6794606Z Artifact download URL: https://github.com/chevig666-jpg/Field-Exhale/actions/runs/50352039693/artifacts/17253968110
+merge	Post Set up Python	﻿2026-12-18T18:23:58.7051952Z Post job cleanup.
+merge	Post Set up Python	2026-12-18T18:23:58.8277265Z (node:2472) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+merge	Post Set up Python	2026-12-18T18:23:58.8278098Z (Use `node --trace-deprecation ...` to show where the warning was created)
+merge	Complete job	﻿2026-12-18T18:23:58.8458237Z Cleaning up orphan processes
+merge	Complete job	2026-12-18T18:23:58.8891890Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/download-artifact@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
