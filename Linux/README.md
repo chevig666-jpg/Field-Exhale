@@ -4,7 +4,7 @@ The canon and the numerical reports are in Russian; this page is the English
 map of the directory. Directory names are Russian and are reproduced verbatim.
 
 <!-- СТАТУС:НАЧАЛО -->
-**Status:** work in progress · canon **2.17** · 2026-12-18
+**Status:** work in progress · canon **2.18** · 2026-12-18
 <!-- СТАТУС:КОНЕЦ -->
 
 | Folder | Contents |

@@ -1,6 +1,6 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.17, 18.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 2.18, 18.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -1667,6 +1667,115 @@ is not edited after the fact. The decision on G2 EE is the user's:
 either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
+
+2.18 — 18.12.2026: the dc=0 control is closed on the full block `2267/2267` and
+the `71/71` tail; P1-dc0 PASS on the full 2267 rows; the official lensed χ²
+verdict `PASS` (`Δχ²` full `−656.819644`, linear `−433.120203`, nonlinear
+`−219.299301`, `lmax≤1500 −569.903281` with no threshold); P3 PASS, A/B
+validation PASS; P2 failed forever; P1-family
+`NOT_APPLICABLE_NO_SAME_PHYSICS_CAMB_REF`; criterion 4 is closed in the wording
+"compatibility, not proof". The thresholds, 50-bands, domains, 613 bins, the
+definitions of P1–P3 and the references were not changed.
+
+**The dc=0 block (run `50352039693`).** ✅ `success` 18.12.2026
+18:24:00 UTC: shards 7, 8, 9 and `merge` — `success`, block
+`2267/2267`, `excluded=[]`, `TH/EH/PH` finite, no zero rows, `ks`
+bitwise equal to the grid. Metadata: `solver=cand_R9_tc1e11`,
+`lmax=2708`, `n_uniform=10000`,
+`a_tc=4.999750012499375·10⁻⁵`, `a_start=10⁻⁶`,
+`cmb_sha256=ded97d94…`, `bg_sha256=5fb6e479…`,
+`grid_sha256=581b22d5…`; full log 1541 lines sha256
+`a5d40de6…`. Artifact `final-dc000_l2708_20261218`: checkpoint
+`cmb11b_checkpoint_dc000_l2708_20261218.npz` (147,326,863 B, sha256
+`bf409ad5…`), block product without the tail
+`cmb11b_cl_dc000_l2708_20261218.npz` (147,731,362 B, sha256
+`94e67e2c…`), `weyl_zones_dc000_l2708_20261218.json` (sha256
+`be653eca…`), run-md sha256 `3d6dd401…`.
+
+**The dc=0 tail (run `50360907850`).** ✅ 16/16 `tail-shard` jobs —
+`success` (last at 20:04:14 UTC); merge attempt 1 — `failure` due to a
+GitHub network error (`Failed to connect to github.com port 443 after
+60 ms`, exit 128), not because of physics; only the merge was rerun
+(`gh run rerun 50360907850 --failed`), attempt 2 (`databaseId
+155423047847`) — `success` 20:07:22 UTC, run completed 20:07:23 UTC.
+Tail `71/71` (`k=0.309136…2.524460`, `Δln k=0.03`,
+`LMAX(k)=max(120, ceil(1.3·k·η_rec))`, merge without
+`--allow-incomplete`). Final artifact
+`final-dc000_l2708_tail_20261218`: `cmb11b_cl_dc000_l2708_20261218.npz`
+(149,269,854 B, sha256
+`2ab5ecd691daf5c930260cb41f27fc650d9ec7e30c27562ea6cebb2c50147302`),
+tail checkpoint `cmb11b_checkpoint_dc000_l2708_tail_20261218.npz`
+(4,620,776 B, sha256 `b4032867…`), run-md sha256 `168c6d71…`;
+`nk=2267`, `lmax=2708`, `lmax_lensed=2508`,
+`tail_tag=dc000_l2708_tail_20261218`, `tail_sha256=b4032867…`,
+`excluded=[]`, `PH_tail.shape=(71,2707)`. Full logs:
+`логи_20261218/run_50360907850_full.log` (3276 lines, sha256
+`1d9e9c38…`) and `…_attempt2_full.log` (3672 lines, sha256
+`6849d2d1…`); merge rerun log sha256 `ae6b2ae2…`.
+
+**P1-dc0 — PASS.** `check_dc000_product_20261217.py` (sha256
+`52cdb9a7…`), JSON `dc0_check_product_20261218.json` (sha256
+`393130d2…`), log sha256 `4f205aec…`: `problems=[]`,
+`formula_rel_diff=6.661338147750939·10⁻¹⁶`, `block_done=2267`.
+Against the same-physics CAMB reference
+`camb_linear_ref_dc000_l2508_20261217.npz` (sha256 `52126116…`, md5
+`d0227d22…`) on the full 2267 rows with no exclusions: `D1` `0.368102%`
+(threshold `0.5%`), `D2` `0.042900%` (threshold `1.0%`), pointwise
+`0.495688%` (low, threshold `1.0%`) and `0.047089%` (high, threshold
+`1.5%`), maximum at `L=502`; `R_2500=0.99952911 ∈ [0.99;1.005]`; 5 sign
+changes (`L=229,268,337,561,2215`); `failed_bands=[]`. The diagnostic
+variant with `[87,88,89]` excluded — `numeric_pass=false`
+(`D1=1.807228%` in the band `[2,50)`, `pt_low=2.514228%` at `L=2`,
+6 sign changes); this is not the main verdict. **P1-family** —
+`NOT_APPLICABLE_NO_SAME_PHYSICS_CAMB_REF`
+(`p1_family_camb_applicable=false`): for `δc=0.06` there is no admissible
+same-physics CAMB reference; the defective historical
+`camb_linear_ref_family_l2508_20261216.npz` (sha256 `4f2a6028…`,
+actually ΛCDM `w=−1`) is not rewritten.
+
+**The official χ² verdict — PASS.** `lensed_chi2_verdict_20261217.py`
+(sha256 `225e99b2…`), started 20:10:13 UTC: `final_code=PASS`,
+JSON `lensed_chi2_verdict_20261218.json` (sha256 `6435e89e…`), log
+sha256 `92d4d380…`; family product
+`cmb11b_cl_family_l2708_20261216_r2.npz` (sha256 `1a29aab6…`), inputs
+verified. χ² over `plik_lite_v22_TTTEEE` (613 bins, full covariance,
+`dof=613`) against the frozen control of the same pipeline `GR,NL`
+(`χ²=1278.097187`):
+
+| domain | bins | χ²(A) | Δχ² = χ²(A)−χ²(GR,NL) | PASS/TENSION thresholds | status |
+|---|---:|---:|---:|---|---|
+| `full_613` | 613 | 621.277544 | **−656.819644** | +88 / +175 | **PASS** |
+| `linear_lmax_le_1000` | 342 | 288.683415 | **−433.120203** | +65 / +131 | **PASS** |
+| `nonlinear_lmax_gt_1000` | 271 | 330.795706 | **−219.299301** | +58 / +116 | **PASS** |
+| `lmax_le_1500` | 507 | 492.957840 | **−569.903281** | no threshold | **NO_THRESHOLD** |
+
+`χ²(A)/613=1.013503`, `rms_pull=0.970947`, `max|pull|=3.393679`
+(TT bin 54, `l=464`); TT block `237.565/Δ−305.336`, TE
+`195.532/Δ−232.518`, EE `195.442/Δ−110.628`; bands 30–500
+`153.586/Δ−56.482`, 501–800 `99.457/Δ−152.823`, 801–1500
+`241.373/Δ−369.747`, 1501–2508 `124.314/Δ−72.343`. Flags:
+`preference_family_over_GR_full_lt_-175=true`, `p1_numeric_pass=true`,
+`p1_dc0_numeric_pass=true`, `p1_family_camb_applicable=false`,
+`p2_numeric_pass=false`, `p3_pass=true`, `ab_ok=true`,
+`ab_operator_ok=true`, `ab_chi2_robustness_ok=true`,
+`ee_rule_trigger=false`. P3 PASS (`α_lensed` TT `+0.7342%`, EE
+`+0.7400%`, within `[0.64;0.84]%`, local windows agree); A/B
+`ab_ok=true`: operator `GR_lin` TT `0.01684%`/EE `0.01803%`/TE
+`0.00107%`, `CAMB_family_linear_input` TT `0.01699%`/EE `0.01813%`/TE
+`0.00109%` (threshold `0.5%`), χ² statuses of A/B agree in all domains,
+`EE_rule_trigger=false`; the old multiplicative metric (EE
+`0.91063% > 0.5%`) is a diagnostic; `Δχ²(B)−Δχ²(A)`: full `−31.6056`,
+linear `+2.2928`, nonlinear `−33.9977`, lmax≤1500 `−15.6017`.
+**P2** — `p2_numeric_pass=false` forever: TT PASS (`D1`
+`pt_max 0.7462%@383`, band `0.0582%`; `D2` `pt_max 0.2508%@1065`,
+band `0.0691%`), EE special PASS (`D1` `0.9783%@243`, band
+`0.3369%`; `D2` `0.2322%@1764`, band `0.1548%`), TE PASS false
+(`D1 2.0696%`, `D2 0.4195%`, 2 sign mismatches; zeros `11/11`,
+`max|Δα|=0.0674%` from `α_TT`). The verdict wording — "the model
+survives the strongest available CMB test; compatibility, not proof".
+The paper caveat: comparison in the linear approximation, nonlinear
+lensing not included (hybrid A with the GR nonlinear kernel; the linear
+prediction B at `l>1000` failed). Criterion 4 is closed.
 
 2.17 — 18.12.2026: run `50025797528` of the dc=0 control ended in `failure`
 (9/16 shards, 21 indices, `Factor is exactly singular` in Radau); the cause is
@@ -3805,21 +3914,18 @@ versus 1.2116). The first α is discarded as a bug, not a signal; an exact
 spectrum and no δc = 0 control on the family background. The peak shift
 is a geometry diagnostic, not a closure.
 
-### 2.13-septima. The family block 2708 r2, the lensed spectrum and χ²: first pass (16–17.12.2026)
+### 2.13-septima. The family block 2708 r2, the lensed spectrum and χ²: the dc=0 control and the official verdict (16–18.12.2026)
 
 **Status.** ✅ canon: G4-r2 PASS (16.12.2026 20:37:53 UTC), the product
 2708 r2 with the 71/71 tail, separate linear `C_φφ`, G1/G2-chain/G3
-on the linear reference `@2508`, P1 and A/B amendments. ⚠️ first pass,
-not canon: the lensed χ², P1–P3, the preliminary check of the new
-verdict script. ⏳ in progress: the dc=0 control — run `50025797528` failed
-on 17.12.2026 (9/16 shards, 21 indices, `Factor is exactly singular` in
-Radau), the cause was fixed on 18.12.2026 (explicit sparse Jacobian,
-`jac_pattern_family`), restart run `50287540779` gave 16/16 shards
-`success`, but `merge` — `failure` because of the 18000 s timeout on
-shards 7–9 (25 rows); the recovery run is `50352039693` (`shard_list=[7,8,9]`,
-`resume_run_id=50287540779`, tag `dc000_l2708_20261218`). Criterion 4 is
-**not met**; thresholds, the 50-bands, domains, 613 bins and the definitions
-of P1–P2–P3 were not changed.
+on the linear reference `@2508`, P1 and A/B amendments; ✅ the dc=0
+control (run `50352039693`, 2267/2267) and the tail `50360907850` (71/71),
+P1-dc0 PASS, the official lensed χ² verdict `PASS` (18.12.2026
+20:10:13 UTC). P1-family — `NOT_APPLICABLE_NO_SAME_PHYSICS_CAMB_REF`;
+P2 failed forever (`p2_numeric_pass=false`); P3 and A/B PASS.
+Criterion 4 was closed on 18.12.2026 in the wording "compatibility, not
+proof" with a caveat about nonlinear lensing. Thresholds, the 50-bands,
+domains, 613 bins and the definitions of P1–P2–P3 were not changed.
 
 #### 1. Numerical mode and G4-r2
 
@@ -3940,7 +4046,7 @@ A and B, `Δχ²(B)−Δχ²(A)` is printed without a threshold; A remains
 official, B is the robustness check. The old JSON/script are not
 overwritten.
 
-#### 6. dc=0 control and the pole (⏳)
+#### 6. dc=0 control and the pole (✅)
 
 Pre-registration `dc0_kontrol_prereg_20261217.md` (sha256 `7172b3e8…`,
 17.12.2026 09:55 UTC). The clean tabulated `w(a)` from the background
@@ -3998,6 +4104,57 @@ shards 7, 8, 9 `in_progress`; report —
 `логи_20261218/`. The full product, `check_dc000_product_20261217.py`,
 the dc000 tail and the rerun of `lensed_chi2_verdict_20261217.py` are
 ahead; ⏳.
+
+**The dc=0 final (18.12.2026).** ✅ Run `50352039693` — `success`
+18.12.2026 18:24:00 UTC: block `2267/2267`, `excluded=[]`, `TH/EH/PH`
+finite, no zero rows, `ks` bitwise equal to the grid; full log 1541 lines
+sha256 `a5d40de6…`; metadata `solver=cand_R9_tc1e11`
+(`cmb_sha256=ded97d94…`), `lmax=2708`, `n_uniform=10000`,
+`bg_sha256=5fb6e479…`, `grid_sha256=581b22d5…`,
+`a_tc=4.999750012499375·10⁻⁵`, `a_start=10⁻⁶`. The dc=0 tail
+(`50360907850`) — 16/16 `tail-shard` `success` (last at 20:04:14 UTC),
+merge attempt 1 — a GitHub network error (`exit 128`), not physics; only
+the merge was rerun — attempt 2 `success` 20:07:22 UTC, run completed
+20:07:23 UTC; 71/71 (`k=0.309136…2.524460`, `Δln k=0.03`,
+`LMAX(k)=max(120, ceil(1.3·k·η_rec))`), merge without
+`--allow-incomplete`. Final product
+`cmb11b_cl_dc000_l2708_20261218.npz` (149,269,854 B, sha256
+`2ab5ecd6…`), tail checkpoint `cmb11b_checkpoint_dc000_l2708_tail_20261218.npz`
+(sha256 `b4032867…`), `tail_tag=dc000_l2708_tail_20261218`,
+`PH_tail=(71,2707)`; full logs `run_50360907850_full.log` (3276 lines,
+sha256 `1d9e9c38…`) and `…_attempt2_full.log` (3672 lines, sha256
+`6849d2d1…`). P1-dc0 — **PASS** (`check_dc000_product_20261217.py`,
+JSON `dc0_check_product_20261218.json` sha256 `393130d2…`): `problems=[]`,
+`formula_rel_diff=6.66·10⁻¹⁶`, `block_done=2267`; against the
+same-physics reference `camb_linear_ref_dc000_l2508_20261217.npz`
+(sha256 `52126116…`) on the full 2267 rows: `D1=0.368102%` (≤0.5%),
+`D2=0.042900%` (≤1.0%), pointwise `0.495688%` (≤1.0%) and `0.047089%`
+(≤1.5%), maximum at `L=502`, `R_2500=0.99952911`, 5 sign changes
+(`229,268,337,561,2215`), `failed_bands=[]`; the diagnostic variant with
+`[87,88,89]` excluded — `numeric_pass=false`, not the main verdict.
+P1-family — `NOT_APPLICABLE_NO_SAME_PHYSICS_CAMB_REF`
+(`p1_family_camb_applicable=false`): there is no admissible same-physics
+CAMB reference for δc=0.06; the defective historical
+`camb_linear_ref_family_l2508_20261216.npz` (actually ΛCDM `w=−1`) is not
+rewritten. The official χ² verdict — **PASS** (`lensed_chi2_verdict_20261217.py`,
+JSON `lensed_chi2_verdict_20261218.json` sha256 `6435e89e…`, started
+20:10:13 UTC): `full_613` `621.277544` versus `GR,NL` `1278.097187`
+(`Δχ²=−656.819644`), `linear_lmax_le_1000` `288.683415`
+(`Δχ²=−433.120203`), `nonlinear_lmax_gt_1000` `330.795706`
+(`Δχ²=−219.299301`), `lmax_le_1500` `492.957840`
+(`Δχ²=−569.903281`, no threshold); `p1_numeric_pass=true`,
+`p1_dc0_numeric_pass=true`, `p1_family_camb_applicable=false`,
+`p2_numeric_pass=false`, `p3_pass=true`, `ab_ok=true`,
+`ab_operator_ok=true`, `ab_chi2_robustness_ok=true`,
+`ee_rule_trigger=false`, `preference_family_over_GR_full_lt_-175=true`.
+P2 failed forever; P3 PASS (`α_lensed` TT `+0.7342%`, EE `+0.7400%`);
+A/B PASS (operator `GR_lin` `0.01684%/0.01803%/0.00107%`,
+`CAMB_family_linear_input` `0.01699%/0.01813%/0.00109%`; χ² A/B statuses
+agree). The verdict — "the model survives the strongest available CMB
+test; compatibility, not proof"; nonlinear lensing is not included — a
+declared limitation of the paper (hybrid A with the GR nonlinear kernel;
+the linear prediction B at `l>1000` failed). Criterion 4 is closed;
+record — `запись_финала_dc0_хвост_P1_chi2_20261218.md`.
 
 ---
 
@@ -4462,7 +4619,7 @@ A system of 6 equations (§4.8) solved for three nodes; the coupling sign β = +
 
 **The boundaries.** TT/TE/EE — 11b. The background is the solver one (Ωφ(0) = 0,7, Ωm = 0,2999), not the Planckian fit of §2.13 (Ωm = 0,3002): the numbers do not transfer here.
 
-### 4.9. Protocol: CMB TT/TE/EE (machine 11b) (✅ step 0 on 05.12.2026; ✅ step 1 on 06.12.2026; ✅ step 2 — TT δc=0, criterion 1 — 06.12.2026; ✅ step 3 — TE/EE δc=0, criterion — 08.12.2026; ✅ G4-r2 16.12.2026 and tail 2708 r2; step 4 — lensed spectrum and χ² first pass 17.12.2026 ⚠️, criterion 4 not closed; P1 and A/B amendments ✅; dc=0 control ⏳: run 50025797528 — failure, fix 18.12.2026, restart 50287540779; the criteria BEFORE the computation)
+### 4.9. Protocol: CMB TT/TE/EE (machine 11b) (✅ step 0 on 05.12.2026; ✅ step 1 on 06.12.2026; ✅ step 2 — TT δc=0, criterion 1 — 06.12.2026; ✅ step 3 — TE/EE δc=0, criterion — 08.12.2026; ✅ G4-r2 16.12.2026 and tail 2708 r2; ✅ dc=0 control 2267/2267 + tail 71/71, P1-dc0 PASS, official lensed χ² PASS 18.12.2026, P3/A–B PASS; criterion 4 closed (compatibility, not proof; P2 failed forever, P1-family N/A, nonlinear lensing not included); P1 and A/B amendments ✅; the criteria BEFORE the computation)
 
 **The question.** What is the spectrum of the family (δc ≠ 0) in TT/TE/EE, and does the channel change the sign and magnitude of ε versus the background estimate of §2.13.
 
@@ -4625,6 +4782,28 @@ The system python 3.14 is under PEP 668, so install only inside the venv.
   P1 formally failed against the defective reference, P2 failed forever,
   P3 PASS. Details and tables — §2.13-septima.
 
+- **Update 18.12.2026 (2.18, dc=0 ✅, criterion 4 closed).**
+  The dc=0 control (`50352039693`) — 2267/2267, the tail `50360907850` —
+  71/71; P1-dc0 PASS on the full 2267 rows (`D1=0.368102%`,
+  `D2=0.042900%`, `R_2500=0.99952911`, 5 sign changes), P1-family
+  `NOT_APPLICABLE_NO_SAME_PHYSICS_CAMB_REF`, P2 failed forever
+  (`p2_numeric_pass=false`), P3 PASS, A/B PASS; the official lensed
+  χ² verdict `PASS` (`Δχ²` full `−656.819644`, linear `−433.120203`,
+  nonlinear `−219.299301`, `lmax≤1500` `−569.903281` with no threshold).
+  Criterion 4 is closed in the wording "compatibility, not proof";
+  nonlinear lensing is not included — a declared limitation of the paper
+  (the comparison is linear: hybrid A with the GR nonlinear kernel, the
+  linear prediction B at `l>1000` failed). Details — §2.13-septima and
+  the record `запись_финала_dc0_хвост_P1_chi2_20261218.md`.
+- **Update 18.12.2026 (2.18, dc=0 tail ✅).** The tail of run
+  `50360907850` — 16/16 shards `success`; merge attempt 1 — a GitHub
+  network error (exit 128), only the merge was rerun — `success`
+  20:07:22 UTC; 71/71, merge without `--allow-incomplete`. Product
+  `cmb11b_cl_dc000_l2708_20261218.npz` (149,269,854 B, sha256
+  `2ab5ecd6…`), tail checkpoint sha256 `b4032867…`, `nk=2267`,
+  `lmax_lensed=2508`, `excluded=[]`. P1-dc0 PASS; P1-family N/A;
+  criterion 4 is closed.
+
 **Step 5. χ².**
 - Only by the official Planck TT/TE/EE files in `Первоисточники/planck/`.
 - **Criterion 5:** χ² with the dof and covariance stated; without the files — only `ΔC_l/C_l`, without substituting χ².
@@ -4653,17 +4832,33 @@ The system python 3.14 is under PEP 668, so install only inside the venv.
   under way; report `диагностика_провала_merge_50287540779_20261218.md`,
   logs `логи_20261218/`. Thresholds, domains, 613 bins and the definitions
   of P1–P3 were not changed.
+- **Update 18.12.2026 (2.18, official verdict ✅).**
+  `lensed_chi2_verdict_20261217.py` (sha256 `225e99b2…`), started
+  20:10:13 UTC: `final_code=PASS`, JSON
+  `lensed_chi2_verdict_20261218.json` (sha256 `6435e89e…`), log sha256
+  `92d4d380…`. χ² over `plik_lite_v22_TTTEEE` (613 bins, full covariance,
+  `dof=613`) against the frozen `GR,NL` (`1278.097187`): `full_613`
+  `621.277544` (`Δχ²=−656.819644`), linear `288.683415`
+  (`Δχ²=−433.120203`), nonlinear `330.795706` (`Δχ²=−219.299301`),
+  `lmax≤1500` `492.957840` (`Δχ²=−569.903281`, no threshold). Flags:
+  `p1_numeric_pass=true`, `p1_dc0_numeric_pass=true`,
+  `p1_family_camb_applicable=false`, `p2_numeric_pass=false`,
+  `p3_pass=true`, `ab_ok=true`, `ab_operator_ok=true`,
+  `ab_chi2_robustness_ok=true`, `ee_rule_trigger=false`,
+  `preference_family_over_GR_full_lt_-175=true`. P2 remains a failure
+  forever; P3 PASS; A/B PASS; criterion 4 is closed "compatibility, not
+  proof", nonlinear lensing not included.
 
 **The order is rigid:** 0 → 1 → 2 → 3 → 4 → 5. Steps 1–2 must not be swapped: without a k-convergence criterion 1 is meaningless. Step 4 must not start before step 2: the family spectrum is compared against an already valid control.
 
-**Current state (18.12.2026).** Steps 0–3 are closed; G4-r2 and the tail
-2708 r2 — ✅; step 4 (the lensed family spectrum) — ⚠️ first pass
-assembled; P1 and A/B amendments — ✅; step 5 (χ²) — ⚠️ first pass
-`WITHHELD_AB`, the official verdict awaits the dc=0 control (⏳ recovery run
-`50352039693` after the merge `failure` of run `50287540779`: 18000 s
-timeout on shards 7–9, 25 rows; run `50025797528` — `failure`, fix on
-18.12.2026) and the rerun of `lensed_chi2_verdict_20261217.py`. Criterion 4
-is not met.
+**Current state (2.18, 18.12.2026).** Steps 0–5 are closed: G4-r2 and the
+tail 2708 r2 — ✅; the dc=0 control 2267/2267 + tail 71/71 — ✅;
+P1-dc0 PASS, P1-family `NOT_APPLICABLE_NO_SAME_PHYSICS_CAMB_REF`,
+P2 failed forever (`p2_numeric_pass=false`), P3 PASS, A/B PASS; the
+official lensed χ² verdict PASS (`Δχ²` full `−656.819644`). Criterion 4
+is closed in the wording "compatibility, not proof"; nonlinear lensing is
+not included — a declared limitation of the paper. Thresholds, the
+50-bands, domains, 613 bins and the definitions of P1–P3 were not changed.
 
 ## 5. What machines already exist
 
@@ -5040,6 +5235,29 @@ at 18.12.2026 17:41:25 UTC shards 7, 8, 9 `in_progress`; report —
 `диагностика_провала_merge_50287540779_20261218.md`. The official verdict
 awaits its product, `check_dc000_product_20261217.py`, the dc000 tail and
 the rerun of `lensed_chi2_verdict_20261217.py`. Criterion 4 is **not met**.
+
+**Where criterion 4 stands (2.18).** Criterion 4 is **closed** on
+18.12.2026 in the sense of the frozen pre-registration §5: the dc=0
+control — the full block `2267/2267` and the tail `71/71`; P1-dc0 **PASS**
+on the full 2267 rows (`D1=0.368102%`, `D2=0.042900%`, pointwise
+`0.495688%/0.047089%`, `R_2500=0.99952911`, 5 sign changes; the diagnostic
+variant with 87–89 excluded failed — not the main verdict). The official
+lensed χ² verdict **PASS** (`full_613`: `621.277544` versus the frozen
+`GR,NL` `1278.097187`, `Δχ²=−656.819644`; linear `288.683415`,
+`Δχ²=−433.120203`; nonlinear `330.795706`, `Δχ²=−219.299301`;
+`lmax≤1500` `492.957840`, `Δχ²=−569.903281` with no threshold); P3 PASS
+(`α_lensed` TT `+0.7342%`, EE `+0.7400%`), A/B PASS (direct operator
+validation `GR_lin`/`CAMB_family_linear_input` within `0.5%` and χ² A/B
+robustness). The caveats remain: **P2 failed forever**
+(`p2_numeric_pass=false`); **P1-family is not applicable** — for δc=0.06
+there is no admissible same-physics CAMB reference, the defective
+historical reference (ΛCDM `w=−1`) is not rewritten; **nonlinear lensing
+is not included** — the comparison is linear (hybrid A with the GR
+nonlinear kernel; the linear prediction B at `l>1000` failed), a declared
+limitation of the paper. The verdict wording — "the model survives the
+strongest available CMB test; **compatibility, not proof**". Criterion 4
+is no longer a blocker; thresholds, the 50-bands, domains, 613 bins and
+the definitions of P1–P3 were not changed.
 
 ---
 

@@ -1,0 +1,67 @@
+=== Входы и проверки ===
+  product: Linux/Данные-КМВ/cmb11b_cl_family_l2708_20261216_r2.npz size=149269894 sha256=1a29aab686e9ea13d18b8b16a3dfaac9e5ed2fa6bd209d9a023f85fcec722407
+  p2_ref: Linux/Данные-КМВ/camb_gr_lin_lensed_control_20261216.npz sha256=bb97b42cd565898894ca0a28fb37b4fff022dfbbe094fa70230042ec6925daa9 hash_ok=True
+  gr_nl: Linux/Данные-КМВ/camb_gr_nl_control_20261216.npz sha256=51b5ff6075e7ea0a86a980c989211ddc2b2faf0187f9d8b85441672b0d0d72a5 hash_ok=True
+  gr_lin: Linux/Данные-КМВ/camb_gr_lin_control_20261216.npz sha256=dbbf262ac7320d126ca7b485dae8b99293111ac92aef6e6d398ccff1b659d830 hash_ok=True
+  p1_dc0_ref: Linux/Данные-КМВ/camb_linear_ref_dc000_l2508_20261217.npz sha256=5212611687d23a2ad697a9cef5a48bb16765b7d1a946196b4f01e438d9607450 hash_ok=True
+  diag_summary: Linux/Расчётные-машины/Оптимизация/диагностика_20261212/p1_разбор_20261217/diag_summary.json sha256=5d9333385e8b5dfa6550ac32a7d746aa9c36408afce825bd0e72887f2e34ba75 hash_ok=True
+  p1_dc0_check_json: Linux/Отчёты-расчётов/dc0_check_product_20261218.json sha256=393130d27b08f14d0a193bf644f60d175441b20bf93129988d508db2c1a89590
+  final product checks: lmax=2708 tail_n=71 tail_tag=family_l2708_tail_20261216_r2 tail_k=0.30914..2.52446 excluded=[87, 88, 89]
+
+=== P1 (амендация 17.12.2026): dc=0-контроль против same-physics CAMB ===
+  dc=0 check: Linux/Отчёты-расчётов/dc0_check_product_20261218.json sha256=393130d27b08f14d0a193bf644f60d175441b20bf93129988d508db2c1a89590
+  product dc=0: sha256=2ab5ecd691daf5c930260cb41f27fc650d9ec7e30c27562ea6cebb2c50147302 size=149269854
+  done=2267 formula_rel_diff=6.661338147750939e-16
+  D1 band_max=0.368102% (0.5%), D2 band_max=0.042900% (1.0%)
+  pt_max_low=0.495688% (1.0%), pt_max_high=0.047089% (1.5%), global_max=0.495688% at L=502
+  R2500=0.99952911 ok=True sign_changes=5 bands_failed=0
+  P1 dc0 numeric_pass=True status=PASS
+  P1 family CAMB applicable=False status=NOT_APPLICABLE_NO_SAME_PHYSICS_CAMB_REF
+  diagnostic excl [87,88,89]: numeric_pass=False D1=1.807228% D2=0.042900% pt_low=2.514228% pt_high=0.047089%
+
+=== P2: линзированный спектр B против P2-эталона ===
+  alpha_lensed: TT=+0.7342%, EE=+0.7400%
+  TT D1: pt_max=0.7462% (l=383), band_max=0.0582%, band_mean_abs=0.0221%
+  TT D2: pt_max=0.2508% (l=1065), band_max=0.0691%, band_mean_abs=0.0327%
+  EE D1: pt_max=0.9783% (l=243), band_max=0.3369%, band_mean_abs=0.0798%
+  EE D2: pt_max=0.2322% (l=1764), band_max=0.1548%, band_mean_abs=0.0676%
+  TT pass=True; EE special pass=True (alpha_pass=True, sign_pass=True, band≤1% both=True)
+  TE zeros=11/11 shifts_pass=True max|Δα|=0.06741439430167173; sign_mismatches=2; amp_D1=2.0696% amp_D2=0.4195%
+  TE pass=False; P2 numeric_pass=False
+  P2 TT bands D1: -0.002 +0.015 -0.044 +0.058 +0.002 -0.023 -0.020 -0.050 +0.005 +0.046 +0.043 +0.023 +0.000 -0.028 -0.024 -0.021 -0.007 +0.014 +0.017 -0.000
+  P2 TT bands D2: +0.020 -0.025 -0.026 -0.001 +0.032 +0.032 -0.004 -0.042 -0.037 -0.001 +0.044 +0.068 +0.033 -0.031 -0.059 -0.044 -0.006 +0.032 +0.041 -0.021 -0.065 -0.030 +0.023 +0.069 +0.065 +0.007 -0.044 -0.047 -0.010 +0.024
+  P2 raw TT D1: -0.453 -0.650 -0.995 -1.091 -1.284 -1.411 -1.485 -1.577 -1.573 -1.575 -1.614 -1.665 -1.715 -1.768 -1.787 -1.805 -1.811 -1.809 -1.823 -1.857
+  P2 raw TT D2: -1.916 -1.962 -1.973 -1.963 -1.948 -1.967 -2.022 -2.079 -2.093 -2.077 -2.052 -2.047 -2.099 -2.180 -2.225 -2.228 -2.210 -2.191 -2.203 -2.285 -2.350 -2.341 -2.315 -2.297 -2.330 -2.419 -2.502 -2.542 -2.545 -2.554
+
+=== P3: alpha_lensed ===
+  TT=+0.7342% pass=True; EE=+0.7400% pass=True; P3 pass=True
+
+=== A/B (амендация 17.12.2026): оператор + устойчивость χ² ===
+  operator GR_lin: TT=0.01684% EE=0.01803% TE=0.00107% pass=True (порог 0.5%)
+  operator CAMB_family_linear_input: TT=0.01699% EE=0.01813% TE=0.00109% pass=True (порог 0.5%)
+  operator_ok=True
+  dom full_613: A=PASS B=PASS ΔA=-656.820 ΔB=-688.425 ΔB−ΔA=-31.606
+  dom linear_lmax_le_1000: A=PASS B=PASS ΔA=-433.120 ΔB=-430.827 ΔB−ΔA=+2.293
+  dom nonlinear_lmax_gt_1000: A=PASS B=PASS ΔA=-219.299 ΔB=-253.297 ΔB−ΔA=-33.998
+  dom lmax_le_1500: A=NO_THRESHOLD B=NO_THRESHOLD ΔA=-569.903 ΔB=-585.505 ΔB−ΔA=-15.602
+  statuses_match=True EE_trigger_A=False EE_trigger_B=False EE_trigger_match=True robustness_ok=True
+  diagnostic старая A/B мультипликативная (не ворота): TT=0.29066% EE=0.91063% TE=0.04843% old_ab_ok=False
+  A/B ok=True
+
+=== χ²: гибрид A против данных plik_lite, 613 бинов ===
+  full_613 (613): χ²(A)=621.277544 χ²(GR,NL)=1278.097187 Δχ²=-656.819644 status=PASS
+  linear_lmax_le_1000 (342): χ²(A)=288.683415 χ²(GR,NL)=721.803618 Δχ²=-433.120203 status=PASS
+  nonlinear_lmax_gt_1000 (271): χ²(A)=330.795706 χ²(GR,NL)=550.095007 Δχ²=-219.299301 status=PASS
+  lmax_le_1500 (507): χ²(A)=492.957840 χ²(GR,NL)=1062.861121 Δχ²=-569.903281 status=NO_THRESHOLD
+  B statuses: full_613=PASS(Δ=-688.425244) linear_lmax_le_1000=PASS(Δ=-430.827409) nonlinear_lmax_gt_1000=PASS(Δ=-253.296965) lmax_le_1500=NO_THRESHOLD(Δ=-585.504990)
+  χ²(A)/613=1.013503; rms_pull=0.970947; max|pull|=3.393679 (TT bin 54, l=464.0)
+  блоки: TT:χ²=237.565,Δχ²=-305.336 TE:χ²=195.532,Δχ²=-232.518 EE:χ²=195.442,Δχ²=-110.628
+  полосы: 30-500:χ²=153.586,Δχ²=-56.482 501-800:χ²=99.457,Δχ²=-152.823 801-1500:χ²=241.373,Δχ²=-369.747 1501-2508:χ²=124.314,Δχ²=-72.343
+  EE rule: TT_block=True TE_block=True share_EE=None block_diag_share=0.21633211200449345 trigger=False
+
+=== ВЕРДИКТ ===
+  code=PASS
+  PASS: модель выживает на самом сильном доступном CMB-тесте; совместимость, не доказательство
+  flags={"preference_family_over_GR_full_lt_-175": true, "p1_numeric_pass": true, "p1_dc0_numeric_pass": true, "p1_family_camb_applicable": false, "p2_numeric_pass": false, "p3_pass": true, "ab_ok": true, "ab_operator_ok": true, "ab_chi2_robustness_ok": true, "ee_rule_trigger": false}
+
+saved Linux/Отчёты-расчётов/lensed_chi2_verdict_20261218.json
