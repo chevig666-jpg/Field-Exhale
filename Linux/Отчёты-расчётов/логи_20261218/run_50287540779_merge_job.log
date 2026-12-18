@@ -1,0 +1,379 @@
+merge	Set up job	﻿2026-12-18T16:39:40.5008567Z Current runner version: '2.338.2'
+merge	Set up job	2026-12-18T16:39:40.5034544Z ##[group]Runner Image Provisioner
+merge	Set up job	2026-12-18T16:39:40.5035738Z Hosted Compute Agent
+merge	Set up job	2026-12-18T16:39:40.5036355Z Version: 20261207.648
+merge	Set up job	2026-12-18T16:39:40.5036964Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+merge	Set up job	2026-12-18T16:39:40.5037722Z Build Date: 2026-12-07T12:11:09Z
+merge	Set up job	2026-12-18T16:39:40.5038431Z Worker ID: {6ba84427-9861-454c-a78e-d4add0db2ef4}
+merge	Set up job	2026-12-18T16:39:40.5039088Z Region: eastus2
+merge	Set up job	2026-12-18T16:39:40.5039653Z Cloud: Azure
+merge	Set up job	2026-12-18T16:39:40.5040197Z ##[endgroup]
+merge	Set up job	2026-12-18T16:39:40.5041605Z ##[group]Operating System
+merge	Set up job	2026-12-18T16:39:40.5042270Z Ubuntu
+merge	Set up job	2026-12-18T16:39:40.5043125Z 26.04.1
+merge	Set up job	2026-12-18T16:39:40.5043672Z LTS
+merge	Set up job	2026-12-18T16:39:40.5044167Z ##[endgroup]
+merge	Set up job	2026-12-18T16:39:40.5044706Z ##[group]Runner Image
+merge	Set up job	2026-12-18T16:39:40.5045292Z Image: ubuntu-26.04
+merge	Set up job	2026-12-18T16:39:40.5045965Z Version: 20261214.36.1
+merge	Set up job	2026-12-18T16:39:40.5047012Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+merge	Set up job	2026-12-18T16:39:40.5048698Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+merge	Set up job	2026-12-18T16:39:40.5049634Z ##[endgroup]
+merge	Set up job	2026-12-18T16:39:40.5050812Z ##[group]GITHUB_TOKEN Permissions
+merge	Set up job	2026-12-18T16:39:40.5053497Z Actions: read
+merge	Set up job	2026-12-18T16:39:40.5054186Z Contents: read
+merge	Set up job	2026-12-18T16:39:40.5054794Z Metadata: read
+merge	Set up job	2026-12-18T16:39:40.5055343Z ##[endgroup]
+merge	Set up job	2026-12-18T16:39:40.5057876Z Secret source: Actions
+merge	Set up job	2026-12-18T16:39:40.5058780Z Cache mode: write
+merge	Set up job	2026-12-18T16:39:40.5059513Z Prepare workflow directory
+merge	Set up job	2026-12-18T16:39:40.5532637Z Prepare all required actions
+merge	Set up job	2026-12-18T16:39:40.5582527Z Getting action download info
+merge	Set up job	2026-12-18T16:39:40.8821778Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+merge	Set up job	2026-12-18T16:39:41.0739797Z Download action repository 'actions/download-artifact@v4' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+merge	Set up job	2026-12-18T16:39:41.2828395Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+merge	Set up job	2026-12-18T16:39:41.5233552Z Complete job name: merge
+merge	Fetch repository (sha256 repo, shallow, sparse)	﻿2026-12-18T16:39:41.5899031Z ##[group]Run git init -q --object-format=sha256 .
+merge	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T16:39:41.5900104Z ^[[36;1mgit init -q --object-format=sha256 .^[[0m
+merge	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T16:39:41.5900844Z ^[[36;1mgit config core.sparseCheckout true^[[0m
+merge	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T16:39:41.5901898Z ^[[36;1mprintf 'Linux/Расчётные-машины/Оптимизация/\nLinux/Данные-КМВ/cmb_bg_*.npz\ntools/\n' > .git/info/sparse-checkout^[[0m
+merge	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T16:39:41.5903056Z ^[[36;1mgit remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"^[[0m
+merge	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T16:39:41.5903981Z ^[[36;1mgit fetch -q --depth=1 --filter=blob:none origin "$GITHUB_SHA"^[[0m
+merge	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T16:39:41.5904833Z ^[[36;1mgit checkout -q FETCH_HEAD^[[0m
+merge	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T16:39:41.5935801Z shell: /usr/bin/bash -e {0}
+merge	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T16:39:41.5936860Z env:
+merge	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T16:39:41.5937394Z   GIT_DEFAULT_HASH: sha256
+merge	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T16:39:41.5937973Z   OMP_NUM_THREADS: 1
+merge	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T16:39:41.5938581Z   OPENBLAS_NUM_THREADS: 1
+merge	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T16:39:41.5939208Z   MKL_NUM_THREADS: 1
+merge	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T16:39:41.5939706Z   NSHARDS: 16
+merge	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T16:39:41.5940257Z ##[endgroup]
+merge	Set up Python	﻿2026-12-18T16:39:42.3431456Z ##[group]Run actions/setup-python@v5
+merge	Set up Python	2026-12-18T16:39:42.3433006Z with:
+merge	Set up Python	2026-12-18T16:39:42.3434202Z   python-version: 3.14
+merge	Set up Python	2026-12-18T16:39:42.3435416Z   check-latest: false
+merge	Set up Python	2026-12-18T16:39:42.3446770Z   token: ***
+merge	Set up Python	2026-12-18T16:39:42.3447985Z   update-environment: true
+merge	Set up Python	2026-12-18T16:39:42.3449281Z   allow-prereleases: false
+merge	Set up Python	2026-12-18T16:39:42.3450574Z   freethreaded: false
+merge	Set up Python	2026-12-18T16:39:42.3451766Z env:
+merge	Set up Python	2026-12-18T16:39:42.3452844Z   GIT_DEFAULT_HASH: sha256
+merge	Set up Python	2026-12-18T16:39:42.3454062Z   OMP_NUM_THREADS: 1
+merge	Set up Python	2026-12-18T16:39:42.3455218Z   OPENBLAS_NUM_THREADS: 1
+merge	Set up Python	2026-12-18T16:39:42.3456553Z   MKL_NUM_THREADS: 1
+merge	Set up Python	2026-12-18T16:39:42.3457717Z   NSHARDS: 16
+merge	Set up Python	2026-12-18T16:39:42.3458814Z ##[endgroup]
+merge	Set up Python	2026-12-18T16:39:42.4865440Z ##[group]Installed versions
+merge	Set up Python	2026-12-18T16:39:42.4971846Z (node:2327) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+merge	Set up Python	2026-12-18T16:39:42.4975955Z (Use `node --trace-deprecation ...` to show where the warning was created)
+merge	Set up Python	2026-12-18T16:39:42.4979209Z Successfully set up CPython (3.14.11)
+merge	Set up Python	2026-12-18T16:39:42.4983123Z ##[endgroup]
+merge	Install pinned dependencies and CAMB	﻿2026-12-18T16:39:42.5306852Z ##[group]Run sudo apt-get update
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:42.5308663Z ^[[36;1msudo apt-get update^[[0m
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:42.5310338Z ^[[36;1msudo apt-get install -y gfortran^[[0m
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:42.5312619Z ^[[36;1mpip install numpy==2.5.5 scipy==1.18.1 camb==2.0.5^[[0m
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:42.5436145Z shell: /usr/bin/bash -e {0}
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:42.5437466Z env:
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:42.5438611Z   GIT_DEFAULT_HASH: sha256
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:42.5439784Z   OMP_NUM_THREADS: 1
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:42.5440989Z   OPENBLAS_NUM_THREADS: 1
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:42.5442215Z   MKL_NUM_THREADS: 1
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:42.5443620Z   NSHARDS: 16
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:42.5445406Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.11/x64
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:42.5448301Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib/pkgconfig
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:42.5451073Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:42.5453873Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:42.5456500Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:42.5459209Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:42.5461277Z ##[endgroup]
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:42.6328900Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:42.6698195Z Get:6 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease [3964 B]
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:42.6854801Z Hit:2 http://azure.archive.ubuntu.com/ubuntu resolute InRelease
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:42.6895210Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:42.6932028Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:42.6998068Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:42.7020725Z Get:7 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [228 kB]
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:42.7312794Z Get:8 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [213 kB]
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:42.7341184Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [1021 kB]
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:42.7527300Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [228 kB]
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:42.7533008Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [822 kB]
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:42.7539783Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [186 kB]
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:42.7543724Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [147 kB]
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:42.7548227Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64v3 Packages [34.5 kB]
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:42.7552498Z Get:15 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [6780 B]
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:42.7633314Z Get:16 http://azure.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [864 kB]
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:42.7722800Z Get:17 http://azure.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [189 kB]
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:42.7737267Z Get:18 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [628 kB]
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:42.8194254Z Get:19 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe Translation-en [127 kB]
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:42.8208874Z Get:20 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted Translation-en [144 kB]
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:42.8214415Z Get:21 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse amd64v3 Packages [44.6 kB]
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:42.8248360Z Get:22 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [8320 B]
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:46.1358272Z Fetched 5307 kB in 0s (10.7 MB/s)
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:46.9392076Z Reading package lists...
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:46.9724322Z Reading package lists...
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:47.1417166Z Building dependency tree...
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:47.1424419Z Reading state information...
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:47.1792879Z gfortran is already the newest version (4:15.2.0-5ubuntu1).
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:47.2377543Z Solving dependencies...
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:47.3601575Z 0 upgraded, 0 newly installed, 0 to remove and 51 not upgraded.
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:50.0410448Z Collecting numpy==2.5.5
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:50.0855135Z   Downloading numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:50.1928381Z Collecting scipy==1.18.1
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:50.2022096Z   Downloading scipy-1.18.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:50.2372055Z Collecting camb==2.0.5
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:50.2520505Z   Downloading camb-2.0.5-py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (3.3 kB)
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:50.2736887Z Collecting sympy>=1.0 (from camb==2.0.5)
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:50.2812277Z   Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:50.3190313Z Collecting packaging>=24.2 (from camb==2.0.5)
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:50.3284115Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:50.3459660Z Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.0->camb==2.0.5)
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:50.3543788Z   Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:50.3687045Z Downloading numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:50.7482201Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 42.7 MB/s  0:00:00
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:50.7578640Z Downloading scipy-1.18.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:51.1095989Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 100.5 MB/s  0:00:00
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:51.1230243Z Downloading camb-2.0.5-py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (2.4 MB)
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:51.1474282Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.4/2.4 MB 98.3 MB/s  0:00:00
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:51.1560155Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:51.1676045Z Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:51.2224327Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 115.8 MB/s  0:00:00
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:51.2336192Z Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:51.2413781Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 49.9 MB/s  0:00:00
+merge	Install pinned dependencies and CAMB	2026-12-18T16:39:51.5052048Z Installing collected packages: mpmath, sympy, packaging, numpy, scipy, camb
+merge	Install pinned dependencies and CAMB	2026-12-18T16:40:06.7417983Z 
+merge	Install pinned dependencies and CAMB	2026-12-18T16:40:06.7432647Z Successfully installed camb-2.0.5 mpmath-1.3.0 numpy-2.5.5 packaging-26.4 scipy-1.18.1 sympy-1.14.0
+merge	Download shards	﻿2026-12-18T16:40:06.8505841Z ##[group]Run actions/download-artifact@v4
+merge	Download shards	2026-12-18T16:40:06.8506317Z with:
+merge	Download shards	2026-12-18T16:40:06.8506685Z   path: shards
+merge	Download shards	2026-12-18T16:40:06.8507007Z   pattern: shard-*
+merge	Download shards	2026-12-18T16:40:06.8507322Z   merge-multiple: false
+merge	Download shards	2026-12-18T16:40:06.8507760Z   repository: chevig666-jpg/Field-Exhale
+merge	Download shards	2026-12-18T16:40:06.8508379Z   run-id: 50287540779
+merge	Download shards	2026-12-18T16:40:06.8508741Z env:
+merge	Download shards	2026-12-18T16:40:06.8509051Z   GIT_DEFAULT_HASH: sha256
+merge	Download shards	2026-12-18T16:40:06.8509374Z   OMP_NUM_THREADS: 1
+merge	Download shards	2026-12-18T16:40:06.8509737Z   OPENBLAS_NUM_THREADS: 1
+merge	Download shards	2026-12-18T16:40:06.8510073Z   MKL_NUM_THREADS: 1
+merge	Download shards	2026-12-18T16:40:06.8510415Z   NSHARDS: 16
+merge	Download shards	2026-12-18T16:40:06.8510811Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.11/x64
+merge	Download shards	2026-12-18T16:40:06.8511383Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib/pkgconfig
+merge	Download shards	2026-12-18T16:40:06.8511955Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+merge	Download shards	2026-12-18T16:40:06.8512445Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+merge	Download shards	2026-12-18T16:40:06.8513089Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+merge	Download shards	2026-12-18T16:40:06.8513728Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib
+merge	Download shards	2026-12-18T16:40:06.8514146Z ##[endgroup]
+merge	Download shards	2026-12-18T16:40:07.0219701Z (node:2514) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+merge	Download shards	2026-12-18T16:40:07.0220668Z (Use `node --trace-deprecation ...` to show where the warning was created)
+merge	Download shards	2026-12-18T16:40:07.1689998Z Found 16 artifact(s)
+merge	Download shards	2026-12-18T16:40:07.1691380Z Filtering artifacts by pattern 'shard-*'
+merge	Download shards	2026-12-18T16:40:07.1710626Z Preparing to download the following artifacts:
+merge	Download shards	2026-12-18T16:40:07.1712583Z - shard-7 (ID: 17246855640, Size: 6652911, Expected Digest: sha256:8d7ae5adc0253da0061aab3008e7b25f20f648caee43c871a9b16088d1558210)
+merge	Download shards	2026-12-18T16:40:07.1714207Z - shard-8 (ID: 17246226686, Size: 6594715, Expected Digest: sha256:76aa5c4ec2a4c0f71f8282de4135b8edeff593241203616686a8575fde85bd51)
+merge	Download shards	2026-12-18T16:40:07.1716009Z - shard-9 (ID: 17246128758, Size: 6660177, Expected Digest: sha256:06b7a079dd0ca936b7226883be1631bac5d12c14532a6a777954772fa06027b2)
+merge	Download shards	2026-12-18T16:40:07.1717437Z - shard-0 (ID: 17245307319, Size: 7138387, Expected Digest: sha256:996cedd6678555d0cf6e035963451a10d976602fefd45b35dd35c798480b88d6)
+merge	Download shards	2026-12-18T16:40:07.1718953Z - shard-14 (ID: 17244499246, Size: 7126761, Expected Digest: sha256:7d46ba54b398e2bcecbcad8be2b68c80f92fd27a47219390e79494a0792f30e7)
+merge	Download shards	2026-12-18T16:40:07.1720507Z - shard-4 (ID: 17242357786, Size: 7154105, Expected Digest: sha256:b70ee2925a2acf1fb3543eb07d85a86cafd39c05aede7356ddd8a8c348122e3a)
+merge	Download shards	2026-12-18T16:40:07.1721983Z - shard-3 (ID: 17239913487, Size: 7148382, Expected Digest: sha256:780867be5dafaa9a4ec949eb6849d3c3d8a3164cfe9cdef501a33a7e21238e4a)
+merge	Download shards	2026-12-18T16:40:07.1723621Z - shard-15 (ID: 17237964072, Size: 7130551, Expected Digest: sha256:5ba7acb3619690592252fe108aef5d38348b0c182f497e5467d13383c040792b)
+merge	Download shards	2026-12-18T16:40:07.1725165Z - shard-2 (ID: 17237957122, Size: 7142874, Expected Digest: sha256:2031a628fe34c5c7837b779b118e054e96a6a892ffffd1a42def8cf96fba609d)
+merge	Download shards	2026-12-18T16:40:07.1726996Z - shard-5 (ID: 17237717066, Size: 7156458, Expected Digest: sha256:33c97bbcea9dfd9c4582a49ec7485caf05f264eea0891d3d2a8fe582dd87319d)
+merge	Download shards	2026-12-18T16:40:07.1728502Z - shard-12 (ID: 17237656836, Size: 7117791, Expected Digest: sha256:f8ebdfe87e43eff06b1d0a518a264c7bba6d1ce053a6569c000cd4bbb5b7c353)
+merge	Download shards	2026-12-18T16:40:07.1729758Z - shard-13 (ID: 17237169419, Size: 7121299, Expected Digest: sha256:18653933af45a9eb57fe405447923ae16a5687922a481b22cda68b980e0ee9c2)
+merge	Download shards	2026-12-18T16:40:07.1731150Z - shard-6 (ID: 17237149749, Size: 7160503, Expected Digest: sha256:d5c174672c7db36274fca3ed4718cc4308ab2f02e6207c91c14981914d17dce7)
+merge	Download shards	2026-12-18T16:40:07.1732435Z - shard-10 (ID: 17236271298, Size: 7175527, Expected Digest: sha256:09dc7d3d1b8e12d4ede50a25eb2eb985d48403861bed6523717154bce20254e1)
+merge	Download shards	2026-12-18T16:40:07.1733885Z - shard-1 (ID: 17236101769, Size: 7141107, Expected Digest: sha256:bc3458af926fdf48a2c9fe15ae38ac09fe57ecdc73251c2e98fbcc2aae2e1a0e)
+merge	Download shards	2026-12-18T16:40:07.1736285Z - shard-11 (ID: 17234684792, Size: 7115449, Expected Digest: sha256:64f76804c3b8eaefa315502acbf86576a7238103c62fd08349a83039c99d00b9)
+merge	Download shards	2026-12-18T16:40:07.3324469Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-1ebe60d4-623a-5d95-961d-4e955413f89d/artifacts/2438493f0412194e65da7951c621c65912027720770d9f2eef104fe35e32faa1.zip
+merge	Download shards	2026-12-18T16:40:07.3326885Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/shards/shard-7
+merge	Download shards	2026-12-18T16:40:07.3799839Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-b56be27a-9c36-58fb-b68f-d926bbe7c4c7/artifacts/c07e337f24419b75f09c8e54f1469d2a89bdfedd380cebba36b28b5621c7efb0.zip
+merge	Download shards	2026-12-18T16:40:07.3801246Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/shards/shard-12
+merge	Download shards	2026-12-18T16:40:07.3838783Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-23195a36-9051-5838-abed-45fc76010a6b/artifacts/683c9aa1434e18580e92c6f32e43d25f03c4914797d3d8f0793a9aef00c227df.zip
+merge	Download shards	2026-12-18T16:40:07.3840606Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/shards/shard-4
+merge	Download shards	2026-12-18T16:40:07.3852493Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-766de9f2-cbf6-5c70-8714-f00bf4a409a4/artifacts/27f753da3d1d028053a879c9310bbc4131a5b6a76ffb3c8ed1734ba6e13912a3.zip
+merge	Download shards	2026-12-18T16:40:07.3854044Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/shards/shard-0
+merge	Download shards	2026-12-18T16:40:07.3861006Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-57e1bc66-9a5f-50e2-a567-d2e3844a84f6/artifacts/5f7b06fe481e1711ed5102610e757a56c7deaced1a33475f52770811b8cbc8fc.zip
+merge	Download shards	2026-12-18T16:40:07.3862515Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/shards/shard-8
+merge	Download shards	2026-12-18T16:40:07.3883104Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-8d70b2bc-6a14-58d1-9500-b608d2df4f2b/artifacts/4c863e2bcf3a6c808df8d3a1408ca38d4b8ba99401698e65adee3f208cbc95c4.zip
+merge	Download shards	2026-12-18T16:40:07.3884547Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/shards/shard-3
+merge	Download shards	2026-12-18T16:40:07.3896363Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-cc3a6c9c-eae6-501b-be89-6223fcf9c667/artifacts/320678109840cbe628b6babd3f236d756c2836448557dfa38f2ee810bcf34272.zip
+merge	Download shards	2026-12-18T16:40:07.3898647Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/shards/shard-13
+merge	Download shards	2026-12-18T16:40:07.3956362Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-a4e7d01d-1f04-5545-9f3b-a4555eb38420/artifacts/3626a66d0ae8e51c5687859438248b77b36087defcd6c003ce3e8fa4172d07bd.zip
+merge	Download shards	2026-12-18T16:40:07.3957953Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/shards/shard-15
+merge	Download shards	2026-12-18T16:40:07.3971233Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-c0606634-5b55-5be8-896b-a51435b50786/artifacts/a46fa3a659ca21955460e018bcb69714fdb1a42402e0f10b5fdbdf5357011434.zip
+merge	Download shards	2026-12-18T16:40:07.3977149Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/shards/shard-5
+merge	Download shards	2026-12-18T16:40:07.4066783Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-96822d25-cab3-5519-9770-1bff1fc0cfa4/artifacts/54c1042f7ee7fb24abb709d2c440a7cc2d21ab0f53fc1fc9e29fcea4c4b69d27.zip
+merge	Download shards	2026-12-18T16:40:07.4068520Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/shards/shard-2
+merge	Download shards	2026-12-18T16:40:07.4080801Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-80695d56-87ba-56f7-ba4e-fbf2e6adc3f4/artifacts/a35ad9bb8c4833e0c134ac39a77c67c2c704ecccb17ac0fafab6c124f835bba1.zip
+merge	Download shards	2026-12-18T16:40:07.4082302Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/shards/shard-6
+merge	Download shards	2026-12-18T16:40:07.4164726Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-33e6f5d8-9c39-5a7d-a1e6-04d8c87a784d/artifacts/bb82e5b84178ea32f99515321a1475e51320def28386942a4e8df0b41a0621ce.zip
+merge	Download shards	2026-12-18T16:40:07.4166815Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/shards/shard-14
+merge	Download shards	2026-12-18T16:40:07.4258797Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-16c3aea2-8446-51d8-b480-be110c31d0d0/artifacts/6d3b1ed7841219c9034436460a45f2c34c3b0a0fa91dbad262d8bbb9126e7b21.zip
+merge	Download shards	2026-12-18T16:40:07.4260345Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/shards/shard-1
+merge	Download shards	2026-12-18T16:40:07.4280685Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-6a88e23c-0c9e-586d-b333-fe542246505c/artifacts/aa977fa73f5b8db13ea579e4e82a36f2f1f9d922324e6d317941e878873773fb.zip
+merge	Download shards	2026-12-18T16:40:07.4283136Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/shards/shard-10
+merge	Download shards	2026-12-18T16:40:07.4315320Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-9a62e78e-951d-5f50-a035-cbf2ae000807/artifacts/306c826b56b335416506c4bf399f5e9cd50ffcf0355d87dd14a31abf6b896a6d.zip
+merge	Download shards	2026-12-18T16:40:07.4317212Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/shards/shard-11
+merge	Download shards	2026-12-18T16:40:07.4423985Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/962f548a-65ac-4688-8e7d-d35cc0173604/workflow-job-run-13dd8fed-90df-5f65-8f6b-432cf1908869/artifacts/81dd70723e115fb0f7c490925a1b5229e06017e582889059e6a9b2e8dfff29e9.zip
+merge	Download shards	2026-12-18T16:40:07.4425799Z Starting download of artifact to: /home/runner/work/Field-Exhale/Field-Exhale/shards/shard-9
+merge	Download shards	2026-12-18T16:40:07.4632259Z (node:2514) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+merge	Download shards	2026-12-18T16:40:10.4572894Z SHA256 digest of downloaded artifact is 8d7ae5adc0253da0061aab3008e7b25f20f648caee43c871a9b16088d1558210
+merge	Download shards	2026-12-18T16:40:10.4574194Z Artifact download completed successfully.
+merge	Download shards	2026-12-18T16:40:10.5117473Z SHA256 digest of downloaded artifact is 996cedd6678555d0cf6e035963451a10d976602fefd45b35dd35c798480b88d6
+merge	Download shards	2026-12-18T16:40:10.5118725Z Artifact download completed successfully.
+merge	Download shards	2026-12-18T16:40:10.5129319Z SHA256 digest of downloaded artifact is f8ebdfe87e43eff06b1d0a518a264c7bba6d1ce053a6569c000cd4bbb5b7c353
+merge	Download shards	2026-12-18T16:40:10.5130695Z Artifact download completed successfully.
+merge	Download shards	2026-12-18T16:40:10.5566387Z SHA256 digest of downloaded artifact is b70ee2925a2acf1fb3543eb07d85a86cafd39c05aede7356ddd8a8c348122e3a
+merge	Download shards	2026-12-18T16:40:10.5568327Z Artifact download completed successfully.
+merge	Download shards	2026-12-18T16:40:10.5643518Z SHA256 digest of downloaded artifact is 76aa5c4ec2a4c0f71f8282de4135b8edeff593241203616686a8575fde85bd51
+merge	Download shards	2026-12-18T16:40:10.5644606Z Artifact download completed successfully.
+merge	Download shards	2026-12-18T16:40:10.5694029Z SHA256 digest of downloaded artifact is bc3458af926fdf48a2c9fe15ae38ac09fe57ecdc73251c2e98fbcc2aae2e1a0e
+merge	Download shards	2026-12-18T16:40:10.5695604Z Artifact download completed successfully.
+merge	Download shards	2026-12-18T16:40:10.5697724Z SHA256 digest of downloaded artifact is 06b7a079dd0ca936b7226883be1631bac5d12c14532a6a777954772fa06027b2
+merge	Download shards	2026-12-18T16:40:10.5699309Z Artifact download completed successfully.
+merge	Download shards	2026-12-18T16:40:10.5754364Z SHA256 digest of downloaded artifact is 7d46ba54b398e2bcecbcad8be2b68c80f92fd27a47219390e79494a0792f30e7
+merge	Download shards	2026-12-18T16:40:10.5755701Z Artifact download completed successfully.
+merge	Download shards	2026-12-18T16:40:10.5829975Z SHA256 digest of downloaded artifact is d5c174672c7db36274fca3ed4718cc4308ab2f02e6207c91c14981914d17dce7
+merge	Download shards	2026-12-18T16:40:10.5832362Z Artifact download completed successfully.
+merge	Download shards	2026-12-18T16:40:10.5886559Z SHA256 digest of downloaded artifact is 5ba7acb3619690592252fe108aef5d38348b0c182f497e5467d13383c040792b
+merge	Download shards	2026-12-18T16:40:10.5887529Z Artifact download completed successfully.
+merge	Download shards	2026-12-18T16:40:10.5959459Z SHA256 digest of downloaded artifact is 33c97bbcea9dfd9c4582a49ec7485caf05f264eea0891d3d2a8fe582dd87319d
+merge	Download shards	2026-12-18T16:40:10.5960752Z Artifact download completed successfully.
+merge	Download shards	2026-12-18T16:40:10.5962766Z SHA256 digest of downloaded artifact is 09dc7d3d1b8e12d4ede50a25eb2eb985d48403861bed6523717154bce20254e1
+merge	Download shards	2026-12-18T16:40:10.5964144Z Artifact download completed successfully.
+merge	Download shards	2026-12-18T16:40:10.5965358Z SHA256 digest of downloaded artifact is 18653933af45a9eb57fe405447923ae16a5687922a481b22cda68b980e0ee9c2
+merge	Download shards	2026-12-18T16:40:10.5966845Z Artifact download completed successfully.
+merge	Download shards	2026-12-18T16:40:10.6023112Z SHA256 digest of downloaded artifact is 780867be5dafaa9a4ec949eb6849d3c3d8a3164cfe9cdef501a33a7e21238e4a
+merge	Download shards	2026-12-18T16:40:10.6023927Z Artifact download completed successfully.
+merge	Download shards	2026-12-18T16:40:10.6065370Z SHA256 digest of downloaded artifact is 64f76804c3b8eaefa315502acbf86576a7238103c62fd08349a83039c99d00b9
+merge	Download shards	2026-12-18T16:40:10.6066530Z Artifact download completed successfully.
+merge	Download shards	2026-12-18T16:40:10.6081854Z SHA256 digest of downloaded artifact is 2031a628fe34c5c7837b779b118e054e96a6a892ffffd1a42def8cf96fba609d
+merge	Download shards	2026-12-18T16:40:10.6082672Z Artifact download completed successfully.
+merge	Download shards	2026-12-18T16:40:10.6083246Z Total of 16 artifact(s) downloaded
+merge	Download shards	2026-12-18T16:40:10.6089614Z Download artifact has finished successfully
+merge	Merge checkpoints and finish C_l	﻿2026-12-18T16:40:10.6321621Z ##[group]Run NK=$(python3 -c "import numpy as np,sys; print(len(np.load(sys.argv[1])))" "Linux/Расчётные-машины/Оптимизация/$GRID")
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6322804Z ^[[36;1mNK=$(python3 -c "import numpy as np,sys; print(len(np.load(sys.argv[1])))" "Linux/Расчётные-машины/Оптимизация/$GRID")^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6323598Z ^[[36;1mif [ -z "$ISTOP" ]; then ISTOP="$NK"; fi^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6324289Z ^[[36;1mmapfile -t CKPTS < <(find shards -name "cmb11b_checkpoint_*.npz" | sort)^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6325003Z ^[[36;1mecho "checkpoint files: ${#CKPTS[@]}"^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6325751Z ^[[36;1mprintf '%s\n' "${CKPTS[@]}"^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6326507Z ^[[36;1mpython3 tools/merge_checkpoint_shards.py \^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6327218Z ^[[36;1m  --output "Linux/Данные-КМВ/cmb11b_checkpoint_${TAG}.npz" \^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6327875Z ^[[36;1m  --expect-tag "$TAG" \^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6328509Z ^[[36;1m  --expect-start "$ISTART" --expect-stop "$ISTOP" \^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6329186Z ^[[36;1m  "${CKPTS[@]}"^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6330061Z ^[[36;1mcd "Linux/Расчётные-машины/Оптимизация"^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6331039Z ^[[36;1mif [ "$ISTART" = "0" ] && [ "$ISTOP" = "$NK" ]; then^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6331641Z ^[[36;1m  RANGE=""^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6332128Z ^[[36;1melse^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6332751Z ^[[36;1m  RANGE="--index-start $ISTART --index-stop $ISTOP --index-step 1"^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6333387Z ^[[36;1mfi^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6333877Z ^[[36;1mEXCL=""^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6334338Z ^[[36;1mif [ -n "$EXCLUDE" ]; then^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6334990Z ^[[36;1m  for i in ${EXCLUDE//,/ }; do EXCL="$EXCL --exclude-index $i"; done^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6335870Z ^[[36;1mfi^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6336351Z ^[[36;1mMODEARG=""^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6336935Z ^[[36;1mif [ -n "$NMODE" ]; then MODEARG="--num-mode $NMODE"; fi^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6337563Z ^[[36;1mpython3 cmb11b_cl.py \^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6338068Z ^[[36;1m  --grid-file "$GRID" \^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6338747Z ^[[36;1m  --tag "$TAG" --bg-tag "$BG" $PHYS \^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6339681Z ^[[36;1m  --lmax "$LMAX" --workers 1 --solver LSODA \^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6340524Z ^[[36;1m  $MODEARG $JAC --point-retries 2 \^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6341235Z ^[[36;1m  --n-uniform "$NUNIFORM" --ztc "$ZTC" --a-start "$ASTART" \^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6341856Z ^[[36;1m  $RANGE --no-sync $EXCL^[[0m
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6367272Z shell: /usr/bin/bash -e {0}
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6367832Z env:
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6368343Z   GIT_DEFAULT_HASH: sha256
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6368880Z   OMP_NUM_THREADS: 1
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6369457Z   OPENBLAS_NUM_THREADS: 1
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6369962Z   MKL_NUM_THREADS: 1
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6370421Z   NSHARDS: 16
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6371139Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.11/x64
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6371861Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib/pkgconfig
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6372552Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6373238Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6373911Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6374596Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6375216Z   TAG: dc000_l2708_20261218
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6375992Z   GRID: grid_step1_khybrid_lowk_k03_2267.npy
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6376569Z   ZTC: 20000
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6377046Z   ASTART: 1e-6
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6377483Z   LMAX: 2708
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6378087Z   NUNIFORM: 10000
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6378584Z   BG: family_m09_dc000_ai1e8
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6379129Z   PHYS: --physical-bg
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6379591Z   NMODE: cand_R9_tc1e11
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6380101Z   JAC: --jac-sparse
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6380597Z   EXCLUDE: 
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6381358Z   ISTART: 0
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6381815Z   ISTOP: 
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.6382289Z ##[endgroup]
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.7357340Z checkpoint files: 16
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.7358884Z shards/shard-0/Данные-КМВ/cmb11b_checkpoint_dc000_l2708_20261218.npz
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.7361051Z shards/shard-1/Данные-КМВ/cmb11b_checkpoint_dc000_l2708_20261218.npz
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.7361836Z shards/shard-10/Данные-КМВ/cmb11b_checkpoint_dc000_l2708_20261218.npz
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.7362576Z shards/shard-11/Данные-КМВ/cmb11b_checkpoint_dc000_l2708_20261218.npz
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.7363331Z shards/shard-12/Данные-КМВ/cmb11b_checkpoint_dc000_l2708_20261218.npz
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.7364087Z shards/shard-13/Данные-КМВ/cmb11b_checkpoint_dc000_l2708_20261218.npz
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.7364839Z shards/shard-14/Данные-КМВ/cmb11b_checkpoint_dc000_l2708_20261218.npz
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.7365797Z shards/shard-15/Данные-КМВ/cmb11b_checkpoint_dc000_l2708_20261218.npz
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.7366609Z shards/shard-2/Данные-КМВ/cmb11b_checkpoint_dc000_l2708_20261218.npz
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.7367380Z shards/shard-3/Данные-КМВ/cmb11b_checkpoint_dc000_l2708_20261218.npz
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.7368095Z shards/shard-4/Данные-КМВ/cmb11b_checkpoint_dc000_l2708_20261218.npz
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.7368878Z shards/shard-5/Данные-КМВ/cmb11b_checkpoint_dc000_l2708_20261218.npz
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.7369569Z shards/shard-6/Данные-КМВ/cmb11b_checkpoint_dc000_l2708_20261218.npz
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.7370281Z shards/shard-7/Данные-КМВ/cmb11b_checkpoint_dc000_l2708_20261218.npz
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.7371058Z shards/shard-8/Данные-КМВ/cmb11b_checkpoint_dc000_l2708_20261218.npz
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.7371754Z shards/shard-9/Данные-КМВ/cmb11b_checkpoint_dc000_l2708_20261218.npz
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:10.9557102Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 142 done, 142 new, 142 total
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:11.0492371Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 142 done, 142 new, 284 total
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:11.1395780Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 142 done, 142 new, 426 total
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:11.2321324Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 141 done, 141 new, 567 total
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:11.3249422Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 141 done, 141 new, 708 total
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:11.4166755Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 141 done, 141 new, 849 total
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:11.5111064Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 141 done, 141 new, 990 total
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:11.6104118Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 141 done, 141 new, 1131 total
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:11.6998446Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 142 done, 142 new, 1273 total
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:11.7919785Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 142 done, 142 new, 1415 total
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:11.8835280Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 142 done, 142 new, 1557 total
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:11.9764424Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 142 done, 142 new, 1699 total
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:12.0664494Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 142 done, 142 new, 1841 total
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:12.1568163Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 134 done, 134 new, 1975 total
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:12.2477697Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 133 done, 133 new, 2108 total
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:12.3379921Z cmb11b_checkpoint_dc000_l2708_20261218.npz: 134 done, 134 new, 2242 total
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:12.3394899Z incomplete block [0, 2267): 25 rows missing, first indices [2136, 2151, 2152, 2153, 2167, 2168, 2169, 2183, 2184, 2185]
+merge	Merge checkpoints and finish C_l	2026-12-18T16:40:12.3579613Z ##[error]Process completed with exit code 1.
+merge	Upload final products	﻿2026-12-18T16:40:12.5588851Z ##[group]Run actions/upload-artifact@v4
+merge	Upload final products	2026-12-18T16:40:12.5589447Z with:
+merge	Upload final products	2026-12-18T16:40:12.5589926Z   name: final-dc000_l2708_20261218
+merge	Upload final products	2026-12-18T16:40:12.5591065Z   path: Linux/Данные-КМВ/cmb11b_cl_dc000_l2708_20261218.npz
+merge	Upload final products	Linux/Данные-КМВ/cmb11b_checkpoint_dc000_l2708_20261218.npz
+merge	Upload final products	Linux/Данные-КМВ/weyl_zones_dc000_l2708_20261218.json
+merge	Upload final products	Linux/Чекпоинт/cmb11b_run_dc000_l2708_20261218_*.md
+merge	Upload final products	
+merge	Upload final products	2026-12-18T16:40:12.5592151Z   if-no-files-found: warn
+merge	Upload final products	2026-12-18T16:40:12.5592680Z   compression-level: 6
+merge	Upload final products	2026-12-18T16:40:12.5593239Z   overwrite: false
+merge	Upload final products	2026-12-18T16:40:12.5593693Z   include-hidden-files: false
+merge	Upload final products	2026-12-18T16:40:12.5594211Z env:
+merge	Upload final products	2026-12-18T16:40:12.5594724Z   GIT_DEFAULT_HASH: sha256
+merge	Upload final products	2026-12-18T16:40:12.5595184Z   OMP_NUM_THREADS: 1
+merge	Upload final products	2026-12-18T16:40:12.5596052Z   OPENBLAS_NUM_THREADS: 1
+merge	Upload final products	2026-12-18T16:40:12.5596596Z   MKL_NUM_THREADS: 1
+merge	Upload final products	2026-12-18T16:40:12.5597028Z   NSHARDS: 16
+merge	Upload final products	2026-12-18T16:40:12.5597600Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.11/x64
+merge	Upload final products	2026-12-18T16:40:12.5598352Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib/pkgconfig
+merge	Upload final products	2026-12-18T16:40:12.5599175Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+merge	Upload final products	2026-12-18T16:40:12.5599839Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+merge	Upload final products	2026-12-18T16:40:12.5600526Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+merge	Upload final products	2026-12-18T16:40:12.5601200Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib
+merge	Upload final products	2026-12-18T16:40:12.5601840Z ##[endgroup]
+merge	Upload final products	2026-12-18T16:40:12.7342408Z (node:2539) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+merge	Upload final products	2026-12-18T16:40:12.7344131Z (Use `node --trace-deprecation ...` to show where the warning was created)
+merge	Upload final products	2026-12-18T16:40:12.7409328Z Multiple search paths detected. Calculating the least common ancestor of all paths
+merge	Upload final products	2026-12-18T16:40:12.7417223Z The least common ancestor is /home/runner/work/Field-Exhale/Field-Exhale/Linux. This will be the root directory of the artifact
+merge	Upload final products	2026-12-18T16:40:12.7439814Z ##[warning]No files were found with the provided path: Linux/Данные-КМВ/cmb11b_cl_dc000_l2708_20261218.npz
+merge	Upload final products	Linux/Данные-КМВ/cmb11b_checkpoint_dc000_l2708_20261218.npz
+merge	Upload final products	Linux/Данные-КМВ/weyl_zones_dc000_l2708_20261218.json
+merge	Upload final products	Linux/Чекпоинт/cmb11b_run_dc000_l2708_20261218_*.md. No artifacts will be uploaded.
+merge	Complete job	﻿2026-12-18T16:40:12.7581181Z Cleaning up orphan processes
+merge	Complete job	2026-12-18T16:40:12.8015118Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/download-artifact@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

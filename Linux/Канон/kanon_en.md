@@ -1674,7 +1674,10 @@ the adaptive `num_jac` on the structurally zero columns `Db`/`Dc`; the exact
 pattern `jac_pattern_family` (13 groups) and an explicit sparse Jacobian were
 introduced; all 21 failed indices and `idx=131` pass, the dc=0.06 physics is
 reproduced; the full dc=0 block was restarted as run `50287540779` (tag
-`dc000_l2708_20261218`). Criterion 4 is not met.
+`dc000_l2708_20261218`); 16/16 shards `success`, but `merge` — `failure`
+because of the 18000 s timeout on shards 7–9 (25 rows); the recovery run is
+`50352039693` (`shard_list=[7,8,9]`, `resume_run_id=50287540779`).
+Criterion 4 is not met.
 
 **dc=0 control: failure of run `50025797528`, diagnosis and fix (18.12.2026).**
 ⛔ Run `50025797528` (`cmb-run`, created 17.12.2026 09:56:10 UTC,
@@ -1711,6 +1714,25 @@ Full restart: run `50287540779` (`cmb-run`, branch
 `fix-radau-jac-20261218`, created 18.12.2026 11:39:02 UTC),
 `tag=dc000_l2708_20261218`, 16 shards, inputs unchanged; on 18.12.2026
 11:44 UTC 16/16 `in_progress`. ⏳ No dc=0 product yet.
+
+**Addendum 18.12.2026 17:46 UTC (⚠️ merge failure; recovery run ⏳).**
+Run `50287540779` completed at 16:40:14 UTC: 16/16 shards `success`, job
+`merge` — `failure`: `incomplete block [0, 2267): 25 rows missing`
+(`[2136, 2151, 2152, 2153, 2167, 2168, 2169, 2183, 2184, 2185, 2199, 2200,
+2201, 2215, 2216, 2217, 2231, 2232, 2233, 2247, 2248, 2249, 2263, 2264,
+2265]`). The cause is `timeout 18000` in shards 7, 8, 9 (134/133/134 of
+142 completed, last indices 2135/2120/2137), not a numerical failure; all
+16 artifacts are intact, the local merge with `--allow-incomplete` gives
+2242/2267, the missing rows are zero, the `/tmp` file has sha256
+`c61578d5…`. Full log of job `merge` —
+`логи_20261218/run_50287540779_merge_job.log` (379 lines, sha256
+`0743b82c…`); report — `диагностика_провала_merge_50287540779_20261218.md`.
+Recovery run `50352039693` was launched (`cmb-run`, branch
+`fix-radau-jac-20261218`, created 17:40:53 UTC): the same frozen inputs,
+`shard_list=[7,8,9]`, `resume_run_id=50287540779`; at 17:41:25 UTC
+shards 7, 8, 9 were `in_progress`; the merge job of the new run requires
+the complete block 2267/2267. Thresholds, tolerances and references were
+not changed.
 
 2.16 — 16–17.12.2026: the numerical mode `cand_R9_tc1e11` is chosen,
 G4-r2 PASS; the 71/71 tail is assembled, the family product 2708 r2 and the
@@ -3792,9 +3814,12 @@ not canon: the lensed χ², P1–P3, the preliminary check of the new
 verdict script. ⏳ in progress: the dc=0 control — run `50025797528` failed
 on 17.12.2026 (9/16 shards, 21 indices, `Factor is exactly singular` in
 Radau), the cause was fixed on 18.12.2026 (explicit sparse Jacobian,
-`jac_pattern_family`), the full restart is run `50287540779` (tag
-`dc000_l2708_20261218`). Criterion 4 is **not met**; thresholds, the
-50-bands, domains, 613 bins and the definitions of P1–P2–P3 were not changed.
+`jac_pattern_family`), restart run `50287540779` gave 16/16 shards
+`success`, but `merge` — `failure` because of the 18000 s timeout on
+shards 7–9 (25 rows); the recovery run is `50352039693` (`shard_list=[7,8,9]`,
+`resume_run_id=50287540779`, tag `dc000_l2708_20261218`). Criterion 4 is
+**not met**; thresholds, the 50-bands, domains, 613 bins and the definitions
+of P1–P2–P3 were not changed.
 
 #### 1. Numerical mode and G4-r2
 
@@ -3962,9 +3987,17 @@ rel.) and all 21 failed indices pass (`failed=0/21`); the dc=0.06 physics on
 Full restart of the dc=0 block: run `50287540779` (`cmb-run`, branch
 `fix-radau-jac-20261218`, created 18.12.2026 11:39:02 UTC),
 `tag=dc000_l2708_20261218`, 16 shards, the same inputs; on 18.12.2026
-11:44 UTC 16/16 `in_progress`. The full product,
-`check_dc000_product_20261217.py`, the dc000 tail and the rerun of
-`lensed_chi2_verdict_20261217.py` are ahead; ⏳.
+11:44 UTC 16/16 `in_progress`. Run `50287540779` completed at 16:40:14 UTC:
+16/16 shards `success`, but `merge` — `failure` (shards 7–9 stopped by
+`timeout 18000`, 25 rows missing; locally 2242/2267, file sha256
+`c61578d5…`). Recovery run — `50352039693` (`cmb-run`, branch
+`fix-radau-jac-20261218`, created 18.12.2026 17:40:53 UTC,
+`shard_list=[7,8,9]`, `resume_run_id=50287540779`), at 17:41:25 UTC
+shards 7, 8, 9 `in_progress`; report —
+`диагностика_провала_merge_50287540779_20261218.md`, logs —
+`логи_20261218/`. The full product, `check_dc000_product_20261217.py`,
+the dc000 tail and the rerun of `lensed_chi2_verdict_20261217.py` are
+ahead; ⏳.
 
 ---
 
@@ -4613,18 +4646,24 @@ The system python 3.14 is under PEP 668, so install only inside the venv.
   an explicit sparse Jacobian (`make_sparse_family_jac`) were introduced,
   the tolerances not changed; `idx=131` and all 21 failed indices pass, the
   dc=0.06 physics is reproduced. Full restart — run `50287540779` (tag
-  `dc000_l2708_20261218`, branch `fix-radau-jac-20261218`), 16 shards
-  running. Thresholds, domains, 613 bins and the definitions of P1–P3 were
-  not changed.
+  `dc000_l2708_20261218`, branch `fix-radau-jac-20261218`): 16/16 shards
+  `success`, but `merge` — `failure` (18000 s timeout on shards 7–9,
+  25 rows; locally 2242/2267, sha256 `c61578d5…`); recovery run — run
+  `50352039693` (`shard_list=[7,8,9]`, `resume_run_id=50287540779`),
+  under way; report `диагностика_провала_merge_50287540779_20261218.md`,
+  logs `логи_20261218/`. Thresholds, domains, 613 bins and the definitions
+  of P1–P3 were not changed.
 
 **The order is rigid:** 0 → 1 → 2 → 3 → 4 → 5. Steps 1–2 must not be swapped: without a k-convergence criterion 1 is meaningless. Step 4 must not start before step 2: the family spectrum is compared against an already valid control.
 
 **Current state (18.12.2026).** Steps 0–3 are closed; G4-r2 and the tail
 2708 r2 — ✅; step 4 (the lensed family spectrum) — ⚠️ first pass
 assembled; P1 and A/B amendments — ✅; step 5 (χ²) — ⚠️ first pass
-`WITHHELD_AB`, the official verdict awaits the dc=0 control (⏳ restart run
-`50287540779`; run `50025797528` — `failure`, fix 18.12.2026) and the rerun
-of `lensed_chi2_verdict_20261217.py`. Criterion 4 is not met.
+`WITHHELD_AB`, the official verdict awaits the dc=0 control (⏳ recovery run
+`50352039693` after the merge `failure` of run `50287540779`: 18000 s
+timeout on shards 7–9, 25 rows; run `50025797528` — `failure`, fix on
+18.12.2026) and the rerun of `lensed_chi2_verdict_20261217.py`. Criterion 4
+is not met.
 
 ## 5. What machines already exist
 
@@ -4897,10 +4936,14 @@ the structurally zero columns `Db`/`Dc`; the exact pattern
 `jac_pattern_family` (13 groups) and an explicit sparse Jacobian were
 introduced, the tolerances not changed. `idx=131` and all 21 failed indices
 pass, the dc=0.06 physics is reproduced. Full restart — run `50287540779`
-(tag `dc000_l2708_20261218`, branch `fix-radau-jac-20261218`), 16/16 shards
-running. The active blocker is its product, `check_dc000_product_20261217.py`,
-the dc000 tail and the rerun of `lensed_chi2_verdict_20261217.py`;
-criterion 4 is not met.
+(tag `dc000_l2708_20261218`, branch `fix-radau-jac-20261218`): 16/16 shards
+`success`, but `merge` — `failure` (18000 s timeout on shards 7–9,
+25 rows; locally 2242/2267, sha256 `c61578d5…`); recovery run — run
+`50352039693` (`shard_list=[7,8,9]`, `resume_run_id=50287540779`), under
+way; report — `диагностика_провала_merge_50287540779_20261218.md`. The
+active blocker is the product of the recovery run,
+`check_dc000_product_20261217.py`, the dc000 tail and the rerun of
+`lensed_chi2_verdict_20261217.py`; criterion 4 is not met.
 
 ---
 
@@ -4989,8 +5032,12 @@ and an explicit sparse Jacobian (`make_sparse_family_jac`, commit `307aa0f`)
 were introduced, the tolerances of `cand_R9_tc1e11` not changed; all 21 failed
 indices and `idx=131` pass, the dc=0.06 physics on 5 control indices matches
 r2 to within `6.15·10⁻⁹` (TH). The full dc=0 block was restarted as run
-`50287540779` (branch `fix-radau-jac-20261218`, tag `dc000_l2708_20261218`);
-on 18.12.2026 11:44 UTC 16/16 shards `in_progress`. The official verdict
+`50287540779` (branch `fix-radau-jac-20261218`, tag `dc000_l2708_20261218`):
+16/16 shards `success`, but `merge` — `failure` (18000 s timeout on
+shards 7–9, 25 rows; locally 2242/2267, sha256 `c61578d5…`). Recovery run
+— run `50352039693` (`shard_list=[7,8,9]`, `resume_run_id=50287540779`),
+at 18.12.2026 17:41:25 UTC shards 7, 8, 9 `in_progress`; report —
+`диагностика_провала_merge_50287540779_20261218.md`. The official verdict
 awaits its product, `check_dc000_product_20261217.py`, the dc000 tail and
 the rerun of `lensed_chi2_verdict_20261217.py`. Criterion 4 is **not met**.
 

@@ -1,0 +1,18 @@
+cmb11b_checkpoint_dc000_l2708_20261218.npz: 142 done, 142 new, 142 total
+cmb11b_checkpoint_dc000_l2708_20261218.npz: 142 done, 142 new, 284 total
+cmb11b_checkpoint_dc000_l2708_20261218.npz: 142 done, 142 new, 426 total
+cmb11b_checkpoint_dc000_l2708_20261218.npz: 141 done, 141 new, 567 total
+cmb11b_checkpoint_dc000_l2708_20261218.npz: 141 done, 141 new, 708 total
+cmb11b_checkpoint_dc000_l2708_20261218.npz: 141 done, 141 new, 849 total
+cmb11b_checkpoint_dc000_l2708_20261218.npz: 141 done, 141 new, 990 total
+cmb11b_checkpoint_dc000_l2708_20261218.npz: 141 done, 141 new, 1131 total
+cmb11b_checkpoint_dc000_l2708_20261218.npz: 142 done, 142 new, 1273 total
+cmb11b_checkpoint_dc000_l2708_20261218.npz: 142 done, 142 new, 1415 total
+cmb11b_checkpoint_dc000_l2708_20261218.npz: 142 done, 142 new, 1557 total
+cmb11b_checkpoint_dc000_l2708_20261218.npz: 142 done, 142 new, 1699 total
+cmb11b_checkpoint_dc000_l2708_20261218.npz: 142 done, 142 new, 1841 total
+cmb11b_checkpoint_dc000_l2708_20261218.npz: 134 done, 134 new, 1975 total
+cmb11b_checkpoint_dc000_l2708_20261218.npz: 133 done, 133 new, 2108 total
+cmb11b_checkpoint_dc000_l2708_20261218.npz: 134 done, 134 new, 2242 total
+WARNING recovery: incomplete block [0, 2267): 25 rows missing, first indices [2136, 2151, 2152, 2153, 2167, 2168, 2169, 2183, 2184, 2185]; missing rows stay zero
+merged: /tmp/opencode/partial_checkpoint_dc000_l2708_20261218.npz (2267 rows)
