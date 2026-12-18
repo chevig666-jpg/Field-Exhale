@@ -640,6 +640,155 @@ def jac_pattern(lmax, extra=0):
     return csc_matrix((np.ones(len(r)), (r, c)), shape=(n, n))
 
 
+def jac_pattern_family(lmax):
+    """Точный структурный шаблон якобиана rhs_full_fam (extra=3).
+
+    Старый jac_pattern() — заведомо плотное надмножество: он объявляет
+    последние три строки (dchi, dchip, dPhi) плотными по всем столбцам.
+    Для scipy Radau это означало 368 групп раскраски и, хуже, адаптивный
+    num_jac раздувал шаг для структурно нулевых столбцов Db (и Dc при
+    dc=0) до inf/NaN.  Здесь выписаны только реальные зависимости,
+    следующие из rhs_full_fam: 13 групп, все структурные нули остаются
+    нулями и не участвуют в выборе шага конечных разностей.
+
+    Шаблон — надмножество истинного якобиана для любого фона семейства
+    (в частности, dc-связи включены всегда; при dc=0 они просто дают
+    нулевые столбцы).  Проверяется тестом diag_dc000_idx131_*.
+    """
+    nJ = lmax - 2
+    d0 = 3 + nJ
+    g0 = d0 + 7
+    e0 = g0 + nJ
+    nE = lmax - 1
+    t0 = e0 + nE
+    n = t0 + 3
+    J0, G0, E0 = 3, g0, e0
+    Dg, qg, Pg = 0, 1, 2
+    Dc, vc, Db, vb = d0, d0 + 1, d0 + 2, d0 + 3
+    Dr, qr, Pr = d0 + 4, d0 + 5, d0 + 6
+    chi, chip, Phi = t0, t0 + 1, t0 + 2
+    rows, cols = [], []
+
+    def add(row, deps):
+        for col in deps:
+            rows.append(row)
+            cols.append(col)
+
+    # Phi_p зависит от q_f (qg,qr,vb,vc), q_phi (chi), Phi и Pi (Pg,Pr).
+    dep_phip = [qg, qr, vb, vc, chi, Phi, Pg, Pr]
+    # Pi_p добавляет dPg (J0,qg,Pg,E0) и dPr (G0,qr).
+    dep_psip = dep_phip + [J0, E0, G0]
+    # dchip = ... + S(Psi_p, Phi_p, Psi, Dc) + chip, chi.
+    dep_dchip = dep_psip + [chip, chi, Dc]
+
+    add(Dg, dep_phip + [qg])
+    add(qg, [Dg, qg, Pg, Pr, Phi, vb])
+    add(Pg, [J0, qg, Pg, E0])
+    for k in range(nJ):
+        row = J0 + k
+        add(row, [row])
+        add(row, [Pg] if k == 0 else [J0 + k - 1])
+        if k < nJ - 1:
+            add(row, [J0 + k + 1])
+    add(Dc, dep_phip + [vc, chip])
+    add(vc, [Phi, Pg, Pr, vc, chi])
+    add(Db, dep_phip + [vb])
+    add(vb, [Phi, Pg, Pr, qg, vb])
+    add(Dr, dep_phip + [qr])
+    add(qr, [Pr, Dr, Phi, Pg])
+    add(Pr, [G0, qr])
+    for k in range(nJ):
+        row = G0 + k
+        add(row, [row])
+        add(row, [Pr] if k == 0 else [G0 + k - 1])
+        if k < nJ - 1:
+            add(row, [G0 + k + 1])
+    # E_l: l=2 переписан поляризационным уравнением, l>=3 — тридиагональ.
+    add(E0, [Pg, E0, E0 + 1])
+    for k in range(1, nE):
+        row = E0 + k
+        add(row, [E0 + k - 1, row])
+        if k < nE - 1:
+            add(row, [E0 + k + 1])
+    add(chi, [chip])
+    add(chip, dep_dchip)
+    add(Phi, dep_phip)
+
+    pairs = sorted(set(zip(rows, cols)))
+    rr = np.array([p[0] for p in pairs], dtype=np.int64)
+    cc = np.array([p[1] for p in pairs], dtype=np.int64)
+    return csc_matrix((np.ones(len(rr)), (rr, cc)), shape=(n, n))
+
+
+def _column_groups(pattern):
+    """Жадная раскраска столбцов по непересекающимся строкам.
+
+    Детерминированная замена scipy.optimize._numdiff.group_columns:
+    столбцы одного цвета не имеют общих ненулевых строк, поэтому один
+    вызов RHS на сумму единичных столбцов даёт все столбцы группы.
+    """
+    csc = pattern.tocsc()
+    n = csc.shape[0]
+    rows_of = [csc.indices[csc.indptr[j]:csc.indptr[j + 1]]
+               for j in range(n)]
+    row_cols = [[] for _ in range(n)]
+    for j, rr in enumerate(rows_of):
+        for r in rr:
+            row_cols[r].append(j)
+    groups = np.full(n, -1, dtype=np.int64)
+    order = sorted(range(n), key=lambda j: (-len(rows_of[j]), j))
+    for j in order:
+        used = {groups[c] for r in rows_of[j] for c in row_cols[r]
+                if c != j and groups[c] >= 0}
+        g = 0
+        while g in used:
+            g += 1
+        groups[j] = g
+    return groups
+
+
+def make_sparse_family_jac(k, b, pattern):
+    """Явный разреженный якобиан rhs_full_fam по шаблону.
+
+    rhs_full_fam линеен по состоянию, поэтому столбцы можно считать
+    групповыми конечными разностями с фиксированным единичным возмущением:
+    f(t, e_group) - f(t, 0).  Это устраняет адаптивный num_jac scipy,
+    который на структурно нулевых столбцах (Db, а при dc=0 ещё и Dc)
+    бесконечно увеличивал factor и получал inf/NaN в LU-факторизации.
+    Допуски интегратора и сам RHS не меняются.
+    """
+    csc = pattern.tocsc()
+    n = csc.shape[0]
+    groups = _column_groups(csc)
+    ng = int(groups.max()) + 1
+    basis = np.zeros((ng, n))
+    for g in range(ng):
+        basis[g, np.flatnonzero(groups == g)] = 1.0
+    pos = [[] for _ in range(ng)]
+    rowpos = [[] for _ in range(ng)]
+    for j in range(n):
+        g = groups[j]
+        for p in range(csc.indptr[j], csc.indptr[j + 1]):
+            pos[g].append(p)
+            rowpos[g].append(csc.indices[p])
+    pos = [np.asarray(v, dtype=np.int64) for v in pos]
+    rowpos = [np.asarray(v, dtype=np.int64) for v in rowpos]
+    indices = csc.indices.copy()
+    indptr = csc.indptr.copy()
+    nnz = csc.nnz
+    zero = np.zeros(n)
+
+    def jac(t, y, *args):
+        f0 = rhs_full_fam(t, zero, k, b)
+        vals = np.empty(nnz)
+        for g in range(ng):
+            df = rhs_full_fam(t, basis[g], k, b) - f0
+            vals[pos[g]] = df[rowpos[g]]
+        return csc_matrix((vals, indices, indptr), shape=(n, n))
+
+    return jac
+
+
 def solve_k_fam(k, b, N=None, verbose=False, stats=None,
                 rtol1=1e-10, atol1=1e-14,
                 tc_method="DOP853", full_method="Radau",
@@ -662,9 +811,14 @@ def solve_k_fam(k, b, N=None, verbose=False, stats=None,
         ([Ntc], N[(N > Ntc) & (N < 0.0)], [0.0])))
     kw = {}
     if jac_sparsity is not None:
-        if full_method not in ("Radau", "BDF", "LSODA"):
-            raise ValueError("jac_sparsity требует неявный метод полной стадии")
-        kw["jac_sparsity"] = jac_sparsity
+        if full_method not in ("Radau", "BDF"):
+            raise ValueError("явный разреженный якобиан требует Radau или BDF")
+        # Не передаём jac_sparsity в scipy: его num_jac адаптивно раздувает
+        # шаг для структурно нулевых столбцов (Db, Dc при dc=0) до inf/NaN.
+        # Явный линейный якобиан по точному шаблону делает то же самое
+        # математически, но без этой численной патологии.
+        kw["jac"] = make_sparse_family_jac(
+            k, b, jac_pattern_family(LMAX))
     s2 = solve_ivp(rhs_full_fam, (Ntc, 0.0), y1, method=full_method,
                    rtol=full_rtol, atol=full_atol, t_eval=eval_full,
                    args=(k, b), **kw)
