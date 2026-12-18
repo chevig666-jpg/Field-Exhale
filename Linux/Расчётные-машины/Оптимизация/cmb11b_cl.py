@@ -300,7 +300,7 @@ def initialize_worker(bg_tag, N, n_uniform, solver, a_tc, physical_bg,
     M.A_TC = a_tc
     M.A_START = a_start
     _WORKER_MODE = num_mode
-    _WORKER_JAC = (M.jac_pattern(M.LMAX, 3)
+    _WORKER_JAC = (M.jac_pattern_family(M.LMAX)
                    if jac_sparse and getattr(_WORKER_BG, "family", False)
                    else None)
 

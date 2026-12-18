@@ -53,8 +53,8 @@ def solve_k_sparse(k, b, N, stats=None, jac=True, mode=None):
     """Решение с разреженным якобианом; семейный фон — каноническим режимом.
 
     Для семейного фона (+3: chi, chip, Phi) используется тот же
-    M.solve_k_fam с выбранным численным режимом и шаблоном Якобиана
-    jac_pattern(LMAX, 3).  Неймейнстримный путь (Planck stage1, +0)
+    M.solve_k_fam с выбранным численным режимом и точным шаблоном Якобиана
+    jac_pattern_family(LMAX).  Неймейнстримный путь (Planck stage1, +0)
     сохранён побитово прежним: DOP853 1e-10/1e-14 + Radau 1e-8/1e-12.
     """
     N = np.asarray(N, dtype=float)
@@ -68,7 +68,7 @@ def solve_k_sparse(k, b, N, stats=None, jac=True, mode=None):
         if mode not in M.NUMERICAL_MODES:
             raise RuntimeError(f"неизвестный численный режим {mode!r}")
         cfg = dict(M.NUMERICAL_MODES[mode])
-        sp = jac_pattern(M.LMAX, 3) if jac else None
+        sp = M.jac_pattern_family(M.LMAX) if jac else None
         return M.solve_k_fam(k, b, N, stats=stats, jac_sparsity=sp, **cfg)
     N0 = np.log(M.A_START)
     Ntc = np.log(M.A_TC)
