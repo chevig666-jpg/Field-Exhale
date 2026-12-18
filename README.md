@@ -2,16 +2,21 @@
 
 Reproducible cosmological computation testing a massive scalar field with a
 conformal coupling to dark matter against DESI DR2 BAO, the Planck-normalised
-background, growth data and — in progress — the CMB.
+background, growth data and the CMB.
 
 <!-- СТАТУС:НАЧАЛО -->
 **Status:** work in progress · canon **2.18** · 2026-12-18
 <!-- СТАТУС:КОНЕЦ -->
 
-The family is neither confirmed as a discovery nor excluded. The CMB module has
-a validated δc = 0 TT/TE/EE control; the family spectrum is a first pass only
-(2267 lines, low-l from a fill), criterion 4 is not met, and no TT/TE/EE
-constraint or Planck χ² of the model is claimed.
+The family is neither confirmed as a discovery nor excluded. Criterion 4 is
+closed as of 18.12.2026 (canon 2.18) in the sense of the frozen
+pre-registration: the δc = 0 control is complete (2267/2267 block and 71/71
+tail), P1-dc0 PASS, the official lensed χ² over `plik_lite` TTTEEE PASS
+(613 bins, Δχ² = −656.82 against the frozen GR,NL reference), P3 PASS and
+A/B PASS. The verdict is compatibility, not proof: P2 failed forever (linear
+prediction at l > 1000, TE), P1-family is not applicable (no admissible
+same-physics CAMB reference for δc = 0.06), and nonlinear lensing is not
+included — a declared limitation of the paper.
 
 Title page: [`ТИТУЛ.md`](ТИТУЛ.md) · How to run: [`REPRODUCING.md`](REPRODUCING.md) ·
 Canon: [English](Linux/Канон/kanon_en.md)
@@ -42,7 +47,8 @@ profile.
 - Growth: fσ8.
 - CMB: own hierarchy and line-of-sight, compared with CAMB 2.0.5. Planck PR3
   spectra and the `plik_lite` v22 covariance are included as official, hashed
-  primary sources (`Linux/Первоисточники/planck/`); no model χ² is quoted yet.
+  primary sources (`Linux/Первоисточники/planck/`); the official lensed model
+  χ² is computed in canon 2.18 with the caveats stated there.
 
 ## Status
 
@@ -95,7 +101,11 @@ empty: Δχ² = −1.65 for two extra parameters, p ≈ 0.44; ΔAIC = +2.35 and
   (least-squares scale, not a ratio of sums; §1.83), and the
   l > 1000 zone opens with k_max = 0.3 (2267 points). Against CAMB the combined
   spectrum has max |δ| 0.78% (at l = 432) and no high-l undershoot. The
-  TT/TE/EE control at δc = 0 is closed (§1.77); no CMB χ² is quoted.
+  TT/TE/EE control at δc = 0 is closed (§1.77); the family l = 2708 r2 spectrum
+  with the 71-point tail and the official lensed χ² are fixed in canon 2.18
+  (18.12.2026): criterion 4 closed as compatibility, not proof, with
+  `full_613` χ² 621.28 (Δχ² = −656.82 vs frozen GR,NL), P1-dc0 PASS,
+  P1-family N/A, P2 failed forever, nonlinear lensing not included.
 
 ## Replication layers
 
@@ -112,10 +122,13 @@ Automated checks verify reproducibility, not physics.
 
 - No discovery. The family is neither confirmed nor excluded.
 - No measurement of m or δc. The 12-point map does not determine either.
-- No CMB TT/TE/EE constraint. The family spectrum is a first pass (2267 lines,
-  low-l from a fill, and that low-l is an artifact); the δc = 0 TT/TE/EE
-  control is against CAMB, not a likelihood; no Planck χ² of the model is
-  quoted. ε = 5.5% is a background estimate, not a spectrum.
+- No CMB TT/TE/EE constraint or proof of the family. Criterion 4 is closed as
+  compatibility, not proof (canon 2.18): P1-family is not applicable (no
+  admissible same-physics CAMB reference for δc = 0.06), P2 failed forever
+  (linear prediction at l > 1000, TE), and nonlinear lensing is not included.
+  The lensed χ² is a comparison within the declared linear approximation; no
+  σ-level exclusion or parameter measurement follows. ε = 5.5% is a background
+  estimate, not a spectrum.
 - No σ-level exclusion from the DESI+CMB ellipse.
 - No family ISW on the horizon.
 
@@ -172,10 +185,14 @@ Automated checks verify reproducibility, not physics.
 
 ## Disclaimer
 
-Work in progress. The CMB TT/TE/EE control at δc = 0 is computed; the family
-spectrum is a first pass only (low-l from a fill), and criterion 4 is not met,
-so no cosmological parameter constraints from this repository should be cited
-until §4.9 is closed. This README is a reading aid — the canon prevails.
+Work in progress. Criterion 4 is closed as of 18.12.2026 (canon 2.18) as
+compatibility, not proof: the δc = 0 control is complete (2267/2267 block and
+71/71 tail), P1-dc0 PASS, the official lensed χ² PASS (`full_613` 621.28,
+Δχ² = −656.82 against frozen GR,NL), P3 and A/B PASS; P2 failed forever,
+P1-family is not applicable, and nonlinear lensing is not included. No
+discovery, parameter measurement or σ-level exclusion is claimed, and no
+cosmological parameter constraints from this repository should be cited. This
+README is a reading aid — the canon prevails.
 
 ## License
 
