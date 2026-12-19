@@ -1777,6 +1777,20 @@ The paper caveat: comparison in the linear approximation, nonlinear
 lensing not included (hybrid A with the GR nonlinear kernel; the linear
 prediction B at `l>1000` failed). Criterion 4 is closed.
 
+2.18 addendum — 18.12.2026: the release `criterion4-l2708-20261218`
+(commit `9d1c5d2`,
+https://github.com/chevig666-jpg/Field-Exhale/releases/tag/criterion4-l2708-20261218)
+has been published. Assets: `cmb11b_cl_dc000_l2708_20261218.npz`
+(149,269,854 B, sha256 `2ab5ecd6…`), `cmb11b_cl_family_l2708_20261216_r2.npz`
+(149,269,894 B, sha256 `1a29aab6…`), the tail checkpoint
+`cmb11b_checkpoint_dc000_l2708_tail_20261218.npz` (4,620,776 B,
+sha256 `b4032867…`), `SHA256SUMS_criterion4_l2708_20261218.txt`
+(1,348 B, sha256 `02c11a64…`). Each asset digest was verified through
+the GitHub API; `check` run `50422693976` — `success` in 22 s. The
+numbers, thresholds, domains, 50-bands, 613 bins and the definitions of
+P1–P3 were not changed; the verdict is "compatibility, not proof". The
+full table — `Отчёты-расчётов/релиз_критерий4_l2708_20261218.md`.
+
 2.17 — 18.12.2026: run `50025797528` of the dc=0 control ended in `failure`
 (9/16 shards, 21 indices, `Factor is exactly singular` in Radau); the cause is
 the adaptive `num_jac` on the structurally zero columns `Db`/`Dc`; the exact
@@ -4859,6 +4873,8 @@ official lensed χ² verdict PASS (`Δχ²` full `−656.819644`). Criterion 4
 is closed in the wording "compatibility, not proof"; nonlinear lensing is
 not included — a declared limitation of the paper. Thresholds, the
 50-bands, domains, 613 bins and the definitions of P1–P3 were not changed.
+The release `criterion4-l2708-20261218` (18.12.2026) is published; the
+numbers were not changed — see the `2.18 addendum`.
 
 ## 5. What machines already exist
 
@@ -5257,7 +5273,10 @@ nonlinear kernel; the linear prediction B at `l>1000` failed), a declared
 limitation of the paper. The verdict wording — "the model survives the
 strongest available CMB test; **compatibility, not proof**". Criterion 4
 is no longer a blocker; thresholds, the 50-bands, domains, 613 bins and
-the definitions of P1–P3 were not changed.
+the definitions of P1–P3 were not changed. The release
+`criterion4-l2708-20261218` (18.12.2026) is published; assets and hashes —
+`Отчёты-расчётов/релиз_критерий4_l2708_20261218.md`, the numbers were not
+changed.
 
 ---
 
