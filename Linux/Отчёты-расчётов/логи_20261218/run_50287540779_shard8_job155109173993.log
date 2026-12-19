@@ -1,0 +1,385 @@
+shard (8)	Set up job	﻿2026-12-18T11:39:12.5289033Z Current runner version: '2.338.2'
+shard (8)	Set up job	2026-12-18T11:39:12.5315071Z ##[group]Runner Image Provisioner
+shard (8)	Set up job	2026-12-18T11:39:12.5315993Z Hosted Compute Agent
+shard (8)	Set up job	2026-12-18T11:39:12.5316535Z Version: 20261207.648
+shard (8)	Set up job	2026-12-18T11:39:12.5317154Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+shard (8)	Set up job	2026-12-18T11:39:12.5317993Z Build Date: 2026-12-07T12:11:09Z
+shard (8)	Set up job	2026-12-18T11:39:12.5318609Z Worker ID: {417d132c-b36c-4d8b-b467-bbd2affe7d32}
+shard (8)	Set up job	2026-12-18T11:39:12.5319273Z Region: westus3
+shard (8)	Set up job	2026-12-18T11:39:12.5319769Z Cloud: Azure
+shard (8)	Set up job	2026-12-18T11:39:12.5320672Z ##[endgroup]
+shard (8)	Set up job	2026-12-18T11:39:12.5322175Z ##[group]Operating System
+shard (8)	Set up job	2026-12-18T11:39:12.5322750Z Ubuntu
+shard (8)	Set up job	2026-12-18T11:39:12.5323274Z 26.04.1
+shard (8)	Set up job	2026-12-18T11:39:12.5323787Z LTS
+shard (8)	Set up job	2026-12-18T11:39:12.5324243Z ##[endgroup]
+shard (8)	Set up job	2026-12-18T11:39:12.5324777Z ##[group]Runner Image
+shard (8)	Set up job	2026-12-18T11:39:12.5325311Z Image: ubuntu-26.04
+shard (8)	Set up job	2026-12-18T11:39:12.5325841Z Version: 20261214.36.1
+shard (8)	Set up job	2026-12-18T11:39:12.5326843Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+shard (8)	Set up job	2026-12-18T11:39:12.5328584Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+shard (8)	Set up job	2026-12-18T11:39:12.5329447Z ##[endgroup]
+shard (8)	Set up job	2026-12-18T11:39:12.5330578Z ##[group]GITHUB_TOKEN Permissions
+shard (8)	Set up job	2026-12-18T11:39:12.5332797Z Actions: read
+shard (8)	Set up job	2026-12-18T11:39:12.5333435Z Contents: read
+shard (8)	Set up job	2026-12-18T11:39:12.5333948Z Metadata: read
+shard (8)	Set up job	2026-12-18T11:39:12.5334441Z ##[endgroup]
+shard (8)	Set up job	2026-12-18T11:39:12.5336647Z Secret source: Actions
+shard (8)	Set up job	2026-12-18T11:39:12.5337747Z Cache mode: write
+shard (8)	Set up job	2026-12-18T11:39:12.5338492Z Prepare workflow directory
+shard (8)	Set up job	2026-12-18T11:39:12.5964409Z Prepare all required actions
+shard (8)	Set up job	2026-12-18T11:39:12.6018229Z Getting action download info
+shard (8)	Set up job	2026-12-18T11:39:13.0120063Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+shard (8)	Set up job	2026-12-18T11:39:13.1541184Z Download action repository 'actions/download-artifact@v4' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+shard (8)	Set up job	2026-12-18T11:39:13.7269237Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+shard (8)	Set up job	2026-12-18T11:39:13.8891863Z Complete job name: shard (8)
+shard (8)	Fetch repository (sha256 repo, shallow, sparse)	﻿2026-12-18T11:39:13.9668338Z ##[group]Run git init -q --object-format=sha256 .
+shard (8)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T11:39:13.9669407Z ^[[36;1mgit init -q --object-format=sha256 .^[[0m
+shard (8)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T11:39:13.9670287Z ^[[36;1mgit config core.sparseCheckout true^[[0m
+shard (8)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T11:39:13.9671451Z ^[[36;1mprintf 'Linux/Расчётные-машины/Оптимизация/\nLinux/Данные-КМВ/cmb_bg_*.npz\ntools/\n' > .git/info/sparse-checkout^[[0m
+shard (8)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T11:39:13.9672649Z ^[[36;1mgit remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"^[[0m
+shard (8)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T11:39:13.9673688Z ^[[36;1mgit fetch -q --depth=1 --filter=blob:none origin "$GITHUB_SHA"^[[0m
+shard (8)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T11:39:13.9674550Z ^[[36;1mgit checkout -q FETCH_HEAD^[[0m
+shard (8)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T11:39:13.9701745Z shell: /usr/bin/bash -e {0}
+shard (8)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T11:39:13.9702759Z env:
+shard (8)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T11:39:13.9703434Z   GIT_DEFAULT_HASH: sha256
+shard (8)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T11:39:13.9704065Z   OMP_NUM_THREADS: 1
+shard (8)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T11:39:13.9704724Z   OPENBLAS_NUM_THREADS: 1
+shard (8)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T11:39:13.9705407Z   MKL_NUM_THREADS: 1
+shard (8)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T11:39:13.9705975Z   NSHARDS: 16
+shard (8)	Fetch repository (sha256 repo, shallow, sparse)	2026-12-18T11:39:13.9706536Z ##[endgroup]
+shard (8)	Set up Python	﻿2026-12-18T11:39:15.3252298Z ##[group]Run actions/setup-python@v5
+shard (8)	Set up Python	2026-12-18T11:39:15.3259791Z with:
+shard (8)	Set up Python	2026-12-18T11:39:15.3260858Z   python-version: 3.14
+shard (8)	Set up Python	2026-12-18T11:39:15.3261968Z   check-latest: false
+shard (8)	Set up Python	2026-12-18T11:39:15.3272829Z   token: ***
+shard (8)	Set up Python	2026-12-18T11:39:15.3273878Z   update-environment: true
+shard (8)	Set up Python	2026-12-18T11:39:15.3275082Z   allow-prereleases: false
+shard (8)	Set up Python	2026-12-18T11:39:15.3276248Z   freethreaded: false
+shard (8)	Set up Python	2026-12-18T11:39:15.3277351Z env:
+shard (8)	Set up Python	2026-12-18T11:39:15.3278265Z   GIT_DEFAULT_HASH: sha256
+shard (8)	Set up Python	2026-12-18T11:39:15.3279407Z   OMP_NUM_THREADS: 1
+shard (8)	Set up Python	2026-12-18T11:39:15.3280487Z   OPENBLAS_NUM_THREADS: 1
+shard (8)	Set up Python	2026-12-18T11:39:15.3281574Z   MKL_NUM_THREADS: 1
+shard (8)	Set up Python	2026-12-18T11:39:15.3282562Z   NSHARDS: 16
+shard (8)	Set up Python	2026-12-18T11:39:15.3283441Z ##[endgroup]
+shard (8)	Set up Python	2026-12-18T11:39:15.4706253Z ##[group]Installed versions
+shard (8)	Set up Python	2026-12-18T11:39:15.4783744Z (node:2369) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+shard (8)	Set up Python	2026-12-18T11:39:15.4788821Z (Use `node --trace-deprecation ...` to show where the warning was created)
+shard (8)	Set up Python	2026-12-18T11:39:15.4791590Z Successfully set up CPython (3.14.11)
+shard (8)	Set up Python	2026-12-18T11:39:15.4794445Z ##[endgroup]
+shard (8)	Install pinned dependencies	﻿2026-12-18T11:39:15.5062599Z ##[group]Run pip install numpy==2.5.5 scipy==1.18.1
+shard (8)	Install pinned dependencies	2026-12-18T11:39:15.5064090Z ^[[36;1mpip install numpy==2.5.5 scipy==1.18.1^[[0m
+shard (8)	Install pinned dependencies	2026-12-18T11:39:15.5236478Z shell: /usr/bin/bash -e {0}
+shard (8)	Install pinned dependencies	2026-12-18T11:39:15.5237787Z env:
+shard (8)	Install pinned dependencies	2026-12-18T11:39:15.5238633Z   GIT_DEFAULT_HASH: sha256
+shard (8)	Install pinned dependencies	2026-12-18T11:39:15.5239625Z   OMP_NUM_THREADS: 1
+shard (8)	Install pinned dependencies	2026-12-18T11:39:15.5240544Z   OPENBLAS_NUM_THREADS: 1
+shard (8)	Install pinned dependencies	2026-12-18T11:39:15.5241523Z   MKL_NUM_THREADS: 1
+shard (8)	Install pinned dependencies	2026-12-18T11:39:15.5242481Z   NSHARDS: 16
+shard (8)	Install pinned dependencies	2026-12-18T11:39:15.5244301Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (8)	Install pinned dependencies	2026-12-18T11:39:15.5247147Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib/pkgconfig
+shard (8)	Install pinned dependencies	2026-12-18T11:39:15.5250007Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (8)	Install pinned dependencies	2026-12-18T11:39:15.5252504Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (8)	Install pinned dependencies	2026-12-18T11:39:15.5255029Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (8)	Install pinned dependencies	2026-12-18T11:39:15.5257470Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib
+shard (8)	Install pinned dependencies	2026-12-18T11:39:15.5259932Z ##[endgroup]
+shard (8)	Install pinned dependencies	2026-12-18T11:39:18.7726575Z Collecting numpy==2.5.5
+shard (8)	Install pinned dependencies	2026-12-18T11:39:18.7990076Z   Downloading numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+shard (8)	Install pinned dependencies	2026-12-18T11:39:18.9180137Z Collecting scipy==1.18.1
+shard (8)	Install pinned dependencies	2026-12-18T11:39:18.9212806Z   Downloading scipy-1.18.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+shard (8)	Install pinned dependencies	2026-12-18T11:39:18.9389595Z Downloading numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+shard (8)	Install pinned dependencies	2026-12-18T11:39:19.0199542Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 302.7 MB/s  0:00:00
+shard (8)	Install pinned dependencies	2026-12-18T11:39:19.0237997Z Downloading scipy-1.18.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+shard (8)	Install pinned dependencies	2026-12-18T11:39:19.1039210Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 452.1 MB/s  0:00:00
+shard (8)	Install pinned dependencies	2026-12-18T11:39:19.3219920Z Installing collected packages: numpy, scipy
+shard (8)	Install pinned dependencies	2026-12-18T11:39:26.7846079Z 
+shard (8)	Install pinned dependencies	2026-12-18T11:39:26.7859238Z Successfully installed numpy-2.5.5 scipy-1.18.1
+shard (8)	Compute shard	﻿2026-12-18T11:39:26.8904685Z ##[group]Run cd "Linux/Расчётные-машины/Оптимизация"
+shard (8)	Compute shard	2026-12-18T11:39:26.8905210Z ^[[36;1mcd "Linux/Расчётные-машины/Оптимизация"^[[0m
+shard (8)	Compute shard	2026-12-18T11:39:26.8905653Z ^[[36;1mNK=$(python3 -c "import numpy as np,sys; print(len(np.load(sys.argv[1])))" "$GRID")^[[0m
+shard (8)	Compute shard	2026-12-18T11:39:26.8906102Z ^[[36;1mif [ -z "$ISTOP" ]; then ISTOP="$NK"; fi^[[0m
+shard (8)	Compute shard	2026-12-18T11:39:26.8906418Z ^[[36;1mEXCL=""^[[0m
+shard (8)	Compute shard	2026-12-18T11:39:26.8906634Z ^[[36;1mif [ -n "$EXCLUDE" ]; then^[[0m
+shard (8)	Compute shard	2026-12-18T11:39:26.8906983Z ^[[36;1m  for i in ${EXCLUDE//,/ }; do EXCL="$EXCL --exclude-index $i"; done^[[0m
+shard (8)	Compute shard	2026-12-18T11:39:26.8907633Z ^[[36;1mfi^[[0m
+shard (8)	Compute shard	2026-12-18T11:39:26.8907892Z ^[[36;1mMODEARG=""^[[0m
+shard (8)	Compute shard	2026-12-18T11:39:26.8908196Z ^[[36;1mif [ -n "$NMODE" ]; then MODEARG="--num-mode $NMODE"; fi^[[0m
+shard (8)	Compute shard	2026-12-18T11:39:26.8908549Z ^[[36;1mtimeout 18000 python3 cmb11b_cl.py \^[[0m
+shard (8)	Compute shard	2026-12-18T11:39:26.8908836Z ^[[36;1m  --grid-file "$GRID" \^[[0m
+shard (8)	Compute shard	2026-12-18T11:39:26.8909122Z ^[[36;1m  --tag "$TAG" --bg-tag "$BG" $PHYS \^[[0m
+shard (8)	Compute shard	2026-12-18T11:39:26.8909454Z ^[[36;1m  --lmax "$LMAX" --workers 4 --solver LSODA \^[[0m
+shard (8)	Compute shard	2026-12-18T11:39:26.8909820Z ^[[36;1m  $MODEARG $JAC --point-retries 2 \^[[0m
+shard (8)	Compute shard	2026-12-18T11:39:26.8910180Z ^[[36;1m  --n-uniform "$NUNIFORM" --ztc "$ZTC" --a-start "$ASTART" \^[[0m
+shard (8)	Compute shard	2026-12-18T11:39:26.8910557Z ^[[36;1m  --index-start "$((ISTART + SHARD))" \^[[0m
+shard (8)	Compute shard	2026-12-18T11:39:26.8910889Z ^[[36;1m  --index-stop "$ISTOP" --index-step "$NSHARDS" \^[[0m
+shard (8)	Compute shard	2026-12-18T11:39:26.8911249Z ^[[36;1m  --checkpoint-every 1 --report-every 1 \^[[0m
+shard (8)	Compute shard	2026-12-18T11:39:26.8911617Z ^[[36;1m  --no-sync --stall-timeout "$STALL" $EXCL || test $? -eq 124^[[0m
+shard (8)	Compute shard	2026-12-18T11:39:26.8934071Z shell: /usr/bin/bash -e {0}
+shard (8)	Compute shard	2026-12-18T11:39:26.8934364Z env:
+shard (8)	Compute shard	2026-12-18T11:39:26.8934752Z   GIT_DEFAULT_HASH: sha256
+shard (8)	Compute shard	2026-12-18T11:39:26.8934994Z   OMP_NUM_THREADS: 1
+shard (8)	Compute shard	2026-12-18T11:39:26.8935217Z   OPENBLAS_NUM_THREADS: 1
+shard (8)	Compute shard	2026-12-18T11:39:26.8935447Z   MKL_NUM_THREADS: 1
+shard (8)	Compute shard	2026-12-18T11:39:26.8935662Z   NSHARDS: 16
+shard (8)	Compute shard	2026-12-18T11:39:26.8935932Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (8)	Compute shard	2026-12-18T11:39:26.8936368Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib/pkgconfig
+shard (8)	Compute shard	2026-12-18T11:39:26.8936781Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (8)	Compute shard	2026-12-18T11:39:26.8937165Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (8)	Compute shard	2026-12-18T11:39:26.8937642Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (8)	Compute shard	2026-12-18T11:39:26.8938151Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib
+shard (8)	Compute shard	2026-12-18T11:39:26.8938517Z   TAG: dc000_l2708_20261218
+shard (8)	Compute shard	2026-12-18T11:39:26.8938769Z   GRID: grid_step1_khybrid_lowk_k03_2267.npy
+shard (8)	Compute shard	2026-12-18T11:39:26.8939045Z   ZTC: 20000
+shard (8)	Compute shard	2026-12-18T11:39:26.8939245Z   ASTART: 1e-6
+shard (8)	Compute shard	2026-12-18T11:39:26.8939446Z   LMAX: 2708
+shard (8)	Compute shard	2026-12-18T11:39:26.8939655Z   NUNIFORM: 10000
+shard (8)	Compute shard	2026-12-18T11:39:26.8939867Z   BG: family_m09_dc000_ai1e8
+shard (8)	Compute shard	2026-12-18T11:39:26.8940131Z   PHYS: --physical-bg
+shard (8)	Compute shard	2026-12-18T11:39:26.8940350Z   NMODE: cand_R9_tc1e11
+shard (8)	Compute shard	2026-12-18T11:39:26.8940571Z   JAC: --jac-sparse
+shard (8)	Compute shard	2026-12-18T11:39:26.8940776Z   EXCLUDE: 
+shard (8)	Compute shard	2026-12-18T11:39:26.8940970Z   SHARD: 8
+shard (8)	Compute shard	2026-12-18T11:39:26.8941160Z   ISTART: 0
+shard (8)	Compute shard	2026-12-18T11:39:26.8941344Z   ISTOP: 
+shard (8)	Compute shard	2026-12-18T11:39:26.8941535Z   STALL: 10800
+shard (8)	Compute shard	2026-12-18T11:39:26.8941734Z ##[endgroup]
+shard (8)	Compute shard	2026-12-18T11:39:28.0446215Z omalauncher не найден: зеркало журнала и чекпоинтов на телефон выключено
+shard (8)	Compute shard	2026-12-18T11:39:28.1366991Z TT start: 142/2267 k remain; 4 workers; checkpoint=/home/runner/work/Field-Exhale/Field-Exhale/Linux/Данные-КМВ/cmb11b_checkpoint_dc000_l2708_20261218.npz; requested indices=[8, 24, 40, 56, 72, 88, 104, 120, 136, 152, 168, 184, 200, 216, 232, 248, 264, 280, 296, 312, 328, 344, 360, 376, 392, 408, 424, 440, 456, 472, 488, 504, 520, 536, 552, 568, 584, 600, 616, 632, 648, 664, 680, 696, 712, 728, 744, 760, 776, 792, 808, 824, 840, 856, 872, 888, 904, 920, 936, 952, 968, 984, 1000, 1016, 1032, 1048, 1064, 1080, 1096, 1112, 1128, 1144, 1160, 1176, 1192, 1208, 1224, 1240, 1256, 1272, 1288, 1304, 1320, 1336, 1352, 1368, 1384, 1400, 1416, 1432, 1448, 1464, 1480, 1496, 1512, 1528, 1544, 1560, 1576, 1592, 1608, 1624, 1640, 1656, 1672, 1688, 1704, 1720, 1736, 1752, 1768, 1784, 1800, 1816, 1832, 1848, 1864, 1880, 1896, 1912, 1928, 1944, 1960, 1976, 1992, 2008, 2024, 2040, 2056, 2072, 2088, 2104, 2120, 2136, 2152, 2168, 2184, 2200, 2216, 2232, 2248, 2264]
+shard (8)	Compute shard	2026-12-18T11:39:28.5886207Z omalauncher не найден: зеркало журнала и чекпоинтов на телефон выключено
+shard (8)	Compute shard	2026-12-18T11:39:50.3648966Z k 9/2267 (1.39018e-05 Mpc^-1) done in 21.3s; 2266 remain; elapsed 22.2s
+shard (8)	Compute shard	2026-12-18T11:39:51.1348748Z k 25/2267 (2.68666e-05 Mpc^-1) done in 22.0s; 2265 remain; elapsed 23.0s
+shard (8)	Compute shard	2026-12-18T11:39:51.4848734Z k 41/2267 (5.19225e-05 Mpc^-1) done in 22.5s; 2264 remain; elapsed 23.3s
+shard (8)	Compute shard	2026-12-18T11:39:52.0829019Z k 57/2267 (0.000100346 Mpc^-1) done in 23.0s; 2263 remain; elapsed 23.9s
+shard (8)	Compute shard	2026-12-18T11:40:13.1278605Z k 73/2267 (0.000193928 Mpc^-1) done in 22.7s; 2262 remain; elapsed 45.0s
+shard (8)	Compute shard	2026-12-18T11:40:14.9338885Z k 89/2267 (0.000374785 Mpc^-1) done in 23.8s; 2261 remain; elapsed 46.8s
+shard (8)	Compute shard	2026-12-18T11:40:16.3219018Z k 105/2267 (0.000802809 Mpc^-1) done in 24.8s; 2260 remain; elapsed 48.2s
+shard (8)	Compute shard	2026-12-18T11:40:19.5768675Z k 121/2267 (0.00148413 Mpc^-1) done in 27.6s; 2259 remain; elapsed 51.4s
+shard (8)	Compute shard	2026-12-18T11:40:46.8338985Z k 137/2267 (0.00233023 Mpc^-1) done in 33.7s; 2258 remain; elapsed 78.7s
+shard (8)	Compute shard	2026-12-18T11:40:56.7869324Z k 153/2267 (0.00330099 Mpc^-1) done in 41.9s; 2257 remain; elapsed 88.6s
+shard (8)	Compute shard	2026-12-18T11:41:05.2378655Z k 169/2267 (0.00428512 Mpc^-1) done in 48.9s; 2256 remain; elapsed 97.1s
+shard (8)	Compute shard	2026-12-18T11:41:14.2808857Z k 185/2267 (0.00526925 Mpc^-1) done in 54.6s; 2255 remain; elapsed 106.1s
+shard (8)	Compute shard	2026-12-18T11:41:47.8258811Z k 201/2267 (0.00632908 Mpc^-1) done in 61.0s; 2254 remain; elapsed 139.7s
+shard (8)	Compute shard	2026-12-18T11:42:04.9918614Z k 217/2267 (0.00746462 Mpc^-1) done in 68.2s; 2253 remain; elapsed 156.9s
+shard (8)	Compute shard	2026-12-18T11:42:18.8288678Z k 233/2267 (0.00852445 Mpc^-1) done in 73.5s; 2252 remain; elapsed 170.7s
+shard (8)	Compute shard	2026-12-18T11:42:33.0778863Z k 249/2267 (0.00965999 Mpc^-1) done in 78.8s; 2251 remain; elapsed 184.9s
+shard (8)	Compute shard	2026-12-18T11:43:12.8888483Z k 265/2267 (0.0107955 Mpc^-1) done in 85.0s; 2250 remain; elapsed 224.8s
+shard (8)	Compute shard	2026-12-18T11:43:35.4328777Z k 281/2267 (0.0118891 Mpc^-1) done in 90.4s; 2249 remain; elapsed 247.3s
+shard (8)	Compute shard	2026-12-18T11:43:52.7769577Z k 297/2267 (0.0130157 Mpc^-1) done in 94.0s; 2248 remain; elapsed 264.6s
+shard (8)	Compute shard	2026-12-18T11:44:09.9829245Z k 313/2267 (0.0142021 Mpc^-1) done in 97.0s; 2247 remain; elapsed 281.8s
+shard (8)	Compute shard	2026-12-18T11:44:39.9851192Z pulse elapsed=311.8s done=20/2267 pending=[456, 1896, 472, 1912, 888, 1480, 600, 1928, 936, 1416, 536, 1944, 1368, 1880, 552, 1960, 1384, 1448, 520, 1976, 952, 1464, 568, 1992, 1400, 584, 2008, 968, 1496, 616, 2024, 984, 1560, 760, 2040, 824, 1000, 1512, 664, 856, 2056, 1064, 1528, 648, 2072, 1032, 1544, 696, 2088, 1016, 1608, 632, 2104, 1048, 1624, 712, 2120, 1128, 1656, 360, 680, 2136, 1080, 1672, 728, 2152, 1096, 1576, 744, 872, 2168, 1112, 1592, 776, 2184, 1144, 1640, 792, 2200, 1160, 1688, 1352, 2216, 1176, 1704, 328, 904, 2232, 1192, 344, 1720, 840, 1432, 2248, 1208, 1736, 808, 920, 2264, 1224, 1752, 504, 1240, 1768, 1256, 1784, 376, 1288, 1800, 488, 1304, 1816, 392, 1320, 1832, 408, 1272, 1848, 424, 1336, 1864, 440]
+shard (8)	Compute shard	2026-12-18T11:44:53.4808747Z k 329/2267 (0.0153377 Mpc^-1) done in 100.6s; 2246 remain; elapsed 325.3s
+shard (8)	Compute shard	2026-12-18T11:45:23.9858539Z k 345/2267 (0.0164732 Mpc^-1) done in 108.6s; 2245 remain; elapsed 355.8s
+shard (8)	Compute shard	2026-12-18T11:45:44.2838491Z k 361/2267 (0.0176087 Mpc^-1) done in 111.5s; 2244 remain; elapsed 376.1s
+shard (8)	Compute shard	2026-12-18T11:46:04.3361876Z k 377/2267 (0.0187443 Mpc^-1) done in 114.3s; 2243 remain; elapsed 396.2s
+shard (8)	Compute shard	2026-12-18T11:46:49.2738610Z k 393/2267 (0.0199555 Mpc^-1) done in 115.8s; 2242 remain; elapsed 441.1s
+shard (8)	Compute shard	2026-12-18T11:47:34.4728455Z k 409/2267 (0.0221197 Mpc^-1) done in 130.4s; 2241 remain; elapsed 486.3s
+shard (8)	Compute shard	2026-12-18T11:48:02.1778736Z k 425/2267 (0.0243907 Mpc^-1) done in 138.0s; 2240 remain; elapsed 514.0s
+shard (8)	Compute shard	2026-12-18T11:48:31.4228753Z k 441/2267 (0.0266618 Mpc^-1) done in 147.1s; 2239 remain; elapsed 543.3s
+shard (8)	Compute shard	2026-12-18T11:49:23.1878632Z k 457/2267 (0.0289329 Mpc^-1) done in 153.9s; 2238 remain; elapsed 595.0s
+shard (8)	Compute shard	2026-12-18T11:49:53.1951111Z pulse elapsed=625.0s done=29/2267 pending=[1896, 472, 1912, 888, 1480, 600, 1928, 936, 1416, 536, 1944, 1368, 552, 1960, 1384, 1448, 520, 1976, 952, 1464, 568, 1992, 1400, 584, 2008, 968, 1496, 616, 2024, 984, 1560, 760, 2040, 824, 1000, 1512, 664, 856, 2056, 1064, 1528, 648, 2072, 1032, 1544, 696, 2088, 1016, 1608, 632, 2104, 1048, 1624, 712, 2120, 1128, 1656, 680, 2136, 1080, 1672, 728, 2152, 1096, 1576, 744, 872, 2168, 1112, 1592, 776, 2184, 1144, 1640, 792, 2200, 1160, 1688, 1352, 2216, 1176, 1704, 904, 2232, 1192, 1720, 840, 1432, 2248, 1208, 1736, 808, 920, 2264, 1224, 1752, 504, 1240, 1768, 1256, 1784, 1288, 1800, 488, 1304, 1816, 1320, 1832, 1272, 1848, 1336, 1864, 1880]
+shard (8)	Compute shard	2026-12-18T11:50:19.3840762Z k 473/2267 (0.0312039 Mpc^-1) done in 165.0s; 2237 remain; elapsed 651.2s
+shard (8)	Compute shard	2026-12-18T11:50:53.6318504Z k 489/2267 (0.033475 Mpc^-1) done in 171.4s; 2236 remain; elapsed 685.5s
+shard (8)	Compute shard	2026-12-18T11:51:30.7709199Z k 505/2267 (0.0357461 Mpc^-1) done in 179.4s; 2235 remain; elapsed 722.6s
+shard (8)	Compute shard	2026-12-18T11:52:27.6218497Z k 521/2267 (0.0381686 Mpc^-1) done in 184.4s; 2234 remain; elapsed 779.5s
+shard (8)	Compute shard	2026-12-18T11:53:34.2200867Z k 537/2267 (0.0404396 Mpc^-1) done in 194.8s; 2233 remain; elapsed 846.1s
+shard (8)	Compute shard	2026-12-18T11:54:17.3238713Z k 553/2267 (0.0427107 Mpc^-1) done in 203.7s; 2232 remain; elapsed 889.2s
+shard (8)	Compute shard	2026-12-18T11:55:02.9157819Z pulse elapsed=934.8s done=35/2267 pending=[1896, 1912, 888, 1480, 600, 1928, 936, 1416, 1944, 1368, 1960, 1384, 1448, 1976, 952, 1464, 1992, 1400, 584, 2008, 968, 1496, 616, 2024, 984, 1560, 760, 2040, 824, 1000, 1512, 664, 856, 2056, 1064, 1528, 648, 2072, 1032, 1544, 696, 2088, 1016, 1608, 632, 2104, 1048, 1624, 712, 2120, 1128, 1656, 680, 2136, 1080, 1672, 728, 2152, 1096, 1576, 744, 872, 2168, 1112, 1592, 776, 2184, 1144, 1640, 792, 2200, 1160, 1688, 1352, 2216, 1176, 1704, 904, 2232, 1192, 1720, 840, 1432, 2248, 1208, 1736, 808, 920, 2264, 1224, 1752, 1240, 1768, 1256, 1784, 1288, 1800, 1304, 1816, 1320, 1832, 1272, 1848, 1336, 1864, 1880]
+shard (8)	Compute shard	2026-12-18T11:55:03.3258724Z k 569/2267 (0.0451332 Mpc^-1) done in 212.5s; 2231 remain; elapsed 935.2s
+shard (8)	Compute shard	2026-12-18T11:56:06.1808862Z k 585/2267 (0.0474043 Mpc^-1) done in 218.6s; 2230 remain; elapsed 998.0s
+shard (8)	Compute shard	2026-12-18T11:57:21.3758652Z k 601/2267 (0.0498267 Mpc^-1) done in 227.1s; 2229 remain; elapsed 1073.2s
+shard (8)	Compute shard	2026-12-18T11:58:18.1288863Z k 617/2267 (0.0520978 Mpc^-1) done in 240.8s; 2228 remain; elapsed 1130.0s
+shard (8)	Compute shard	2026-12-18T11:59:06.2688322Z k 633/2267 (0.0545203 Mpc^-1) done in 243.1s; 2227 remain; elapsed 1178.1s
+shard (8)	Compute shard	2026-12-18T12:00:06.2721381Z pulse elapsed=1238.1s done=40/2267 pending=[1896, 1912, 888, 1480, 1928, 936, 1416, 1944, 1368, 1960, 1384, 1448, 1976, 952, 1464, 1992, 1400, 2008, 968, 1496, 2024, 984, 1560, 760, 2040, 824, 1000, 1512, 664, 856, 2056, 1064, 1528, 648, 2072, 1032, 1544, 696, 2088, 1016, 1608, 2104, 1048, 1624, 712, 2120, 1128, 1656, 680, 2136, 1080, 1672, 728, 2152, 1096, 1576, 744, 872, 2168, 1112, 1592, 776, 2184, 1144, 1640, 792, 2200, 1160, 1688, 1352, 2216, 1176, 1704, 904, 2232, 1192, 1720, 840, 1432, 2248, 1208, 1736, 808, 920, 2264, 1224, 1752, 1240, 1768, 1256, 1784, 1288, 1800, 1304, 1816, 1320, 1832, 1272, 1848, 1336, 1864, 1880]
+shard (8)	Compute shard	2026-12-18T12:00:24.5748605Z k 649/2267 (0.0567913 Mpc^-1) done in 258.4s; 2226 remain; elapsed 1256.4s
+shard (8)	Compute shard	2026-12-18T12:01:46.7829764Z k 665/2267 (0.0592138 Mpc^-1) done in 265.5s; 2225 remain; elapsed 1338.6s
+shard (8)	Compute shard	2026-12-18T12:02:49.8778869Z k 681/2267 (0.0614849 Mpc^-1) done in 271.7s; 2224 remain; elapsed 1401.7s
+shard (8)	Compute shard	2026-12-18T12:03:49.3288462Z k 697/2267 (0.0639074 Mpc^-1) done in 283.0s; 2223 remain; elapsed 1461.2s
+shard (8)	Compute shard	2026-12-18T12:05:14.4110721Z pulse elapsed=1546.3s done=44/2267 pending=[1896, 1912, 888, 1480, 1928, 936, 1416, 1944, 1368, 1960, 1384, 1448, 1976, 952, 1464, 1992, 1400, 2008, 968, 1496, 2024, 984, 1560, 760, 2040, 824, 1000, 1512, 856, 2056, 1064, 1528, 2072, 1032, 1544, 2088, 1016, 1608, 2104, 1048, 1624, 2120, 1128, 1656, 2136, 1080, 1672, 728, 2152, 1096, 1576, 744, 872, 2168, 1112, 1592, 776, 2184, 1144, 1640, 792, 2200, 1160, 1688, 1352, 2216, 1176, 1704, 904, 2232, 1192, 1720, 840, 1432, 2248, 1208, 1736, 808, 920, 2264, 1224, 1752, 1240, 1768, 1256, 1784, 1288, 1800, 1304, 1816, 1320, 1832, 1272, 1848, 1336, 1864, 1880]
+shard (8)	Compute shard	2026-12-18T12:05:14.8198495Z k 713/2267 (0.0663298 Mpc^-1) done in 290.2s; 2222 remain; elapsed 1546.7s
+shard (8)	Compute shard	2026-12-18T12:06:44.5739229Z k 729/2267 (0.0686009 Mpc^-1) done in 297.8s; 2221 remain; elapsed 1636.4s
+shard (8)	Compute shard	2026-12-18T12:08:01.1298664Z k 745/2267 (0.0710234 Mpc^-1) done in 311.3s; 2220 remain; elapsed 1713.0s
+shard (8)	Compute shard	2026-12-18T12:09:06.7258357Z k 761/2267 (0.0732945 Mpc^-1) done in 317.4s; 2219 remain; elapsed 1778.6s
+shard (8)	Compute shard	2026-12-18T12:10:36.7271042Z pulse elapsed=1868.6s done=48/2267 pending=[1896, 1912, 888, 1480, 1928, 936, 1416, 1944, 1368, 1960, 1384, 1448, 1976, 952, 1464, 1992, 1400, 2008, 968, 1496, 2024, 984, 1560, 2040, 824, 1000, 1512, 856, 2056, 1064, 1528, 2072, 1032, 1544, 2088, 1016, 1608, 2104, 1048, 1624, 2120, 1128, 1656, 2136, 1080, 1672, 2152, 1096, 1576, 872, 2168, 1112, 1592, 776, 2184, 1144, 1640, 792, 2200, 1160, 1688, 1352, 2216, 1176, 1704, 904, 2232, 1192, 1720, 840, 1432, 2248, 1208, 1736, 808, 920, 2264, 1224, 1752, 1240, 1768, 1256, 1784, 1288, 1800, 1304, 1816, 1320, 1832, 1272, 1848, 1336, 1864, 1880]
+shard (8)	Compute shard	2026-12-18T12:10:42.9668685Z k 777/2267 (0.0757169 Mpc^-1) done in 328.2s; 2218 remain; elapsed 1874.8s
+shard (8)	Compute shard	2026-12-18T12:12:21.8758353Z k 793/2267 (0.0781394 Mpc^-1) done in 337.3s; 2217 remain; elapsed 1973.7s
+shard (8)	Compute shard	2026-12-18T12:13:37.0668455Z k 809/2267 (0.0804105 Mpc^-1) done in 335.9s; 2216 remain; elapsed 2048.9s
+shard (8)	Compute shard	2026-12-18T12:14:57.7677059Z k 825/2267 (0.082833 Mpc^-1) done in 351.0s; 2215 remain; elapsed 2129.6s
+shard (8)	Compute shard	2026-12-18T12:15:57.7690840Z pulse elapsed=2189.6s done=52/2267 pending=[1896, 1912, 888, 1480, 1928, 936, 1416, 1944, 1368, 1960, 1384, 1448, 1976, 952, 1464, 1992, 1400, 2008, 968, 1496, 2024, 984, 1560, 2040, 1000, 1512, 856, 2056, 1064, 1528, 2072, 1032, 1544, 2088, 1016, 1608, 2104, 1048, 1624, 2120, 1128, 1656, 2136, 1080, 1672, 2152, 1096, 1576, 872, 2168, 1112, 1592, 2184, 1144, 1640, 2200, 1160, 1688, 1352, 2216, 1176, 1704, 904, 2232, 1192, 1720, 840, 1432, 2248, 1208, 1736, 920, 2264, 1224, 1752, 1240, 1768, 1256, 1784, 1288, 1800, 1304, 1816, 1320, 1832, 1272, 1848, 1336, 1864, 1880]
+shard (8)	Compute shard	2026-12-18T12:16:45.5208511Z k 841/2267 (0.0852554 Mpc^-1) done in 362.7s; 2214 remain; elapsed 2237.4s
+shard (8)	Compute shard	2026-12-18T12:18:33.6248443Z k 857/2267 (0.0875265 Mpc^-1) done in 371.8s; 2213 remain; elapsed 2345.5s
+shard (8)	Compute shard	2026-12-18T12:19:44.8758306Z k 873/2267 (0.089949 Mpc^-1) done in 367.8s; 2212 remain; elapsed 2416.7s
+shard (8)	Compute shard	2026-12-18T12:21:14.8770525Z pulse elapsed=2506.7s done=55/2267 pending=[1896, 1912, 888, 1480, 1928, 936, 1416, 1944, 1368, 1960, 1384, 1448, 1976, 952, 1464, 1992, 1400, 2008, 968, 1496, 2024, 984, 1560, 2040, 1000, 1512, 2056, 1064, 1528, 2072, 1032, 1544, 2088, 1016, 1608, 2104, 1048, 1624, 2120, 1128, 1656, 2136, 1080, 1672, 2152, 1096, 1576, 2168, 1112, 1592, 2184, 1144, 1640, 2200, 1160, 1688, 1352, 2216, 1176, 1704, 904, 2232, 1192, 1720, 1432, 2248, 1208, 1736, 920, 2264, 1224, 1752, 1240, 1768, 1256, 1784, 1288, 1800, 1304, 1816, 1320, 1832, 1272, 1848, 1336, 1864, 1880]
+shard (8)	Compute shard	2026-12-18T12:21:27.7118750Z k 889/2267 (0.0923715 Mpc^-1) done in 390.0s; 2211 remain; elapsed 2519.6s
+shard (8)	Compute shard	2026-12-18T12:23:28.9738894Z k 905/2267 (0.0947939 Mpc^-1) done in 403.4s; 2210 remain; elapsed 2640.8s
+shard (8)	Compute shard	2026-12-18T12:25:09.4178535Z k 921/2267 (0.097065 Mpc^-1) done in 395.7s; 2209 remain; elapsed 2741.3s
+shard (8)	Compute shard	2026-12-18T12:26:39.4180870Z pulse elapsed=2831.3s done=58/2267 pending=[1896, 1912, 1480, 1928, 936, 1416, 1944, 1368, 1960, 1384, 1448, 1976, 952, 1464, 1992, 1400, 2008, 968, 1496, 2024, 984, 1560, 2040, 1000, 1512, 2056, 1064, 1528, 2072, 1032, 1544, 2088, 1016, 1608, 2104, 1048, 1624, 2120, 1128, 1656, 2136, 1080, 1672, 2152, 1096, 1576, 2168, 1112, 1592, 2184, 1144, 1640, 2200, 1160, 1688, 1352, 2216, 1176, 1704, 2232, 1192, 1720, 1432, 2248, 1208, 1736, 2264, 1224, 1752, 1240, 1768, 1256, 1784, 1288, 1800, 1304, 1816, 1320, 1832, 1272, 1848, 1336, 1864, 1880]
+shard (8)	Compute shard	2026-12-18T12:26:44.9678521Z k 937/2267 (0.0994875 Mpc^-1) done in 420.0s; 2208 remain; elapsed 2836.8s
+shard (8)	Compute shard	2026-12-18T12:28:27.4588761Z k 953/2267 (0.10191 Mpc^-1) done in 419.7s; 2207 remain; elapsed 2939.3s
+shard (8)	Compute shard	2026-12-18T12:30:55.6208539Z k 969/2267 (0.104332 Mpc^-1) done in 446.5s; 2206 remain; elapsed 3087.5s
+shard (8)	Compute shard	2026-12-18T12:31:55.6250581Z pulse elapsed=3147.5s done=61/2267 pending=[1896, 1912, 1480, 1928, 1416, 1944, 1368, 1960, 1384, 1448, 1976, 1464, 1992, 1400, 2008, 1496, 2024, 984, 1560, 2040, 1000, 1512, 2056, 1064, 1528, 2072, 1032, 1544, 2088, 1016, 1608, 2104, 1048, 1624, 2120, 1128, 1656, 2136, 1080, 1672, 2152, 1096, 1576, 2168, 1112, 1592, 2184, 1144, 1640, 2200, 1160, 1688, 1352, 2216, 1176, 1704, 2232, 1192, 1720, 1432, 2248, 1208, 1736, 2264, 1224, 1752, 1240, 1768, 1256, 1784, 1288, 1800, 1304, 1816, 1320, 1832, 1272, 1848, 1336, 1864, 1880]
+shard (8)	Compute shard	2026-12-18T12:32:41.0098459Z k 985/2267 (0.106603 Mpc^-1) done in 451.7s; 2205 remain; elapsed 3192.9s
+shard (8)	Compute shard	2026-12-18T12:34:24.0598301Z k 1001/2267 (0.109026 Mpc^-1) done in 459.2s; 2204 remain; elapsed 3295.9s
+shard (8)	Compute shard	2026-12-18T12:36:21.7158325Z k 1017/2267 (0.111448 Mpc^-1) done in 474.2s; 2203 remain; elapsed 3413.6s
+shard (8)	Compute shard	2026-12-18T12:37:21.7210153Z pulse elapsed=3473.6s done=64/2267 pending=[1896, 1912, 1480, 1928, 1416, 1944, 1368, 1960, 1384, 1448, 1976, 1464, 1992, 1400, 2008, 1496, 2024, 1560, 2040, 1512, 2056, 1064, 1528, 2072, 1032, 1544, 2088, 1608, 2104, 1048, 1624, 2120, 1128, 1656, 2136, 1080, 1672, 2152, 1096, 1576, 2168, 1112, 1592, 2184, 1144, 1640, 2200, 1160, 1688, 1352, 2216, 1176, 1704, 2232, 1192, 1720, 1432, 2248, 1208, 1736, 2264, 1224, 1752, 1240, 1768, 1256, 1784, 1288, 1800, 1304, 1816, 1320, 1832, 1272, 1848, 1336, 1864, 1880]
+shard (8)	Compute shard	2026-12-18T12:38:57.9588324Z k 1033/2267 (0.113871 Mpc^-1) done in 482.5s; 2202 remain; elapsed 3569.8s
+shard (8)	Compute shard	2026-12-18T12:40:55.2708443Z k 1049/2267 (0.116142 Mpc^-1) done in 494.3s; 2201 remain; elapsed 3687.1s
+shard (8)	Compute shard	2026-12-18T12:42:25.2710934Z pulse elapsed=3777.1s done=66/2267 pending=[1896, 1912, 1480, 1928, 1416, 1944, 1368, 1960, 1384, 1448, 1976, 1464, 1992, 1400, 2008, 1496, 2024, 1560, 2040, 1512, 2056, 1064, 1528, 2072, 1544, 2088, 1608, 2104, 1624, 2120, 1128, 1656, 2136, 1080, 1672, 2152, 1096, 1576, 2168, 1112, 1592, 2184, 1144, 1640, 2200, 1160, 1688, 1352, 2216, 1176, 1704, 2232, 1192, 1720, 1432, 2248, 1208, 1736, 2264, 1224, 1752, 1240, 1768, 1256, 1784, 1288, 1800, 1304, 1816, 1320, 1832, 1272, 1848, 1336, 1864, 1880]
+shard (8)	Compute shard	2026-12-18T12:42:31.2208537Z k 1065/2267 (0.118564 Mpc^-1) done in 487.0s; 2200 remain; elapsed 3783.1s
+shard (8)	Compute shard	2026-12-18T12:44:38.0558402Z k 1081/2267 (0.120987 Mpc^-1) done in 496.4s; 2199 remain; elapsed 3909.9s
+shard (8)	Compute shard	2026-12-18T12:47:38.0589944Z pulse elapsed=4089.9s done=68/2267 pending=[1896, 1912, 1480, 1928, 1416, 1944, 1368, 1960, 1384, 1448, 1976, 1464, 1992, 1400, 2008, 1496, 2024, 1560, 2040, 1512, 2056, 1528, 2072, 1544, 2088, 1608, 2104, 1624, 2120, 1128, 1656, 2136, 1672, 2152, 1096, 1576, 2168, 1112, 1592, 2184, 1144, 1640, 2200, 1160, 1688, 1352, 2216, 1176, 1704, 2232, 1192, 1720, 1432, 2248, 1208, 1736, 2264, 1224, 1752, 1240, 1768, 1256, 1784, 1288, 1800, 1304, 1816, 1320, 1832, 1272, 1848, 1336, 1864, 1880]
+shard (8)	Compute shard	2026-12-18T12:47:38.6638507Z k 1097/2267 (0.123409 Mpc^-1) done in 520.7s; 2198 remain; elapsed 4090.5s
+shard (8)	Compute shard	2026-12-18T12:49:45.0198861Z k 1113/2267 (0.12568 Mpc^-1) done in 529.6s; 2197 remain; elapsed 4216.9s
+shard (8)	Compute shard	2026-12-18T12:51:26.4618396Z k 1129/2267 (0.128103 Mpc^-1) done in 535.3s; 2196 remain; elapsed 4318.3s
+shard (8)	Compute shard	2026-12-18T12:52:56.4660035Z pulse elapsed=4408.3s done=71/2267 pending=[1896, 1912, 1480, 1928, 1416, 1944, 1368, 1960, 1384, 1448, 1976, 1464, 1992, 1400, 2008, 1496, 2024, 1560, 2040, 1512, 2056, 1528, 2072, 1544, 2088, 1608, 2104, 1624, 2120, 1656, 2136, 1672, 2152, 1576, 2168, 1592, 2184, 1144, 1640, 2200, 1160, 1688, 1352, 2216, 1176, 1704, 2232, 1192, 1720, 1432, 2248, 1208, 1736, 2264, 1224, 1752, 1240, 1768, 1256, 1784, 1288, 1800, 1304, 1816, 1320, 1832, 1272, 1848, 1336, 1864, 1880]
+shard (8)	Compute shard	2026-12-18T12:53:46.9658367Z k 1145/2267 (0.130525 Mpc^-1) done in 548.8s; 2195 remain; elapsed 4458.8s
+shard (8)	Compute shard	2026-12-18T12:56:53.1658471Z k 1161/2267 (0.132948 Mpc^-1) done in 554.5s; 2194 remain; elapsed 4645.0s
+shard (8)	Compute shard	2026-12-18T12:58:23.1699803Z pulse elapsed=4735.0s done=73/2267 pending=[1896, 1912, 1480, 1928, 1416, 1944, 1368, 1960, 1384, 1448, 1976, 1464, 1992, 1400, 2008, 1496, 2024, 1560, 2040, 1512, 2056, 1528, 2072, 1544, 2088, 1608, 2104, 1624, 2120, 1656, 2136, 1672, 2152, 1576, 2168, 1592, 2184, 1640, 2200, 1688, 1352, 2216, 1176, 1704, 2232, 1192, 1720, 1432, 2248, 1208, 1736, 2264, 1224, 1752, 1240, 1768, 1256, 1784, 1288, 1800, 1304, 1816, 1320, 1832, 1272, 1848, 1336, 1864, 1880]
+shard (8)	Compute shard	2026-12-18T12:58:59.9658502Z k 1177/2267 (0.13537 Mpc^-1) done in 555.0s; 2193 remain; elapsed 4771.8s
+shard (8)	Compute shard	2026-12-18T13:01:11.2108539Z k 1193/2267 (0.137641 Mpc^-1) done in 584.7s; 2192 remain; elapsed 4903.1s
+shard (8)	Compute shard	2026-12-18T13:03:22.9168351Z k 1209/2267 (0.140064 Mpc^-1) done in 576.0s; 2191 remain; elapsed 5034.8s
+shard (8)	Compute shard	2026-12-18T13:03:52.9229868Z pulse elapsed=5064.8s done=76/2267 pending=[1896, 1912, 1480, 1928, 1416, 1944, 1368, 1960, 1384, 1448, 1976, 1464, 1992, 1400, 2008, 1496, 2024, 1560, 2040, 1512, 2056, 1528, 2072, 1544, 2088, 1608, 2104, 1624, 2120, 1656, 2136, 1672, 2152, 1576, 2168, 1592, 2184, 1640, 2200, 1688, 1352, 2216, 1704, 2232, 1720, 1432, 2248, 1736, 2264, 1224, 1752, 1240, 1768, 1256, 1784, 1288, 1800, 1304, 1816, 1320, 1832, 1272, 1848, 1336, 1864, 1880]
+shard (8)	Compute shard	2026-12-18T13:06:55.9658789Z k 1225/2267 (0.142486 Mpc^-1) done in 602.8s; 2190 remain; elapsed 5247.8s
+shard (8)	Compute shard	2026-12-18T13:08:55.9709533Z pulse elapsed=5367.8s done=77/2267 pending=[1896, 1912, 1480, 1928, 1416, 1944, 1368, 1960, 1384, 1448, 1976, 1464, 1992, 1400, 2008, 1496, 2024, 1560, 2040, 1512, 2056, 1528, 2072, 1544, 2088, 1608, 2104, 1624, 2120, 1656, 2136, 1672, 2152, 1576, 2168, 1592, 2184, 1640, 2200, 1688, 1352, 2216, 1704, 2232, 1720, 1432, 2248, 1736, 2264, 1752, 1240, 1768, 1256, 1784, 1288, 1800, 1304, 1816, 1320, 1832, 1272, 1848, 1336, 1864, 1880]
+shard (8)	Compute shard	2026-12-18T13:09:15.5108777Z k 1241/2267 (0.144909 Mpc^-1) done in 615.6s; 2189 remain; elapsed 5387.4s
+shard (8)	Compute shard	2026-12-18T13:11:27.9118931Z k 1257/2267 (0.147331 Mpc^-1) done in 616.6s; 2188 remain; elapsed 5519.8s
+shard (8)	Compute shard	2026-12-18T13:13:42.0088406Z k 1273/2267 (0.149754 Mpc^-1) done in 619.1s; 2187 remain; elapsed 5653.9s
+shard (8)	Compute shard	2026-12-18T13:14:12.0130071Z pulse elapsed=5683.9s done=80/2267 pending=[1896, 2152, 1576, 1912, 1480, 2168, 1592, 1928, 1416, 2184, 1640, 1944, 1368, 2200, 1688, 1880, 1960, 1384, 1448, 1352, 2216, 1704, 2136, 1976, 1464, 2232, 1720, 1992, 1400, 1432, 2248, 1736, 2008, 1496, 2264, 1752, 2024, 1560, 1768, 2040, 1512, 1784, 2056, 1528, 1288, 1800, 2072, 1544, 1304, 1816, 2088, 1608, 1320, 1832, 2104, 1624, 1848, 2120, 1656, 1336, 1864, 1672]
+shard (8)	Compute shard	2026-12-18T13:17:04.9978358Z k 1289/2267 (0.152025 Mpc^-1) done in 609.1s; 2186 remain; elapsed 5856.9s
+shard (8)	Compute shard	2026-12-18T13:19:35.0020625Z pulse elapsed=6006.9s done=81/2267 pending=[1896, 2152, 1576, 1912, 1480, 2168, 1592, 1928, 1416, 2184, 1640, 1944, 1368, 2200, 1688, 1672, 1960, 1384, 1448, 1352, 2216, 1704, 2136, 1976, 1464, 2232, 1720, 1992, 1400, 1432, 2248, 1736, 2008, 1496, 2264, 1752, 2024, 1560, 1768, 2040, 1512, 1784, 2056, 1528, 1800, 2072, 1544, 1304, 1816, 2088, 1608, 1320, 1832, 2104, 1624, 1848, 2120, 1656, 1336, 1864, 1880]
+shard (8)	Compute shard	2026-12-18T13:20:07.0018433Z k 1305/2267 (0.154447 Mpc^-1) done in 651.5s; 2185 remain; elapsed 6038.9s
+shard (8)	Compute shard	2026-12-18T13:22:34.9608471Z k 1321/2267 (0.15687 Mpc^-1) done in 667.1s; 2184 remain; elapsed 6186.8s
+shard (8)	Compute shard	2026-12-18T13:24:25.7638609Z k 1337/2267 (0.159292 Mpc^-1) done in 643.7s; 2183 remain; elapsed 6297.6s
+shard (8)	Compute shard	2026-12-18T13:24:55.7639976Z pulse elapsed=6327.6s done=84/2267 pending=[1896, 2152, 1576, 1912, 1480, 2168, 1592, 1928, 1416, 2184, 1640, 1944, 1368, 2200, 1688, 1880, 1960, 1384, 1448, 1352, 2216, 1704, 2136, 1976, 1464, 2232, 1720, 1992, 1400, 1432, 2248, 1736, 2008, 1496, 2264, 1752, 2024, 1560, 1768, 2040, 1512, 1784, 2056, 1528, 1800, 2072, 1544, 1816, 2088, 1608, 1832, 2104, 1624, 1848, 2120, 1656, 1864, 1672]
+shard (8)	Compute shard	2026-12-18T13:28:34.0528543Z k 1353/2267 (0.161715 Mpc^-1) done in 688.9s; 2182 remain; elapsed 6545.9s
+shard (8)	Compute shard	2026-12-18T13:30:04.0559752Z pulse elapsed=6635.9s done=85/2267 pending=[1896, 2152, 1576, 1912, 1480, 2168, 1592, 1928, 1416, 2184, 1640, 1944, 1368, 2200, 1688, 1672, 1960, 1384, 1448, 2216, 1704, 2136, 1976, 1464, 2232, 1720, 1992, 1400, 1432, 2248, 1736, 2008, 1496, 2264, 1752, 2024, 1560, 1768, 2040, 1512, 1784, 2056, 1528, 1800, 2072, 1544, 1816, 2088, 1608, 1832, 2104, 1624, 1848, 2120, 1656, 1864, 1880]
+shard (8)	Compute shard	2026-12-18T13:31:34.3568514Z k 1369/2267 (0.164137 Mpc^-1) done in 687.3s; 2181 remain; elapsed 6726.2s
+shard (8)	Compute shard	2026-12-18T13:34:15.2938554Z k 1385/2267 (0.16656 Mpc^-1) done in 700.4s; 2180 remain; elapsed 6887.2s
+shard (8)	Compute shard	2026-12-18T13:35:15.2989484Z pulse elapsed=6947.2s done=87/2267 pending=[1896, 2152, 1576, 1912, 1480, 2168, 1592, 1928, 1416, 2184, 1640, 1944, 2200, 1688, 1672, 1960, 1448, 2216, 1704, 2136, 1976, 1464, 2232, 1720, 1992, 1400, 1432, 2248, 1736, 2008, 1496, 2264, 1752, 2024, 1560, 1768, 2040, 1512, 1784, 2056, 1528, 1800, 2072, 1544, 1816, 2088, 1608, 1832, 2104, 1624, 1848, 2120, 1656, 1864, 1880]
+shard (8)	Compute shard	2026-12-18T13:36:27.3558357Z k 1401/2267 (0.168982 Mpc^-1) done in 721.6s; 2179 remain; elapsed 7019.2s
+shard (8)	Compute shard	2026-12-18T13:40:20.5490504Z pulse elapsed=7252.4s done=88/2267 pending=[1896, 2152, 1576, 1912, 1480, 2168, 1592, 1928, 2184, 1640, 1944, 2200, 1688, 1880, 1960, 1448, 2216, 1704, 2136, 1976, 1464, 2232, 1720, 1992, 1432, 2248, 1736, 2008, 1496, 2264, 1752, 2024, 1560, 1768, 2040, 1512, 1784, 2056, 1528, 1800, 2072, 1544, 1816, 2088, 1608, 1832, 2104, 1624, 1848, 2120, 1656, 1864, 1672]
+shard (8)	Compute shard	2026-12-18T13:40:20.9438910Z k 1417/2267 (0.171405 Mpc^-1) done in 707.0s; 2178 remain; elapsed 7252.8s
+shard (8)	Compute shard	2026-12-18T13:43:12.7078664Z k 1433/2267 (0.173827 Mpc^-1) done in 698.3s; 2177 remain; elapsed 7424.6s
+shard (8)	Compute shard	2026-12-18T13:45:42.7109699Z pulse elapsed=7574.6s done=90/2267 pending=[1896, 2152, 1576, 1912, 1480, 2168, 1592, 1928, 2184, 1640, 1944, 2200, 1688, 1880, 1960, 1448, 2216, 1704, 2136, 1976, 1464, 2232, 1720, 1992, 2248, 1736, 2008, 1496, 2264, 1752, 2024, 1560, 1768, 2040, 1512, 1784, 2056, 1528, 1800, 2072, 1544, 1816, 2088, 1608, 1832, 2104, 1624, 1848, 2120, 1656, 1864, 1672]
+shard (8)	Compute shard	2026-12-18T13:46:34.2008443Z k 1449/2267 (0.17625 Mpc^-1) done in 738.8s; 2176 remain; elapsed 7626.1s
+shard (8)	Compute shard	2026-12-18T13:48:56.9058465Z k 1465/2267 (0.178672 Mpc^-1) done in 749.5s; 2175 remain; elapsed 7768.8s
+shard (8)	Compute shard	2026-12-18T13:50:56.9099422Z pulse elapsed=7888.8s done=92/2267 pending=[1896, 2152, 1576, 1912, 1480, 2168, 1592, 1928, 2184, 1640, 1944, 2200, 1688, 1880, 1960, 2216, 1704, 2136, 1976, 2232, 1720, 1992, 2248, 1736, 2008, 1496, 2264, 1752, 2024, 1560, 1768, 2040, 1512, 1784, 2056, 1528, 1800, 2072, 1544, 1816, 2088, 1608, 1832, 2104, 1624, 1848, 2120, 1656, 1864, 1672]
+shard (8)	Compute shard	2026-12-18T13:53:00.9438521Z k 1481/2267 (0.181095 Mpc^-1) done in 760.0s; 2174 remain; elapsed 8012.8s
+shard (8)	Compute shard	2026-12-18T13:55:46.7478372Z k 1497/2267 (0.183517 Mpc^-1) done in 754.1s; 2173 remain; elapsed 8178.6s
+shard (8)	Compute shard	2026-12-18T13:56:16.7479416Z pulse elapsed=8208.6s done=94/2267 pending=[1896, 2152, 1576, 1912, 2168, 1592, 1928, 2184, 1640, 1944, 2200, 1688, 1880, 1960, 2216, 1704, 2136, 1976, 2232, 1720, 1992, 2248, 1736, 2008, 2264, 1752, 2024, 1560, 1768, 2040, 1512, 1784, 2056, 1528, 1800, 2072, 1544, 1816, 2088, 1608, 1832, 2104, 1624, 1848, 2120, 1656, 1864, 1672]
+shard (8)	Compute shard	2026-12-18T13:59:40.6478416Z k 1513/2267 (0.18594 Mpc^-1) done in 786.5s; 2172 remain; elapsed 8412.5s
+shard (8)	Compute shard	2026-12-18T14:01:40.6519464Z pulse elapsed=8532.5s done=95/2267 pending=[1896, 2152, 1576, 1912, 2168, 1592, 1928, 2184, 1640, 1944, 2200, 1688, 1672, 1960, 2216, 1704, 2136, 1976, 2232, 1720, 1992, 2248, 1736, 2008, 2264, 1752, 2024, 1560, 1768, 2040, 1784, 2056, 1528, 1800, 2072, 1544, 1816, 2088, 1608, 1832, 2104, 1624, 1848, 2120, 1656, 1864, 1880]
+shard (8)	Compute shard	2026-12-18T14:01:59.2658641Z k 1529/2267 (0.188362 Mpc^-1) done in 782.4s; 2171 remain; elapsed 8551.1s
+shard (8)	Compute shard	2026-12-18T14:06:19.7538330Z k 1545/2267 (0.190785 Mpc^-1) done in 798.8s; 2170 remain; elapsed 8811.6s
+shard (8)	Compute shard	2026-12-18T14:06:49.7589523Z pulse elapsed=8841.6s done=97/2267 pending=[1896, 2152, 1576, 1912, 2168, 1592, 1928, 2184, 1640, 1944, 2200, 1688, 1672, 1960, 2216, 1704, 2136, 1976, 2232, 1720, 1992, 2248, 1736, 2008, 2264, 1752, 2024, 1560, 1768, 2040, 1784, 2056, 1800, 2072, 1816, 2088, 1608, 1832, 2104, 1624, 1848, 2120, 1656, 1864, 1880]
+shard (8)	Compute shard	2026-12-18T14:09:32.5428519Z k 1561/2267 (0.193207 Mpc^-1) done in 825.8s; 2169 remain; elapsed 9004.4s
+shard (8)	Compute shard	2026-12-18T14:12:02.5481744Z pulse elapsed=9154.4s done=98/2267 pending=[1896, 2152, 1576, 1912, 2168, 1592, 1928, 2184, 1640, 1944, 2200, 1688, 1880, 1960, 2216, 1704, 2136, 1976, 2232, 1720, 1992, 2248, 1736, 2008, 2264, 1752, 2024, 1768, 2040, 1784, 2056, 1800, 2072, 1816, 2088, 1608, 1832, 2104, 1624, 1848, 2120, 1656, 1864, 1672]
+shard (8)	Compute shard	2026-12-18T14:13:47.3908583Z k 1577/2267 (0.195629 Mpc^-1) done in 846.7s; 2168 remain; elapsed 9259.3s
+shard (8)	Compute shard	2026-12-18T14:16:23.6448851Z k 1593/2267 (0.198052 Mpc^-1) done in 864.4s; 2167 remain; elapsed 9415.5s
+shard (8)	Compute shard	2026-12-18T14:17:23.6489311Z pulse elapsed=9475.5s done=100/2267 pending=[1896, 2152, 1912, 2168, 1928, 2184, 1640, 1944, 2200, 1688, 1880, 1960, 2216, 1704, 2136, 1976, 2232, 1720, 1992, 2248, 1736, 2008, 2264, 1752, 2024, 1768, 2040, 1784, 2056, 1800, 2072, 1816, 2088, 1608, 1832, 2104, 1624, 1848, 2120, 1656, 1864, 1672]
+shard (8)	Compute shard	2026-12-18T14:20:21.0418281Z k 1609/2267 (0.200454 Mpc^-1) done in 841.3s; 2166 remain; elapsed 9652.9s
+shard (8)	Compute shard	2026-12-18T14:22:51.0439602Z pulse elapsed=9802.9s done=101/2267 pending=[1896, 2152, 1912, 2168, 1928, 2184, 1640, 1944, 2200, 1688, 1672, 1960, 2216, 1704, 2136, 1976, 2232, 1720, 1992, 2248, 1736, 2008, 2264, 1752, 2024, 1768, 2040, 1784, 2056, 1800, 2072, 1816, 2088, 1832, 2104, 1624, 1848, 2120, 1656, 1864, 1880]
+shard (8)	Compute shard	2026-12-18T14:23:49.9008536Z k 1625/2267 (0.202874 Mpc^-1) done in 857.3s; 2165 remain; elapsed 9861.8s
+shard (8)	Compute shard	2026-12-18T14:28:19.9039400Z pulse elapsed=10131.8s done=102/2267 pending=[1896, 2152, 1912, 2168, 1928, 2184, 1640, 1944, 2200, 1688, 1880, 1960, 2216, 1704, 2136, 1976, 2232, 1720, 1992, 2248, 1736, 2008, 2264, 1752, 2024, 1768, 2040, 1784, 2056, 1800, 2072, 1816, 2088, 1832, 2104, 1848, 2120, 1656, 1864, 1672]
+shard (8)	Compute shard	2026-12-18T14:28:29.1418908Z k 1641/2267 (0.205295 Mpc^-1) done in 881.7s; 2164 remain; elapsed 10141.0s
+shard (8)	Compute shard	2026-12-18T14:31:07.4958881Z k 1657/2267 (0.207716 Mpc^-1) done in 883.8s; 2163 remain; elapsed 10299.4s
+shard (8)	Compute shard	2026-12-18T14:33:37.5009367Z pulse elapsed=10449.4s done=104/2267 pending=[1896, 2152, 1912, 2168, 1928, 2184, 1944, 2200, 1688, 1880, 1960, 2216, 1704, 2136, 1976, 2232, 1720, 1992, 2248, 1736, 2008, 2264, 1752, 2024, 1768, 2040, 1784, 2056, 1800, 2072, 1816, 2088, 1832, 2104, 1848, 2120, 1864, 1672]
+shard (8)	Compute shard	2026-12-18T14:35:06.5889084Z k 1673/2267 (0.210136 Mpc^-1) done in 885.6s; 2162 remain; elapsed 10538.5s
+shard (8)	Compute shard	2026-12-18T14:39:06.5979327Z pulse elapsed=10778.5s done=105/2267 pending=[1896, 2152, 1912, 2168, 1928, 2184, 1944, 2200, 1688, 1960, 2216, 1704, 2136, 1976, 2232, 1720, 1992, 2248, 1736, 2008, 2264, 1752, 2024, 1768, 2040, 1784, 2056, 1800, 2072, 1816, 2088, 1832, 2104, 1848, 2120, 1864, 1880]
+shard (8)	Compute shard	2026-12-18T14:39:11.6488332Z k 1689/2267 (0.212557 Mpc^-1) done in 921.8s; 2161 remain; elapsed 10783.5s
+shard (8)	Compute shard	2026-12-18T14:43:47.9358426Z k 1705/2267 (0.214977 Mpc^-1) done in 918.9s; 2160 remain; elapsed 11059.8s
+shard (8)	Compute shard	2026-12-18T14:44:17.9359207Z pulse elapsed=11089.8s done=107/2267 pending=[1896, 2152, 1912, 2168, 1928, 2184, 1944, 2200, 1960, 2216, 2136, 1976, 2232, 1720, 1992, 2248, 1736, 2008, 2264, 1752, 2024, 1768, 2040, 1784, 2056, 1800, 2072, 1816, 2088, 1832, 2104, 1848, 2120, 1864, 1880]
+shard (8)	Compute shard	2026-12-18T14:46:59.4018560Z k 1721/2267 (0.217398 Mpc^-1) done in 952.0s; 2159 remain; elapsed 11251.3s
+shard (8)	Compute shard	2026-12-18T14:49:29.4018909Z pulse elapsed=11401.3s done=108/2267 pending=[1896, 2152, 1912, 2168, 1928, 2184, 1944, 2200, 1880, 1960, 2216, 1976, 2232, 1992, 2248, 1736, 2008, 2264, 1752, 2024, 1768, 2040, 1784, 2056, 1800, 2072, 1816, 2088, 1832, 2104, 1848, 2120, 1864, 2136]
+shard (8)	Compute shard	2026-12-18T14:50:29.5868531Z k 1737/2267 (0.219818 Mpc^-1) done in 923.0s; 2158 remain; elapsed 11461.4s
+shard (8)	Compute shard	2026-12-18T14:54:29.5883282Z pulse elapsed=11701.5s done=109/2267 pending=[1896, 2152, 1912, 2168, 1928, 2184, 1944, 2200, 1960, 2216, 2136, 1976, 2232, 1992, 2248, 2008, 2264, 1752, 2024, 1768, 2040, 1784, 2056, 1800, 2072, 1816, 2088, 1832, 2104, 1848, 2120, 1864, 1880]
+shard (8)	Compute shard	2026-12-18T14:54:40.2908337Z k 1753/2267 (0.222239 Mpc^-1) done in 928.6s; 2157 remain; elapsed 11712.2s
+shard (8)	Compute shard	2026-12-18T14:59:35.2269356Z pulse elapsed=12007.1s done=110/2267 pending=[1896, 2152, 1912, 2168, 1928, 2184, 1944, 2200, 1880, 1960, 2216, 1976, 2232, 1992, 2248, 2008, 2264, 2024, 2040, 1784, 2056, 1800, 2072, 1816, 2088, 1832, 2104, 1848, 2120, 1864, 2136]
+shard (8)	Compute shard	2026-12-18T14:59:35.5848323Z k 1769/2267 (0.22466 Mpc^-1) done in 947.6s; 2156 remain; elapsed 12007.4s
+shard (8)	Compute shard	2026-12-18T15:03:11.4328470Z k 1785/2267 (0.22708 Mpc^-1) done in 972.0s; 2155 remain; elapsed 12223.3s
+shard (8)	Compute shard	2026-12-18T15:04:41.4389578Z pulse elapsed=12313.3s done=112/2267 pending=[1896, 2152, 2024, 1912, 2168, 2040, 1928, 2184, 2056, 1800, 1944, 2200, 2072, 1816, 1880, 1960, 2216, 2264, 2088, 1832, 2136, 1976, 2232, 2104, 1848, 1992, 2248, 2120, 1864, 2008]
+shard (8)	Compute shard	2026-12-18T15:06:43.1858402Z k 1801/2267 (0.229501 Mpc^-1) done in 973.6s; 2154 remain; elapsed 12435.0s
+shard (8)	Compute shard	2026-12-18T15:09:43.1899390Z pulse elapsed=12615.1s done=113/2267 pending=[1896, 2152, 2024, 1912, 2168, 2040, 1928, 2184, 2056, 1944, 2200, 2072, 1816, 2008, 1960, 2216, 2264, 2088, 1832, 2136, 1976, 2232, 2104, 1848, 1992, 2248, 2120, 1864, 1880]
+shard (8)	Compute shard	2026-12-18T15:10:20.1817788Z k 1817/2267 (0.231921 Mpc^-1) done in 940.0s; 2153 remain; elapsed 12652.0s
+shard (8)	Compute shard	2026-12-18T15:14:50.1849251Z pulse elapsed=12922.0s done=114/2267 pending=[1896, 2152, 2024, 1912, 2168, 2040, 1928, 2184, 2056, 1944, 2200, 2072, 1880, 1960, 2216, 2264, 2088, 1832, 2136, 1976, 2232, 2104, 1848, 1992, 2248, 2120, 1864, 2008]
+shard (8)	Compute shard	2026-12-18T15:16:00.0338377Z k 1833/2267 (0.234342 Mpc^-1) done in 984.5s; 2152 remain; elapsed 12991.9s
+shard (8)	Compute shard	2026-12-18T15:19:47.3338265Z k 1849/2267 (0.236762 Mpc^-1) done in 996.0s; 2151 remain; elapsed 13219.2s
+shard (8)	Compute shard	2026-12-18T15:20:17.3378784Z pulse elapsed=13249.2s done=116/2267 pending=[1896, 2152, 2024, 1912, 2168, 2040, 1928, 2184, 2056, 1944, 2200, 2072, 1880, 1960, 2216, 2264, 2088, 2136, 1976, 2232, 2104, 1992, 2248, 2120, 1864, 2008]
+shard (8)	Compute shard	2026-12-18T15:23:41.8768503Z k 1865/2267 (0.239183 Mpc^-1) done in 1018.6s; 2150 remain; elapsed 13453.7s
+shard (8)	Compute shard	2026-12-18T15:25:41.8778993Z pulse elapsed=13573.7s done=117/2267 pending=[1896, 2152, 2024, 1912, 2168, 2040, 1928, 2184, 2056, 1944, 2200, 2072, 2008, 1960, 2216, 2264, 2088, 2136, 1976, 2232, 2104, 1992, 2248, 2120, 1880]
+shard (8)	Compute shard	2026-12-18T15:27:20.3808572Z k 1881/2267 (0.241604 Mpc^-1) done in 1020.2s; 2149 remain; elapsed 13672.2s
+shard (8)	Compute shard	2026-12-18T15:30:50.3849527Z pulse elapsed=13882.2s done=118/2267 pending=[1896, 2152, 2024, 1912, 2168, 2040, 1928, 2184, 2056, 1944, 2200, 2072, 1960, 2216, 2264, 2088, 2136, 1976, 2232, 2104, 1992, 2248, 2120, 2008]
+shard (8)	Compute shard	2026-12-18T15:32:50.8745681Z k 1897/2267 (0.244024 Mpc^-1) done in 1010.8s; 2148 remain; elapsed 14002.7s
+shard (8)	Compute shard	2026-12-18T15:35:50.8769320Z pulse elapsed=14182.7s done=119/2267 pending=[2152, 2024, 1912, 2168, 2040, 1928, 2184, 2056, 1944, 2200, 2072, 2008, 1960, 2216, 2088, 2136, 1976, 2232, 2104, 1992, 2248, 2120, 2264]
+shard (8)	Compute shard	2026-12-18T15:36:49.8308303Z k 1913/2267 (0.246445 Mpc^-1) done in 1022.5s; 2147 remain; elapsed 14241.7s
+shard (8)	Compute shard	2026-12-18T15:41:19.8378949Z pulse elapsed=14511.7s done=120/2267 pending=[2152, 2024, 2168, 2040, 1928, 2184, 2056, 1944, 2200, 2072, 1960, 2216, 2088, 2136, 2264, 1976, 2232, 2104, 1992, 2248, 2120, 2008]
+shard (8)	Compute shard	2026-12-18T15:41:25.0258466Z k 1929/2267 (0.248865 Mpc^-1) done in 1063.3s; 2146 remain; elapsed 14516.9s
+shard (8)	Compute shard	2026-12-18T15:45:14.7718761Z k 1945/2267 (0.251286 Mpc^-1) done in 1074.4s; 2145 remain; elapsed 14746.6s
+shard (8)	Compute shard	2026-12-18T15:46:44.7708828Z pulse elapsed=14836.6s done=122/2267 pending=[2152, 2024, 2168, 2040, 2184, 2056, 2200, 2072, 1960, 2216, 2088, 2264, 2136, 1976, 2232, 2104, 1992, 2248, 2120, 2008]
+shard (8)	Compute shard	2026-12-18T15:49:59.8668228Z k 1961/2267 (0.253707 Mpc^-1) done in 1029.1s; 2144 remain; elapsed 15031.7s
+shard (8)	Compute shard	2026-12-18T15:51:59.8718933Z pulse elapsed=15151.7s done=123/2267 pending=[2152, 2024, 2168, 2040, 2184, 2056, 2200, 2072, 2008, 2216, 2088, 2136, 1976, 2232, 2104, 1992, 2248, 2120, 2264]
+shard (8)	Compute shard	2026-12-18T15:54:43.5258633Z k 1977/2267 (0.256127 Mpc^-1) done in 1073.7s; 2143 remain; elapsed 15315.4s
+shard (8)	Compute shard	2026-12-18T15:57:13.5279008Z pulse elapsed=15465.4s done=124/2267 pending=[2152, 2024, 2168, 2040, 2184, 2056, 2200, 2072, 2216, 2088, 2136, 2264, 2232, 2104, 1992, 2248, 2120, 2008]
+shard (8)	Compute shard	2026-12-18T15:59:29.4758593Z k 1993/2267 (0.258548 Mpc^-1) done in 1084.3s; 2142 remain; elapsed 15601.3s
+shard (8)	Compute shard	2026-12-18T16:02:29.4821120Z pulse elapsed=15781.3s done=125/2267 pending=[2152, 2024, 2168, 2040, 2184, 2056, 2200, 2072, 2008, 2216, 2088, 2264, 2232, 2104, 2248, 2120, 2136]
+shard (8)	Compute shard	2026-12-18T16:03:13.3699377Z k 2009/2267 (0.260968 Mpc^-1) done in 1078.6s; 2141 remain; elapsed 15825.2s
+shard (8)	Compute shard	2026-12-18T16:07:43.3759415Z pulse elapsed=16095.2s done=126/2267 pending=[2152, 2024, 2168, 2040, 2184, 2056, 2200, 2072, 2216, 2088, 2136, 2232, 2104, 2248, 2120, 2264]
+shard (8)	Compute shard	2026-12-18T16:08:22.3758490Z k 2025/2267 (0.263389 Mpc^-1) done in 1102.4s; 2140 remain; elapsed 16134.2s
+shard (8)	Compute shard	2026-12-18T16:12:52.3808822Z pulse elapsed=16404.2s done=127/2267 pending=[2072, 2152, 2216, 2088, 2136, 2264, 2168, 2040, 2232, 2104, 2184, 2056, 2248, 2120, 2200]
+shard (8)	Compute shard	2026-12-18T16:12:53.7174830Z k 2041/2267 (0.265809 Mpc^-1) done in 1090.2s; 2139 remain; elapsed 16405.6s
+shard (8)	Compute shard	2026-12-18T16:17:53.7229008Z pulse elapsed=16705.6s done=128/2267 pending=[2152, 2216, 2088, 2136, 2264, 2200, 2168, 2232, 2104, 2184, 2056, 2248, 2120, 2072]
+shard (8)	Compute shard	2026-12-18T16:18:27.1188615Z k 2057/2267 (0.26823 Mpc^-1) done in 1137.6s; 2138 remain; elapsed 16739.0s
+shard (8)	Compute shard	2026-12-18T16:21:48.0138364Z k 2073/2267 (0.270651 Mpc^-1) done in 1114.7s; 2137 remain; elapsed 16939.9s
+shard (8)	Compute shard	2026-12-18T16:23:18.0178623Z pulse elapsed=17029.9s done=130/2267 pending=[2152, 2216, 2088, 2200, 2136, 2168, 2232, 2104, 2184, 2248, 2120, 2264]
+shard (8)	Compute shard	2026-12-18T16:27:45.8188645Z k 2089/2267 (0.273071 Mpc^-1) done in 1163.4s; 2136 remain; elapsed 17297.7s
+shard (8)	Compute shard	2026-12-18T16:28:45.8209081Z pulse elapsed=17357.7s done=131/2267 pending=[2152, 2216, 2136, 2264, 2168, 2232, 2104, 2184, 2248, 2120, 2200]
+shard (8)	Compute shard	2026-12-18T16:31:58.8608448Z k 2105/2267 (0.275492 Mpc^-1) done in 1145.1s; 2135 remain; elapsed 17550.7s
+shard (8)	Compute shard	2026-12-18T16:33:58.8638382Z pulse elapsed=17670.7s done=132/2267 pending=[2152, 2216, 2264, 2200, 2168, 2232, 2184, 2248, 2120, 2136]
+shard (8)	Compute shard	2026-12-18T16:37:08.3648312Z k 2121/2267 (0.277912 Mpc^-1) done in 1121.4s; 2134 remain; elapsed 17860.2s
+shard (8)	Compute shard	2026-12-18T16:39:08.3678755Z pulse elapsed=17980.2s done=133/2267 pending=[2152, 2216, 2200, 2136, 2168, 2232, 2184, 2248, 2264]
+shard (8)	Compute shard	2026-12-18T16:39:27.0042961Z /opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 5 leaked semaphore objects to clean up at shutdown: {'/mp-55ol10v6', '/mp-1adp5f5x', '/mp-t8nie00j', '/mp-74hnq2zm', '/mp-xmbs011j'}
+shard (8)	Compute shard	2026-12-18T16:39:27.0044042Z   warnings.warn(
+shard (8)	Upload shard checkpoint	﻿2026-12-18T16:39:27.0199615Z ##[group]Run actions/upload-artifact@v4
+shard (8)	Upload shard checkpoint	2026-12-18T16:39:27.0199948Z with:
+shard (8)	Upload shard checkpoint	2026-12-18T16:39:27.0200146Z   name: shard-8
+shard (8)	Upload shard checkpoint	2026-12-18T16:39:27.0200628Z   path: Linux/Данные-КМВ/cmb11b_checkpoint_dc000_l2708_20261218.npz
+shard (8)	Upload shard checkpoint	Linux/Чекпоинт/cmb11b_run_dc000_l2708_20261218_*.md
+shard (8)	Upload shard checkpoint	
+shard (8)	Upload shard checkpoint	2026-12-18T16:39:27.0201117Z   if-no-files-found: warn
+shard (8)	Upload shard checkpoint	2026-12-18T16:39:27.0201366Z   compression-level: 6
+shard (8)	Upload shard checkpoint	2026-12-18T16:39:27.0201579Z   overwrite: false
+shard (8)	Upload shard checkpoint	2026-12-18T16:39:27.0201804Z   include-hidden-files: false
+shard (8)	Upload shard checkpoint	2026-12-18T16:39:27.0202041Z env:
+shard (8)	Upload shard checkpoint	2026-12-18T16:39:27.0202234Z   GIT_DEFAULT_HASH: sha256
+shard (8)	Upload shard checkpoint	2026-12-18T16:39:27.0202461Z   OMP_NUM_THREADS: 1
+shard (8)	Upload shard checkpoint	2026-12-18T16:39:27.0202678Z   OPENBLAS_NUM_THREADS: 1
+shard (8)	Upload shard checkpoint	2026-12-18T16:39:27.0202903Z   MKL_NUM_THREADS: 1
+shard (8)	Upload shard checkpoint	2026-12-18T16:39:27.0203105Z   NSHARDS: 16
+shard (8)	Upload shard checkpoint	2026-12-18T16:39:27.0203370Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (8)	Upload shard checkpoint	2026-12-18T16:39:27.0203777Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib/pkgconfig
+shard (8)	Upload shard checkpoint	2026-12-18T16:39:27.0204194Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (8)	Upload shard checkpoint	2026-12-18T16:39:27.0204628Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (8)	Upload shard checkpoint	2026-12-18T16:39:27.0205000Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+shard (8)	Upload shard checkpoint	2026-12-18T16:39:27.0205368Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib
+shard (8)	Upload shard checkpoint	2026-12-18T16:39:27.0205679Z ##[endgroup]
+shard (8)	Upload shard checkpoint	2026-12-18T16:39:27.1952401Z (node:5595) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+shard (8)	Upload shard checkpoint	2026-12-18T16:39:27.1953586Z (Use `node --trace-deprecation ...` to show where the warning was created)
+shard (8)	Upload shard checkpoint	2026-12-18T16:39:27.2028265Z Multiple search paths detected. Calculating the least common ancestor of all paths
+shard (8)	Upload shard checkpoint	2026-12-18T16:39:27.2030556Z The least common ancestor is /home/runner/work/Field-Exhale/Field-Exhale/Linux. This will be the root directory of the artifact
+shard (8)	Upload shard checkpoint	2026-12-18T16:39:27.2033933Z With the provided path, there will be 2 files uploaded
+shard (8)	Upload shard checkpoint	2026-12-18T16:39:27.2035760Z Artifact name is valid!
+shard (8)	Upload shard checkpoint	2026-12-18T16:39:27.2037476Z Root directory input is valid!
+shard (8)	Upload shard checkpoint	2026-12-18T16:39:27.5589790Z Beginning upload of artifact content to blob storage
+shard (8)	Upload shard checkpoint	2026-12-18T16:39:28.3316679Z (node:5595) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+shard (8)	Upload shard checkpoint	2026-12-18T16:39:29.1048557Z Uploaded bytes 6594715
+shard (8)	Upload shard checkpoint	2026-12-18T16:39:29.1696996Z Finished uploading artifact content to blob storage!
+shard (8)	Upload shard checkpoint	2026-12-18T16:39:29.1698246Z SHA256 digest of uploaded artifact zip is 76aa5c4ec2a4c0f71f8282de4135b8edeff593241203616686a8575fde85bd51
+shard (8)	Upload shard checkpoint	2026-12-18T16:39:29.1700149Z Finalizing artifact upload
+shard (8)	Upload shard checkpoint	2026-12-18T16:39:29.5392708Z Artifact shard-8.zip successfully finalized. Artifact ID 17246226686
+shard (8)	Upload shard checkpoint	2026-12-18T16:39:29.5394259Z Artifact shard-8 has been successfully uploaded! Final size is 6594715 bytes. Artifact ID is 17246226686
+shard (8)	Upload shard checkpoint	2026-12-18T16:39:29.5402292Z Artifact download URL: https://github.com/chevig666-jpg/Field-Exhale/actions/runs/50287540779/artifacts/17246226686
+shard (8)	Post Set up Python	﻿2026-12-18T16:39:29.5606833Z Post job cleanup.
+shard (8)	Post Set up Python	2026-12-18T16:39:29.6822154Z (node:5608) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+shard (8)	Post Set up Python	2026-12-18T16:39:29.6822908Z (Use `node --trace-deprecation ...` to show where the warning was created)
+shard (8)	Complete job	﻿2026-12-18T16:39:29.6986901Z Cleaning up orphan processes
+shard (8)	Complete job	2026-12-18T16:39:29.7388649Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
