@@ -1,0 +1,60 @@
+{
+  "created_utc": "2026-12-20T21:21:44.117886+00:00",
+  "started_utc": "2026-12-20T21:21:19.721024+00:00",
+  "elapsed_sec": 24.386905193328857,
+  "script": "camb_linear_ref_dc000_boost3_20261220.py",
+  "script_sha256": "3994999831c567dd94fd259add6bb3b534c57662fd853c2d5292aa03dc7b485c",
+  "background": "/root/Field-Exhale/Linux/Данные-КМВ/cmb_bg_family_m09_dc000_ai1e8.npz",
+  "background_sha256": "5fb6e479efebb3a3dfca5e016678da1651148f14c49b4a2cb1541a67460ceb12",
+  "npz": "/root/Field-Exhale/Linux/Данные-КМВ/camb_linear_ref_dc000_l2508_boost3_20261220.npz",
+  "npz_size": 255128,
+  "npz_sha256": "2dc9ebfb1ee9e1e5544070b1b2ef77bf9181f8b0f82626eebffa1ab2a74ce05b",
+  "npz_md5": "3d03f51f741cac1637d8dd75bbc93362",
+  "params_sha256": "b5e55d139a79548dc4f9d5da723650e8dcded15cdc81b3fce35a550eacfc9a88",
+  "lmax": 2508,
+  "nnu": 2.994,
+  "h": 0.6733,
+  "Ob": 0.049345636492423926,
+  "Oc": 0.25085436350901885,
+  "Og": 5.4549318051906625e-05,
+  "Onu": 3.6950681948093376e-05,
+  "cs2": 1.0,
+  "w_table_n": 5334,
+  "w_table_a_min": 0.00010037455389349364,
+  "w_table_a_max": 1.0,
+  "w_table_min": -0.9999999999999377,
+  "w_table_max": -0.8828840704944063,
+  "w_table_at_a1": -0.8828840704944063,
+  "rho_c_ratio_min": 1.0000000000280114,
+  "rho_c_ratio_max": 1.0000000000282407,
+  "derived": {
+    "zstar": 1089.2997277077893,
+    "rstar": 146.3593017914709,
+    "rdrag": 149.05952670462568,
+    "chi_star_Mpc": 14058.124022462649
+  },
+  "background_derived": {
+    "zstar": 1089.2996956638235,
+    "rstar": 146.35930463465158,
+    "rdrag": 149.05953113260134
+  },
+  "H_rel_at_z_0_0.5_1_5_100_500_1000": [
+    -1.4119150293367966e-11,
+    -1.4143377932152035e-06,
+    -3.900842138970795e-06,
+    -1.367341695590607e-05,
+    1.4533840545061238e-05,
+    0.00010382102807349192,
+    0.00018316197551881963
+  ],
+  "pp_L_2_10_100_500_1000_2000_2500": [
+    8.451456333512226e-09,
+    5.33787816710782e-11,
+    5.965657675926553e-15,
+    1.6729639589258848e-18,
+    3.236477915873092e-20,
+    5.171815392333991e-22,
+    1.3208658772812284e-22
+  ],
+  "note": "CAMB 2.0.5 linear (NonLinear_none), DoLensing=True, lmax=2508, CS2=1, tabulated w(a) from family dc000 x,u fields, nnu=neff=2.994, limber_phi_lmin=1e6, diagnostic precision variant AccuracyBoost=3.0, lens_potential_accuracy=3"
+}
