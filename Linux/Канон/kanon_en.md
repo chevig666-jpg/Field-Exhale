@@ -1,6 +1,10 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.18, 18.12.2026. Compiled from the eight files of the `Linux` folder after reading them in full
+Version 2.19, 22.12.2026.
+
+> **22.12.2026 · §4.10 · C0 ⏳** The input tables were checked and the comparison of three starting times was launched. C0 remains open. The §4.9 verdict stands.
+
+Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
 (renormalization to Planck, §2.12) and step 2 (the joint fit with the channel, §2.13);
 1.2 — folder revision: the file registry §5.10, the notes reconciled with the canon;
@@ -1668,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.19 — 22.12.2026. Audit, backup repairs, preparation and launch of the C0 starting time check (§4.10). The §4.9 verdict stands.
 2.18 — 18.12.2026: the dc=0 control is closed on the full block `2267/2267` and
 the `71/71` tail; P1-dc0 PASS on the full 2267 rows; the official lensed χ²
 verdict `PASS` (`Δχ²` full `−656.819644`, linear `−433.120203`, nonlinear
@@ -4876,6 +4881,116 @@ not included — a declared limitation of the paper. Thresholds, the
 The release `criterion4-l2708-20261218` (18.12.2026) is published; the
 numbers were not changed — see the `2.18 addendum`.
 
+### 4.10. Audit, C preparation and launch of the C0 starting time check (22.12.2026, ⏳)
+
+**Question being tested.** In the first experiment we vary only the time at
+which the solver starts. If that choice appreciably changes a prediction,
+we cannot yet use it to assess the model. This entry records the background
+table checks and the launch. The C0 verdict remains open.
+
+Base f4087c6. Release 9d1c5d2 stays frozen. harness.py passed 6/6.
+The replay from transfer matrices confirms §4.9. P2 fails TE amplitude
+in D1 (ℓ=40) and signs at ℓ=400,1578. Removing rows 87–89 on the uncoupled
+control removes 1.87484% of summed φφ at L=2…49 (diagnostic trapezoids
+over four ln k intervals 86…90). Do not attribute this fraction to the
+family. P1-family remains N/A.
+
+The C preregistration of 20 December applies with both amendments
+(Newtonian gauge, hierarchy and projection). This additional protocol
+only covers preparation and C0 checks. Branch B, m=0.9, δc=0 and 0.06.
+All start values and thresholds are retained.
+
+1. Frozen ai1e8 starts at a≈10⁻⁶. At 10⁻⁷ splines give negative η.
+No extrapolation. Separate input preparation using
+cmb11b_bg.build_family(ai=1e-8, early=True) adds 512 nodes equally spaced
+in ln a down to 5·10⁻⁸, keeping all original nodes. Only for the 10⁻⁷
+probe. Require identical overlapping a and relative differences ≤10⁻⁴
+in H_conf, ρc, opacity, χ* and three recombination parameters, with
+|Δx|, |Δu| ≤10⁻⁴. The origin of η depends on the lower integral, compare
+distances. Both backgrounds must pass prereg_C §2.3. Give new files their
+own tag and SHA-256. Keep old data unchanged. No family solver imports in C.
+2. χ_rec comes from peak g on the background grid. Repeat 20 indices on
+both backgrounds, taking the 19 main indices from the 22:36 UTC amendment
+plus 88, sorted. Compact JSON array without newline, SHA-256
+e2d8412e9cda627167238fc73430294d7e6287a2701d24b8a5d73ebfb197e370.
+Check recurrence for L=2,10,50,100,200,500,1000,1500,2000,2500 against
+direct projection, relative error ≤10⁻⁸ for nonzero values. Report zero
+pairs separately. Never calibrate normalization on the family spectrum.
+3. In Независимый-эталон-C run python c_validate.py background, then
+c_run.py and c_validate.py as specified below. Local preparation and short
+diagnostics only. On Actions ≤16 shards, ≤4 hours including time for
+saving, ≤5 GB. Separate tags and hashes. Partial status has no verdict.
+Any mandatory failure blocks C1.
+
+**Scope of the earlier conclusion.** Running `python3 tools/replay_criterion4.py`
+reproduced the release checksums and verdicts. A separate calculation over
+613 Plik Lite bins gave χ²(A) = 621.277544, χ²(B) = 589.671943 and χ²(GR,NL) =
+1278.097187. The value Δχ² = −656.819644 compares hybrid A with the fixed
+GR,NL control using tabulated w(a). The same calculation gives 584.288855
+for the supplied Plik Lite best-fit spectrum. This diagnostic puts the
+comparison in perspective. Superiority over optimized ΛCDM remains unproven.
+The D1 TE amplitude error reaches 2.06958% against a 1% limit. The D2 maximum
+of 0.41954% at ℓ = 1007 passes. P2 remains FAIL. P1-dc0, P3 and A/B passed.
+For the 12 BAO points we reproduced χ² at the stored h and Ωm without a new
+minimization. Logs are in `Download/Field-Exhale-Audit-20261222.zip`.
+
+**Repairs before launch.** On the phone we restored four divergent and six
+missing Python files and added the missing tail grid. The partial TT copy
+(874 of 1606 rows) was saved separately. The common rows had max |ΔTH| = 0.
+The working pair now contains all 1606 rows. On synthetic data the assembler
+rejects missing PH, NaN, conflicting overlapping rows and incompatible
+metadata. These new checks do not retroactively validate past runs.
+
+Both backgrounds passed `c_validate.py background`. With the early extension
+η was positive at a = 10⁻⁷. The original nodes and the fields checked over the
+overlap were preserved. For δc = 0.06 the recombination comparison with the
+original table checks internal consistency. Integration checked χ*.
+Independent physical validation remains open. The compact input
+`Данные-КМВ/c0_early_nodes_20261222.npz` has SHA-256
+`b2d5d523b8550bfcc92c86c4bfcc21d899429df44598d2821d21683a8902a64f`.
+Reconstruction checks both full table hashes.
+
+Projection had incorrectly set j₅₀(1) ≈ 3.6153·10⁻⁸¹ to zero. Below the
+window we now evaluate √(π/(2x)) J_(ℓ+1/2)(x). A short test on both
+backgrounds (k = 0.002 Mpc⁻¹, ℓmax = 12) passed. Both implementations use
+SciPy. Convergence on the production grid is still to be tested.
+
+**Timeline and reproduction.** All times are UTC on 22 December 2026.
+
+- At 03:54 local record `985c104` fixed the conditions before new results.
+  The C preregistration, both 20 December amendments and the
+  [22 December addendum](../Отчёты-расчётов/amendment_C0_20261222.md)
+  apply. The solver is in `Расчётные-машины/Независимый-эталон-C/`.
+  The historical filename `c_linear_sync.py` remains. The gauge is Newtonian.
+- At 04:04:47 [run 50968750458](https://github.com/chevig666-jpg/Field-Exhale/actions/runs/50968750458)
+  was created on branch `c0-20261222` at commit
+  `27f2e9c146fbbefcd99d329d1df4ab5554f6f9c9fbe3a07961ad5878ee2cb555`.
+  The project limits are 16 shards and 4 hours. Each shard uses two processes,
+  12,000 seconds for computation and up to 225 minutes including file upload.
+  This run covers only a_start = 10⁻⁵, 10⁻⁶, 10⁻⁷ on both backgrounds.
+  Each case uses 19 main and 8 tail points for 162 rows in total.
+- At 04:23 the author’s request to preserve the work on the phone was
+  recorded here. This changes only the timing of the canon update under
+  §7 of the C preregistration. Both original 2.18 files are preserved in
+  `Replication/before-C-20261222.zip`. Preparation, logs and a separate
+  recount script are in `Replication/Field-Exhale-C0-preparation-27f2e9c.zip`.
+  The preliminary 2.19 mentioned there refers to the 03:54 record.
+  All thresholds, the preregistration and §4.9 conclusions stand.
+  Run results had not been opened at the time of this entry.
+
+**Where to resume.** Collect `c0-start-0` through `c0-start-15`. Verify the
+hashes and all 162 unique rows before interpretation. Never fill gaps with
+zeros. From the solver directory run `python3 c_validate.py start --rows PATH/rows`,
+saving the output to `PATH/start.json`. From the project root run the separate
+`recount.py` from the preparation archive with the same `PATH` argument.
+For each background compare every pair of starts in both directions in all
+50 bands through L = 2500. The limit is 0.2%. At a_start = 10⁻⁶ verify
+540 direct projection comparisons using the rule above, requiring exact zero
+for a zero reference. Normalization is fixed at (16π/9)A_s. On failure stop,
+record the cause and mark remaining checks NOT TESTED. Success still requires
+hierarchy, tolerance and projection grid convergence and repeatability at
+20 points per background (≤10⁻⁶). Only a full C0 pass allows C1, then C2 separately.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -5159,6 +5274,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**22.12.2026 · 2.19.** Independent validation C remains open (§4.10). Preparing and launching C0 leaves the model’s compatibility with the data subject to the same limitations as in §4.9. P2 remains FAIL and P1-family remains N/A.
 
 The family (M, δc) is **not confirmed as a discovery but is not excluded either**. Over the day the verdict went through four states, and what distinguishes them matters:
 
