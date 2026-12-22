@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.37, 22.12.2026.
+Version 2.38, 22.12.2026.
 
-> **22.12.2026 · §4.11 · Before IC-L4 results** Test a banded Jacobian in the early solver. IC-L3 PASS only through a_tc. Spectral C0 remains FAIL / STOP.
+> **22.12.2026 · §4.11 · IC-L4 PASS through a_tc** Accuracy and cost passed. The exact call forecast failed. Production code is unchanged. Spectral C0 remains FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.38 — 22.12.2026. Band checked on 270 matrices and 324 solves. RHS calls reduced by 66.30%. The prediction missed by 313 calls (§4.11).
 2.37 — 22.12.2026. Before the banded test, specified structure and accuracy checks, cost predictions and a separate exact replay test (§4.11).
 2.36 — 22.12.2026. W, P and A2 passed within scope. Regressions, cost and limits of the explanation preserved. Four trajectories incurred Jacobian costs (§4.11).
 2.35 — 22.12.2026. Preregistered IC-L3 component weights on 18 known and 144 new cases, a test of the first proposed step and a second-order error estimate (§4.11).
@@ -5087,7 +5088,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. Initial conditions for C (22.12.2026, before IC-L4 results)
+### 4.11. Initial conditions for C (22.12.2026, early IC-L4 PASS, C0 FAIL / STOP)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -5630,6 +5631,38 @@ Field-Exhale-IC-L3-20261222.zip was verified in a fresh directory, SHA-256
   calls against the prior 877,464 and four individual forecasts.
   Equations, inputs, production code and the bar on further stages stand.
 
+**IC-L4 decision, 23:22 UTC.** [Report](../Отчёты-расчётов/report_IC_L4_20261222.md)
+and [summary](../Отчёты-расчётов/IC_L4_summary_20261222.json). Protocol
+2.37 retained. Prior archive Field-Exhale-IC-L4-prior-20261222.zip
+verified, SHA-256 `57884a526ce364a1bcaead8eb910fec1fa12a5af53b6e11b367d42b3a2083afc`.
+Baseline 6/6, synthetic tests 9/9, tests with modified copies 9/9.
+The complete record is in Field-Exhale-IC-L4-20261222.zip.
+
+- **S PASS.** 270 matrices, 65,060 columns, 5,670 grouped probes.
+  No nonzero elements outside the 10 + 1 + 10 band. Maximum offsets
+  of 8 below and 9 above the diagonal. Every reconstructed column
+  and recomputed matrix hash matched. Peak product error 1.020·10⁻¹⁵.
+- **N PASS.** W, all 324 solutions and comparisons to dense results
+  passed. For these pairs peak d was 1.659·10⁻¹¹, field difference
+  2.675·10⁻¹³ and fractional B_f difference 6.006·10⁻⁶ against limits
+  of 10⁻⁵, 10⁻³ and 0.1. Exact replay was 320/320 without a matrix
+  and 0/4 with one. Changes on these four tested inputs were within
+  tolerance. Stored steps first differed after the first BDF step
+  and before the first difference in step times.
+- **C PASS, exact forecast FAIL.** 295,666 of the prior 877,464 calls,
+  33.70% against a 50% limit. Maximum for the four expensive cases
+  23.52% against 25%. The exact prediction was 295,353 and 1/4
+  individual forecasts matched. 790 matrices instead of 776 accounted
+  for 14 × 21 = 294 extra calls, with 19 other calls left over.
+  This accounts for the discrepancy after the experiment. Do not
+  extrapolate phone timings to other stages.
+
+The band is established for rhs_tc with IC1b and IC-L3 weights.
+Inputs were archived states. Production solve_k still calls initial_tc
+with the former scalar tolerances. Test fresh initialisation and grid
+outputs separately without reading prepared states. Physical equations,
+the C0 decision and the bar on late stages remain in force.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -5913,6 +5946,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**22.12.2026 · 2.38.** S, N and C passed through a_tc. Exact replay for 320/320 histories without a Jacobian. Checked differences on the other four. Fresh initialisation and output checks remain. No full stage or spectra.
 
 **22.12.2026 · 2.37.** Check all columns of 270 matrices first. Integration requires S PASS. Then check 324 solutions against every corresponding dense solution. No continuation to spectra.
 
