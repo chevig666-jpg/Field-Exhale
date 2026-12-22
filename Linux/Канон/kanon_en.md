@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.31, 22.12.2026.
+Version 2.32, 22.12.2026.
 
-> **22.12.2026 · §4.11 · IC-L2 before results** The ×1000 rules at 0901590 stand. Each external source is linked to its specific contribution. IC-L and C0 remain FAIL / STOP.
+> **22.12.2026 · §4.11 · IC-L2 FAIL / STOP** At ×1000, 1/162 endpoints and 8/162 variation budgets failed. A diagnostic logging interruption is recorded separately. Spectral C0 remains stopped.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.32 — 22.12.2026. Recorded the ×1000 result, independent recount and technical interruption of the separate diagnostic. Repeat the diagnostic only with the same rules (§4.11).
 2.31 — 22.12.2026. Connected sources to claims in §§4.10–4.11 and specified how to record external material. IC-L2 limits unchanged.
 2.30 — 22.12.2026. Registered the ×1000 criteria, a prediction for the first step and a separate tolerance intervention before the new data (§4.11).
 2.29 — 22.12.2026. Recorded 486 IC-L solutions, the separate error budgets, 35 repeats without dense output and the failure of all three LSODA settings (§4.11).
@@ -5081,7 +5082,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. C initial conditions (22.12.2026, IC-L FAIL / STOP, IC-L2 registered)
+### 4.11. C initial conditions (22.12.2026, IC-L2 ×1000 FAIL / STOP, diagnostic interrupted)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -5439,6 +5440,40 @@ The 50/50 split and 0.1 b margin are design choices. Our testable
 hypothesis δ₁ ≈ B(N₀,y″₀) h*²/2 follows from expanding the first-order
 step and using linearity of B in the state. It implies no endpoint pass.
 
+**IC-L2, 22:33:57–22:36:32 UTC.** Following the break, the CPU 6 baseline
+again passed 6/6. Before integration the pre-run archive
+Field-Exhale-IC-L2-prior-20261222.zip was written to the phone and
+read back with SHA-256
+`5db59b0748b7eefec8f5d894be95855bcba631400edc0444344734974c9cc545`.
+The 18 predictions were sealed in forecast.json with SHA-256
+`7530da22a96f7f3a8480c0885d6dca5cdf11623a33d3c73df3275dc04016d840`.
+
+Completed 162/162 trajectories and 82,099 accepted steps. The main record
+L2/l2.json has SHA-256 `34f8600e76432c27883bff025f851d652811c609bbacbdba15c7fcd91b644082`.
+Recounting the stored data confirmed all three failures under 2.30.
+
+- H. For β = 0, main grid index 7, a₀ = 10⁻⁷, H was 1.1773284·10⁻⁶
+  against a limit of 10⁻⁶. The other 161 passed. Indices 10, 16 and 25
+  no longer exceeded the limit. No new failures. H rose in ten cases,
+  with the largest of the ten at 8.976·10⁻¹² rounded up.
+- I. No initial violations. There were 7 violations of |R_in| and 8 of V_in.
+  Maximum V_in/b = 27.7963. All 486 state and field comparisons passed.
+- J. In the ×100 to ×1000 comparison 33/162 exceeded 0.1 b. State and
+  field limits held. There were 82 and 59 inconsistent cases relative
+  to ×1 and ×10 respectively.
+
+**Technical stop, 22:38:52 UTC.** The separate diagnostic output session
+using tee exited with code 143. Its child continued and saved 18 batches
+of 10. The last progress print raised BrokenPipeError before the final
+check. L2/attempt1 preserves the log and the original table with status
+error, SHA-256
+`96c6680b2c0b906f4a37ff44b4f593a0351717d05c9489ecd867c36624dd6d7b`.
+No scientific inference from that file. Rechecked the IC1, IC-L and IC-L2
+manifests. Decision before retry at 22:39 UTC — repeat only the diagnostic
+with unchanged inputs and code, directing output to a file. Compare rows
+of both attempts excluding timings. Stop if inconsistent. The ×1000
+decision stands and the full run remains prohibited.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -5722,6 +5757,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**22.12.2026 · 2.32.** IC-L2 failed H, I and J. Exit 2 for the main table denotes rejection. The technical failure while logging progress affected only the subsequent 180 control solutions.
 
 **22.12.2026 · 2.31.** Record each external source in the canon with author, title, link, exact location, what was used and what was derived or measured here. Give the software version and the date of the web check.
 
