@@ -5,7 +5,7 @@ conformal coupling to dark matter against DESI DR2 BAO, the Planck-normalised
 background, growth data and the CMB.
 
 <!-- СТАТУС:НАЧАЛО -->
-**Status:** work in progress · canon **2.22** · 2026-12-22
+**Status:** work in progress · canon **2.23** · 2026-12-22
 <!-- СТАТУС:КОНЕЦ -->
 
 The family is neither confirmed as a discovery nor excluded. Criterion 4 is

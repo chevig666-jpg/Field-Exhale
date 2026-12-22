@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.22, 22.12.2026.
+Version 2.23, 22.12.2026.
 
-> **22.12.2026 · §4.11 · IC1 FAIL / STOP** Local follow-up IC1b is open. C0 remains FAIL / STOP (§4.10).
+> **22.12.2026 · §4.11 · IC1b PASS** Early evolution checked. Constraint propagation law and B1 predictions recorded. C0 remains FAIL / STOP in §4.10.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.23 — 22.12.2026. IC1b passed 162/162. Derived an early constraint bound and registered B1 before results (§4.11).
 2.22 — 22.12.2026. IC1 stopped on the uncoupled control. Analysis and IC1b protocol before rerun (§4.11).
 2.21 — 22.12.2026. Local initial state protocol IC1 (§4.11) before results. C0 remains FAIL.
 2.20 — 22.12.2026. C0 starting time FAIL (§4.10). Digests, independent recount, diagnosis and preservation of the negative result. C1/C2 were not run.
@@ -5072,7 +5073,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. C initial conditions. Local check IC1 (22.12.2026, IC1 FAIL / IC1b ⏳)
+### 4.11. C initial conditions (22.12.2026, IC1 FAIL / IC1b PASS / B1 ⏳)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -5129,6 +5130,60 @@ in the early transfer seed, including the leading field response. Same
 direct series, criteria, coverage and stopping order. Check identity of
 the earlier 81 direct starts. Local only, up to the tight coupling switch.
 Retain both IC1 and C0 failures.
+
+**IC1b at 08:50:45 UTC.** Local commit 91db33f, **PASS, 162/162**.
+The analytic controls passed. All 81 direct initial vectors from the
+first background were byte-identical to IC1. Same limits. Maximum d
+was 1.88728·10⁻⁸ at initialization and 2.98087·10⁻⁸ at the switch
+against 10⁻⁵. Field error on its own scale peaked at 2.63604·10⁻⁵
+against 10⁻³. Maximum normalized constraint at the switch 4.30147·10⁻⁹
+against 10⁻⁶. For δc = 0.06 and k_max, the old three D_c values at
+a_tc (+4952.107, −33.363, −35.844) now all round to −35.84542.
+This is a consistency check within the early equations. No spectra.
+JSON SHA-256 `06bfaa150b8e797bbc15fd4347c38dc1be61200b9c94b0bf5422a543900b8dd7`.
+
+**Rule for future changes to early physics.** [Derivation, limits and
+B1 protocol](../Отчёты-расчётов/prediction_C_constraint_20261222.md).
+N = ln a, ℋ = aE, ε = −d ln E/dN, r = k/ℋ. Define the signed residual
+B = 2r²Φ + Δ + 3Q before normalization, with Δ = δρ/E² and Q the total
+momentum flux in units of rE². Total energy and momentum conservation
+and Φ̇ = Q/2 − Ψ imply Ḃ − (2ε−3)B = 2[r²(Φ−Ψ) − Π] = 0. The final
+equality follows from metric slip with Π = ρ_ν P_ν/E². B = 0 was never
+assumed. Exchange between the field and matter cancels. Therefore
+a³E²B is conserved and
+
+    B₁ = G B₀,   G = (a₀/a₁)³(E₀/E₁)² = (a₀/a₁)(ℋ₀/ℋ₁)².
+
+For pure radiation B ∝ a. For dust B is constant. This is constraint
+error propagation. For 5·10⁻⁸ → 1/20001 the [background alone](../Отчёты-расчётов/B1_forecast_20261222.json)
+gives 859.17828616 for β = 0 and 852.93021348 for β = 0.06.
+The three IC1 failures suggested a common growth factor. The derivation
+came **after** those data, so it explains those cases retrospectively.
+No measured residuals or fitted coefficients enter G. A separate B1
+prediction is recorded in advance.
+
+Let S = 1 + sum of absolute values of the 13 terms of B and h_B = |B|/S.
+With exact transport h₁ = G(S₀/S₁)h₀. The exact condition for h₁ ≤ τ
+is |B₀| ≤ τ S₁/G. With unknown S₁ ≥ 1 one can reserve part of the limit
+for transport. Choosing half gives the sufficient conditions
+
+    |B₀| ≤ τ/(2G),   or h₀ ≤ τ/(2G S₀).
+    At the end check |B₁−G B₀|/S₁ ≤ τ/2 and |B₁|/S₁ ≤ τ.
+
+For τ = 10⁻⁶ over this interval, **|B₀| ≤ 5.819·10⁻¹⁰** rounded down
+suffices for both backgrounds provided the transport bound holds.
+The half budget is a proposed margin for future work. It does not change
+previous criteria or replace the endpoint test. Recompute G for each
+interval and background. Recheck the identity and any source term after
+equation changes. Even B = 0 cannot guarantee the physical mode.
+
+**B1, 08:57 UTC, before results.** Five intervals, two backgrounds, three
+k, two signs and three residual amplitudes. Of 180 synthetic cases, expect
+96 inside and 84 outside. Require all signs, all classifications and
+|B₁/(GB₀)−1| ≤ 10⁻⁶. The protocol contains commands and checksums, SHA-256
+`e43e76878a5adab277f086405e3751936419c66c6d8864d6e62afcd37ead52e6`.
+Use c_constraint_transport.py, one process on CPU 6, log and b1.json.
+No new spectra.
 
 ## 5. What machines already exist
 
@@ -5413,6 +5468,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**22.12.2026 · 2.23.** IC1b passed through tight coupling. Only a synthetic constraint transport test is planned. C0 remains FAIL.
 
 **22.12.2026 · 2.22.** IC1 stopped at 81 of 162 states. The early transfer seed is under revision. Same criteria.
 
