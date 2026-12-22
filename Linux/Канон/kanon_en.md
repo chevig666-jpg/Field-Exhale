@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.23, 22.12.2026.
+Version 2.24, 22.12.2026.
 
-> **22.12.2026 · §4.11 · IC1b PASS** Early evolution checked. Constraint propagation law and B1 predictions recorded. C0 remains FAIL / STOP in §4.10.
+> **22.12.2026 · §4.11 · IC1b and B1 PASS** Early consistency and the constraint law have been checked. B2 step refinement is open. C0 remains FAIL / STOP (§4.10).
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.24 — 22.12.2026. B1 tested on 180 synthetic states. Accumulated numerical defect and B2 protocol before results (§4.11).
 2.23 — 22.12.2026. IC1b passed 162/162. Derived an early constraint bound and registered B1 before results (§4.11).
 2.22 — 22.12.2026. IC1 stopped on the uncoupled control. Analysis and IC1b protocol before rerun (§4.11).
 2.21 — 22.12.2026. Local initial state protocol IC1 (§4.11) before results. C0 remains FAIL.
@@ -5073,7 +5074,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. C initial conditions (22.12.2026, IC1 FAIL / IC1b PASS / B1 ⏳)
+### 4.11. C initial conditions (22.12.2026, IC1 FAIL / IC1b and B1 PASS / B2 ⏳)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -5184,6 +5185,32 @@ k, two signs and three residual amplitudes. Of 180 synthetic cases, expect
 `e43e76878a5adab277f086405e3751936419c66c6d8864d6e62afcd37ead52e6`.
 Use c_constraint_transport.py, one process on CPU 6, log and b1.json.
 No new spectra.
+
+**B1 PASS, 08:57:45 UTC.** On 95e5c8c all 180/180 predictions held.
+96 inside and 84 deliberately outside the tolerance. With fixed
+|B₀| = 4·10⁻⁹ independent of G, the counts were 36 and 24. All signs
+matched. Maximum |B₁/(G B₀)−1| = 9.702·10⁻¹² against 10⁻⁶.
+SHA-256 of b1.json
+`381b3a1a219bc3d7927ddf3e0e616ca521e3c99715c4548dbfd52fc71f4ce57f`.
+This test checks the propagation of prescribed constraint violations.
+It cannot select the physical mode.
+
+**Numerical errors along the way.** G_j = G(a₀,a_j), G₀ = 1,
+z_j = B_j/G_j. An error leaving step j has remaining amplification
+G_f/G_j. The accumulated residual referred to the input is
+R_in = B_f/G_f − B₀ = Σ_j(z_j−z_{j−1}). Also check the total
+variation V_in = Σ_j |z_j−z_{j−1}|. Thus |B_f|/S_f ≤ G_f(|B₀|+V_in)/S_f.
+Large V_in alongside small R_in indicates cancellation. Integrator,
+table and rounding contributions can mix. These diagnostics apply
+only to the constraint at recorded nodes.
+
+**B2, 09:01 UTC, before results.** [Step and margin test](../Отчёты-расчётов/prediction_C_steps_20261222.md),
+SHA-256 `7bee6fa43f45dedce14630472eab34943c9240a9f2719782862f90097cb79a16`.
+Replay DOP853 on the 54 IC1b seeds from 5·10⁻⁸ to 1/20001, then
+divide every accepted step by 2 and 4. In input units b = 10⁻⁶/(2G_f).
+Require |B₀|, |R_in|, V_in ≤ b and pairwise changes in B_f/G_f ≤ 0.1 b.
+Retain all endpoint, d and field checks in the protocol.
+Use c_step_refine.py on CPU 6, b2.json, tight coupling only.
 
 ## 5. What machines already exist
 
@@ -5468,6 +5495,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**22.12.2026 · 2.24.** B1 matched 180/180 predictions. Local step refinement and error budget check now open.
 
 **22.12.2026 · 2.23.** IC1b passed through tight coupling. Only a synthetic constraint transport test is planned. C0 remains FAIL.
 
