@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.33, 22.12.2026.
+Version 2.34, 22.12.2026.
 
-> **22.12.2026 · §4.11 · IC-L2 FAIL / STOP** The second diagnostic attempt was interrupted after 40 solutions. Both unaccepted records are preserved. The large run is prohibited.
+> **22.12.2026 · §4.11 · IC-L2 FAIL / STOP** All 180 diagnostic solves checked. The first step has limited explanatory power. Component weights have 18 control cases so far. Spectral C0 remains FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.34 — 22.12.2026. Completed ×1000 diagnostics and verified both interrupted records. Separated the first-step forecast from subsequent accumulation. Component weights checked on 18 cases (§4.11).
 2.33 — 22.12.2026. Preserved the second incomplete diagnostic snapshot and verified the 40 common solutions. The 2.30 rules stand (§4.11).
 2.32 — 22.12.2026. Recorded the ×1000 result, independent recount and technical interruption of the separate diagnostic. Repeat the diagnostic only with the same rules (§4.11).
 2.31 — 22.12.2026. Connected sources to claims in §§4.10–4.11 and specified how to record external material. IC-L2 limits unchanged.
@@ -5083,7 +5084,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. C initial conditions (22.12.2026, ×1000 FAIL / STOP, diagnostic retry)
+### 4.11. Initial conditions for C (22.12.2026, ×1000 FAIL / STOP, diagnostics complete)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -5486,6 +5487,40 @@ the 2.30 rules. Repeat all 180 solutions with unchanged code and compare
 all common rows against both attempts. Keep the session open until
 completion and write directly to a file. Stop interpretation on mismatch.
 
+**IC-L2 decision after verification, 22:50 UTC.**
+[Full report](../Отчёты-расчётов/report_IC_L2_20261222.md) and
+[values](../Отчёты-расчётов/IC_L2_summary_20261222.json). All 2.30
+criteria retained. Across 82,099 accepted steps at ×1000, H failed
+in 1/162, |R| in 7/162, V in 8/162 and the last cross-level test
+in 33/162. State and field passed all 486 comparisons. H, I, J and
+the aggregate four-level test each returned FAIL / STOP.
+
+Diagnostics completed at 22:44:16 UTC. All 88,945 accepted steps were
+checked separately. Replayed 36/36 historical solves. All 180 shared
+rows with the first attempt and 40 with the second agree after excluding
+only solver time. Both interruptions remain recorded. Final file
+L2/mechanism.json, SHA-256
+`de1b6932b0bef2065fa6e14ae0da7ad175d3c617c8f88df67e5e2ede55d1e4e0`.
+
+- Predicting the accepted h₁ from the proposed h* worked in 8/18.
+  Ten steps were shorter. The joint hypothesis failed. On all four
+  designated modes the sign and size of δ₁ ≈ K h*² and the ratio
+  to ×100 passed. Maximum relative discrepancy was 0.00791%.
+- The first two steps at ×1000 contributed 0.43–12.84% of V on these
+  four modes. Changing first_step or the Pν tolerance alone reproduced
+  the effect in 0/4, velocity tolerances with or without Pν in 3/4.
+  At index 7 the effect exceeded the predicted range. Both F and V/b
+  gave a mixed response to the two scalar tolerances on all four modes.
+- Retrospective observation from step logs at ×100 gives a 90.52–97.62%
+  share of V at Adams order two. At ×1000 the share remained 96.20%
+  and 93.89% at indices 7 and 10, falling to 3.48% and 4.03% at 16 and
+  25. Step order does not determine the global convergence order. The
+  cause of method switches is still open.
+- On 18 cases scaled100 and scaled1000 yielded peak V/b of 0.003072
+  and 0.000555. Freeze these weights and test all 162 cases with
+  the remaining 144 reported separately. This tests numerical transport
+  up to a_tc. Spectral C0 remains FAIL / STOP.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -5769,6 +5804,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**22.12.2026 · 2.34.** IC-L2 failed H, I and J. Diagnostics reproduced every overlapping row. Changing the first step alone reproduced the effect in 0/4. Prepare an independent test of the weights on the remaining 144 cases. Later stages are closed.
 
 **22.12.2026 · 2.33.** Session exit 143, exact cause unknown. Retain the whole selection, log directly to a file and verify all common values. The main ×1000 result is unchanged.
 
