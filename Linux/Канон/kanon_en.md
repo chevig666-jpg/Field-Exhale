@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.34, 22.12.2026.
+Version 2.35, 22.12.2026.
 
-> **22.12.2026 · §4.11 · IC-L2 FAIL / STOP** All 180 diagnostic solves checked. The first step has limited explanatory power. Component weights have 18 control cases so far. Spectral C0 remains FAIL / STOP.
+> **22.12.2026 · §4.11 · Before IC-L3 results** Test two fixed tolerance vectors and the mechanism of error changes. IC-L2 and spectral C0 remain FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.35 — 22.12.2026. Preregistered IC-L3 component weights on 18 known and 144 new cases, a test of the first proposed step and a second-order error estimate (§4.11).
 2.34 — 22.12.2026. Completed ×1000 diagnostics and verified both interrupted records. Separated the first-step forecast from subsequent accumulation. Component weights checked on 18 cases (§4.11).
 2.33 — 22.12.2026. Preserved the second incomplete diagnostic snapshot and verified the 40 common solutions. The 2.30 rules stand (§4.11).
 2.32 — 22.12.2026. Recorded the ×1000 result, independent recount and technical interruption of the separate diagnostic. Repeat the diagnostic only with the same rules (§4.11).
@@ -5084,7 +5085,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. Initial conditions for C (22.12.2026, ×1000 FAIL / STOP, diagnostics complete)
+### 4.11. Initial conditions for C (22.12.2026, before IC-L3 results)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -5521,6 +5522,42 @@ L2/mechanism.json, SHA-256
   the remaining 144 reported separately. This tests numerical transport
   up to a_tc. Spectral C0 remains FAIL / STOP.
 
+**Before IC-L3 results, 22:54 UTC.** Frozen
+[IC-L3 protocol](../Отчёты-расчётов/prereg_IC_L3_20261222.md), SHA-256
+`daafa79a29d5d65736d876b7bffd0e2166a948afa8d5950f32e2f8528d96f742`.
+The IC-L2 archive read from the phone was extracted afresh with IC1 and
+IC-L. Checksums verified and the original tables reconstructed.
+
+- W requires both full I tests from 2.30 at scaled100 and scaled1000,
+  and J between them. Any violation fails W. Of 162 cases per level, 18
+  must replay the 2.34 records and 144 test generalisation to the other
+  inputs. Report mixed pairs separately.
+- P distinguishes proposed and accepted first steps using RHS calls.
+  All 18 first proposals must agree with h* to 10⁻⁶ relative error,
+  with shortening observed in precisely the ten previous cases.
+  Test the reconstructed threshold D > 1 and the old K at the accepted
+  h₁ separately, requiring 5% accuracy and the correct sign for K h₁².
+- A2 tests six known histories with Adams order two accounting for
+  ≥ 80% of V, reporting two minor groups separately. For the trapezoidal
+  rule with exact correction the h³ y‴ coefficient in the error is
+  1/4 − 1/6 = 1/12. Our estimate is pᵢ = hᵢ³ B(Nᵢ₊₁,y‴ᵢ)/(12 Gᵢ₊₁).
+  Each of the six must match the sign of the sum, Σ|δ−p|/Σ|δ| ≤ 5%
+  and sensitivity to doubling the difference interval ≤ 1%. This tests
+  a mechanism on known paths. Explanatory results do not affect W.
+  The IC-L2 and C0 decisions stand.
+
+**Source and use, 22.12.2026 UTC.** SciPy 1.18.1, lsoda.c,
+[lines 122–165](https://github.com/scipy/scipy/blob/v1.18.1/scipy/integrate/src/lsoda.c#L122-L165)
+give the implicit Adams polynomial and the first-order divisor of two,
+[661–762](https://github.com/scipy/scipy/blob/v1.18.1/scipy/integrate/src/lsoda.c#L661-L762)
+describe corrector iterations,
+[958–1016](https://github.com/scipy/scipy/blob/v1.18.1/scipy/integrate/src/lsoda.c#L958-L1016)
+distinguish nonconvergence and local error test failure at dsm > 1,
+[1710–1762](https://github.com/scipy/scipy/blob/v1.18.1/scipy/integrate/src/lsoda.c#L1710-L1762)
+give the initial proposal h*. D is reconstructed here from RHS calls.
+The internal retry flag is unobserved. The B/G derivation, weights,
+control selection and test criteria are project specific.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -5804,6 +5841,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**22.12.2026 · 2.35.** Two levels, 324 solutions, 486 comparisons of state and field per level and 162 across levels. Explanatory tests have independent criteria. Later stages are closed.
 
 **22.12.2026 · 2.34.** IC-L2 failed H, I and J. Diagnostics reproduced every overlapping row. Changing the first step alone reproduced the effect in 0/4. Prepare an independent test of the weights on the remaining 144 cases. Later stages are closed.
 
