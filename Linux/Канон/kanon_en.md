@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.32, 22.12.2026.
+Version 2.33, 22.12.2026.
 
-> **22.12.2026 · §4.11 · IC-L2 FAIL / STOP** At ×1000, 1/162 endpoints and 8/162 variation budgets failed. A diagnostic logging interruption is recorded separately. Spectral C0 remains stopped.
+> **22.12.2026 · §4.11 · IC-L2 FAIL / STOP** The second diagnostic attempt was interrupted after 40 solutions. Both unaccepted records are preserved. The large run is prohibited.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.33 — 22.12.2026. Preserved the second incomplete diagnostic snapshot and verified the 40 common solutions. The 2.30 rules stand (§4.11).
 2.32 — 22.12.2026. Recorded the ×1000 result, independent recount and technical interruption of the separate diagnostic. Repeat the diagnostic only with the same rules (§4.11).
 2.31 — 22.12.2026. Connected sources to claims in §§4.10–4.11 and specified how to record external material. IC-L2 limits unchanged.
 2.30 — 22.12.2026. Registered the ×1000 criteria, a prediction for the first step and a separate tolerance intervention before the new data (§4.11).
@@ -5082,7 +5083,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. C initial conditions (22.12.2026, IC-L2 ×1000 FAIL / STOP, diagnostic interrupted)
+### 4.11. C initial conditions (22.12.2026, ×1000 FAIL / STOP, diagnostic retry)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -5474,6 +5475,17 @@ with unchanged inputs and code, directing output to a file. Compare rows
 of both attempts excluding timings. Stop if inconsistent. The ×1000
 decision stands and the full run remains prohibited.
 
+**Diagnostic retry, 22:42 UTC.** The second attempt with direct file
+output was externally interrupted with code 143, without a numerical
+error message. L2/attempt2/mechanism.json, SHA-256
+`ee48e12122382d9134292607b7dad5cbca7f5e10b03edc3b8c3f185751b937b4`,
+contains 4/18 batches. After excluding only solver_seconds in each
+record all 40 solutions matched the corresponding cases in attempt one.
+No verdict based on a partial record. Rechecked the manifests including
+the 2.30 rules. Repeat all 180 solutions with unchanged code and compare
+all common rows against both attempts. Keep the session open until
+completion and write directly to a file. Stop interpretation on mismatch.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -5757,6 +5769,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**22.12.2026 · 2.33.** Session exit 143, exact cause unknown. Retain the whole selection, log directly to a file and verify all common values. The main ×1000 result is unchanged.
 
 **22.12.2026 · 2.32.** IC-L2 failed H, I and J. Exit 2 for the main table denotes rejection. The technical failure while logging progress affected only the subsequent 180 control solutions.
 
