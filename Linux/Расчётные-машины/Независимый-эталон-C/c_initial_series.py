@@ -198,6 +198,10 @@ class InitialSeries:
              [-2.,  0.,         n+1,     3*e.f],
              [0.,   0.,        -8./15.,  n+2]]
             for n in range(1,order+1)])
+        # n=1: row 1 + (1-f)*row 2 + f*row 3 vanishes. Since r²=O(t²),
+        # use the adiabatic clock Phi_1 + Wg_1 = 0 and verify momentum below.
+        self.first_momentum=self.matrices[0,0].copy()
+        self.matrices[0,0]=[1.,1.,0.,0.]
         zero=self._mode(0.,3,order)
         self.U=Z-zero.phi
         self.Up=zero.psi(e)-e.eps*self.U
@@ -267,8 +271,11 @@ class InitialSeries:
             gamma=.25*(d_g-_prod(P,dg,n))+_prod(hp-P,wg,n)+slip
             nu=.25*d_n-.5*_prod(rr,S,n)+_prod(hp,wn,n)+slip
             quad=2*_prod(hp,S,n)-.6*_prod(kr,Y[:,1],n)
-            phi[n],wg[n],wn[n],S[n]=np.linalg.solve(
-                self.matrices[n-1],[mom-slip,gamma,nu,quad])
+            sol=np.linalg.solve(self.matrices[n-1],
+                                [0. if n==1 else mom-slip,gamma,nu,quad])
+            if n==1 and not abs(self.first_momentum@sol-(mom-slip))<=1.e-12:
+                raise ValueError("first-order momentum consistency failed")
+            phi[n],wg[n],wn[n],S[n]=sol
             psi[n]=phi[n]-3*e.f*S[n]+slip
             dg[n]=4*phi[n]+d_g
             dn[n]=4*phi[n]+d_n

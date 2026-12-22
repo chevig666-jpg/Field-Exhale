@@ -26,6 +26,7 @@ HERE=Path(__file__).resolve().parent
 PROJECT=HERE.parents[2]
 REPORTS=HERE.parents[1]/'Отчёты-расчётов'
 PROTOCOL='54d83296a6cac53a713a3fe0177c98d8c02d7fa94da2e484228c092641428d0c'
+AMENDMENT='b454f5e5ca99f986fb9703202598e54815eec1062d5fcfa7f0908e4fe3406d1b'
 MANIFEST='83718b8437267cb5a580fdf3303392624f5fa18b9280bbd44bfcb18e26507674'
 SOURCE='bf22c4510307885e50702d0d010d7fec827a55b0930cacc6037332305e4935c4'
 DATES=(1.e-7,1.e-6,1.e-5)
@@ -46,6 +47,8 @@ def sha(p):
 def verify_files():
     protocol=REPORTS/'prereg_C_initial_20261222.md'
     inputs=REPORTS/'IC1_inputs_20261222.sha256'
+    if sha(REPORTS/'amendment_IC1_20261222.md')!=AMENDMENT:
+        raise ValueError('first-order amendment changed')
     if sha(protocol)!=PROTOCOL or sha(inputs)!=MANIFEST or gate.fingerprint()!=SOURCE:
         raise ValueError('protocol, manifest or frozen solver changed')
     for line in inputs.read_text(encoding='utf-8').splitlines():
@@ -364,7 +367,8 @@ def run(path,harness):
     with path.open('x') as out:
         out.write('{"status":"partial"}\n')
     started=monotonic()
-    report=dict(status='partial',started=now(),limits=LIMITS,protocol=PROTOCOL,manifest=MANIFEST,
+    report=dict(status='partial',started=now(),limits=LIMITS,protocol=PROTOCOL,
+                amendment=AMENDMENT,manifest=MANIFEST,
                 frozen=SOURCE,order=ORDER,dates=DATES,switch=A_TC,groups={},
                 environment=dict(python=sys.version,numpy=np.__version__,scipy=scipy.__version__,
                                  machine=platform.machine(),affinity=sorted(os.sched_getaffinity(0))
