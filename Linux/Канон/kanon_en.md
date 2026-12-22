@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.27, 22.12.2026.
+Version 2.28, 22.12.2026.
 
-> **22.12.2026 · §4.11 · Early evolution checked** Three starts agree up to the tight coupling switch. A constant convergence order was unsupported. C0 remains FAIL / STOP for the spectra (§4.10).
+> **22.12.2026 · §4.11 · IC-L registered** Test the standard LSODA settings up to the end of tight coupling only. Spectral C0 remains FAIL / STOP (§4.10).
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.28 — 22.12.2026. Registered an LSODA test on the same 162 initial states at three tolerance levels before computation (§4.11).
 2.27 — 22.12.2026. B3 completed on 54 modes. Five meshes, observed orders, forecast errors, independent recount and scope recorded (§4.11).
 2.26 — 22.12.2026. B2b results, observed orders and h/16 prediction before testing (§4.11).
 2.25 — 22.12.2026. B2 failure recorded at its first point. Follow-up on h/2, h/4, h/8 registered in advance (§4.11).
@@ -5077,7 +5078,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. C initial conditions (22.12.2026, IC1b, B1 and B2b PASS / variable order)
+### 4.11. C initial conditions (22.12.2026, variable order, IC-L before results)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -5318,6 +5319,19 @@ copies and 291 historical files using surviving checksums. Verified
 all 549 local NPZ pairs. Field-Exhale-legacy-npz-20261222.zip separately
 preserves 42 historical files and two intermediate products without the
 tail. Historical directories differ. Keep these out of the releases.
+
+**IC-L, 14:14 UTC, before results.** [Protocol](../Отчёты-расчётов/prereg_IC_L_20261222.md)
+SHA-256 `c9fc321bc58277e5e6706a9969563ec4b6aa7ba51b536efdfa6aa2b3dc765f84`.
+One local process. The same 54 modes, three direct IC1b starts, three
+(rtol, atol) pairs from (10⁻¹⁰, 10⁻¹⁴) to (10⁻¹², 10⁻¹⁶) in factors
+of ten. In all, 486 integrations up to a_tc. Require |B_f|/S_f ≤ 10⁻⁶.
+Check |B₀|, |R_in| and V_in separately against b = 10⁻⁶/(2G_f).
+For each pair of settings require |ΔB_f|/G_f ≤ 0.1 b. Compare states
+and field on the IC1 scales with limits of 10⁻⁵ and 10⁻³. Record all
+exceedances. Any exceedance fails IC-L. Stop immediately on a technical
+error. Use `python3 L1/lsoda_tc.py` with the paths in the protocol.
+Do not transfer the order seen for DOP853 to LSODA. Later evolution
+and spectra remain on hold.
 
 ## 5. What machines already exist
 
@@ -5602,6 +5616,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**22.12.2026 · 2.28.** Check the margin of the standard early solver with direct IC1b initial states. Baseline 6/6. Decision pending the complete table. C0 remains stopped.
 
 **22.12.2026 · 2.27.** IC1b passed. B2b met the margin on halved steps. A transferable order remains unsupported. Check production LSODA separately. Large runs remain on hold.
 
