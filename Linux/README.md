@@ -7,6 +7,13 @@ map of the directory. Directory names are Russian and are reproduced verbatim.
 **Status:** work in progress · canon **2.29** · 2026-12-22
 <!-- СТАТУС:КОНЕЦ -->
 
+**22 December 2026.** [C0](Отчёты-расчётов/report_C0_start_20261222.md)
+and [IC-L](Отчёты-расчётов/report_IC_L_20261222.md) remain FAIL / STOP.
+Read the [initial-condition and convergence study](Отчёты-расчётов/report_C_initial_20261222.md)
+separately. Full data and offline checks are in the [release](https://github.com/chevig666-jpg/Field-Exhale/releases/tag/c0-ic-20261222).
+The [SHA-256 manifest](Отчёты-расчётов/SHA256SUMS_C0_IC_20261222.txt)
+uses paths relative to the repository root.
+
 | Folder | Contents |
 |---|---|
 | `Канон/` | `KANON.md` — the single source of truth, every number with a date and a validating run (Russian); `kanon_en.md` — the English translation, same version; `PROMPT.md` — operating procedure; `kanon_nav.py` — section navigator |

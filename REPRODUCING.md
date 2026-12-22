@@ -29,6 +29,50 @@ uncoupled spectrum and replays the historical χ² and decision code.
 Expected χ²(A) = 621.277544, GR,NL = 1278.097187. P2 still fails.
 The replay does not solve the Boltzmann hierarchy again.
 
+## C0 and early evolution replay
+
+The [22 December release](https://github.com/chevig666-jpg/Field-Exhale/releases/tag/c0-ic-20261222) preserves the original
+16 shard archives, all 162 C0 output rows, initial-state checks and
+the LSODA traces. **C0 and IC-L both failed.** A successful replay
+reproduces those failures. No new spectra or model fits are involved.
+
+Starting in a fresh checkout of the release tag `c0-ic-20261222`,
+use Python with NumPy and SciPy as above. CAMB is unnecessary for these
+replays. Download the two extended backgrounds to `Linux/Данные-КМВ/`
+and the files whose names start with `Field-Exhale-` to `Linux/Replication/`.
+The 220,003-byte compact input `c0_early_nodes_20261222.npz` is already in
+Git for the offline background check. Its copy in the release is identical.
+
+    tag=c0-ic-20261222
+    assets=Linux/Replication
+    mkdir -p "$assets"
+    gh release download "$tag" -p 'cmb_bg_*_early_20261222.npz' -D Linux/Данные-КМВ
+    gh release download "$tag" -p 'Field-Exhale-*' -D "$assets"
+    sha256sum -c Linux/Отчёты-расчётов/SHA256SUMS_C0_IC_20261222.txt
+
+Alternatively, download the assets via the release page. For an offline
+recount, keep C0 in its own directory. The IC-L archive adds files to IC1
+without replacing any. The two pre-run archives are historical snapshots
+and stay separate. From the repository root use
+
+    assets=Linux/Replication
+    scratch=$(mktemp -d)
+    python3 -m zipfile -e "$assets/Field-Exhale-C0-50968750458-FAIL.zip" "$scratch/C0"
+    python3 -m zipfile -e "$assets/Field-Exhale-IC1-20261222.zip" "$scratch/IC"
+    python3 -m zipfile -e "$assets/Field-Exhale-IC-L-20261222.zip" "$scratch/IC"
+    (cd "$scratch/C0" && python3 replay.py)
+    (cd "$scratch/IC" && sha256sum -c SHA256SUMS_IC_L && python3 replay.py && python3 tests.py)
+    (cd "$scratch/IC" && python3 L1/recount_lsoda.py --csv repeat.csv && cmp repeat.csv L1/exceedances.csv)
+
+Expected results are 196 of 300 C0 comparisons over 0.2%, and
+22, 9 and 4 of 162 IC-L endpoints over 10⁻⁶ at the three settings.
+The IC1 kit includes the original failures and the unsuccessful order
+forecast. The [IC-L protocol](Linux/Отчёты-расчётов/prereg_IC_L_20261222.md)
+records the solver settings. The files in `tools/replication_20261222/L1/`
+match the scripts in the IC-L archive and use the extracted IC1 inputs.
+Use the archive root for those commands. The historical C0 launch
+instructions below document the completed run. Keep new runs on hold.
+
 ## C0 start-time gate
 
 See [the dated amendment](Linux/Отчёты-расчётов/amendment_C0_20261222.md).

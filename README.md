@@ -8,6 +8,19 @@ background, growth data and the CMB.
 **Status:** work in progress · canon **2.29** · 2026-12-22
 <!-- СТАТУС:КОНЕЦ -->
 
+**22 December 2026 · Independent CMB check on hold.** The
+[C0 start-time test](Linux/Отчёты-расчётов/report_C0_start_20261222.md)
+exceeded its 0.2% limit in 196 of 300 comparisons. The revised
+[initial conditions](Linux/Отчёты-расчётов/report_C_initial_20261222.md)
+passed the early reference checks. The [standard LSODA stage](Linux/Отчёты-расчётов/report_IC_L_20261222.md)
+still exceeded the endpoint bound in 22 of 162 cases. Four remained
+after a hundredfold tightening. **C0 and IC-L are both FAIL / STOP.**
+The earlier criterion 4 results below are unchanged.
+
+[Canon in Russian](Linux/Канон/KANON.md) · [English canon](Linux/Канон/kanon_en.md) ·
+[Release files and reading copies](https://github.com/chevig666-jpg/Field-Exhale/releases/tag/c0-ic-20261222) ·
+[Offline verification](REPRODUCING.md#c0-and-early-evolution-replay)
+
 The family is neither confirmed as a discovery nor excluded. Criterion 4 is
 closed as of 18.12.2026 (canon 2.18) in the sense of the frozen
 pre-registration: the δc = 0 control is complete (2267/2267 block and 71/71

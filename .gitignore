@@ -42,3 +42,6 @@ Linux/Данные-КМВ/_run*/
 Linux/Данные-КМВ/*_l2708*.npz
 Linux/Расчётные-машины/Независимый-эталон-C/work/
 Linux/Данные-КМВ/*_early_20261222.npz*
+
+# Offline release downloads and local recovery archives.
+/Linux/Replication/
