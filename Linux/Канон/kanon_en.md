@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.25, 22.12.2026.
+Version 2.26, 22.12.2026.
 
-> **22.12.2026 · §4.11 · B2 FAIL / STOP** The stricter step test stopped. B2b registered. IC1b and B1 passed, C0 remains FAIL / STOP (§4.10).
+> **22.12.2026 · §4.11 · B2b PASS** Halving the step provided margin on 54 modes. The observed order varies. B3 forecast recorded. C0 remains FAIL / STOP (§4.10).
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.26 — 22.12.2026. B2b results, observed orders and h/16 prediction before testing (§4.11).
 2.25 — 22.12.2026. B2 failure recorded at its first point. Follow-up on h/2, h/4, h/8 registered in advance (§4.11).
 2.24 — 22.12.2026. B1 tested on 180 synthetic states. Accumulated numerical defect and B2 protocol before results (§4.11).
 2.23 — 22.12.2026. IC1b passed 162/162. Derived an early constraint bound and registered B1 before results (§4.11).
@@ -5075,7 +5076,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. C initial conditions (22.12.2026, IC1b and B1 PASS / B2 FAIL / B2b ⏳)
+### 4.11. C initial conditions (22.12.2026, IC1b, B1 and B2b PASS / order B3 ⏳)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -5226,6 +5227,42 @@ SHA-256 `fc77533d7e857d4f8d77b0eadcc2342baf72daa85a065d11d9ec1cb016f8fdcd`. Halv
 h/2, h/4, h/8. Reproduce the original h, h/2 and h/4 comparisons for
 all modes separately for diagnosis. Retain the B2 failure. Only the
 early transfer interval.
+
+**B2b PASS at 09:04:44 UTC.** On a70c962 all 54/54 cases from
+5·10⁻⁸ to 1/20001 passed. Dividing each accepted step by 2, 4 and 8
+gave maximum |B₀|/b = 0.229390, |R_in|/b = 0.000447813 and V_in/b =
+0.000504626. Changes in B_f/G_f were at most 0.000444190 b against 0.1 b.
+Maximum |B_f|/S_f = 4.13839·10⁻⁹. Shares refer to each half of the budget.
+Recomputing the h, h/2, h/4 comparison reproduced the first failure
+exactly. Four of 54 cases missed the additional margin, all at β = 0,
+main indices 0, 1, 2 and 4. The original B2 stopped at 1/54. Four
+violations were seen in the later analysis. For this early diagnostic
+subdivide each accepted DOP853 step at least in half. The tests do not
+establish a step for LSODA. SHA-256 of b2b.json
+`59f88f20a89e7d25921a26925681a97eea1f6aaab2c4d256f992be81dea9d2e4`.
+
+**Observed order, retrospective analysis.** For E_j the maximum change
+between h/j and h/(2j) over 54 modes, p_j = log₂(E_j/E_{2j}).
+A single power law would predict E_{4j} ≈ E_{2j}²/E_j.
+State scales are frozen from the first four meshes.
+
+| Metric | p₁ on 1,2,4 | p₂ on 2,4,8 | Actual E₄ / estimate from p₁ |
+|---|---:|---:|---:|
+| Constraint B_f/G_f | 7.811585 | 3.342445 | 22.15 |
+| Full early state | 7.811525 | 2.383282 | 43.06 |
+| Field on the IC1 scale | 7.079816 | 1.952255 | 34.96 |
+
+Median orders of the individual constraint differences were 7.95056
+and 2.64250. On the finer triple 28 modes showed a change in the sign
+of successive differences. Per-mode predictions from p₁ underestimated
+E₄ on 53/54 cases for the constraint and 53/54 for the state.
+A constant order is unsupported across this range.
+
+**B3, 13:53 UTC, before h/16.** [Order and forecast](../Отчёты-расчётов/prediction_C_order_20261222.md),
+SHA-256 `ec712ce00f8c6122cc4b185a39e98539bda6b7ec7d589aff13fdbcc1a8aeedb4`.
+Using p₂ the predicted maximum changes from h/8 to h/16 in table order
+are 2.51248·10⁻¹⁵, 8.07170·10⁻¹³ and 4.76890·10⁻¹³. Same interval and
+54 seeds, CPU 6, order/next_mesh.py, B3/b3.json. No new spectra.
 
 ## 5. What machines already exist
 
@@ -5510,6 +5547,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**22.12.2026 · 2.26.** The h/2, h/4 and h/8 early transfers met the margin. A single order for planning is unsupported.
 
 **22.12.2026 · 2.25.** B2 missed the tenfold margin. A smaller step is being checked against the same criteria.
 
