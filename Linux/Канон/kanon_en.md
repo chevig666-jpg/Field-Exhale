@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.19, 22.12.2026.
+Version 2.20, 22.12.2026.
 
-> **22.12.2026 · §4.10 · C0 ⏳** The input tables were checked and the comparison of three starting times was launched. C0 remains open. The §4.9 verdict stands.
+> **22.12.2026 · §4.10 · C0 ⛔ FAIL / STOP.** Changing the start time exceeded the tolerance. Further checks are on hold. The §4.9 conclusion stands.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.20 — 22.12.2026. C0 starting time FAIL (§4.10). Digests, independent recount, diagnosis and preservation of the negative result. C1/C2 were not run.
 2.19 — 22.12.2026. Audit, backup repairs, preparation and launch of the C0 starting time check (§4.10). The §4.9 verdict stands.
 2.18 — 18.12.2026: the dc=0 control is closed on the full block `2267/2267` and
 the `71/71` tail; P1-dc0 PASS on the full 2267 rows; the official lensed χ²
@@ -4881,7 +4882,9 @@ not included — a declared limitation of the paper. Thresholds, the
 The release `criterion4-l2708-20261218` (18.12.2026) is published; the
 numbers were not changed — see the `2.18 addendum`.
 
-### 4.10. Audit, C preparation and launch of the C0 starting time check (22.12.2026, ⏳)
+### 4.10. C0 preparation and starting time test (22.12.2026, ⛔ FAIL / STOP)
+
+**Status in 2.20.** The test failed. See “C0 result” at the end of §4.10 for the numbers and decision. The original 2.19 entry of 04:23 UTC, before results were opened, is preserved below.
 
 **Question being tested.** In the first experiment we vary only the time at
 which the solver starts. If that choice appreciably changes a prediction,
@@ -4990,6 +4993,82 @@ for a zero reference. Normalization is fixed at (16π/9)A_s. On failure stop,
 record the cause and mark remaining checks NOT TESTED. Success still requires
 hierarchy, tolerance and projection grid convergence and repeatability at
 20 points per background (≤10⁻⁶). Only a full C0 pass allows C1, then C2 separately.
+
+**C0 result, 22 December 2026 · 2.20 · ⛔ FAIL / STOP.** This result
+supersedes the open status at 04:23. The starting time test failed on
+both backgrounds. Predictions change too much with the chosen starting
+epoch to support a conclusion about the model.
+
+[Run 50968750458](https://github.com/chevig666-jpg/Field-Exhale/actions/runs/50968750458)
+on commit `27f2e9c`, attempt 1, ended at 07:14:36 UTC, 3 h 09 min 49 s
+after creation. At 08:05 we verified all 16 archive digests, code, tables,
+grids and all 162 unique rows. We recorded the result of `c_validate.py start` (exit code 2). The separate `recount.py` prepared before the run
+confirmed 300 comparisons and every threshold violation on the same
+raw rows. No C1/C2 numbers were produced. This entry was added at
+08:19 UTC after the investigation.
+
+| Starting times | Maximum at δc = 0 | Maximum at δc = 0.06 | Above 0.2% on each background |
+|---|---:|---:|---:|
+| 10⁻⁵ and 10⁻⁶ | 5,101.545649% | 5,198.668725% | 49/50 |
+| 10⁻⁵ and 10⁻⁷ | 5,095.183679% | 5,191.977709% | 49/50 |
+| 10⁻⁶ and 10⁻⁷ | 0.122459% | 0.126437% | 0/50 |
+
+For each P1 band divide the absolute difference in summed C_L^φφ by
+the smaller sum. All six maxima occur at L = 2450…2500. In total 196 of
+300 comparisons failed. In all four pairs involving the late start only
+L = 2…49 met the limit. Both backgrounds passed the input checks.
+At the nominal start 10⁻⁶ all 540 recurrence versus direct projection
+comparisons passed, including 170 exact zero pairs. For the other pairs
+the maximum relative error was 2.484344·10⁻¹⁴ against a limit of 10⁻⁸.
+Both paths use SciPy. Maximum `slip_abs` and `constraint_peak_ratio`
+were 8.88178·10⁻¹⁶ and 0.00350306. Neither diagnostic has a threshold.
+
+**Reason to stop and analysis after opening the data.** On the 19+8
+test grid in L = 2450…2500 at δc = 0.06, the 10⁻⁵ sum is 52.986687
+times the 10⁻⁶ sum. Tail index 70 (k = 2.524460043 Mpc⁻¹) accounts for
+98.42% of the net signed difference. Its shares of the three band sums
+are 96.563%, 0.145% and 0.166%, respectively. Agreement of the two
+earlier sums cannot establish accuracy mode by mode. No rows were removed.
+
+On both backgrounds nine of 27 modes have kη ≥ 1 at 10⁻⁵, one at 10⁻⁶,
+and none at 10⁻⁷. At the late start the last mode has kη ≈ 11.65.
+`initial_tc` imposes the same early density relations and zero neutrino
+quadrupole at each start, then takes the velocity from the constraint.
+In a local trace through the tight coupling era at δc = 0.06 and k_max,
+the state initialized at a = 10⁻⁵ has v_c = −253.393111. At that same
+epoch the trajectories evolved from 10⁻⁶ and 10⁻⁷ give +0.795665 and
++0.850192. For the control these values are −253.930505, +0.793550 and
++0.847908. These are transfer amplitudes in code units. The discrepancy
+arises before projection. The trace used `rhs_tc` and DOP853 locally on
+ARM. It diagnoses inconsistent initial states. The absolute accuracy of
+the earlier trajectories still needs to be established.
+
+A separate small-k issue appeared on ARM at δc = 0, index 1, a = 10⁻⁷.
+Roundoff-sensitive subtraction gave Φ = 1.00270211 against a target of 1.
+The archived `diagnose_initial_C0.py` reveals both risks without computing
+a spectrum. It defines no new convergence threshold. The current main
+solver `cmb11b.py` (`ded97d94…`) uses a related initialization at a fixed
+10⁻⁶. The late-start C error cannot be assigned to the release. The
+shared assumption needs a separate check. No family PH was used for
+calculating or calibrating C.
+
+**Decision.** Remaining C0 checks (hierarchy, tolerances, projection grid,
+repeatability), C1 and C2 are NOT TESTED. A was not run. P1-family remains
+N/A and P2 remains FAIL. Criterion 4 (§4.9) is unchanged. Before another
+run derive and test the growing mode and normalization, a stable constraint
+at small k, and evolution up to each stated epoch at large k. Three samples
+of one trajectory cannot count as independent starts. Retain all thresholds
+and points. Record any new experiment before results under a new tag.
+This FAIL remains on record.
+
+[Report](../Отчёты-расчётов/report_C0_start_20261222.md) and
+[summary](../Отчёты-расчётов/C0_start_20261222.json). Both phone copies
+of `_run_c0_start_50968750458_1` were verified under `Данные-КМВ/` and
+`Чекпоинт/`. The SHA-256 of `start.json` is
+`a7333781c9f600fa0d84de367370895819060d3ae073ede4ed5dc15eb597aec9`.
+The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
+the original archives and replay scripts. Run `python3 replay.py` from
+the extracted directory. A successful replay confirms FAIL / STOP.
 
 ## 5. What machines already exist
 
@@ -5275,7 +5354,7 @@ active blocker is the product of the recovery run,
 
 ## 8. The current verdict
 
-**22.12.2026 · 2.19.** Independent validation C remains open (§4.10). Preparing and launching C0 leaves the model’s compatibility with the data subject to the same limitations as in §4.9. P2 remains FAIL and P1-family remains N/A.
+**22.12.2026 · 2.20.** C0 starting time FAIL / STOP (§4.10). Failure of a computational check does not decide the physical model. P1-family remains N/A and P2 remains FAIL. Criterion 4 (§4.9) is unchanged.
 
 The family (M, δc) is **not confirmed as a discovery but is not excluded either**. Over the day the verdict went through four states, and what distinguishes them matters:
 
