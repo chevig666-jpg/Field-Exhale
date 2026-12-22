@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.20, 22.12.2026.
+Version 2.21, 22.12.2026.
 
-> **22.12.2026 · §4.10 · C0 ⛔ FAIL / STOP.** Changing the start time exceeded the tolerance. Further checks are on hold. The §4.9 conclusion stands.
+> **22.12.2026 · §4.11 · IC1 ⏳** A separate initial state check is open. The earlier C0 remains FAIL / STOP (§4.10). No new spectra.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.21 — 22.12.2026. Local initial state protocol IC1 (§4.11) before results. C0 remains FAIL.
 2.20 — 22.12.2026. C0 starting time FAIL (§4.10). Digests, independent recount, diagnosis and preservation of the negative result. C1/C2 were not run.
 2.19 — 22.12.2026. Audit, backup repairs, preparation and launch of the C0 starting time check (§4.10). The §4.9 verdict stands.
 2.18 — 18.12.2026: the dc=0 control is closed on the full block `2267/2267` and
@@ -5070,6 +5071,41 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
+### 4.11. C initial conditions. Local check IC1 (22.12.2026, ⏳)
+
+**Recorded before results at 08:33 UTC.** Can we initialize the same
+adiabatic growing mode at three different epochs? Run 50968750458
+remains FAIL / STOP. This diagnostic ends at the tight coupling switch.
+No new spectra or subsequent stages.
+
+[Protocol and acceptance criteria](../Отчёты-расчётов/prereg_C_initial_20261222.md),
+SHA-256 `54d83296a6cac53a713a3fe0177c98d8c02d7fa94da2e484228c092641428d0c`. [Inputs](../Отчёты-расчётов/IC1_inputs_20261222.sha256).
+Branch B, m = 0.9, δc = 0 and 0.06. Keep all 19+8 points. Solve for
+the coefficients of a series independently for 10⁻⁵, 10⁻⁶ and 10⁻⁷.
+Separately propagate a short expansion from a = 5·10⁻⁸ with the original
+rhs_tc. Do not initialize the three cases from this single trajectory.
+For each mode compare the initial states and all four solutions at
+a = 1/20001. Keep the same backgrounds, original solver and control values.
+
+Include the neutrino quadrupole and the field displacement and derivative.
+For primordial curvature |Z| = 3/2 retain the coefficient (16π/9) A_s,
+A_s = 2.1·10⁻⁹, n_s = 0.965 and k₀ = 0.05 Mpc⁻¹. Derive the radiation
+era potential in the presence of neutrinos. No tuning to PH or to a
+reference spectrum.
+
+Predefined checks cover pure radiation (Φ error ≤ 10⁻⁹), leading
+coefficients (≤ 10⁻¹²), the long wavelength limit (≤ 10⁻⁸), series orders
+64 and 80 (≤ 10⁻⁹), state differences d ≤ 10⁻⁵, separate field error
+≤ 10⁻³ on the protocol scale and constraint residual ≤ 10⁻⁸ at the direct
+series starts and ≤ 10⁻⁶ at the tight coupling switch. All 162 states
+are required. The C0 band tolerance stays at 0.2%. Start with the control
+and proceed to the coupled field only on success. Stop and diagnose a failure.
+
+Use `c_initial_series.py` and `c_initial_check.py` in `Независимый-эталон-C/`.
+Run `taskset -c 6 python3 c_initial_check.py --out PATH/ic1.json` with
+one BLAS thread. Save after each mode. Keep the full JSON, code, log
+and `report_C_initial_20261222.md` on the phone and in /root.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -5353,6 +5389,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**22.12.2026 · 2.21.** The local initial state check IC1 is open (§4.11). The 2.20 decision stands.
 
 **22.12.2026 · 2.20.** C0 starting time FAIL / STOP (§4.10). Failure of a computational check does not decide the physical model. P1-family remains N/A and P2 remains FAIL. Criterion 4 (§4.9) is unchanged.
 
