@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.38, 22.12.2026.
+Version 2.39, 22.12.2026.
 
-> **22.12.2026 · §4.11 · IC-L4 PASS through a_tc** Accuracy and cost passed. The exact call forecast failed. Production code is unchanged. Spectral C0 remains FAIL / STOP.
+> **22.12.2026 · §4.11 · Before IC-L5 results** Check the path from fresh initialisation to every output node. The transition to the full system is closed. Spectral C0 remains FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.39 — 22.12.2026. Before the fresh-input test, freeze exact comparisons of initial states, outputs and counters and a separate constraint check on output nodes (§4.11).
 2.38 — 22.12.2026. Band checked on 270 matrices and 324 solves. RHS calls reduced by 66.30%. The prediction missed by 313 calls (§4.11).
 2.37 — 22.12.2026. Before the banded test, specified structure and accuracy checks, cost predictions and a separate exact replay test (§4.11).
 2.36 — 22.12.2026. W, P and A2 passed within scope. Regressions, cost and limits of the explanation preserved. Four trajectories incurred Jacobian costs (§4.11).
@@ -5088,7 +5089,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. Initial conditions for C (22.12.2026, early IC-L4 PASS, C0 FAIL / STOP)
+### 4.11. Initial conditions for C (22.12.2026, before IC-L5 results)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -5663,6 +5664,31 @@ with the former scalar tolerances. Test fresh initialisation and grid
 outputs separately without reading prepared states. Physical equations,
 the C0 decision and the bar on late stages remain in force.
 
+**Before IC-L5 results, 23:25 UTC.** Extracted and verified the phone
+archive Field-Exhale-IC-L4-20261222.zip with SHA-256
+`8844962ba48eef2084d7ff964e7bcb77385631b3e8eea8b7a1572d3ffb565fe6`.
+Rechecked 270 matrices and all tables. Frozen
+[IC-L5 protocol](../Отчёты-расчётов/prereg_IC_L5_20261222.md), SHA-256
+`c6dab858592d1a94219d5b1521e42dfa58dc22cfc9fc59cc780f2611036981e0`.
+
+- F requires 324 solutions in a separate directory with only code,
+  two grids, four background tables and checksums. Initialise with
+  initial_tc_regular from scratch at order 80, using IC-L4 tolerances
+  and bandwidths. Check input vectors, grids, parameters and tolerances
+  for exact agreement.
+- After F PASS repeat all 324 IC-L4 calculations capturing every output.
+  Failure to replay historical paths is a technical stop. R requires
+  numerical equality of all float64 values at each output node and
+  identical counters. Q requires H ≤ 10⁻⁶ at all output nodes and
+  Σ∣Δ(B/G)∣ ≤ b from the initial vector through all outputs per path.
+  PASS requires F, R and Q. The scope remains the early interval.
+
+**Source, 22.12.2026 UTC.** [SciPy solve_ivp documentation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html)
+defines t_eval and dense_output. [SciPy 1.18.1, ivp.py, lines 659–699](https://github.com/scipy/scipy/blob/v1.18.1/scipy/integrate/_ivp/ivp.py#L659-L699)
+show interpolation at requested nodes even without storing a continuous
+solution over the interval. Full-grid agreement and the V_out test are
+project requirements. They do not guarantee accuracy between nodes.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -5946,6 +5972,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**22.12.2026 · 2.39.** A separate early module must reproduce 324 solutions without reading prepared states. Recreate IC-L4 outputs in a separate process for comparison. Leave production code and future stages untouched.
 
 **22.12.2026 · 2.38.** S, N and C passed through a_tc. Exact replay for 320/320 histories without a Jacobian. Checked differences on the other four. Fresh initialisation and output checks remain. No full stage or spectra.
 
