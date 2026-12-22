@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.28, 22.12.2026.
+Version 2.29, 22.12.2026.
 
-> **22.12.2026 · §4.11 · IC-L registered** Test the standard LSODA settings up to the end of tight coupling only. Spectral C0 remains FAIL / STOP (§4.10).
+> **22.12.2026 · §4.11 · IC-L FAIL / STOP** The direct IC1b starts passed. The endpoint bound failed in 22/162 cases with standard LSODA settings and 4/162 with tolerances tightened by a factor of 100. Spectral C0 remains FAIL / STOP (§4.10).
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.29 — 22.12.2026. Recorded 486 IC-L solutions, the separate error budgets, 35 repeats without dense output and the failure of all three LSODA settings (§4.11).
 2.28 — 22.12.2026. Registered an LSODA test on the same 162 initial states at three tolerance levels before computation (§4.11).
 2.27 — 22.12.2026. B3 completed on 54 modes. Five meshes, observed orders, forecast errors, independent recount and scope recorded (§4.11).
 2.26 — 22.12.2026. B2b results, observed orders and h/16 prediction before testing (§4.11).
@@ -5078,7 +5079,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. C initial conditions (22.12.2026, variable order, IC-L before results)
+### 4.11. C initial conditions (22.12.2026, IC1b, B1 and B2b PASS, variable order, IC-L FAIL / STOP)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -5332,6 +5333,47 @@ exceedances. Any exceedance fails IC-L. Stop immediately on a technical
 error. Use `python3 L1/lsoda_tc.py` with the paths in the protocol.
 Do not transfer the order seen for DOP853 to LSODA. Later evolution
 and spectra remain on hold.
+
+**IC-L, 14:15:08–14:19:38 UTC, FAIL / STOP.** The rules of 2.28 were
+recorded in 114818e. The pre-run archive was verified on the phone.
+Baseline 6/6. One process, 486/486 solutions on the same inputs,
+166,242 accepted steps and 269.68 s before the final table was written.
+The standard and both tighter settings failed. Counts refer to 162
+solutions per row.
+
+| Level | rtol, atol | Endpoint violations | Max. normalised residual | R_in violations | V_in > b | Max. d |
+|---|---|---:|---:|---:|---:|---:|
+| std | 10⁻¹⁰, 10⁻¹⁴ | 22 | 5.359845·10⁻⁵ | 46 | 55 | 6.211006·10⁻⁵ |
+| tight | 10⁻¹¹, 10⁻¹⁵ | 9 | 1.634564·10⁻⁵ | 36 | 36 | 1.894441·10⁻⁵ |
+| extra | 10⁻¹², 10⁻¹⁶ | 4 | 5.039238·10⁻⁶ | 10 | 10 | 5.841936·10⁻⁶ |
+
+The maximum |B₀|/b was 0.000551409. All 35 endpoint exceedances
+occurred at a₀ = 10⁻⁷. For this date G_f = 429.659603 and 426.538729,
+compared with 859.178286 and 852.930213 for 5·10⁻⁸. In the worst std
+case at β = 0 and index 38, B₀ = 4.539·10⁻¹⁶ with b = 1.164·10⁻⁹.
+The measured R_in was 1.4615·10⁻⁶. The initial residual alone cannot
+account for this result. The four common violations occurred at main
+grid indices 7, 10, 16 and 25 for β = 0. The d limit held on extra,
+and the field limit held throughout. The 0.1 b margin failed in 81,
+82 and 55 of 162 comparisons for std/tight, std/extra and tight/extra
+respectively. Even for a later start at 10⁻⁶, std had 11 V_in failures.
+
+**Post hoc verification.** An independent recount using the stored data
+confirmed the verdict. All 35 endpoint failures were reproduced with
+dense output disabled. Endpoint values and solver counters matched.
+Effects of variable scaling, background interpolation and step control
+remain unresolved. All cases were retained. The next protocol should
+examine small components on long wavelengths and retain the full sample
+for a decision. The late transition and spectra were not run. Do not
+transfer the DOP853 order to LSODA or change the C0 threshold.
+The limits remain 16 shards and four hours.
+
+[Report](../Отчёты-расчётов/report_IC_L_20261222.md) ·
+[Numbers](../Отчёты-расчётов/IC_L_summary_20261222.json) ·
+[C0, IC1 and IC-L kits](https://github.com/chevig666-jpg/Field-Exhale/releases/tag/c0-ic-20261222).
+In Linux/Replication the IC1 kit is complemented by Field-Exhale-IC-L-20261222.zip.
+SHA-256 of the full L1/l1.json
+`f7b75c32964857d0bbcc39638f0a626dcf675ab1f32b2447d68932824ee2350e`.
 
 ## 5. What machines already exist
 
@@ -5616,6 +5658,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**22.12.2026 · 2.29.** Evolution with the standard solver failed the test. All 35 endpoint exceedances occurred for the 10⁻⁷ start. Keep C0 and later stages on hold pending a new protocol.
 
 **22.12.2026 · 2.28.** Check the margin of the standard early solver with direct IC1b initial states. Baseline 6/6. Decision pending the complete table. C0 remains stopped.
 
