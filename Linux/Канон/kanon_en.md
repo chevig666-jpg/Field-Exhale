@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.36, 22.12.2026.
+Version 2.37, 22.12.2026.
 
-> **22.12.2026 · §4.11 · IC-L3 PASS through a_tc** Two component tolerance settings passed their checks. The main accumulation was explained on six known histories. Spectral C0 remains FAIL / STOP.
+> **22.12.2026 · §4.11 · Before IC-L4 results** Test a banded Jacobian in the early solver. IC-L3 PASS only through a_tc. Spectral C0 remains FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.37 — 22.12.2026. Before the banded test, specified structure and accuracy checks, cost predictions and a separate exact replay test (§4.11).
 2.36 — 22.12.2026. W, P and A2 passed within scope. Regressions, cost and limits of the explanation preserved. Four trajectories incurred Jacobian costs (§4.11).
 2.35 — 22.12.2026. Preregistered IC-L3 component weights on 18 known and 144 new cases, a test of the first proposed step and a second-order error estimate (§4.11).
 2.34 — 22.12.2026. Completed ×1000 diagnostics and verified both interrupted records. Separated the first-step forecast from subsequent accumulation. Component weights checked on 18 cases (§4.11).
@@ -5086,7 +5087,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. Initial conditions for C (22.12.2026, early IC-L3 PASS, C0 FAIL / STOP)
+### 4.11. Initial conditions for C (22.12.2026, before IC-L4 results)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -5606,6 +5607,29 @@ Tail 70 at β = 0, a₀ = 10⁻⁶, scaled1000 required 941 × 522 = 491,202
 of 506,942 calls. Test the dependency structure, accuracy and cost
 before any production changes.
 
+**Before IC-L4 results, 23:15 UTC.** The phone copy of
+Field-Exhale-IC-L3-20261222.zip was verified in a fresh directory, SHA-256
+`d333737c91c968f8794acd9706507570eb2d6389e73383e48c56f3717d6ece8e`.
+[IC-L4 protocol](../Отчёты-расчётов/prereg_IC_L4_20261222.md), SHA-256
+`2cca596c46d41bca79383fe9498099ad2ff5c4ae55929a63132792dbe3b55950`.
+
+- From rhs_tc, move χ, χ′ and Φ ahead of G₃ with their tolerance
+  weights. The first ten equations use that block and G₃. Higher
+  moments have neighbour couplings, with Pν entering the G₃ equation.
+  The conservative band 10 + 1 + 10 retains every variable. This is
+  our derivation for tight coupling. Cost counting follows the SciPy
+  1.18.1 sources in entry 2.36 above.
+- S requires exact off-band zeros, grouped and full columns matching
+  exactly, invertibility and two multiplication checks at 10⁻¹² on
+  270 matrices. Stop before solving if S fails.
+- N requires W accuracy thresholds plus 324 comparisons to dense
+  solutions at the same start and level using the J thresholds.
+  C requires at most 50% of prior calls overall and at most 25% for
+  each of the four costly cases. PASS requires S, N and C. Also test
+  exact replay of the other 320, a conditional forecast of 295,353
+  calls against the prior 877,464 and four individual forecasts.
+  Equations, inputs, production code and the bar on further stages stand.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -5889,6 +5913,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**22.12.2026 · 2.37.** Check all columns of 270 matrices first. Integration requires S PASS. Then check 324 solutions against every corresponding dense solution. No continuation to spectra.
 
 **22.12.2026 · 2.36.** All 324 solves and associated comparisons through a_tc passed. The mechanism behind long second-order Adams stretches was reproduced on known trajectories. No inference about spectra. Earlier failures stand and later stages remain closed.
 
