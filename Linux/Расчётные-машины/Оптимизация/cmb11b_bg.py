@@ -25,7 +25,7 @@ C_KMS = 299792.458
 
 def build_family(tag="family_m09_dc006", m_bg=0.9, dc=0.06, branch="B",
                  m_pert=None, h=0.6733, ombh2=0.02237, omch2=None,
-                 tau=0.054, neff=2.994, om=0.3002, ai=None):
+                 tau=0.054, neff=2.994, om=0.3002, ai=None, *, early=False):
     """Семейный фон §2.13: H(a) и rho_c(a) из solver.node.
 
     CAMB даёт только рекомбинацию (opacity, x_e, z*, r*, rdrag) при
@@ -36,6 +36,12 @@ def build_family(tag="family_m09_dc006", m_bg=0.9, dc=0.06, branch="B",
     import camb
     import solver as S
 
+    if early:
+        if ai != 1e-8 or not tag.endswith("_early_20261222"):
+            raise ValueError("use ai=1e-8 and a new _early_20261222 tag")
+        path = os.path.join(RUN, f"cmb_bg_{tag}.npz")
+        if os.path.exists(path):
+            raise FileExistsError(path)
     if m_pert is None:
         m_pert = m_bg
     if ai is None:
@@ -68,6 +74,10 @@ def build_family(tag="family_m09_dc006", m_bg=0.9, dc=0.06, branch="B",
     a = 1.0 / (1.0 + z)
     order = np.argsort(a)
     z, a = z[order], a[order]
+
+    if early:
+        a = np.r_[np.geomspace(5e-8, a[0], 513)[:-1], a]
+        z = np.r_[1.0 / a[:512] - 1.0, z]
 
     # ---- состояние солвера; ниже AI — радиационная экстраполяция
     AI = ai
@@ -137,7 +147,14 @@ def build_family(tag="family_m09_dc006", m_bg=0.9, dc=0.06, branch="B",
                u=u, x=x, V=V, dV=dV, dlnE=dlnE, eps=eps)
     os.makedirs(RUN, exist_ok=True)
     fn = os.path.join(RUN, f"cmb_bg_{tag}.npz")
-    np.savez(fn, **out)
+    if early:
+        with open(fn + ".partial", "xb") as stream:
+            np.savez(stream, **out)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.rename(fn + ".partial", fn)
+    else:
+        np.savez(fn, **out)
     print("записано:", fn)
     print(f"  Omega_m = {Om:.6f}  Omega_c = {Oc:.6f}  Omega_b = {Ob:.6f}")
     print(f"  omega_c(0) = {Oc*h*h:.5f}  omega_c(rec) = {Oc*h*h*(1+eps):.5f}  "

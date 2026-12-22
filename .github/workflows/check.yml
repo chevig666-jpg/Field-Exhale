@@ -16,6 +16,7 @@ env:
 jobs:
   docs-and-data:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
@@ -25,7 +26,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.14"
 
       - name: Canon version is in sync with README and the title page
         run: python3 tools/sync_status.py --check
@@ -38,6 +39,57 @@ jobs:
 
       - name: Data files are readable
         run: |
-          pip install --quiet numpy
+          pip install --quiet numpy==2.5.5 scipy==1.18.1
           python3 tools/inspect_checkpoint.py \
             "Linux/Данные-КМВ/cmb11b_checkpoint_stage1_planck_kconv64.npz"
+
+      - name: Offline integrity checks
+        run: |
+          python3 -m unittest discover -s tests -v
+          python3 Linux/Расчётные-машины/Независимый-эталон-C/c_validate.py background
+
+  c0-start:
+    # Explicit, one-off request on the research branch. No calculation on main or PRs.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/c0-20261222' && startsWith(github.event.head_commit.message, '[C0 start]')
+    needs: docs-and-data
+    runs-on: ubuntu-latest
+    timeout-minutes: 225
+    strategy:
+      max-parallel: 16
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      SHARD: ${{ matrix.shard }}
+      C: Linux/Расчётные-машины/Независимый-эталон-C
+    steps:
+      - name: Fetch only C and its frozen inputs
+        run: |
+          git init -q --object-format=sha256 .
+          git config core.sparseCheckout true
+          printf '%s\n' "$C/" 'Linux/Расчётные-машины/Оптимизация/grid_step1_*.npy' \
+            'Linux/Данные-КМВ/cmb_bg_family_m09_dc*_ai1e8.npz' \
+            'Linux/Данные-КМВ/c0_early_nodes_20261222.npz' \
+            'Linux/Данные-КМВ/camb_linear_ref_dc000_l2508_20261217.json' > .git/info/sparse-checkout
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          git fetch -q --depth=1 --filter=blob:none origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: C0 start convergence only
+        run: |
+          pip install --quiet numpy==2.5.5 scipy==1.18.1
+          ulimit -v 1500000
+          timeout -k 30 12000 python3 -u "$C/c_run.py" --out rows --shard "$SHARD"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c0-start-${{ matrix.shard }}
+          path: |
+            rows/*.json
+            rows/*.npz
+          if-no-files-found: error

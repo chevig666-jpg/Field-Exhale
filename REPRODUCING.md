@@ -11,10 +11,44 @@ pattern; their protocols are in `Linux/Канон/PROMPT.md`.
 Python 3.14.10, numpy 2.5.5, scipy 1.18.1, camb 2.0.5 (used only for the CAMB
 reference spectrum). Install with:
 
-    pip install -r requirements.txt
+    python3 -m pip install numpy==2.5.5 scipy==1.18.1 camb==2.0.5
 
-No Planck likelihood files are needed or redistributed. The runs were made on
+The repository includes Plik Lite v22 data used by the criterion 4 replay. The runs were made on
 an 8-core ARM phone (Arch Linux ARM under proot); any x86-64 Linux works.
+
+## Criterion 4 and integrity regression
+
+Extract the three NPZ assets of [criterion4-l2708-20261218](https://github.com/chevig666-jpg/Field-Exhale/releases/tag/criterion4-l2708-20261218)
+into `Linux/Данные-КМВ/` in a fresh checkout. From the repository root run
+
+    python3 -m unittest discover -s tests -v
+    python3 tools/replay_criterion4.py
+
+The second command checks the release manifest, recomputes P1 from the
+uncoupled spectrum and replays the historical χ² and decision code.
+Expected χ²(A) = 621.277544, GR,NL = 1278.097187. P2 still fails.
+The replay does not solve the Boltzmann hierarchy again.
+
+## C0 start-time gate
+
+See [the dated amendment](Linux/Отчёты-расчётов/amendment_C0_20261222.md).
+From `Linux/Расчётные-машины/Независимый-эталон-C` run
+
+    python3 c_validate.py background
+
+The small early-node input reconstructs the two verified extended tables
+in memory. Each compute job runs `python3 c_run.py --out rows --shard N`
+for one distinct N in 0…15. Download all 16 artifacts to one new rows
+directory. Keep the original artifacts. In the C directory run
+
+    python3 c_validate.py start --rows rows > start.json
+
+Exit 2 indicates a failed gate. Incomplete results cannot pass.
+A passing start-time check alone leaves C0 open. No automatic C1 or C2.
+Legacy checkpoint files without solver, driver or exclusion provenance
+are preserved. Start with a new tag instead of attributing old rows
+to a new version of the solver. Historical commands below describe
+the original runs. Use a fresh directory and unused tag for a new run.
 
 ## What has to exist before a run
 
@@ -89,7 +123,7 @@ Outputs:
 ## Sharded run on GitHub Actions
 
 `.github/workflows/cmb-run.yml` is a `workflow_dispatch` job. It runs the same
-driver in 16 strided shards, two workers per runner, then merges the shard
+driver in up to 16 strided shards, four workers per runner, then merges the shard
 checkpoints and computes C_l in a final job. Inputs are the tag, the grid file,
 `ztc`, `lmax` and `n_uniform`.
 
@@ -100,8 +134,8 @@ The shard command is the production command plus:
 
 `--index-start/--index-stop/--index-step` select the strided subset; the
 driver exits 0 when its subset is complete and does not try to integrate C_l.
-`--no-sync` is required in CI because there is no phone. The job is capped at
-4 h; `timeout 12600` stops the solver at 3.5 h so the last checkpoint can be
+`--no-sync` is required in CI because there is no phone. The shard job is capped at
+200 minutes. The solver stops after 180 minutes so the last checkpoint can be
 uploaded.
 
 The merge job downloads the artifacts and runs:
@@ -154,7 +188,6 @@ applied only when forming `Cl_EE` and `Cl_TE`. The driver writes
 Six workers on the phone complete roughly one k point per minute, so the full
 1606-point grid takes about a day. The E hierarchy adds the polarization
 equations; the 64-point pilot took 26 minutes on six workers. On GitHub,
-16 shards × 2 workers are estimated at 2.5–3.5 h wall for the full grid
-(rough, ±30–40%); the shard job limit is 4 h. One point on a single x86 core
+use the runtime limits above and estimate completion from the live shard logs. One point on a single x86 core
 is a few minutes. Memory is dominated by `TH` and `EH`: each is
 1606 × 1499 float64 ≈ 18 MiB, so a full checkpoint is ≈ 38 MiB.

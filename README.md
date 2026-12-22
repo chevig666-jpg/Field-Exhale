@@ -13,10 +13,15 @@ closed as of 18.12.2026 (canon 2.18) in the sense of the frozen
 pre-registration: the δc = 0 control is complete (2267/2267 block and 71/71
 tail), P1-dc0 PASS, the official lensed χ² over `plik_lite` TTTEEE PASS
 (613 bins, Δχ² = −656.82 against the frozen GR,NL reference), P3 PASS and
-A/B PASS. The verdict is compatibility, not proof: P2 failed forever (linear
-prediction at l > 1000, TE), P1-family is not applicable (no admissible
+A/B PASS. The verdict is compatibility, not proof: P2 failed (TE amplitude at ℓ = 40 and sign at ℓ = 400 and 1578), P1-family is not applicable (no admissible
 same-physics CAMB reference for δc = 0.06), and nonlinear lensing is not
 included — a declared limitation of the paper.
+
+The frozen GR,NL control has a tabulated equation of state. On the same
+613 bins the Plik Lite best-fit curve gives χ² = 584.29, the official
+hybrid A gives 621.28 and direct linear lensing B gives 589.67.
+The −656.82 difference applies only to the frozen control. It does not
+establish a preference over optimized ΛCDM.
 
 Title page: [`ТИТУЛ.md`](ТИТУЛ.md) · How to run: [`REPRODUCING.md`](REPRODUCING.md) ·
 Canon: [English](Linux/Канон/kanon_en.md)

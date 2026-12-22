@@ -35,3 +35,10 @@ Linux/Данные-КМВ/cmb11b_checkpoint_stage1_planck_astart1e4_ztc5k.npz
 # A tar.zst in the data folder is an archive copy of bulky products: it goes
 # to release assets, never to git (one file can exceed the 100 MB push limit).
 Linux/Данные-КМВ/*.tar.zst
+
+# Local evidence mirror. A tracked historical file remains tracked.
+Linux/Чекпоинт/*.npz
+Linux/Данные-КМВ/_run*/
+Linux/Данные-КМВ/*_l2708*.npz
+Linux/Расчётные-машины/Независимый-эталон-C/work/
+Linux/Данные-КМВ/*_early_20261222.npz*

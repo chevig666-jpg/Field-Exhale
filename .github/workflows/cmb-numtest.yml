@@ -57,10 +57,28 @@ env:
   NSHARDS: ${{ inputs.nshards }}
 
 jobs:
-  shard:
+  validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 330
+    timeout-minutes: 5
+    steps:
+      - name: Enforce at most 16 distinct shards
+        env:
+          IDS: ${{ inputs.shard_list }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          ids, n = json.loads(os.environ["IDS"]), int(os.environ["NSHARDS"])
+          if not (isinstance(ids, list) and 1 <= len(ids) <= n <= 16
+                  and all(type(i) is int and 0 <= i < n for i in ids)
+                  and len(set(ids)) == len(ids)):
+              raise SystemExit("invalid shard selection")
+          PY
+  shard:
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
     strategy:
+      max-parallel: 16
       fail-fast: false
       matrix:
         shard: ${{ fromJSON(inputs.shard_list) }}
@@ -87,7 +105,7 @@ jobs:
           MODE: ${{ inputs.mode }}
           SHARD: ${{ matrix.shard }}
         run: |
-          timeout 18600 python3 \
+          timeout -k 30 10800 python3 \
             "Linux/Расчётные-машины/Оптимизация/cmb_numtest_fixed20_20261215.py" \
             --mode "$MODE" --shard "$SHARD" --nshards "$NSHARDS" \
             --out-dir out || test $? -eq 124

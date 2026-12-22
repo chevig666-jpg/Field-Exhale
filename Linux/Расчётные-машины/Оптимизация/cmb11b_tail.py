@@ -36,7 +36,7 @@ from scipy.special import spherical_jn
 
 import cmb11b as M
 from diag_total import bf_bg
-from cmb11b_cl import atomic_save, append_run_log, sha256_file
+from cmb11b_cl import atomic_save, append_run_log, sha256_file, code_hashes
 
 PHONE_DATA = Path(M.RUN)
 PHONE_LOGS = PHONE_DATA.parent / "Чекпоинт"
@@ -316,6 +316,9 @@ def main():
     nfev_full = np.zeros(nk, dtype=np.int32)
     hierarchy_used = np.zeros(nk, dtype=np.int32)
 
+    code_sha = code_hashes()[2]
+    driver_sha = sha256_file(Path(__file__))
+
     def meta():
         return dict(
             ks=ks, lmax=lmax, tag=args.tag, solver=solver_label,
@@ -324,7 +327,8 @@ def main():
             hierarchy_factor=np.array(args.hierarchy_factor),
             jac_sparse=np.array(args.jac_sparse),
             projection=np.array("bessel_recurrence+scipy_window"),
-            bg_sha256=np.array(bg_sha), grid_sha256=np.array(grid_sha))
+            bg_sha256=np.array(bg_sha), grid_sha256=np.array(grid_sha),
+            cmb_sha256=code_sha, driver_sha256=driver_sha)
 
     def save():
         atomic_save(checkpoint, TH=TH, EH=EH, PH=PH, done=done,
@@ -333,24 +337,15 @@ def main():
 
     if checkpoint.exists():
         with np.load(checkpoint) as saved:
-            same = (np.array_equal(saved["ks"], ks)
-                    and int(saved["lmax"]) == lmax
-                    and str(saved["tag"].item()) == args.tag
-                    and str(saved["solver"].item()) == solver_label
-                    and int(saved["n_uniform"]) == args.n_uniform
-                    and float(saved["a_tc"]) == a_tc
-                    and int(saved["hierarchy_lmax"]) == args.hierarchy_lmax
-                    and float(saved["hierarchy_factor"])
-                    == args.hierarchy_factor
-                    and bool(saved["jac_sparse"]) == bool(args.jac_sparse)
-                    and str(saved["projection"].item())
-                    == "bessel_recurrence+scipy_window"
-                    and str(saved["bg_sha256"].item()) == bg_sha
-                    and str(saved["grid_sha256"].item()) == grid_sha)
-            if not same:
-                raise SystemExit(
-                    f"{checkpoint}: метаданные не совпадают с этим прогоном; "
-                    "выберите новый --tag")
+            for key, value in meta().items():
+                if key not in saved or not np.array_equal(saved[key], value):
+                    raise ValueError(f"{checkpoint}: missing or changed {key}")
+            mask = saved["done"]
+            if mask.shape != done.shape or not np.isin(mask, (0, 1)).all():
+                raise ValueError("invalid tail completion mask")
+            values = saved["PH"]
+            if values.shape != PH.shape or not np.isfinite(values[mask.astype(bool)]).all():
+                raise ValueError("invalid tail PH")
             PH[:] = saved["PH"]
             done[:] = saved["done"].astype(bool)
             nfev_tc[:] = saved["nfev_tc"]
@@ -449,6 +444,8 @@ def main():
                             continue
                         round_failed.discard(i)
                         attempts.pop(i, None)
+                        if np.shape(phi) != PH[i].shape or not np.isfinite(phi).all():
+                            raise ValueError(f"invalid tail row {i}")
                         PH[i] = phi
                         nfev_tc[i] = n_tc
                         nfev_full[i] = n_full

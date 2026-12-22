@@ -71,17 +71,22 @@ class CBg:
     """Фон C: только таблицы замороженного npz; без клампа w."""
 
     def __init__(self, path):
-        self.path = os.path.abspath(path)
-        d = np.load(path)
+        self.path = os.path.abspath(path) if isinstance(path, (str, os.PathLike)) else "<verified early table>"
+        with np.load(path, allow_pickle=False) as archive:
+            d = {key: archive[key] for key in archive.files}
         self.d = d
         a = np.asarray(d["a"], dtype=float)
-        if np.any(np.diff(a) <= 0):
-            raise ValueError("фон: a не строго возрастает")
-        if a[0] < 1e-4:
-            # табличная часть начинается с a>=1e-4; в файле a=1e-6,
-            # но табличная часть для w в CAMB — a>=1e-4.  Для C это не
-            # ограничение: интегрируем с a_start по таблицам фона.
-            pass
+        if (a.ndim != 1 or len(a) < 6 or a[0] <= 0 or a[-1] != 1
+                or np.any(np.diff(a) <= 0)):
+            raise ValueError("background must cover (a_min ... 1] in increasing order")
+        for key, values in d.items():
+            if not np.isfinite(values).all() or values.shape not in ((), a.shape):
+                raise ValueError(f"invalid background field {key}")
+        for key in ("H_conf", "rho_c", "eta", "opacity"):
+            if np.any(d[key] <= 0):
+                raise ValueError(f"nonpositive background field {key}")
+        if np.any(np.diff(d["eta"]) <= 0) or np.max(d["g"]) <= 0:
+            raise ValueError("invalid distance or visibility")
         N = np.log(a)
         self.N = N
         self.a = a
@@ -118,6 +123,12 @@ class CBg:
         self.rdrag = float(d["rdrag"])
         self.eta0 = float(self.eta(0.0))
         self.tau_today = float(self.tau(0.0))
+        self.rec_index = int(np.argmax(d["g"]))
+        self.chi_rec = self.eta0 - float(d["eta"][self.rec_index])
+
+    def check_start(self, a_start):
+        if not self.a[0] <= a_start < 1:
+            raise ValueError(f"start {a_start} outside [{self.a[0]}, 1)")
 
     def dlnE(self, N):
         # dlnE = Hc'/Hc - 1 — из того же сплайна Hc, что и в семейном
@@ -199,7 +210,7 @@ class CBg:
         out["eta_integral_rel_err"] = float(np.max(np.abs(eta_diff))
                                             / self.eta0)
         out["chi_star_mpc"] = float(self.chi_star() / self.H0_mpc())
-        if ref is not None:
+        if self.dc == 0 and ref is not None:
             zref = float(ref["zstar"])
             rref = float(ref["rstar"])
             rdref = float(ref["rdrag"])
@@ -211,11 +222,18 @@ class CBg:
             out["chi_star_rel_err"] = abs(chi_mpc - chiref_mpc) / abs(chiref_mpc)
             out["chi_star_ref_mpc"] = chiref_mpc
         else:
-            # Для dc=0.06 допустимого same-physics CAMB-эталона нет;
-            # сверяем с табличными значениями самого замороженного фона.
-            out["zstar_table_diff"] = 0.0
-            out["rstar_table_diff"] = 0.0
-            out["rdrag_table_diff"] = 0.0
+            if ref is None or self.dc != 0.06:
+                raise ValueError("explicit recombination reference required")
+            # Frozen table metadata. This verifies consistency, not a second solver.
+            for key in ("zstar", "rstar", "rdrag"):
+                target = float(ref[key])
+                if not np.isfinite(target) or target <= 0:
+                    raise ValueError(f"invalid reference {key}")
+                out[key + "_table_diff"] = getattr(self, key) - target
+                out[key + "_rel_err"] = abs(out[key + "_table_diff"]) / target
+            nstar = -math.log1p(self.zstar)
+            distance = integ[-1] - np.interp(nstar, N, integ)
+            out["chi_star_rel_err"] = abs(self.chi_star() / distance - 1)
         return out
 
 
@@ -496,6 +514,7 @@ def _phi_constraint_ld(y_tc, k, b, N, lay_tc):
 
 
 def initial_tc(k, b, a_start, lay_tc):
+    b.check_start(a_start)
     a = a_start
     N0 = math.log(a)
     Hc = float(b.Hc(N0))
@@ -569,9 +588,15 @@ def solve_k(k, b, N=None, lmax=LMAX, a_start=A_START, a_tc=A_TC,
     """Решение для одного k (в единицах H0).  Возвращает (N, Y, stats)."""
     import time
     t0 = time.time()
+    b.check_start(a_start)
+    if not (a_start < a_tc < 1 and np.isfinite(k) and k > 0):
+        raise ValueError("invalid k or switch time")
     if N is None:
-        N = make_grid(a_start=a_start)
+        N = np.unique(np.r_[make_grid(a_start=a_start), b.N[b.rec_index], 0.0])
     N = np.asarray(N, dtype=float)
+    if (N.ndim != 1 or not N.size or not np.isfinite(N).all()
+            or N.min() < math.log(a_start) - 2e-14 or N.max() > 0):
+        raise ValueError("source grid outside solution")
     lay = Layout(lmax)
     lay_tc = LayoutTC(lmax)
     N0 = math.log(a_start)
@@ -642,7 +667,7 @@ def source_profile(k, Y, b, N, lay):
     phi_w = 0.5 * (Phi + Psi)
     chi = b.eta0 - eta
     g = np.asarray(b.g(N), float)
-    chi_rec = float(chi[int(np.argmax(g))])
+    chi_rec = b.chi_rec
     return dict(chi=chi, phi_w=phi_w, Phi=Phi, Psi=Psi, chi_rec=chi_rec,
                 eta=eta, g=g, a=a, Hc=Hc)
 

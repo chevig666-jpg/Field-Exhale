@@ -19,8 +19,7 @@ A_s = 2.1e-9, ns = 0.965, k0 = 0.05, C_L^φφ = (16π/9) A_s ∫ PH²
 
 Численная реализация Bessel-преобразования: восходящая рекуррентность
 j_{l+1} = (2l+1)/x j_l - j_{l-1} при x > l; около точки поворота
-|x-l| <~ 10 l^(1/3) — прямое spherical_jn; ниже — ноль (там j_l < 1e-13
-от амплитуды).  Это собственная реализация C; точность против прямого
+|x-l| <~ 10 l^(1/3) — прямое spherical_jn; ниже — J_{l+1/2} с явной нормировкой.  Это собственная реализация C; точность против прямого
 spherical_jn проверяется в c_validate.py.
 """
 from __future__ import annotations
@@ -28,7 +27,7 @@ from __future__ import annotations
 import math
 import numpy as np
 from scipy.interpolate import CubicSpline
-from scipy.special import spherical_jn
+from scipy.special import spherical_jn, jv
 
 A_S = 2.1e-9
 NS = 0.965
@@ -80,7 +79,7 @@ def bessel_transform_recurrence(x, f, lmax):
 
     Восходящая рекуррентность устойчива при x > l.  В окне
     |x-l| <~ 10 l^(1/3) значение берётся из scipy.special.spherical_jn,
-    ниже окна — ноль.  Возвращает массив длины lmax+1.
+    ниже окна — полупорядковая функция Бесселя.  Возвращает массив длины lmax+1.
     """
     x = np.asarray(x, dtype=float)
     f = np.asarray(f, dtype=float)
@@ -101,7 +100,10 @@ def bessel_transform_recurrence(x, f, lmax):
         lim_lo = lp - 10.0 * lp ** (1.0 / 3.0)
         m = x < lim_hi
         if np.any(m):
-            jn[m] = 0.0
+            # Even a tiny nonzero j_l can dominate a small-k transfer.
+            below = x < lim_lo
+            xb = x[below]
+            jn[below] = np.sqrt(np.pi / (2 * xb)) * jv(lp + 0.5, xb)
             win = m & (x >= lim_lo)
             if np.any(win):
                 jn[win] = spherical_jn(lp, x[win])
@@ -157,15 +159,29 @@ def integrate_cl_pp(ks, PH, lmax, excluded=None,
     """
     ks = np.asarray(ks, dtype=float)
     PH = np.asarray(PH, dtype=float)
+    if (ks.ndim != 1 or ks.size < 2 or not np.isfinite(ks).all()
+            or (ks <= 0).any() or (np.diff(ks) <= 0).any() or lmax < 2):
+        raise ValueError("positive strictly increasing k grid required")
+    if (tail_ks is None) != (tail_PH is None):
+        raise ValueError("tail grid and transfers must be supplied together")
     if PH.shape != (len(ks), lmax - 1):
         raise RuntimeError(f"integrate_cl_pp: PH {PH.shape} != "
                            f"({len(ks)}, {lmax - 1})")
     keep = np.ones(len(ks), dtype=bool)
-    if excluded:
-        keep[np.asarray(excluded, dtype=int)] = False
+    if excluded is not None and np.size(excluded):
+        idx = np.asarray(excluded)
+        if (idx.ndim != 1 or idx.dtype.kind not in "iu" or np.any(idx < 0)
+                or np.any(idx >= len(ks)) or len(np.unique(idx)) != idx.size):
+            raise ValueError("invalid exclusion list")
+        keep[idx] = False
+    if not (keep[1:] & keep[:-1]).any() or not np.isfinite(PH[keep]).all():
+        raise ValueError("no valid interval or nonfinite transfers")
     if tail_ks is not None and tail_PH is not None:
         tks = np.asarray(tail_ks, dtype=float)
         tPH = np.asarray(tail_PH, dtype=float)
+        if (tks.ndim != 1 or not tks.size or not np.isfinite(tks).all()
+                or (np.diff(tks) <= 0).any() or not np.isfinite(tPH).all()):
+            raise ValueError("invalid tail")
         if tPH.shape != (len(tks), lmax - 1):
             raise RuntimeError("integrate_cl_pp: форма tail_PH не совпадает")
         if tks[0] <= ks[-1]:

@@ -133,7 +133,7 @@ def restore_checkpoint(path: Path):
 
 
 def load_checkpoint(path, ks, lmax, tag, *, solver, n_uniform, a_start,
-                    bg_sha256=None, grid_sha256=None):
+                    bg_sha256=None, grid_sha256=None, config=None):
     TH = np.zeros((len(ks), lmax - 1), dtype=np.float64)
     EH = np.zeros_like(TH)
     PH = np.zeros_like(TH)
@@ -171,18 +171,21 @@ def load_checkpoint(path, ks, lmax, tag, *, solver, n_uniform, a_start,
                 f"Checkpoint {path} has PH shape {saved['PH'].shape}, "
                 f"expected {PH.shape}."
             )
-        if bg_sha256 is not None and "bg_sha256" in saved.files:
-            if str(saved["bg_sha256"].item()) != bg_sha256:
-                raise ValueError(
-                    f"Checkpoint {path} was made with bg_sha256="
-                    f"{str(saved['bg_sha256'].item())[:16]}..., this run "
-                    f"uses {bg_sha256[:16]}...; choose a new --tag.")
-        if grid_sha256 is not None and "grid_sha256" in saved.files:
-            if str(saved["grid_sha256"].item()) != grid_sha256:
-                raise ValueError(
-                    f"Checkpoint {path} was made with grid_sha256="
-                    f"{str(saved['grid_sha256'].item())[:16]}..., this run "
-                    f"uses {grid_sha256[:16]}...; choose a new --tag.")
+        expected = dict(zip(("th_sha256", "proj_sha256", "cmb_sha256"), _HASHES))
+        expected.update(config or {})
+        for key, value in (("bg_sha256", bg_sha256), ("grid_sha256", grid_sha256)):
+            if value is not None:
+                expected[key] = value
+        for key, value in expected.items():
+            if key not in saved or not np.array_equal(saved[key], value):
+                raise ValueError(f"{path}: missing or changed {key}. Preserve this checkpoint and start a new tag.")
+        mask = saved["done"]
+        if mask.shape != done.shape or not np.isin(mask, [0, 1]).all():
+            raise ValueError(f"{path}: invalid done mask")
+        for key in ("TH", "EH", "PH"):
+            arr = saved[key]
+            if arr.dtype != np.float64 or not np.isfinite(arr[mask.astype(bool)]).all():
+                raise ValueError(f"{path}: invalid completed {key}")
         saved_solver = (str(saved["solver"].item())
                         if "solver" in saved.files else "LSODA")
         if saved_solver != solver:
@@ -257,7 +260,7 @@ _HASHES = code_hashes()
 
 def save_checkpoint(path, ks, TH, EH, PH, done, lmax, tag, *,
                     solver, n_uniform, nfev_tc=None, nfev_full=None,
-                    bg_sha256=None, grid_sha256=None):
+                    bg_sha256=None, grid_sha256=None, config=None):
     arrays = dict(ks=ks, TH=TH, EH=EH, PH=PH, done=done,
                   lmax=np.array(lmax), tag=np.array(tag),
                   solver=np.array(solver), n_uniform=np.array(n_uniform),
@@ -274,6 +277,7 @@ def save_checkpoint(path, ks, TH, EH, PH, done, lmax, tag, *,
         arrays["bg_sha256"] = np.array(bg_sha256)
     if grid_sha256 is not None:
         arrays["grid_sha256"] = np.array(grid_sha256)
+    arrays.update(config or {})
     atomic_save(path, **arrays)
     sync_to_phone(path)
 
@@ -461,6 +465,9 @@ def main():
                     help="checkpoint хвоста k>0.3 (ks, PH): подмешивает "
                          "PH хвоста в C_L^phiphi, не трогая TH/EH и G4")
     args = ap.parse_args()
+    global _HAS_PHONE
+    if args.no_sync:
+        _HAS_PHONE = False
     if args.grid_file is None:
         if (args.nk < 2 or args.lmax < 2 or args.workers < 1
                 or not (0 < args.kmin < args.kmax)):
@@ -513,6 +520,9 @@ def main():
     else:
         num_mode = None
         solver_name = args.solver
+    config = dict(excluded=np.array(sorted(set(args.exclude_index)), dtype=np.int64),
+                  physical_bg=args.physical_bg, jac_sparse=args.jac_sparse,
+                  driver_sha256=sha256_file(Path(__file__)))
     checkpoint = Path(M.RUN) / f"cmb11b_checkpoint_{args.tag}.npz"
     final = Path(M.RUN) / f"cmb11b_cl_{args.tag}.npz"
     report_id = datetime.now().astimezone().strftime("%Y%m%dT%H%M%S")
@@ -550,7 +560,7 @@ def main():
             checkpoint, ks, args.lmax, args.tag,
             solver=solver_name, n_uniform=args.n_uniform,
             a_start=args.a_start, bg_sha256=bg_sha,
-            grid_sha256=grid_sha)
+            grid_sha256=grid_sha, config=config)
     except Exception as exc:
         append_run_log(report_path,
                        "Ошибка при восстановлении или чтении checkpoint.",
@@ -565,7 +575,7 @@ def main():
                 other, ks, args.lmax, reuse,
                 solver=solver_name, n_uniform=args.n_uniform,
                 a_start=args.a_start, bg_sha256=bg_sha,
-                grid_sha256=grid_sha)
+                grid_sha256=grid_sha, config=config)
         except Exception as exc:
             append_run_log(report_path,
                            f"Reuse {reuse} отброшен: {exc}")
@@ -624,7 +634,7 @@ def main():
             checkpoint, ks, TH, EH, PH, done, args.lmax, args.tag,
             solver=solver_name, n_uniform=args.n_uniform,
             nfev_tc=nfev_tc, nfev_full=nfev_full,
-            bg_sha256=bg_sha, grid_sha256=grid_sha)
+            bg_sha256=bg_sha, grid_sha256=grid_sha, config=config)
 
     while pending:
         round_failed = set()
@@ -697,6 +707,9 @@ def main():
                             continue
                         round_failed.discard(i)
                         attempts.pop(i, None)
+                        for row in (theta, e_red, phi):
+                            if np.shape(row) != TH[i].shape or not np.isfinite(row).all():
+                                raise ValueError(f"invalid transfer row {i}")
                         TH[i] = theta
                         EH[i] = e_red
                         PH[i] = phi
@@ -798,7 +811,7 @@ def main():
     save_checkpoint(checkpoint, ks, TH, EH, PH, done, args.lmax, args.tag,
                     solver=solver_name, n_uniform=args.n_uniform,
                     nfev_tc=nfev_tc, nfev_full=nfev_full,
-                    bg_sha256=bg_sha, grid_sha256=grid_sha)
+                    bg_sha256=bg_sha, grid_sha256=grid_sha, config=config)
     if not args.no_sync:
         sync_to_phone(checkpoint)
 
@@ -895,8 +908,13 @@ def main():
         with np.load(tail_path) as t:
             tail_ks = np.asarray(t["ks"], dtype=float)
             tail_ph = np.asarray(t["PH"], dtype=float)
-            t_done = (t["done"].astype(bool) if "done" in t.files
-                      else np.ones(len(tail_ks), dtype=bool))
+            t_done = t["done"]
+            if (tail_ks.ndim != 1 or not tail_ks.size or not np.isfinite(tail_ks).all()
+                    or np.any(np.diff(tail_ks) <= 0) or not np.isfinite(tail_ph).all()
+                    or t_done.shape != tail_ks.shape or not np.all(t_done == 1)):
+                raise ValueError(f"invalid lensing tail {tail_path}")
+            if "bg_sha256" not in t or not str(t["bg_sha256"].item()):
+                raise ValueError("tail has no background provenance")
             t_bg = str(t["bg_sha256"].item()) if "bg_sha256" in t.files else ""
             t_lmax = int(t["lmax"]) if "lmax" in t.files else args.lmax
             tail_tag = str(t["tag"].item()) if "tag" in t.files else tail_path.stem

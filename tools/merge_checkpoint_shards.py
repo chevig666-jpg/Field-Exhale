@@ -22,13 +22,13 @@ META = ("ks", "lmax", "tag", "solver", "n_uniform", "a_tc")
 META_OPT = ("a_start", "bg_sha256", "grid_sha256",
             "th_sha256", "proj_sha256", "cmb_sha256",
             "hierarchy_lmax", "hierarchy_factor",
-            "projection", "jac_sparse")
+            "projection", "jac_sparse", "excluded", "physical_bg", "driver_sha256")
 EXTRA = ("PH", "nfev_tc", "nfev_full", "hierarchy_used")
 
 
 def load(path: Path):
     with np.load(path) as d:
-        missing = [key for key in ("TH", "EH", "done", *META)
+        missing = [key for key in ("TH", "EH", "PH", "done", *META)
                    if key not in d.files]
         if missing:
             raise SystemExit(f"{path}: missing keys {missing}")
@@ -37,7 +37,22 @@ def load(path: Path):
             meta[key] = d[key] if key in d.files else np.array(
                 1e-6 if key == "a_start" else "")
         extra = {key: d[key] for key in EXTRA if key in d.files}
-        return meta, d["TH"], d["EH"], d["done"].astype(bool), extra
+        ks, done, th, eh = d["ks"], d["done"], d["TH"], d["EH"]
+        if (ks.ndim != 1 or not ks.size or not np.isfinite(ks).all()
+                or (ks <= 0).any() or (np.diff(ks) <= 0).any()):
+            raise SystemExit(f"{path}: invalid k grid")
+        if done.shape != ks.shape or not np.isin(done, (False, True)).all():
+            raise SystemExit(f"{path}: invalid done mask")
+        done = done.astype(bool)
+        width = int(meta["lmax"]) - 1
+        for key, a in dict(TH=th, EH=eh, **extra).items():
+            transfer = key in ("TH", "EH", "PH")
+            expected = (len(ks), width) if transfer else ks.shape
+            if (width < 1 or a.shape != expected or
+                    (transfer and a.dtype != np.float64) or
+                    not np.isfinite(a[done]).all()):
+                raise SystemExit(f"{path}: invalid {key} shape, dtype or values")
+        return meta, th, eh, done, extra
 
 
 def main():
@@ -72,6 +87,8 @@ def main():
             out_extra = {key: np.zeros_like(val)
                          for key, val in extra.items()}
         else:
+            if set(extra) != set(out_extra):
+                raise SystemExit(f"{path}: different row fields")
             for key in META + META_OPT:
                 if not np.array_equal(base[key], meta[key]):
                     raise SystemExit(
@@ -132,6 +149,9 @@ def main():
                   hierarchy_factor=base["hierarchy_factor"],
                   projection=base["projection"],
                   jac_sparse=base["jac_sparse"])
+    for key in ("excluded", "physical_bg", "driver_sha256"):
+        if base[key].dtype.kind != "U" or base[key].item() != "":
+            arrays[key] = base[key]
     arrays.update(out_extra)
     with tmp.open("wb") as stream:
         np.savez(stream, **arrays)
