@@ -1,4 +1,4 @@
-"""B2. Refine the original DOP853 mesh, including rejected-step bookkeeping.
+"""B2b. Refine the original DOP853 mesh, including rejected-step bookkeeping.
 
 Use the 54 frozen IC1b transfer seeds. The signed defect is transported
 to a common input epoch. No change to physical initial data, RHS or C0.
@@ -25,7 +25,9 @@ HASHES={'c_initial_check.py':'11b57f31cd0dc473e7c1920274217490364234e5d2f7b3dacb
         'c_constraint_transport.py':'990f8723231aa6417892e357b7bccbe1b833989d9da14317371b4076f9108c8b'}
 A0=5e-8
 TAU=1e-6
-REFINEMENT=(1,2,4)
+REFINEMENT=(1,2,4,8)
+ORIGINAL=(1,2,4)
+REFINED=(2,4,8)
 THRESHOLDS={'replay':1e-12,'seed_share':1.,'transport_share':1.,'variation_share':1.,
             'delta_share':.1,'state':1e-5,'field':1e-3,'endpoint':TAU}
 
@@ -142,23 +144,32 @@ def one(dc,r,b,plan):
         delta=abs(a['lhs']-b1['lhs'])/G
         pairs[i+'-'+j]=dict(**compare(a,b1,L),delta_in=delta,delta_share=delta/allowance,
                normalized_change=abs(a['lhs']/a['norm']-b1['lhs']/b1['norm']))
-    tests=dict(replay=replay['d'],seed_share=abs(r['seed']['lhs'])/allowance,
-               transport_share=max(t['transport_share'] for t in tracks.values()),
-               variation_share=max(t['variation_share'] for t in tracks.values()),
-               delta_share=max(t['delta_share'] for t in pairs.values()),
-               state=max(t['d'] for t in pairs.values()),field=max(t['field'] for t in pairs.values()),
-               endpoint=max(t['endpoint']['ham'] for t in tracks.values()))
-    failed=[name for name,lim in THRESHOLDS.items() if not 0<=tests[name]<=lim]
-    return dict(dc=dc,kind=r['kind'],index=r['index'],k_mpc=r['k_mpc'],lmax=L.lmax,
+    def selected(factors):
+        active=[tracks[str(i)] for i in factors]
+        comparisons=[pairs[f'{i}-{j}'] for i,j in combinations(factors,2)]
+        tests=dict(replay=replay['d'],seed_share=abs(r['seed']['lhs'])/allowance,
+               transport_share=max(t['transport_share'] for t in active),
+               variation_share=max(t['variation_share'] for t in active),
+               delta_share=max(t['delta_share'] for t in comparisons),
+               state=max(t['d'] for t in comparisons),field=max(t['field'] for t in comparisons),
+               endpoint=max(t['endpoint']['ham'] for t in active))
+        failed=[name for name,lim in THRESHOLDS.items() if not 0<=tests[name]<=lim]
+        return tests,failed
+    old_tests,old_failed=selected(ORIGINAL)
+    tests,failed=selected(REFINED)
+    return dict(original_mesh=dict(tests=old_tests,failed=old_failed),dc=dc,kind=r['kind'],index=r['index'],k_mpc=r['k_mpc'],lmax=L.lmax,
                 gain=G,allowance=allowance,B0=r['seed']['lhs'],tracks=tracks,
                 replay=replay,pairs=pairs,tests=tests,failed=failed)
 
 
-def run(path,archive,protocol,harness):
+def run(path,archive,protocol,harness,failure):
+    if sha(failure)!='b8a2a707ccfea5672288f6b4f237ac7d158c83604f9e77b9f43e75d4d00dfe6c':
+        raise ValueError('B2 refusal record changed')
+    prior=json.loads(failure.read_text(encoding='utf-8'))['rows'][0]
     verify_files()
     code=sha(Path(__file__))
     if code not in protocol.read_text(encoding='utf-8') or sha(archive)!=ARCHIVE:
-        raise ValueError('B2 code or IC1b mismatch')
+        raise ValueError('B2b code or IC1b mismatch')
     for name,digest in HASHES.items():
         if sha(Path(__file__).with_name(name))!=digest:
             raise ValueError('upstream program changed')
@@ -171,7 +182,8 @@ def run(path,archive,protocol,harness):
     with path.open('x') as out:
         out.write('{"status":"partial"}\n')
     start=monotonic()
-    report=dict(label='B2',status='partial',expected=54,completed=0,
+    report=dict(label='B2b',status='partial',expected=54,completed=0,
+                diagnostic_only=ORIGINAL,accepted_meshes=REFINED,previous_stop=sha(failure),
                 started=datetime.now(timezone.utc).isoformat(),archive=ARCHIVE,
                 code=code,protocol=sha(protocol),harness=sha(harness),source=HASHES,
                 trace_fields=['N','B','S','G','B_over_G'],a0=A0,a1=A_TC,target=TAU,
@@ -185,6 +197,12 @@ def run(path,archive,protocol,harness):
                 raise ValueError('unexpected points')
             for r in rows:
                 result=one(dc,r,b,plan)
+                if not report['rows']:
+                    if (result['original_mesh']['tests']!=prior['tests'] or
+                        result['original_mesh']['failed']!=prior['failed'] or
+                        any(result['tracks'][k]!=v for k,v in prior['tracks'].items()) or
+                        any(result['pairs'][k]!=v for k,v in prior['pairs'].items())):
+                        raise ValueError('B2 failure could not be replicated')
                 report['rows'].append(result)
                 report['completed']+=1
                 save(path,report)
@@ -195,18 +213,23 @@ def run(path,archive,protocol,harness):
                         raise ValueError('first checkpoint failed')
                     print('First checkpoint read back',flush=True)
                 if result['failed']:
-                    raise ValueError('B2 failed '+str(result['failed']))
+                    raise ValueError('B2b failed '+str(result['failed']))
                 print(dc,r['kind'],r['index'],report['completed'],round(monotonic()-start,2),flush=True)
         if report['completed']!=report['expected'] or code!=sha(Path(__file__)):
             raise ValueError('incomplete rows or code changed')
         maxima={name:max(r['tests'][name] for r in report['rows']) for name in THRESHOLDS}
+        original={key:max(r['original_mesh']['tests'][key] for r in report['rows'])
+                  for key in THRESHOLDS}
+        counts={key:sum(key in r['original_mesh']['failed'] for r in report['rows'])
+                for key in THRESHOLDS}
         report.update(status='complete',decision='PASS',maxima=maxima,
+                      original_maxima=original,original_failed_counts=counts,
                       seconds=monotonic()-start,ended=datetime.now(timezone.utc).isoformat())
         save(path,report)
         final=json.loads(path.read_text(encoding='utf-8'))
         if final['maxima']!=maxima or len(final['rows'])!=54:
             raise ValueError('last checkpoint failed')
-        print('B2',report['completed'],maxima,sha(path),flush=True)
+        print('B2b',report['completed'],maxima,sha(path),original,counts,flush=True)
     except BaseException as ex:
         report.update(status='error',decision='STOP',reason=repr(ex))
         save(path,report)
@@ -215,7 +238,7 @@ def run(path,archive,protocol,harness):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
-    for opt in ('out','ic1b','protocol','harness'):
+    for opt in ('out','ic1b','protocol','harness','failure'):
         p.add_argument('--'+opt,type=Path,required=True)
     args=p.parse_args()
-    run(args.out,args.ic1b,args.protocol,args.harness)
+    run(args.out,args.ic1b,args.protocol,args.harness,args.failure)

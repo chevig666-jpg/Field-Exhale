@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.24, 22.12.2026.
+Version 2.25, 22.12.2026.
 
-> **22.12.2026 · §4.11 · IC1b and B1 PASS** Early consistency and the constraint law have been checked. B2 step refinement is open. C0 remains FAIL / STOP (§4.10).
+> **22.12.2026 · §4.11 · B2 FAIL / STOP** The stricter step test stopped. B2b registered. IC1b and B1 passed, C0 remains FAIL / STOP (§4.10).
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.25 — 22.12.2026. B2 failure recorded at its first point. Follow-up on h/2, h/4, h/8 registered in advance (§4.11).
 2.24 — 22.12.2026. B1 tested on 180 synthetic states. Accumulated numerical defect and B2 protocol before results (§4.11).
 2.23 — 22.12.2026. IC1b passed 162/162. Derived an early constraint bound and registered B1 before results (§4.11).
 2.22 — 22.12.2026. IC1 stopped on the uncoupled control. Analysis and IC1b protocol before rerun (§4.11).
@@ -5074,7 +5075,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. C initial conditions (22.12.2026, IC1 FAIL / IC1b and B1 PASS / B2 ⏳)
+### 4.11. C initial conditions (22.12.2026, IC1b and B1 PASS / B2 FAIL / B2b ⏳)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -5211,6 +5212,20 @@ divide every accepted step by 2 and 4. In input units b = 10⁻⁶/(2G_f).
 Require |B₀|, |R_in|, V_in ≤ b and pairwise changes in B_f/G_f ≤ 0.1 b.
 Retain all endpoint, d and field checks in the protocol.
 Use c_step_refine.py on CPU 6, b2.json, tight coupling only.
+
+**B2 FAIL / STOP, 09:01 UTC.** On d5a683c the first point had β = 0,
+k = 10⁻⁵ Mpc⁻¹, 1/54. The h versus h/4 change in B_f/G_f was
+0.1001899164 b against 0.1 b. For h/2 versus h/4 it was 0.0003994273 b.
+V_in ≤ 0.100203 b and |B_f|/S_f ≤ 4.27639·10⁻⁹. This point met the main
+budget and missed the additional margin. The remaining 53 cases were
+untested in B2. SHA-256 of b2.json
+`b8a2a707ccfea5672288f6b4f237ac7d158c83604f9e77b9f43e75d4d00dfe6c`.
+
+**B2b, 09:03 UTC, before results.** [Amendment](../Отчёты-расчётов/amendment_B2_20261222.md),
+SHA-256 `fc77533d7e857d4f8d77b0eadcc2342baf72daa85a065d11d9ec1cb016f8fdcd`. Halve the step. Same criteria and 54 seeds for
+h/2, h/4, h/8. Reproduce the original h, h/2 and h/4 comparisons for
+all modes separately for diagnosis. Retain the B2 failure. Only the
+early transfer interval.
 
 ## 5. What machines already exist
 
@@ -5495,6 +5510,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**22.12.2026 · 2.25.** B2 missed the tenfold margin. A smaller step is being checked against the same criteria.
 
 **22.12.2026 · 2.24.** B1 matched 180/180 predictions. Local step refinement and error budget check now open.
 
