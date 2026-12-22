@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.30, 22.12.2026.
+Version 2.31, 22.12.2026.
 
-> **22.12.2026 · §4.11 · IC-L2 before results** Test ×1000 and examine why the answer changes. The large run remains on hold regardless of outcome. IC-L and C0 remain FAIL / STOP.
+> **22.12.2026 · §4.11 · IC-L2 before results** The ×1000 rules at 0901590 stand. Each external source is linked to its specific contribution. IC-L and C0 remain FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.31 — 22.12.2026. Connected sources to claims in §§4.10–4.11 and specified how to record external material. IC-L2 limits unchanged.
 2.30 — 22.12.2026. Registered the ×1000 criteria, a prediction for the first step and a separate tolerance intervention before the new data (§4.11).
 2.29 — 22.12.2026. Recorded 486 IC-L solutions, the separate error budgets, 35 repeats without dense output and the failure of all three LSODA settings (§4.11).
 2.28 — 22.12.2026. Registered an LSODA test on the same 162 initial states at three tolerance levels before computation (§4.11).
@@ -5401,6 +5402,43 @@ of absolute and relative tolerances under the registered rules. Investigate
 both improvements and deterioration. No result authorises the late stage
 or a new spectral run. Local only, one process, at most four hours.
 
+**Sources and scope, §§4.10–4.11, 22:30 UTC.** Checked 22.12.2026 UTC
+(already 23.12 on the phone), before ×1000. See the [derivation](../Отчёты-расчётов/derivation_C_initial_20261222.md)
+and [IC-L2 protocol](../Отчёты-расчётов/prereg_IC_L2_20261222.md).
+
+- [C.-P. Ma and E. Bertschinger, 1995, Cosmological Perturbation Theory in the Synchronous and Conformal Newtonian Gauges, §7, Eq. (98)](https://arxiv.org/pdf/astro-ph/9506072#page=31).
+  Analytic check for the leading densities, velocities, neutrino shear σν
+  and relation between potentials in the radiation limit,
+  Φ₀ = (1 + 2fν/5)Ψ₀. Our convention has Pν = 2σν and 2C_MB = Z.
+  The choice Z = 3/2, coupling β, finite start date and higher series
+  coefficients are checked separately in this project.
+- [S. Weinberg, 2003, Adiabatic Modes in Cosmology, §II, Eqs. (15)–(18)](https://arxiv.org/pdf/astro-ph/0302326#page=6).
+  The long-wavelength adiabatic mode is selected through a common time
+  shift for all species and the field. The conversion to N = ln a, signs
+  of U and χ, energy exchange check and finite-k expansion are ours.
+- [SciPy, LSODA documentation, rtol and atol](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.LSODA.html).
+  The local scale atolᵢ + rtol |yᵢ| and component-specific atol come
+  from the interface specification. This gives no bound on B at the end.
+- [SciPy 1.18.1, lsoda.c, norm in lines 102–110](https://github.com/scipy/scipy/blob/v1.18.1/scipy/integrate/src/lsoda.c#L102-L110)
+  and [initial step in lines 1711–1762](https://github.com/scipy/scipy/blob/v1.18.1/scipy/integrate/src/lsoda.c#L1711-L1762).
+  Used the weighted component maximum, initial step proposal h* and
+  bounds on tol. The factor 1/√10 for the proposal follows from this
+  formula when both tolerances are divided by ten. The accepted first
+  step may differ.
+- [SciPy 1.18.1, lsoda.c, lines 2172–2180](https://github.com/scipy/scipy/blob/v1.18.1/scipy/integrate/src/lsoda.c#L2172-L2180),
+  [lsoda.py wrapper, lines 140–183](https://github.com/scipy/scipy/blob/v1.18.1/scipy/integrate/_ivp/lsoda.py#L140-L183)
+  and [ODEPACK DLSODA documentation by J. Williams, NQU, MUSED, MCUR](https://jacobwilliams.github.io/odepack/proc/dlsoda.html).
+  Used the single-step interface and the last accepted order iwork[13]
+  and method iwork[18] (1 for Adams, 2 for BDF). iwork[19] refers to the
+  next step. SciPy indices are zero-based.
+
+**Project-specific claims.** [Transport of B](../Отчёты-расчётов/prediction_C_constraint_20261222.md)
+was derived from the project equations after the first failure. The
+values 859.178286 and 852.930213 were computed from the backgrounds.
+The 50/50 split and 0.1 b margin are design choices. Our testable
+hypothesis δ₁ ≈ B(N₀,y″₀) h*²/2 follows from expanding the first-order
+step and using linearity of B in the state. It implies no endpoint pass.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -5684,6 +5722,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**22.12.2026 · 2.31.** Record each external source in the canon with author, title, link, exact location, what was used and what was derived or measured here. Give the software version and the date of the web check.
 
 **22.12.2026 · 2.30.** Establish why the solution changes. Even a full ×1000 PASS cannot reopen the large calculation. Check each trajectory and retain cases that get worse.
 
