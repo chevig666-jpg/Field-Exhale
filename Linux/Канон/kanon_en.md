@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.29, 22.12.2026.
+Version 2.30, 22.12.2026.
 
-> **22.12.2026 · §4.11 · IC-L FAIL / STOP** The direct IC1b starts passed. The endpoint bound failed in 22/162 cases with standard LSODA settings and 4/162 with tolerances tightened by a factor of 100. Spectral C0 remains FAIL / STOP (§4.10).
+> **22.12.2026 · §4.11 · IC-L2 before results** Test ×1000 and examine why the answer changes. The large run remains on hold regardless of outcome. IC-L and C0 remain FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.30 — 22.12.2026. Registered the ×1000 criteria, a prediction for the first step and a separate tolerance intervention before the new data (§4.11).
 2.29 — 22.12.2026. Recorded 486 IC-L solutions, the separate error budgets, 35 repeats without dense output and the failure of all three LSODA settings (§4.11).
 2.28 — 22.12.2026. Registered an LSODA test on the same 162 initial states at three tolerance levels before computation (§4.11).
 2.27 — 22.12.2026. B3 completed on 54 modes. Five meshes, observed orders, forecast errors, independent recount and scope recorded (§4.11).
@@ -5079,7 +5080,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. C initial conditions (22.12.2026, IC1b, B1 and B2b PASS, variable order, IC-L FAIL / STOP)
+### 4.11. C initial conditions (22.12.2026, IC-L FAIL / STOP, IC-L2 registered)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -5375,6 +5376,31 @@ In Linux/Replication the IC1 kit is complemented by Field-Exhale-IC-L-20261222.z
 SHA-256 of the full L1/l1.json
 `f7b75c32964857d0bbcc39638f0a626dcf675ab1f32b2447d68932824ee2350e`.
 
+**IC-L2, 15:02 UTC, before results.** [Preregistration](../Отчёты-расчётов/prereg_IC_L2_20261222.md)
+SHA-256 `d25bebb50783a19961ad906726cde1f509337cbcd4783c31d5e799433089e6ee`.
+Baseline release c0-ic-20261222. Review of the old trace at index 10
+showed the budget exceeded on the second step at ×100. This observation
+comes from the previous table. Calling harness.py with --help ran the
+default 6/6 checks and wrote to /tmp/opencode/run. A separate recorded
+baseline on CPU 6 passed 6/6 as well.
+
+Same 54 modes and three IC1b starts. Original LSODA, rtol 10⁻¹³,
+atol 10⁻¹⁷, up to a_tc only. **H** requires 162/162 with |B_f|/S_f ≤ 10⁻⁶.
+**I** requires H, 162/162 with |B₀|, |R_in| and V_in each ≤ b =
+10⁻⁶/(2G_f), and 486/486 comparisons with d ≤ 10⁻⁵ and field ≤ 10⁻³.
+**J** requires 162/162 comparisons with ×100 satisfying the same d
+and field limits plus |ΔB_f|/G_f ≤ 0.1 b. IC-L2 passes only if I and J
+pass. Any exceedance fails that check. Incomplete results trigger a
+technical stop. Keep all differences against ×1 and ×10. The original
+joint IC-L decision remains FAIL / STOP under every outcome.
+
+After the full table, separately test 18 preselected cases at ten settings.
+Record predictions of h* and K h*² for the first step before seeing results.
+Check step selection, sign, magnitude, cumulative variation and the roles
+of absolute and relative tolerances under the registered rules. Investigate
+both improvements and deterioration. No result authorises the late stage
+or a new spectral run. Local only, one process, at most four hours.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -5658,6 +5684,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**22.12.2026 · 2.30.** Establish why the solution changes. Even a full ×1000 PASS cannot reopen the large calculation. Check each trajectory and retain cases that get worse.
 
 **22.12.2026 · 2.29.** Evolution with the standard solver failed the test. All 35 endpoint exceedances occurred for the 10⁻⁷ start. Keep C0 and later stages on hold pending a new protocol.
 
