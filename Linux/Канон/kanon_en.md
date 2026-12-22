@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.35, 22.12.2026.
+Version 2.36, 22.12.2026.
 
-> **22.12.2026 · §4.11 · Before IC-L3 results** Test two fixed tolerance vectors and the mechanism of error changes. IC-L2 and spectral C0 remain FAIL / STOP.
+> **22.12.2026 · §4.11 · IC-L3 PASS through a_tc** Two component tolerance settings passed their checks. The main accumulation was explained on six known histories. Spectral C0 remains FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.36 — 22.12.2026. W, P and A2 passed within scope. Regressions, cost and limits of the explanation preserved. Four trajectories incurred Jacobian costs (§4.11).
 2.35 — 22.12.2026. Preregistered IC-L3 component weights on 18 known and 144 new cases, a test of the first proposed step and a second-order error estimate (§4.11).
 2.34 — 22.12.2026. Completed ×1000 diagnostics and verified both interrupted records. Separated the first-step forecast from subsequent accumulation. Component weights checked on 18 cases (§4.11).
 2.33 — 22.12.2026. Preserved the second incomplete diagnostic snapshot and verified the 40 common solutions. The 2.30 rules stand (§4.11).
@@ -5085,7 +5086,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. Initial conditions for C (22.12.2026, before IC-L3 results)
+### 4.11. Initial conditions for C (22.12.2026, early IC-L3 PASS, C0 FAIL / STOP)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -5558,6 +5559,53 @@ give the initial proposal h*. D is reconstructed here from RHS calls.
 The internal retry flag is unobserved. The B/G derivation, weights,
 control selection and test criteria are project specific.
 
+**IC-L3 after verification, 23:12 UTC.**
+[Report](../Отчёты-расчётов/report_IC_L3_20261222.md) and
+[summary](../Отчёты-расчётов/IC_L3_summary_20261222.json). Protocol
+2.35 unchanged. The prior archive Field-Exhale-IC-L3-prior-20261222.zip
+was read back, SHA-256
+`3abff338204e476fbd3bd511c6f1dd7eebf1be14f228a225eb4beb28b6bef862`.
+Baseline 6/6, synthetic cases 7/7, readback tests 9/9. One process on
+CPU 6. The final archive Field-Exhale-IC-L3-20261222.zip contains
+the full W, P and A2 results, code and independent checks.
+
+- **W PASS.** Both IC1b levels with the existing rhs_tc and IC-L2
+  weights passed all 162 solves and 486 state and field comparisons
+  each. All 18 controls per level matched except for duration. On the
+  other 144 the peak V/b was 0.0030291 and 0.0007944. Across all 162
+  the maxima were 0.003072 and 0.0007944. For 162 J pairs the maximum
+  normalised B_f change was 0.00192912 against 0.1. Some results
+  worsened relative to scalar tolerances. H rose on 15 and 17 cases,
+  V on 17 and 27. No limit was exceeded. Common errors remain possible.
+- Coefficients of qγ, qν and v_c in B contain 1/r, and Pν enters Ψ
+  with 1/r². For r = k/ℋ₀ < 1 the r and r² factors in absolute
+  tolerances cancel these powers in the initial estimate. At β = 0,
+  main index 7, a₀ = 10⁻⁷, r = 6.20894·10⁻⁷. From scalar ×1000 to
+  scaled1000 the Adams order-two step count dropped from 564 to 3
+  and V/b from 27.7963 to 0.0005151. Physics and backgrounds stayed fixed.
+- **P PASS.** Initial proposal h* confirmed on 18/18, with observed
+  shortening in the same 10 cases. The reconstructed D > 1 threshold
+  classified all 18 correctly. With accepted h₁, the old K h₁² gave
+  the correct δ₁ sign in 18/18, maximum relative error 1.981%. The
+  original accepted-step prediction h₁ = h* remains rejected.
+- **A2 PASS.** 3,888 steps checked. All six primary histories matched
+  the sign of the sum, with Σ∣δ−p∣/Σ∣δ∣ ≤ 0.14604% and sensitivity
+  ≤ 7.029·10⁻⁷. Both small groups also passed. This explains the measured
+  contribution of these steps. Method selection and global convergence
+  order do not follow. W, P and A2 leave IC-L2 and spectral C0 unchanged.
+
+**Cost observation and source, 22.12.2026 UTC.** The
+[SciPy LSODA documentation, jac and lband/uband](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.LSODA.html)
+specifies default finite differencing and the meaning of the bandwidths.
+[SciPy 1.18.1, lsoda.c, lines 289–334](https://github.com/scipy/scipy/blob/v1.18.1/scipy/integrate/src/lsoda.c#L289-L334)
+gives n RHS calls per dense finite-difference Jacobian and
+[lines 354–419](https://github.com/scipy/scipy/blob/v1.18.1/scipy/integrate/src/lsoda.c#L354-L419)
+give min(n, ml + mu + 1) for the banded form. Our counters attribute
+598,407 of 877,464 calls to dense matrices on four trajectories.
+Tail 70 at β = 0, a₀ = 10⁻⁶, scaled1000 required 941 × 522 = 491,202
+of 506,942 calls. Test the dependency structure, accuracy and cost
+before any production changes.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -5841,6 +5889,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**22.12.2026 · 2.36.** All 324 solves and associated comparisons through a_tc passed. The mechanism behind long second-order Adams stretches was reproduced on known trajectories. No inference about spectra. Earlier failures stand and later stages remain closed.
 
 **22.12.2026 · 2.35.** Two levels, 324 solutions, 486 comparisons of state and field per level and 162 across levels. Explanatory tests have independent criteria. Later stages are closed.
 
