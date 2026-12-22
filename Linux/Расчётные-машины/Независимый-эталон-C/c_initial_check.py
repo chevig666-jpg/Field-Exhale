@@ -1,4 +1,4 @@
-"""IC1: local finite-time initial-condition checks. No PH or C_L is computed."""
+"""IC1b: local finite-time initial-condition checks. No PH or C_L is computed."""
 from __future__ import annotations
 
 import argparse
@@ -28,6 +28,8 @@ REPORTS=HERE.parents[1]/'Отчёты-расчётов'
 PROTOCOL='54d83296a6cac53a713a3fe0177c98d8c02d7fa94da2e484228c092641428d0c'
 AMENDMENT='b454f5e5ca99f986fb9703202598e54815eec1062d5fcfa7f0908e4fe3406d1b'
 MANIFEST='83718b8437267cb5a580fdf3303392624f5fa18b9280bbd44bfcb18e26507674'
+RETRY='1229cfd8a5449a08d2274fc3082f2fb9dd372810ba5cf046ecb54f1c3bc65699'
+DIRECT='04a8c428cedee9f9c47b64b2a9107d25663c534d8f34a2001f69c7c15393ebc6'
 SOURCE='bf22c4510307885e50702d0d010d7fec827a55b0930cacc6037332305e4935c4'
 DATES=(1.e-7,1.e-6,1.e-5)
 LABEL=('a7','a6','a5')
@@ -47,6 +49,8 @@ def sha(p):
 def verify_files():
     protocol=REPORTS/'prereg_C_initial_20261222.md'
     inputs=REPORTS/'IC1_inputs_20261222.sha256'
+    if sha(REPORTS/'prereg_IC1b_20261222.md')!=RETRY or sha(HERE/'c_initial_series.py')!=DIRECT:
+        raise ValueError('IC1b protocol or direct solver changed')
     if sha(REPORTS/'amendment_IC1_20261222.md')!=AMENDMENT:
         raise ValueError('first-order amendment changed')
     if sha(protocol)!=PROTOCOL or sha(inputs)!=MANIFEST or gate.fingerprint()!=SOURCE:
@@ -105,9 +109,8 @@ def zero_limit(s):
 def short_seed(k,b,lay):
     """Separate low-order expression at the first AVAILABLE table node.
 
-    Retain pure radiation through (k/Hc)^2, matter to first order at k=0.
-    Mixed terms and the finite-k field response beyond the clock shift
-    are deliberately not borrowed from the high-order construction.
+    IC1b adds mixed matter*r² and pure r⁴ terms to the IC1 seed,
+    independently of the direct series. See prereg_IC1b_20261222.md.
     """
     a=float(b.a[0])
     H=float(b.Hc(math.log(a))); E=H/a
@@ -143,6 +146,53 @@ def short_seed(k,b,lay):
     y[lay.qr]=(4./3.)*r*(U+Nu*r*r)
     y[lay.Pr]=r*r*(S+T*r*r)
     y[lay.G:lay.G+lay.nG]=r*r*S0*np.cumprod(r/(2*np.arange(3,lay.lmax+1)+1))
+    # Two independent low-order coefficient systems in q=r², mu=matter/radiation.
+    # Unknowns: Phi, Psi, S, W_gamma, W_nu, at order mu*q or q² respectively.
+    q=r*r
+    B=rb/(rb+rc)
+    C=P/4
+    d=-2*U0/3
+    dm=(d-4*U1/3)/3
+    L0=S0/7
+    Lm=(3*S1/7+1.5*L0)/4
+    Lq=(3*T/7-4*L0/63)/5
+
+    def coefficients(n,momentum,slip,quadrupole,photon,neutrino):
+        return np.linalg.solve([
+            [n,1.,0.,-2*(1-f),-2*f],
+            [-1.,1.,3*f,0.,0.],
+            [0.,0.,n+2,0.,-8./15],
+            [-1.,-1.,0.,n+1.,0.],
+            [-1.,-1.,0.,0.,n+1.]],
+            [momentum,slip,quadrupole,photon,neutrino])
+
+    Fm,Pm,Tm,Gm,Nm=coefficients(3,
+        F-2*((1-f)*G+f*Nu)+1.5*(B*G+(1-B)*C),
+        3*f*T, 2*T-.6*Lm, 1.5*G+dm/4-.75*B*(F+d/4+G)/(1-f),
+        1.5*Nu+dm/4-S1/2)
+    F4,P4,T4,G4,N4=coefficients(4,0.,0.,-.6*Lq,-G/12,-Nu/12-T/2)
+    Xr=Xd=Hr=Hd=0.
+    if b.dc:
+        c=rc/(rg+rn)
+        Xr=-1.5*b.dc*c
+        Xd=x-Xr
+        A=-U0+2*(P+3*F)
+        Hr=(Xr*A-b.dc*c*(6*P+2.25*(4*F+d)))/12
+        Hd=Xd*A/2
+    phi_add=q*(mu*Fm+q*F4)
+    chi_add=q*(Hr+Hd)
+    wc_add=q*((mu*(Pm+1.5*C)+b.dc*(Hr-Xr*C))/5+b.dc*(Hd-Xd*C)/3+q*P4/6)
+    y[lay.Phi]+=phi_add
+    y[lay.Dg]+=4*phi_add+q*(mu*dm-q*G/3)
+    y[lay.Dr]+=4*phi_add+q*(mu*dm-q*Nu/3)
+    y[lay.Dc]+=3*phi_add+q*(.75*mu*dm-q*C/4)+b.dc*chi_add
+    y[lay.qg]+=(4./3.)*r*q*(mu*Gm+q*G4)
+    y[lay.qr]+=(4./3.)*r*q*(mu*Nm+q*N4)
+    y[lay.vc]+=r*wc_add
+    y[lay.Pr]+=q*q*(mu*Tm+q*T4)
+    y[lay.G]+=r*q*(mu*Lm+q*Lq)
+    y[lay.chi]+=chi_add
+    y[lay.chip]+=q*(3*Hr+Hd)
     return y
 
 
@@ -367,7 +417,7 @@ def run(path,harness):
     with path.open('x') as out:
         out.write('{"status":"partial"}\n')
     started=monotonic()
-    report=dict(status='partial',started=now(),limits=LIMITS,protocol=PROTOCOL,
+    report=dict(status='partial',experiment='IC1b',retry=RETRY,started=now(),limits=LIMITS,protocol=PROTOCOL,
                 amendment=AMENDMENT,manifest=MANIFEST,
                 frozen=SOURCE,order=ORDER,dates=DATES,switch=A_TC,groups={},
                 environment=dict(python=sys.version,numpy=np.__version__,scipy=scipy.__version__,

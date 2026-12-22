@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.21, 22.12.2026.
+Version 2.22, 22.12.2026.
 
-> **22.12.2026 · §4.11 · IC1 ⏳** A separate initial state check is open. The earlier C0 remains FAIL / STOP (§4.10). No new spectra.
+> **22.12.2026 · §4.11 · IC1 FAIL / STOP** Local follow-up IC1b is open. C0 remains FAIL / STOP (§4.10).
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.22 — 22.12.2026. IC1 stopped on the uncoupled control. Analysis and IC1b protocol before rerun (§4.11).
 2.21 — 22.12.2026. Local initial state protocol IC1 (§4.11) before results. C0 remains FAIL.
 2.20 — 22.12.2026. C0 starting time FAIL (§4.10). Digests, independent recount, diagnosis and preservation of the negative result. C1/C2 were not run.
 2.19 — 22.12.2026. Audit, backup repairs, preparation and launch of the C0 starting time check (§4.10). The §4.9 verdict stands.
@@ -5071,7 +5072,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. C initial conditions. Local check IC1 (22.12.2026, ⏳)
+### 4.11. C initial conditions. Local check IC1 (22.12.2026, IC1 FAIL / IC1b ⏳)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -5105,6 +5106,29 @@ Use `c_initial_series.py` and `c_initial_check.py` in `Независимый-э
 Run `taskset -c 6 python3 c_initial_check.py --out PATH/ic1.json` with
 one BLAS thread. Save after each mode. Keep the full JSON, code, log
 and `report_C_initial_20261222.md` on the phone and in /root.
+
+**IC1 stop.** The [derivation](../Отчёты-расчётов/derivation_C_initial_20261222.md)
+has an exceptional first order. Attempt 7c07174 stopped at a singular
+matrix before numerical results, 0/162. The common clock and energy
+constraint give Φ₁ + W_γ₁ = 0. The [amendment](../Отчёты-расчётов/amendment_IC1_20261222.md)
+retains the original momentum equation as an extra check.
+
+At 08:46 UTC the radiation controls passed on 01c0aa6. For δc = 0,
+**IC1 FAIL / STOP**, 81/162. No δc = 0.06 calculation. Three of 108
+constraint checks at the tight coupling switch exceeded 10⁻⁶, reaching
+1.92645·10⁻⁵. All three are transfers from the short seed at tail indices
+20, 38, 70. The peak over the direct series trajectories was 2.142·10⁻⁹.
+For an exact background a³E²(2r²Φ + Δ + 3Q) is conserved. The prediction
+from the short seed residuals matched the three violations within
+5·10⁻¹⁰ after normalization. Partial data only. Original JSON, SHA-256
+`09743e09f1cb625f78508f61d9e07623e5968c53465206e7ea7ca83b506e4562`.
+
+**08:50 UTC, before IC1b results.** [Diagnosis and protocol](../Отчёты-расчётов/prereg_IC1b_20261222.md),
+SHA-256 `1229cfd8a5449a08d2274fc3082f2fb9dd372810ba5cf046ecb54f1c3bc65699`. Include (ρ_m/ρ_r)r² and r⁴ terms
+in the early transfer seed, including the leading field response. Same
+direct series, criteria, coverage and stopping order. Check identity of
+the earlier 81 direct starts. Local only, up to the tight coupling switch.
+Retain both IC1 and C0 failures.
 
 ## 5. What machines already exist
 
@@ -5389,6 +5413,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**22.12.2026 · 2.22.** IC1 stopped at 81 of 162 states. The early transfer seed is under revision. Same criteria.
 
 **22.12.2026 · 2.21.** The local initial state check IC1 is open (§4.11). The 2.20 decision stands.
 
