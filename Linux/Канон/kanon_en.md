@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.26, 22.12.2026.
+Version 2.27, 22.12.2026.
 
-> **22.12.2026 · §4.11 · B2b PASS** Halving the step provided margin on 54 modes. The observed order varies. B3 forecast recorded. C0 remains FAIL / STOP (§4.10).
+> **22.12.2026 · §4.11 · Early evolution checked** Three starts agree up to the tight coupling switch. A constant convergence order was unsupported. C0 remains FAIL / STOP for the spectra (§4.10).
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.27 — 22.12.2026. B3 completed on 54 modes. Five meshes, observed orders, forecast errors, independent recount and scope recorded (§4.11).
 2.26 — 22.12.2026. B2b results, observed orders and h/16 prediction before testing (§4.11).
 2.25 — 22.12.2026. B2 failure recorded at its first point. Follow-up on h/2, h/4, h/8 registered in advance (§4.11).
 2.24 — 22.12.2026. B1 tested on 180 synthetic states. Accumulated numerical defect and B2 protocol before results (§4.11).
@@ -5076,7 +5077,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. C initial conditions (22.12.2026, IC1b, B1 and B2b PASS / order B3 ⏳)
+### 4.11. C initial conditions (22.12.2026, IC1b, B1 and B2b PASS / variable order)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -5263,6 +5264,60 @@ SHA-256 `ec712ce00f8c6122cc4b185a39e98539bda6b7ec7d589aff13fdbcc1a8aeedb4`.
 Using p₂ the predicted maximum changes from h/8 to h/16 in table order
 are 2.51248·10⁻¹⁵, 8.07170·10⁻¹³ and 4.76890·10⁻¹³. Same interval and
 54 seeds, CPU 6, order/next_mesh.py, B3/b3.json. No new spectra.
+
+**B3, 13:54:57 UTC, outcome of §4.11.** The forecast on e3d0ab3
+and Linux/Replication/Field-Exhale-B3-prediction-20261222.zip were
+saved before the h/16 calculation. Completed 54/54 trajectories,
+63,520 substeps. With j the divisor of the accepted adaptive step h,
+E_j is the maximum change between h/j and h/(2j) over all 54 modes,
+p_j = log₂(E_j/E_{2j}). These orders measure successive differences.
+The exact physical solution is unknown.
+
+| Quantity | p₁ on 1,2,4 | p₂ on 2,4,8 | p₄ on 4,8,16 | Measured E₈ | E₈ / forecast from p₂ |
+|---|---:|---:|---:|---:|---:|
+| Constraint B_f/G_f | 7.811585 | 3.342445 | −0.292391 | 3.12102·10⁻¹⁴ | 12.4221 |
+| Early state | 7.811525 | 2.383282 | 0.523819 | 2.92900·10⁻¹² | 3.6287 |
+| Field on IC1 scale | 7.079816 | 1.952255 | 0.063611 | 1.76586·10⁻¹² | 3.7029 |
+
+The median per-mode p₄ was −0.18184 for the constraint, −0.25009
+for the state and 1.55427 for the field. For the constraint and state,
+the difference increased on 31/54 modes each and forecasts underestimated
+43/54. For the field the counts were 15 and 31. The largest E₈ for
+the constraint and state moved to k = 0.3 Mpc⁻¹ at β = 0. Negative p
+indicates a larger successive increment. On h/16, |B_f|/S_f peaked
+at 4.13809·10⁻⁹ against 10⁻⁶. Rounding, background interpolation
+and integration effects have not been separated. There is **no
+established single exponent** for planning the full calculation.
+
+**Operational consequence.** For these backgrounds and early interval
+DOP853 with each accepted step halved met the B2b requirements.
+The 54 trajectories have 3,970 accepted steps on the adaptive mesh,
+and 7,940 on h/2 after building it. Check h/4 and the total variation
+referred to the input. Recalculate G when dates or backgrounds change.
+Step selection and timing for LSODA and post-switch evolution remain
+open. Test production integration separately to a_tc under a new protocol.
+No new C0 run, original code and 0.2% criterion unchanged. No C1, C2,
+A or χ². Retain the 16-shard, 4-hour limit.
+
+[Full report](../Отчёты-расчётов/report_C_initial_20261222.md)
+and [summary](../Отчёты-расчётов/IC1_summary_20261222.json).
+SHA-256 of b3.json
+`2b5be4c9ac38dc4390eec49906b38aef769babf0369aec175f5f158969500e78`.
+Local Field-Exhale-IC1-20261222.zip under Linux/Replication on the phone
+and /root/initial-conditions-20261222/. Extract and run `python3 replay.py`
+to recount. The IC1 and B2 failures, all IC1b vectors and 180 B1 cases
+were reproduced. The original dimensional metric on 756 vectors gave
+a peak difference of 2.501·10⁻¹⁶ in normalized units. 14 integrity and
+boundary tests passed. IC1 and IC1b had no automatic first-snapshot
+readback. Completeness was checked after execution. Automatic readback
+is included from B1 onwards.
+
+**Backups.** [Five NPZ inputs](../Чекпоинт/INDEX.md) matched the data
+and checkpoint copies on the phone and in /root. Restored two background
+copies and 291 historical files using surviving checksums. Verified
+all 549 local NPZ pairs. Field-Exhale-legacy-npz-20261222.zip separately
+preserves 42 historical files and two intermediate products without the
+tail. Historical directories differ. Keep these out of the releases.
 
 ## 5. What machines already exist
 
@@ -5547,6 +5602,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**22.12.2026 · 2.27.** IC1b passed. B2b met the margin on halved steps. A transferable order remains unsupported. Check production LSODA separately. Large runs remain on hold.
 
 **22.12.2026 · 2.26.** The h/2, h/4 and h/8 early transfers met the margin. A single order for planning is unsupported.
 
