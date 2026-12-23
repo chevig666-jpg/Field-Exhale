@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.43, 23.12.2026.
+Version 2.44, 23.12.2026.
 
-> **23.12.2026 · §4.11 · IC-L6** Reproduced all 324 first outputs exactly. The single contribution hypothesis failed. IC-L5 passes only through a_tc. Spectral C0 remains FAIL / STOP.
+> **23.12.2026 · §4.11 · Before IC-S1** Registered identities and negative controls for static analysis of the equations. IC-L5 passes through a_tc. Spectral C0 remains FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.44 — 23.12.2026. Verified seven kits from IC1 to IC-L6. Defined a symbolic comparison of two systems at a single point without integration (§4.11).
 2.43 — 23.12.2026. Reproduced 324 first outputs and verified the decomposition in two ways. The timing explanation alone passed in 2 of 12 groups (§4.11).
 2.42 — 23.12.2026. Defined two separate tests for the first output discrepancy before reading step coefficients (§4.11).
 2.41 — 23.12.2026. F, R and Q passed. The early module ran without prepared states. Measured the difference between the supplied vector and the first output (§4.11).
@@ -5093,7 +5094,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. Initial conditions for C (23.12.2026, origin of the first output)
+### 4.11. Initial conditions for C (23.12.2026, criteria for checking equations at the boundary)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -5797,6 +5798,34 @@ leaves the IC-L5 and C0 decisions unchanged.
 [Report](../Отчёты-расчётов/report_IC_L6_20261223.md)
 and [summary](../Отчёты-расчётов/IC_L6_summary_20261223.json).
 
+**Record verification, 05:36 UTC.** Read back
+Field-Exhale-IC-L6-20261223.zip, SHA-256
+`3f0a7549154f380b03d9600b6271223f76355750e2bf6a96d370cf149866000a`.
+Restored 670 files from seven kits including IC1 and IC-L–IC-L5 in a
+clean directory. All hashes and recomputed tables agreed. All 86 tests
+passed. The original failures are reproducible. Reading copy in
+Linux/Replication/Field-Exhale-IC-L2-L6-20261223.pdf,
+SHA-256 `4cbdeb8d43721f1c071635b8f5d4b597dc48f84fc70d59e5e6eaea2a8a022e85`.
+The chart uses IC-L2, wave 000/main/7, ×1000, a₀ = 10⁻⁷.
+Steps 26 and 1051 crossed distinct limits. The first crossing
+of H over the saved steps was identified after the experiment.
+
+**Before symbolic check IC-S1.** The function solve_k still calls the
+original initial_tc. In state_full_from_tc the additional photon
+variables start at zero. Check what that implies in the equations.
+The manual derivation from reading the code is [registered here](../Отчёты-расчётов/prereg_IC_S1_20261223.md),
+SHA-256 `549c5df13e1593440121260745ce523821545ff94902c0abd4109da2e3f94062`.
+Sources are c_linear_sync.py at 27f2e9c and the B1 definitions in
+2.23–2.24. No new external formulas.
+
+Under exact mapping we expect B and its derivative to agree, with
+[dΦ_W/dN] = −g qγ/(5r) in protocol notation. Check the state mapping A,
+derivative differences D, transport G and the effect on B of arbitrary
+changes to four components V. Every residual must vanish exactly.
+Detect five deliberate errors in copies of the expressions. Identities
+only. No solver call, numerical state or time evolution. This cannot
+establish the size of any spectral effect.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -6080,6 +6109,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**23.12.2026 · 2.44.** Closed IC-L2–IC-L6 with all original rejections intact. IC-S1 checks the algebra of the mapping only. We expect that the projection source may change slope while B stays continuous.
 
 **23.12.2026 · 2.43.** IC-L6 P PASS, T FAIL. Keep the input and the first output separate and count the change in V_out. The measured difference fits the budget. The transition beyond this point remains untested.
 
