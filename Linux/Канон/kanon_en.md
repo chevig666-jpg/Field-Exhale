@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.47, 23.12.2026.
+Version 2.48, 23.12.2026.
 
-> **23.12.2026 · §4.11 · IC-S3** Reproduced all distances with the original rounding. A single time offset was insufficient. Bitwise equality in IC-S2 remains rejected. Spectral C0 remains FAIL / STOP.
+> **23.12.2026 · §4.11 · Outcome** The candidate passed 324 checks through the end of tight coupling. Numerical mapping to the full system remains open. Spectral C0 remains FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.48 — 23.12.2026. Restored eight kits from the phone. Recorded an index, combined report, reproduction commands and scope (§4.11).
 2.47 — 23.12.2026. Reproduced distance differences from summation order and initial offsets. IC-S3 R, K, U, L PASS and Z FAIL. Recorded scope and next steps (§4.11).
 2.46 — 23.12.2026. Recorded D and K PASS, M FAIL for IC-S2. Set tests for the origin and scale of χ discrepancies before counting differences (§4.11).
 2.45 — 23.12.2026. IC-S1 symbolic check passed. Registered IC-S2 geometry tests before building selection masks (§4.11).
@@ -5097,7 +5098,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. Initial conditions for C (23.12.2026, origin of χ differences)
+### 4.11. Initial conditions for C (23.12.2026, results and recovery)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -5937,6 +5938,27 @@ need a separate future protocol. Only then consider a repeat of C0
 under a new tag, with the original 19+8 points and unchanged 0.2% limit.
 This entry does not authorise late evolution, projection, C1, C2 or fitting.
 
+**Verification and recovery, 06:00 UTC.** The [§4.11 index](../Отчёты-расчётов/index_IC_20261223.md)
+lists reports, hashes of eight kits and recovery instructions.
+Index SHA-256
+`ea2f93a3eff652a8a024d442999b342ac3b7e0e38f0e622b65339002c3f30d00`.
+The reading copy in Linux/Replication is
+Field-Exhale-IC-20261223.pdf, SHA-256
+`a824b0c8620cb5de7a2a8fb72d3b8ab008e94181a28c5f9931718be135f85282`.
+The last supplement Field-Exhale-IC-S-20261223.zip, SHA-256
+`0215562430a9e0393155f02de6a0c9e16629e5d3810e7c7ded0862ab70294ff9`,
+includes IC-S1–IC-S3, both reading copies and verify_all.py.
+
+Read all eight ZIP files back from the phone and checked 765 files in
+a clean directory. 05:57:55–05:59:36 UTC, CPU 6. Reproduced tables,
+102 software tests, 93 algebraic checks and negative controls.
+SHA-256 of the full readback log
+`d379a16a82f4a075437265c62f68212ece872d59c721bd42574ca5108d731b65`.
+Exit 0 for the combined verification requires reproducing the failures.
+No new numerical experiment was performed during this verification.
+Production C code and physical inputs remain unchanged. Entry 2.47
+defines the next questions. This local record leaves release 2.29 intact.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -6220,6 +6242,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**23.12.2026 · 2.48.** Confirmed reproducibility of the early candidate on the stated grid. B can remain continuous while the source changes slope. Next check the numerical state mapping. Spectral sensitivity to the start time remains unresolved. C0 FAIL / STOP.
 
 **23.12.2026 · 2.47.** M remains rejected. The discrepancy in χ is at most one floating point spacing at χ_rec. Integer ℓ_max matched across 142 pairs. No spectral effect was measured. Original tables preserved.
 
