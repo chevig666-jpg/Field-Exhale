@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.45, 23.12.2026.
+Version 2.46, 23.12.2026.
 
-> **23.12.2026 · §4.11 · IC-S1** Identities verified. Continuity of B does not guarantee equal source slopes. Coordinate tests defined before IC-S2. Spectral C0 remains FAIL / STOP.
+> **23.12.2026 · §4.11 · IC-S2** Early nodes excluded. Distances χ differed at the bit level in 4 of 6 pairs. IC-S3 criteria registered before decomposition. C0 remains FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.46 — 23.12.2026. Recorded D and K PASS, M FAIL for IC-S2. Set tests for the origin and scale of χ discrepancies before counting differences (§4.11).
 2.45 — 23.12.2026. IC-S1 symbolic check passed. Registered IC-S2 geometry tests before building selection masks (§4.11).
 2.44 — 23.12.2026. Verified seven kits from IC1 to IC-L6. Defined a symbolic comparison of two systems at a single point without integration (§4.11).
 2.43 — 23.12.2026. Reproduced 324 first outputs and verified the decomposition in two ways. The timing explanation alone passed in 2 of 12 groups (§4.11).
@@ -5095,7 +5096,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. Initial conditions for C (23.12.2026, identities and sample selection)
+### 4.11. Initial conditions for C (23.12.2026, coordinate discrepancy)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -5864,6 +5865,36 @@ All cases and four negative controls are required. No perturbation,
 profile or projection calculations. A possible effect through
 subsequent evolution remains open.
 
+**IC-S2, 05:48 UTC.** Protocol 2.45, commit `bc71445`. Read back
+Field-Exhale-IC-S2-prior-20261223.zip from the phone, SHA-256
+`7be1f95d29c6c5d09b0255b76a00911359dfeff29ea5c4e2fab9166cb886b88e`.
+Checked six geometries from 05:45:17 to 05:45:19 UTC. Each has 2500
+requested times and 1178 retained. D 6/6 and K 6/6. The switch a_tc
+is an endpoint of both internal grids, absent from the default request.
+No retained time is at or before a_tc. The transition may affect later
+evolution. The source spline receives none of those early samples directly.
+
+**M FAIL, 2/6.** Retained N, h and χ_rec agree for each background.
+The χ arrays differ at the bit level in all four pairs involving 10⁻⁷.
+The two pairs comparing 10⁻⁵ and 10⁻⁶ use a single table per background
+and agree. Exit code 2. A second program reproduced this outcome. Passed
+7/7 synthetic tests and 24/24 negative controls. [Report](../Отчёты-расчётов/report_IC_S2_20261223.md)
+and [summary](../Отчёты-расчётов/IC_S2_summary_20261223.json).
+Agreement on the overlap in §4.10 covers the listed quantities. Checking
+χ* at one time cannot establish agreement for all χ(N).
+
+**Before IC-S3 decomposition.** [Protocol](../Отчёты-расчётов/prereg_IC_S3_20261223.md),
+SHA-256 `88abdaa2c397fc1ceea50d65120c4a5d7c6bd60c74dfbaf9ef11e5f3265c9512`.
+The 512 earlier nodes and the summation order for η follow cmb11b_bg.py,
+lines 78–80 and 128–134. OR0 follows solver.py, line 85. The hierarchy
+rule follows c_run.py, lines 50–59. The protocol identifies files and
+hashes. Reconstruct η and χ from a and H_phys, storing them before
+comparison R. Separate a single shift Z, accumulated values and the
+effect of spline knots K. Check three scale limits U and the integer
+ℓ_max choice over the full tail L separately. The original eight modes
+per background were checked in IC1. Retain M FAIL regardless of size.
+Leave the backgrounds and physical calculation unchanged.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -6147,6 +6178,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**23.12.2026 · 2.46.** Distance selection excludes early nodes. Retained times agree. Bitwise equality of all distances between original and extended tables failed. Checking χ* alone cannot establish that equality.
 
 **23.12.2026 · 2.45.** The original mapping preserves the constraint and its derivative. The slope of Φ_W generally changes. This holds under the exact equations. IC-S2 is restricted to coordinates from existing tables.
 
