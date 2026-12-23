@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.46, 23.12.2026.
+Version 2.47, 23.12.2026.
 
-> **23.12.2026 · §4.11 · IC-S2** Early nodes excluded. Distances χ differed at the bit level in 4 of 6 pairs. IC-S3 criteria registered before decomposition. C0 remains FAIL / STOP.
+> **23.12.2026 · §4.11 · IC-S3** Reproduced all distances with the original rounding. A single time offset was insufficient. Bitwise equality in IC-S2 remains rejected. Spectral C0 remains FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.47 — 23.12.2026. Reproduced distance differences from summation order and initial offsets. IC-S3 R, K, U, L PASS and Z FAIL. Recorded scope and next steps (§4.11).
 2.46 — 23.12.2026. Recorded D and K PASS, M FAIL for IC-S2. Set tests for the origin and scale of χ discrepancies before counting differences (§4.11).
 2.45 — 23.12.2026. IC-S1 symbolic check passed. Registered IC-S2 geometry tests before building selection masks (§4.11).
 2.44 — 23.12.2026. Verified seven kits from IC1 to IC-L6. Defined a symbolic comparison of two systems at a single point without integration (§4.11).
@@ -5096,7 +5097,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. Initial conditions for C (23.12.2026, coordinate discrepancy)
+### 4.11. Initial conditions for C (23.12.2026, origin of χ differences)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -5895,6 +5896,47 @@ effect of spline knots K. Check three scale limits U and the integer
 per background were checked in IC1. Retain M FAIL regardless of size.
 Leave the backgrounds and physical calculation unchanged.
 
+**IC-S3, 05:54 UTC.** Protocol 2.46, commit `1071878`.
+Read back Field-Exhale-IC-S3-prior-20261223.zip before checking, SHA-256
+`7cf6b25420eff24b3fea88928f0b08c8715cf4012c611bfae81e7d34227b687a`.
+At 05:52:00 UTC reconstructed and stored times and distances from a,
+H_phys and the maximum of g. S3/prediction/locked.json, SHA-256
+`bb527949ac30bfb5676076f2ff69f8f5804cc3cee8ef19c2babe8c494d4cf3b5`.
+Comparison with saved η and χ began at 05:52:17 UTC. This checks
+reproduction of a known algorithm following the IC-S2 failure.
+[Report](../Отчёты-расчётов/report_IC_S3_20261223.md),
+[summary](../Отчёты-расчётов/IC_S3_summary_20261223.json).
+
+**R PASS, Z FAIL, K PASS.** All 22 comparisons matched bitwise,
+including 25,028 tabulated η and 7068 distances on six sets of coordinates.
+The overlap has identical a, H_phys and shared integration increments.
+Rounding during accumulation with different starting sums produces
+a nonconstant difference in η. At β = 0 and 0.06, respectively, 148 and
+432 out of 1178 χ values differ between the extended and original tables.
+Adding the exact offset from the first shared node and rounding left
+10 and 56 discrepancies. Substituting the actual accumulated η on shared
+nodes reproduced all χ values. Including earlier spline knots at these
+values had no effect on any retained distance. This result is specific
+to the samples and order of comparison. Checked all 2356 decompositions
+with exact fractions and passed 9/9 synthetic tests. Exit 2 due to Z.
+
+**U and L PASS.** Both backgrounds have maximum |δχ| = 4.440892098500626·10⁻¹⁶
+H₀⁻¹, one float64 spacing at χ_rec. The largest fraction of the nearest
+interval was ≤ 2.167·10⁻¹¹. At fixed k the product k_max |δχ| was
+≤ 4.992·10⁻¹². Within each background ℓ_max matched between tables on all
+8 previous and 63 other tail modes. These bounds cannot be applied to
+amplitudes, spectra or model error. Both M FAIL and Z FAIL stand.
+
+**Next steps, no run.** Do not manually align η or χ or replace the
+first output. Keep three independent starts. The next question is how
+accurately the numerical state is mapped at a_tc. Before reading new
+values set separate criteria for shared variables, Φ_W, B, one-sided
+derivatives and the first output on each side. Do not require equal
+slopes where IC-S1 predicts a difference. Switch time and grid sensitivity
+need a separate future protocol. Only then consider a repeat of C0
+under a new tag, with the original 19+8 points and unchanged 0.2% limit.
+This entry does not authorise late evolution, projection, C1, C2 or fitting.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -6178,6 +6220,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**23.12.2026 · 2.47.** M remains rejected. The discrepancy in χ is at most one floating point spacing at χ_rec. Integer ℓ_max matched across 142 pairs. No spectral effect was measured. Original tables preserved.
 
 **23.12.2026 · 2.46.** Distance selection excludes early nodes. Retained times agree. Bitwise equality of all distances between original and extended tables failed. Checking χ* alone cannot establish that equality.
 
