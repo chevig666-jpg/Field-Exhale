@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.41, 23.12.2026.
+Version 2.42, 23.12.2026.
 
-> **23.12.2026 · §4.11 · IC-L5 PASS through a_tc** The fresh run reproduced all 4,554,200 output values. The first output differs slightly from the input. Spectral C0 remains FAIL / STOP.
+> **23.12.2026 · §4.11 · Before IC-L6 results** Test the origin of the first output discrepancy. IC-L5 PASS only through a_tc. Spectral C0 remains FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.42 — 23.12.2026. Defined two separate tests for the first output discrepancy before reading step coefficients (§4.11).
 2.41 — 23.12.2026. F, R and Q passed. The early module ran without prepared states. Measured the difference between the supplied vector and the first output (§4.11).
 2.40 — 23.12.2026. Verified saved inputs and both copies of the canon on resuming IC-L5. There were no IC-L5 results before the pause (§4.11).
 2.39 — 22.12.2026. Before the fresh-input test, freeze exact comparisons of initial states, outputs and counters and a separate constraint check on output nodes (§4.11).
@@ -5091,7 +5092,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. Initial conditions for C (23.12.2026, early IC-L5 PASS, C0 FAIL / STOP)
+### 4.11. Initial conditions for C (23.12.2026, first output before IC-L6 results)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -5740,6 +5741,29 @@ The differences and their effect on B were measured here. No individual
 operation can be singled out without further checks. No late-stage
 calls or changes to production code.
 
+**Before IC-L6 step coefficients, 05:22 UTC.** Rechecked all arrays
+from the phone copy of Field-Exhale-IC-L5-20261223.zip, SHA-256
+`cf44e6be2383d3d21d5177a36d0ddaf70b876c10993cdad66d57cc82a5b2c555`.
+[IC-L6 protocol](../Отчёты-расчётов/prereg_IC_L6_20261223.md),
+SHA-256 `a60e8685062b8e169ce57cb3af3dd0bb92e4e796fb7e126e7dae1e208e49f7e3`.
+The IC-L5 discrepancies are known. Test their explanation.
+
+Use the two SciPy 1.18.1 sources in entry 2.41. Output evaluation
+follows ivp.py, lines 659–674. Order, step length h_u, scale h and
+coefficients Z₀ and Z₁ follow lsoda.py, lines 178–213. At order one,
+decompose the discrepancy exactly from stored binary values.
+T = (N₀ − N₁ + h_u) Z₁/h captures the mismatch between stored time
+differences and the step length. C is the coefficient residual when
+returning by h_u. E arises from polynomial evaluation. This is our
+decomposition and does not measure the constraint B itself.
+
+P requires exact reproduction from coefficients for all 324 first
+outputs. Separately T requires Σ∥δ−T∥∞/Σ∥δ∥∞ ≤ 0.2 for each of
+12 groups of background, date and level, and the full set. Dominance
+requires a share of at least 80% as defined in the protocol. Check
+the identity on 78,072 components. One step only. No change to IC-L5
+or transition to the full system.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -6023,6 +6047,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**23.12.2026 · 2.42.** IC-L6 addresses an already observed discrepancy. Exactly one step for each of the 324 inputs. Separate tests for the polynomial and one contribution, with previous thresholds unchanged.
 
 **23.12.2026 · 2.41.** All outputs and counters matched on 324 cases. Implementation verified through a_tc. The comparison cannot detect shared model error and does not open later stages.
 
