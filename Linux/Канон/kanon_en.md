@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.48, 23.12.2026.
+Version 2.49, 23.12.2026.
 
-> **23.12.2026 · §4.11 · Outcome** The candidate passed 324 checks through the end of tight coupling. Numerical mapping to the full system remains open. Spectral C0 remains FAIL / STOP.
+> **23.12.2026 · §4.11 · Outcome** Diagnostics on frozen data separated three early-start mechanisms; at β = 0, noise in `x`, `delta_X` and `Radau`/quintic seams were identified. Treatment has not begun. The candidate is not connected. Spectral C0 remains FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.49 — 23.12.2026. Separated three early-start mechanisms on frozen data. At β = 0, identified noise in the background `x`, its transfer through `delta_X`, and quintic-spline ringing at `Radau` seams. Treatment requires a separate preregistration (§4.11).
 2.48 — 23.12.2026. Restored eight kits from the phone. Recorded an index, combined report, reproduction commands and scope (§4.11).
 2.47 — 23.12.2026. Reproduced distance differences from summation order and initial offsets. IC-S3 R, K, U, L PASS and Z FAIL. Recorded scope and next steps (§4.11).
 2.46 — 23.12.2026. Recorded D and K PASS, M FAIL for IC-S2. Set tests for the origin and scale of χ discrepancies before counting differences (§4.11).
@@ -5959,6 +5960,110 @@ No new numerical experiment was performed during this verification.
 Production C code and physical inputs remain unchanged. Entry 2.47
 defines the next questions. This local record leaves release 2.29 intact.
 
+**Early-start diagnostics, 12:58 UTC.** [Report](../Отчёты-расчётов/диагностика_раннего_старта_20261223.md),
+SHA-256 `2d219bd2a554db78b2693d8d0a3105d9185ee3c87e41f13476b23c0eb8711761`.
+The analysis used only frozen background tables, the IC-L2 and IC-L5
+archives and saved outputs. There are no new integrations, spectra,
+background changes, production-code changes or verdict changes. The
+early-start difficulties separate into three distinct mechanisms; the
+root cause is not singular.
+
+**A. Shared scalar tolerance.** In the 18 rows of `IC-L2/mechanism.json`,
+scalar `base` gives 4 H failures, 6 F and 6 V (`max H = 5.039·10⁻⁶`,
+`max F = 1.181·10²`, `max V/b = 1.187·10²`); `relative` and `absolute`
+remove H but leave 7 and 4 F/V failures; only component weights
+`scaled100/scaled1000` give zeros in all three indicators
+(`max H = 8.641·10⁻¹¹ / 1.038·10⁻¹¹`, `max F = 2.025·10⁻³ / 2.435·10⁻⁴`,
+`max V/b = 3.072·10⁻³ / 5.549·10⁻⁴`). In `scaled100/scaled1000` all
+18 rows use the Adams method (`method = 1`) without BDF; A2 fractions are
+`0.2164 / 0.1185`, A1 `0.3895 / 0.2311`. This mechanism has already
+passed IC-L3 (162/162) and IC-L5/IC-L6 and does not explain the remaining
+cost difference between β = 0 and β = 0.06.
+
+**B. β = 0: noise in `x`, `delta_X` and `Radau` → quintic seams.** The
+frozen tabulated `x` at β = 0 on `a7/a6/a5` is
+`-9.18·10⁻¹⁶ / +2.67·10⁻¹⁵ / -1.64·10⁻¹⁵`, below the background
+`atol = 10⁻¹⁴`; this is numerical noise, not a physical mode. The
+`delta_X` correction in `InitialSeries.mode()` injects it directly into
+the initial `χ/χ′`: at `a7`, `χ = -1.01458·10⁻¹⁵`,
+`χ′ = +1.01469·10⁻¹⁵` against regular
+`-1.9776·10⁻²⁵ / -7.9099·10⁻²⁵`; likewise at `a6` and `a5`. Ratios of
+observed `χ/χ′` differences between `scaled100/scaled1000` equal `1.000`
+in all 54 rows: the differences are tolerance-independent. A full 2D
+transport with the full initial `χ/χ′` and `S = Sx + Sm` along the frozen
+`a7` trajectory reproduces start differences with median `3.8·10⁻⁸`,
+maximum `9.3·10⁻⁷`; absolute errors have medians `1.0·10⁻⁷ / 2.3·10⁻⁶`.
+
+The first part of tabulated `x` (`indices 0…1066`, `N = -16.811…-9.9805`)
+lies on a single cubic polynomial with residual `8.2·10⁻²⁹`: this is
+SciPy 1.18.1 `RadauDenseOutput`, not physical evolution. The first dense
+output seam is `N = -9.952074796684787` (between nodes `-9.952835` and
+`-9.945926`), derivative jumps along `N`: `j0 = 0`, `j1 = -5.868234·10⁻¹⁶`,
+`j2 = -1.029340·10⁻¹³`, `j3 = -7.817581·10⁻¹³`, relative jump of `x′`
+`3.26 %`; later seams have spacing about `0.24104`. The quintic spline
+`CBg` produces ringing at C0 seams: `max|δx| = 3.716·10⁻¹⁹` (`1.68·10⁻⁵`
+of `max|x|`), `max|δx⁽⁴⁾| = 1.013·10⁻⁸`, `max|δx⁽⁵⁾| = 2.921·10⁻⁶`.
+At β = 0 `field_scale = 10⁻⁹` (floor), `atol(χ,χ′) = 10⁻²⁶`, while
+`rtol·|χ| ≈ 10⁻²⁸`; the approximate LTE proxy
+`h^(q+1)|Sx⁽q⁾|/atol` in the seam zone gives `~0.1…27` for `q = 4…6`,
+consistent with observed `h ~ 10⁻³` and orders 4–6; outside the seam
+zone `h ~ 0.02…0.04`, orders 9–11. The proxy is an order-of-magnitude
+estimate, not the exact LSODA error.
+
+Direct consequence: on 8 `main` rows at `a7`, `scaled1000`, β = 0 takes
+`88…110` steps in `[-10.15, -9.80]` (`main/0`: `92` of `323`,
+`nfev = 645`) against `9…25` for β = 0.06 (`main/0`: `9` of `262`,
+`nfev = 527`); at `main/445`, outside the window β = 0.06 takes `436`
+steps against `322`, which outweighs the difference and explains the sign
+reversal at `a7`. The sum of three dates at `scaled1000` over all 162
+solutions: β = 0 — `92,125`, β = 0.06 — `85,211`; at `scaled100`:
+`59,195` against `59,135`. The per-mode reversal starts at `main/1004`
+(`2,666` against `2,891`); on the tail β = 0 is cheaper almost
+everywhere, except the `tail/70/a6` outlier. The zones
+`[-16.15, -15.95)` (initial start-up) and near `[-13.55, -13.35)` occur
+for both backgrounds and do not explain the cost difference.
+
+**C. β = 0.06: finite-wavenumber `delta_X` residual and β terms.** Here
+`x` is physical; `delta_X·a ≈ 2.62·10⁻¹⁴` is constant, `field_scale` on
+`a7/a6/a5` is `5.243·10⁻⁵ / 5.227·10⁻⁴ / 5.069·10⁻³`. At low `k` the
+start difference scales with tolerance (median ratio
+`scaled100/scaled1000` in `χ` — `8.3`, in `χ′` — `9.6`) and enters
+through the β terms `Sdc = -3βOcDc`, `Spsi = -6βOcΨ`. At high `k` and on
+the tail the ratio equals `1.000`: this is the deterministic residual of
+the `delta_X` approximation using leading `k = 0`. A 2D model with
+`S_total` along the `a7` trajectory reproduces it at high `k` and on the
+tail within `~0.3…8 %` (for example, `tail/70`: `Δχ′ = 1.408·10⁻⁸`
+against `1.403·10⁻⁸`); at low `k` its systematic error `~1.5·10⁻¹¹`
+prevents isolating the `~10⁻¹⁴` residual without the full system. At
+`a_tc` for `main/0` at `a7`, `scaled1000`, the β sources are
+`Sdc = +0.03107`, `Spsi = -0.04038` at `χ = -5.313·10⁻³` and
+`χ′ = -4.774·10⁻³`, whereas at β = 0 the field remains at `~10⁻¹⁴`.
+
+**What is not established.** The `000/tail/70/a6` outlier at
+`scaled1000`: `nfev = 27,372`, `njev = nlu = 551`; for `006/tail/70/a6` —
+`nfev = 4,152`, `njev = nlu = 0`. Only 4 of 324 solutions have nonzero
+`njev/nlu`. `fresh.json` does not store the method field, so the BDF
+branch is inferred from `njev/nlu`, not from a saved method; the cause
+of this outlier is not established on frozen data.
+
+**Hypotheses and order of treatment.** H1 (β = 0): a clean background or
+suppression of the noisy `x` mode and consistent handling of `delta_X`
+should return initial `χ/χ′` to the regular series and reduce seam-zone
+steps to the order of 10–25 without violating IC-L3 thresholds. H2: a
+spline without ringing at C0 seams should remove spurious higher
+derivatives and return orders 9–11 and steps `~0.02…0.04`. H3
+(β = 0.06): the next finite-wavenumber correction `delta_X(k)` should
+reduce the high-k and tail residual while preserving the `scaled1000`
+control. Before any new numerical experiment, a separate dated
+preregistration is required with inputs, H/V/Q/F criteria, bands,
+stop/go and rollback; without it, no new experiments are to be run.
+Relaxing integrator tolerances, the `10⁻⁸` threshold and the C0 `0.2 %`
+threshold is forbidden. The `c_tc_candidate.py` candidate is not
+connected; first a separate protocol for exact state transfer at `a_tc`,
+then a separate protocol for switching-time and grid sensitivity. C0
+remains FAIL / STOP; its repeat is possible only under a new tag and
+after confirmed treatment.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -6242,6 +6347,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**23.12.2026 · 2.49.** Early-start difficulties have three distinct mechanisms: a shared scalar tolerance (removed by component weights within the tested scope), noise in `x` with `delta_X` and `Radau`/quintic seams at β = 0, and the finite-wavenumber `delta_X` residual plus β error at β = 0.06. The cause is established and testable but not treated. The candidate is not connected. C0 FAIL / STOP.
 
 **23.12.2026 · 2.48.** Confirmed reproducibility of the early candidate on the stated grid. B can remain continuous while the source changes slope. Next check the numerical state mapping. Spectral sensitivity to the start time remains unresolved. C0 FAIL / STOP.
 
