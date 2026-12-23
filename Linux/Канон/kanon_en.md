@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.44, 23.12.2026.
+Version 2.45, 23.12.2026.
 
-> **23.12.2026 · §4.11 · Before IC-S1** Registered identities and negative controls for static analysis of the equations. IC-L5 passes through a_tc. Spectral C0 remains FAIL / STOP.
+> **23.12.2026 · §4.11 · IC-S1** Identities verified. Continuity of B does not guarantee equal source slopes. Coordinate tests defined before IC-S2. Spectral C0 remains FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.45 — 23.12.2026. IC-S1 symbolic check passed. Registered IC-S2 geometry tests before building selection masks (§4.11).
 2.44 — 23.12.2026. Verified seven kits from IC1 to IC-L6. Defined a symbolic comparison of two systems at a single point without integration (§4.11).
 2.43 — 23.12.2026. Reproduced 324 first outputs and verified the decomposition in two ways. The timing explanation alone passed in 2 of 12 groups (§4.11).
 2.42 — 23.12.2026. Defined two separate tests for the first output discrepancy before reading step coefficients (§4.11).
@@ -5094,7 +5095,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. Initial conditions for C (23.12.2026, criteria for checking equations at the boundary)
+### 4.11. Initial conditions for C (23.12.2026, identities and sample selection)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -5826,6 +5827,43 @@ Detect five deliberate errors in copies of the expressions. Identities
 only. No solver call, numerical state or time evolution. This cannot
 establish the size of any spectral effect.
 
+**IC-S1, 05:42 UTC.** Protocol 2.44, commit `e2f91b8`. Read back
+Field-Exhale-IC-S1-prior-20261223.zip before checking, SHA-256
+`bd5271b8a679bb4487eda42caf4de61a79937be74708b02f748608ec014b535f`.
+Checked source expressions by exact algebra from 05:39:09 to 05:39:18 UTC.
+A 62/62, D 20/20, G 8/8, V 3/3. The counts include assignment checks.
+Detected five separate alterations out of five. No numerical states
+or solver calls. [Derivation and scope](../Отчёты-расчётов/report_IC_S1_20261223.md),
+[residuals](../Отчёты-расчётов/IC_S1_summary_20261223.json).
+
+**Mapping rule.** Here b denotes baryon density in units of E².
+Differentiate on both sides before substituting the same state.
+At Pγ = J = Eℓ = 0, Db = 3Dγ/4 and vb = 3qγ/4, the mapping preserves
+Φ_W, B and Ḃ. Brackets mean right minus left and a dot means d/dN.
+[Ṗγ] = 2r qγ/5, [Ψ̇] = −2g qγ/(5r), [Φ̇_W] = −g qγ/(5r),
+[π̇] = X[Ψ̇]. The field density terms X[π̇] and −X²[Ψ̇] cancel.
+The momentum terms g[q̇γ] and b[v̇b] cancel as well. This change
+in slope is therefore invisible to B.
+
+Both systems with the exact B1 background conserve a³E²B even if B
+is nonzero. Compute G using the endpoints of the relevant interval.
+Changing only Pγ, qγ, Db, vb by s, t, d, w gives
+δB = b d + 3(g t + b w)/r + X²g s/r² and δΦ_W = −g s/(2r²).
+At X = 0 changing only Pγ yields δB = 0 and δΦ_W ≠ 0.
+Check the source, switch time sensitivity and convergence separately.
+The algebra cannot determine the magnitude of spectral error.
+
+**IC-S2 before selection masks.** [Protocol](../Отчёты-расчётов/prereg_IC_S2_20261223.md),
+SHA-256 `4b2c07409d1d5a05bbf8ce9086eb570c967307020cc1d048a8dc8bbbf7671516`.
+The selection of Φ_W values by χ before spline construction follows
+c_project_pp.py, lines 37–47 and 65–74. The protocol identifies the
+other sources in the C0 code and tables. For two backgrounds and
+three starts, check exclusion of all early samples D, endpoints K
+and bitwise equality of selected coordinates per background M.
+All cases and four negative controls are required. No perturbation,
+profile or projection calculations. A possible effect through
+subsequent evolution remains open.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -6109,6 +6147,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**23.12.2026 · 2.45.** The original mapping preserves the constraint and its derivative. The slope of Φ_W generally changes. This holds under the exact equations. IC-S2 is restricted to coordinates from existing tables.
 
 **23.12.2026 · 2.44.** Closed IC-L2–IC-L6 with all original rejections intact. IC-S1 checks the algebra of the mapping only. We expect that the projection source may change slope while B stays continuous.
 
