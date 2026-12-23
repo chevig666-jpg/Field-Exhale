@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.42, 23.12.2026.
+Version 2.43, 23.12.2026.
 
-> **23.12.2026 · §4.11 · Before IC-L6 results** Test the origin of the first output discrepancy. IC-L5 PASS only through a_tc. Spectral C0 remains FAIL / STOP.
+> **23.12.2026 · §4.11 · IC-L6** Reproduced all 324 first outputs exactly. The single contribution hypothesis failed. IC-L5 passes only through a_tc. Spectral C0 remains FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.43 — 23.12.2026. Reproduced 324 first outputs and verified the decomposition in two ways. The timing explanation alone passed in 2 of 12 groups (§4.11).
 2.42 — 23.12.2026. Defined two separate tests for the first output discrepancy before reading step coefficients (§4.11).
 2.41 — 23.12.2026. F, R and Q passed. The early module ran without prepared states. Measured the difference between the supplied vector and the first output (§4.11).
 2.40 — 23.12.2026. Verified saved inputs and both copies of the canon on resuming IC-L5. There were no IC-L5 results before the pause (§4.11).
@@ -5092,7 +5093,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. Initial conditions for C (23.12.2026, first output before IC-L6 results)
+### 4.11. Initial conditions for C (23.12.2026, origin of the first output)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -5764,6 +5765,38 @@ requires a share of at least 80% as defined in the protocol. Check
 the identity on 78,072 components. One step only. No change to IC-L5
 or transition to the full system.
 
+**IC-L6 outcome, 05:29 UTC.** Protocol 2.42, commit `9c02974`.
+Read back Field-Exhale-IC-L6-prior-20261223.zip from the phone before
+obtaining step coefficients, SHA-256
+`531aeac6ce7d5451a85810695d88748d1c1597f6aed7af23c1ffc0d23a17e619`.
+From 05:23:50 to 05:23:53 UTC, took a single step on each of the
+324 inputs. SHA-256 of L6/first.json
+`256a8f2d00e56260e2e558372f20d74c5cd4e8fa58c47a6052aeedadad6cfdb7`.
+Exit code 2 was specified for rejection of either hypothesis.
+
+**P passed.** In all 324 cases the order-one polynomial evaluated from
+stored coefficients exactly reproduced the first IC-L5 output.
+28,995 out of 78,072 components differ from the input. The identity
+δ = T + C + E was checked on every component using exact fractions,
+then by a second program using a common integer scale. Project checks
+6/6, rule tests 8/8 and readback tests 7/7. Entries 2.41–2.42 identify
+the sources for the output and coefficients. The decomposition and
+tests are ours.
+
+**T rejected.** Using only the mismatch between time differences and
+the step gives a relative error of 35.5804% in explaining δ. Only 2 of
+12 groups met the 20% limit. Shares of summed norms over all inputs
+were 53.91% for T, 26.30% for C and 19.79% for E. No group had a
+contribution with a share of at least 80%. These percentages describe
+the explanation of a small first output discrepancy. They do not
+measure the accuracy of the physical solution.
+
+Store the original input separately. Include the transition to the
+first output in V_out and retain the output as returned. Rejecting T
+leaves the IC-L5 and C0 decisions unchanged.
+[Report](../Отчёты-расчётов/report_IC_L6_20261223.md)
+and [summary](../Отчёты-расчётов/IC_L6_summary_20261223.json).
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -6047,6 +6080,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**23.12.2026 · 2.43.** IC-L6 P PASS, T FAIL. Keep the input and the first output separate and count the change in V_out. The measured difference fits the budget. The transition beyond this point remains untested.
 
 **23.12.2026 · 2.42.** IC-L6 addresses an already observed discrepancy. Exactly one step for each of the 324 inputs. Separate tests for the polynomial and one contribution, with previous thresholds unchanged.
 
