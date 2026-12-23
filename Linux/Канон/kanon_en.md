@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.40, 23.12.2026.
+Version 2.41, 23.12.2026.
 
-> **23.12.2026 · §4.11 · Before IC-L5 results** Fresh-input test resumed after a pause. The 2.39 criteria stand. Later stages are closed and spectral C0 remains FAIL / STOP.
+> **23.12.2026 · §4.11 · IC-L5 PASS through a_tc** The fresh run reproduced all 4,554,200 output values. The first output differs slightly from the input. Spectral C0 remains FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.41 — 23.12.2026. F, R and Q passed. The early module ran without prepared states. Measured the difference between the supplied vector and the first output (§4.11).
 2.40 — 23.12.2026. Verified saved inputs and both copies of the canon on resuming IC-L5. There were no IC-L5 results before the pause (§4.11).
 2.39 — 22.12.2026. Before the fresh-input test, freeze exact comparisons of initial states, outputs and counters and a separate constraint check on output nodes (§4.11).
 2.38 — 22.12.2026. Band checked on 270 matrices and 324 solves. RHS calls reduced by 66.30%. The prediction missed by 313 calls (§4.11).
@@ -5090,7 +5091,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. Initial conditions for C (23.12.2026, IC-L5 resumed before results)
+### 4.11. Initial conditions for C (23.12.2026, early IC-L5 PASS, C0 FAIL / STOP)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -5702,6 +5703,43 @@ the IC-L2 start at 22:33:56 and the pause. Charge one full hour to the
 budget, allowing up to three hours after resuming. One local process,
 zero GitHub jobs.
 
+**IC-L5 result after verification, 05:20 UTC.**
+[Report](../Отчёты-расчётов/report_IC_L5_20261223.md) and
+[values](../Отчёты-расчётов/IC_L5_summary_20261223.json).
+The prior archive Field-Exhale-IC-L5-prior-20261223.zip with SHA-256
+`dcb27f1f55aa16f9a3b1761967ac19c95a6ae821bcb608ac162e8f7988f9b7b0`
+was read back from the phone before launch. Baseline repeated 6/6,
+synthetic checks 8/8, checks on altered copies 9/9. Counters were
+converted to Python integers for JSON storage. The 2.39 inputs and
+thresholds were retained. Field-Exhale-IC-L5-20261223.zip includes
+L5/c_tc_candidate.py, verification code, logs and all output arrays.
+
+- **F PASS.** A separate directory contained four programs, four
+  background tables, two grids and their checksums. Built 324 solutions
+  from IC1b, IC-L3 weights and the IC-L4 band. Comparison states were
+  read only after the clean result closed. All inputs and grids matched.
+- **R PASS.** A separate process reproduced the IC-L4 records exactly
+  except for duration. All 324 float64 arrays were byte-identical and
+  all counters matched. Checked 4,554,200 values at 18,900 output nodes.
+- **Q PASS.** At output nodes H ≤ 8.867·10⁻¹¹ and V_out/b ≤ 0.00212105
+  against limits of 10⁻⁶ and 1. A separate raw-array audit gave the
+  same decisions, with differences in V_out/b ≤ 2.824·10⁻¹⁴. The
+  separate sum over accepted IC-L4 steps remains ≤ 0.003072 b.
+- The initial output differed from the true input on 324/324 paths,
+  affecting 28,995 out of 78,072 components. The maximum difference
+  was 1.954·10⁻¹⁴ at β = 0, tail 70, a₀ = 10⁻⁵. The largest initial
+  charge was 9.161·10⁻⁶ of b at β = 0, main 296, a₀ = 10⁻⁷.
+  Both were at scaled1000. No values were replaced.
+
+**Source, 23.12.2026 UTC.** Rechecked [SciPy 1.18.1, ivp.py,
+lines 659–674](https://github.com/scipy/scipy/blob/v1.18.1/scipy/integrate/_ivp/ivp.py#L659-L674)
+for the rule of returning t_eval nodes by step interpolation.
+[SciPy 1.18.1, lsoda.py, lines 178–213](https://github.com/scipy/scipy/blob/v1.18.1/scipy/integrate/_ivp/lsoda.py#L178-L213)
+gives the order, scale, coefficient array and polynomial evaluation.
+The differences and their effect on B were measured here. No individual
+operation can be singled out without further checks. No late-stage
+calls or changes to production code.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -5985,6 +6023,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**23.12.2026 · 2.41.** All outputs and counters matched on 324 cases. Implementation verified through a_tc. The comparison cannot detect shared model error and does not open later stages.
 
 **23.12.2026 · 2.40.** IC-L5 rules retained after the pause. Compare all early outputs. No later evolution or spectra.
 
