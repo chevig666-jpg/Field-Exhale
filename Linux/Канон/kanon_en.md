@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.39, 22.12.2026.
+Version 2.40, 23.12.2026.
 
-> **22.12.2026 · §4.11 · Before IC-L5 results** Check the path from fresh initialisation to every output node. The transition to the full system is closed. Spectral C0 remains FAIL / STOP.
+> **23.12.2026 · §4.11 · Before IC-L5 results** Fresh-input test resumed after a pause. The 2.39 criteria stand. Later stages are closed and spectral C0 remains FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.40 — 23.12.2026. Verified saved inputs and both copies of the canon on resuming IC-L5. There were no IC-L5 results before the pause (§4.11).
 2.39 — 22.12.2026. Before the fresh-input test, freeze exact comparisons of initial states, outputs and counters and a separate constraint check on output nodes (§4.11).
 2.38 — 22.12.2026. Band checked on 270 matrices and 324 solves. RHS calls reduced by 66.30%. The prediction missed by 313 calls (§4.11).
 2.37 — 22.12.2026. Before the banded test, specified structure and accuracy checks, cost predictions and a separate exact replay test (§4.11).
@@ -5089,7 +5090,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. Initial conditions for C (22.12.2026, before IC-L5 results)
+### 4.11. Initial conditions for C (23.12.2026, IC-L5 resumed before results)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -5689,6 +5690,18 @@ show interpolation at requested nodes even without storing a continuous
 solution over the interval. Full-grid agreement and the V_out test are
 project requirements. They do not guarantee accuracy between nodes.
 
+**Resumed at 05:14 UTC, before IC-L5.** Work paused after preparing the
+code on 22.12.2026 at 23:28 UTC. The next request arrived on 23.12.2026
+at 05:12 UTC. No computations were launched in the interval.
+Verified all five checksum lists from IC1 through IC-L4. Read back both
+2.39 editions, the [IC-L5 protocol](../Отчёты-расчётов/prereg_IC_L5_20261222.md)
+and the IC-L4 archive from the phone. Hashes matched /root. Retain the
+2.39 rules and their original date, recording actual times for results.
+The work limit remains four hours. Less than one hour elapsed between
+the IC-L2 start at 22:33:56 and the pause. Charge one full hour to the
+budget, allowing up to three hours after resuming. One local process,
+zero GitHub jobs.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -5972,6 +5985,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**23.12.2026 · 2.40.** IC-L5 rules retained after the pause. Compare all early outputs. No later evolution or spectra.
 
 **22.12.2026 · 2.39.** A separate early module must reproduce 324 solutions without reading prepared states. Recreate IC-L4 outputs in a separate process for comparison. Leave production code and future stages untouched.
 
