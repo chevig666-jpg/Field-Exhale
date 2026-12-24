@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.49, 23.12.2026.
+Version 2.50, 24.12.2026.
 
-> **23.12.2026 · §4.11 · Outcome** Diagnostics on frozen data separated three early-start mechanisms; at β = 0, noise in `x`, `delta_X` and `Radau`/quintic seams were identified. Treatment has not begun. The candidate is not connected. Spectral C0 remains FAIL / STOP.
+> **24.12.2026 · §4.11 · Outcome** Three separate dated preregistrations were recorded: early-start treatment T1–T3, exact state transfer at `a_tc`, and sensitivity to the switching time and grid. No new calculations were run. Treatment has not begun. The candidate is not connected. Spectral C0 remains FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.50 — 24.12.2026. Recorded three separate dated preregistrations: T1–T3 (clean background and `delta_X` at β = 0, spline without ringing at seams, finite-wavenumber correction at β = 0,06), exact state transfer at `a_tc`, and sensitivity to the switching time and grid. No new calculations and no change of verdicts (§4.11).
 2.49 — 23.12.2026. Separated three early-start mechanisms on frozen data. At β = 0, identified noise in the background `x`, its transfer through `delta_X`, and quintic-spline ringing at `Radau` seams. Treatment requires a separate preregistration (§4.11).
 2.48 — 23.12.2026. Restored eight kits from the phone. Recorded an index, combined report, reproduction commands and scope (§4.11).
 2.47 — 23.12.2026. Reproduced distance differences from summation order and initial offsets. IC-S3 R, K, U, L PASS and Z FAIL. Recorded scope and next steps (§4.11).
@@ -6064,6 +6065,63 @@ then a separate protocol for switching-time and grid sensitivity. C0
 remains FAIL / STOP; its repeat is possible only under a new tag and
 after confirmed treatment.
 
+**Three preregistrations, 24.12.2026, 05:06 UTC.** No new numerical
+experiments were run; only rules before numbers were recorded. All inputs
+are frozen, SHA-256 checksums are listed in each file; integrator
+tolerances, the H threshold `10⁻⁶`, the `F,V,Q ≤ 1` thresholds and the C0
+`0.2 %` threshold are not relaxed; calibration to our `PH` or spectra is
+forbidden; for any future CAMB comparisons
+`f_b = |ΣΔC_CAMB| / Σ|ΔC_CAMB|` applies by band with the
+`input-sensitive` label when `f_b < 0.2`, and a chain verdict is allowed
+only with fixed inputs; A and C are not independent.
+
+- [T1–T3](../Отчёты-расчётов/prereg_T_ранний_старт_20261224.md), SHA-256
+  `1f0dbfbc6616283688b93a5b70e5e982f8fad9e902c25804244ace9824713348`.
+  T1 (β = 0): a separate clean early background in a new module with the
+  same equations but `Radau` `rtol = 10⁻¹¹`, `atol = [10⁻¹⁴, 10⁻²⁶, 10⁻¹⁴]`
+  for `(u, x, ln rc)`, without changing `solver.py` or the frozen tables;
+  consistent handling of `delta_X`, H/F/V checks, cleanliness
+  `|delta_X|, |delta_Xp| ≤ 10⁻²⁰`, and seam-window steps ≤ 25. T2: exact
+  replacement of `_split_spline`/`CBg` by `PchipInterpolator` for
+  `Hc, rc, u, x` while keeping the other fields, with mandatory
+  non-regression at β = 0.06; checks of ringing, steps, H/F/V/Q. T3
+  (β = 0.06): separate finite-wavenumber response to the decaying part
+  of the background by double integration on `[a_min, a_i]` on the
+  regular and tabular backgrounds instead of `delta_X·U`; control of the
+  `k → 0` limit, H/F/V/Q, and reduction of the start spread at high `k`
+  and on the tail. The T1, T2 and T3 verdicts are not mixed; any
+  violation gives FAIL / STOP and rollback to the frozen state.
+- [IC-transfer](../Отчёты-расчётов/prereg_IC_transfer_20261224.md), SHA-256
+  `e7a178a1e513b1bbcb103d49fb41e9f99cefc1db118a3a9d772e916b4c437f72`.
+  For 324 solutions (both β, 27 waves, three dates, two levels) the test
+  checks `state_full_from_tc(s1.y[:,-1])`, common variables, `Φ_W`, `B`,
+  `Ḃ`, `eval_tc = {N0} ∪ … ∪ {Ntc}`, `eval_full = {Ntc} ∪ … ∪ {0}`, the
+  first outputs from each side and one-sided derivatives. Equality of
+  slopes is not required where IC-S1 gives a jump; for jump components
+  the IC-S1 formula is checked, in particular
+  `[Φ̇_W] = −g qγ/(5r)`. It is taken into account that `Epoch.read`
+  accepts `a ≤ 10⁻⁵`, and that `fresh.json` has no traces, method or
+  full stage; `solve_tc` uses `LSODA`, `dense_output = False`,
+  `lband = uband = 10`, the permutation `idx[:7], idx[-3:], idx[7:-3]`,
+  `TCOutput` and a grid with `N0` and `Ntc`. Any violation gives
+  FAIL / STOP.
+- [IC-sensitivity](../Отчёты-расчётов/prereg_IC_sensitivity_20261224.md),
+  SHA-256
+  `7b5fcdf40b7ef393bbc85ec16b053a292d06a4443f7f3a2d035cea8d7353c2a6`.
+  Separately from T1–T3 and the new C0 it checks the variants
+  `a_tc ∈ {1/50001, 1/20001, 1/10001, 1/5001}` and
+  `nrec ∈ {1100, 2200, 4400}` with fixed inputs and `scaled1000`;
+  `low/mid/high` bands in `k`, the `δ_band ≤ 10⁻³` threshold for
+  `stable`, and the requirements `H ≤ 10⁻⁶` and `V_out/b ≤ 1`. Spectra
+  and CAMB are not computed; the `f_b` rule is specified for future
+  comparisons. A sensitive band or an H/V/Q violation gives FAIL / STOP
+  and forbids a chain verdict until the inputs are fixed.
+
+The order is unchanged: first treatment T1–T3 and the separate transfer
+protocol, then the sensitivity protocol; repeating C0 and connecting
+`c_tc_candidate.py` are possible only under a new tag and after confirmed
+passage. C0 remains FAIL / STOP.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -6347,6 +6405,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**24.12.2026 · 2.50.** Three separate dated preregistrations were recorded: T1–T3 (clean background and `delta_X`, spline without ringing, finite-wavenumber correction), exact state transfer at `a_tc`, and sensitivity to the switching time and grid. No new numerical experiments were run; treatment has not begun. The candidate is not connected. C0 FAIL / STOP.
 
 **23.12.2026 · 2.49.** Early-start difficulties have three distinct mechanisms: a shared scalar tolerance (removed by component weights within the tested scope), noise in `x` with `delta_X` and `Radau`/quintic seams at β = 0, and the finite-wavenumber `delta_X` residual plus β error at β = 0.06. The cause is established and testable but not treated. The candidate is not connected. C0 FAIL / STOP.
 
