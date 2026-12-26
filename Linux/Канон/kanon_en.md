@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.56, 26.12.2026.
+Version 2.57, 26.12.2026.
 
-> **26.12.2026 · §4.11 · Initial precision** Conditional bounds on U,S errors at k→0. On the primary a6 interval the sufficient and necessary radii differ by only about 1.2·10⁻²². The spline test is separate. T1–T3 and C0 remain FAIL / STOP.
+> **26.12.2026 · §4.11 · Result** The exact adiabatic substitution fails on a subinterval of each of the five tabulated spline intervals. All 20 U,S budget classifications stand. The actual initial error remains unknown. T1–T3 and C0 remain FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.57 — 26.12.2026. Checked interpolation consistency on five intervals, separated exact equality from input uncertainty, and restored the archive from the phone.
 2.56 — 26.12.2026. Derived input error bounds for U,S and registered the derivative test between knots.
 2.55 — 26.12.2026. Registered the test for the contribution of initial U,S errors to χ, π and Dc.
 2.54 — 26.12.2026. Recorded the T3 boundary requirements, representability, the π discrepancy, report index and recovery of T-20261224 from the phone.
@@ -5106,7 +5107,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. C initial conditions (26.12.2026, initial error bounds)
+### 4.11. C initial conditions (26.12.2026, input precision and background consistency)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -6304,6 +6305,45 @@ test compatibility of the exact adiabatic state with the interpolated
 equations. Initial conditions, T archive and working solvers frozen.
 Sources are IC1, T3 and project code. No new external sources.
 
+**26.12.2026, 09:32 UTC. Results between knots.**
+[Proof and numerical bounds](../Отчёты-расчётов/report_T_consistency_20261226.md),
+SHA-256 `4a46cdf5f1f4bc0f3b789745eac3d2c66a50f10d9cd74e1ff0ea74360734b414`.
+Write H=ℋ. For exact quintic splines with the coefficients from CBg,
+let εH=1−Ḣ/H and obtain εd from densities and X². In the adiabatic
+substitution with common U as k→0 the momentum and dark matter velocity
+equations give `d(Φ+U)/dN=(εd−εH)U`. Strict bounds on εH−εd exclude zero
+at all five right endpoints. Constant Z=Φ+U would then require U≡0
+on an open subinterval, hence Ψ≡0 and 3fJS≡Z, yet the derivative of
+3fJS would be −2Z. This is impossible for Z=3/2. This statement concerns
+the exact substitution on these specific interpolants. The size of the
+full T3 error does not follow.
+
+For the reduced U,S system the derivative discrepancy widens the 2.56
+bounds by factors exp(±2D), where D bounds the integral of |εH−εd| over N.
+The stored and continuous endpoints were accounted for separately.
+D<7.079·10⁻¹² in every case and D<1.931·10⁻¹⁸ on primary a6.
+Checked 1805 span instances and 5415 sample points across five overlapping
+intervals. Zero of 20 decisions changed. On primary a6 the worst direction
+at 2⁻⁵³ uses less than 94% of the half allocated to the input. At 2⁻⁵²
+it uses over 187%. These are illustrative radii and cover the initial
+error on one side. Background history, the actual U,S choice, time
+integration error, and representation of the difference are separate.
+Full stage transfer is unverified.
+
+Both the phone and working directory hold the following in `Linux/Replication/`.
+`Field-Exhale-T-memory-20261226.pdf`, 24,762 bytes, SHA-256
+`cc1caacc2d0cfab089b2da408a0d3e975c1a15400bb1032e6f75c107ee09183d`
+and `Field-Exhale-T-memory-20261226.zip`, 2,265,586 bytes, SHA-256
+`be8c1918ddb54b1a4051224db62c95b415d550174eb969b491da9e3c166529c6`.
+The 67-file manifest has SHA-256
+`e6d30a3f36402c9a63267eddf3e4cddb6cbf3912f1812c4494d6ca92a1caacfd`.
+Both files were read back from the phone. The returned T-20261224 and
+T-memory archives reproduced both inputs and all seven result files
+byte for byte. See START-HERE.md. Snapshots inside go through 2.56.
+This record pins the archive externally. Sources are IC1, project code,
+T3 and our derivation. No new external sources, solver changes, integrations
+or GitHub jobs in 2.55–2.57.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -6587,6 +6627,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**26.12.2026 · 2.57.** Dark matter density limits the primary a6 case. At the illustrative radius 2⁻⁵³ the U,S input budget holds in every direction. At 2⁻⁵² there is an unsafe direction. The result covers one error contribution. Matching one mode on two backgrounds and independently checking the small difference are needed before proceeding. The full run stays closed.
 
 **26.12.2026 · 2.56.** Dc is limiting in all ten records. The guarantee covers only the contribution of the initial error on one side at the registered budget fraction. The mode and the transfer remain unverified.
 
