@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.58, 26.12.2026.
+Version 2.59, 26.12.2026.
 
-> **26.12.2026 · §4.11 · IC-Z1 preregistration** One history through three dates as k→0. Compare three matching conventions and independently check direct evolution of the difference. T1–T3 and C0 remain FAIL / STOP.
+> **26.12.2026 · §4.11 · IC-Z1** Two numerical methods agree. The three initial conventions give incompatible Dc corrections at a7 and a6. The sign change at a5 is under separate study. T1–T3 and C0 remain FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.59 — 26.12.2026. Direct IC-Z1 calculation, failed sensitivity check and protocol to examine the sign change.
 2.58 — 26.12.2026. Registered the IC-Z1 equations, two methods and boundary sensitivity rules before new values.
 2.57 — 26.12.2026. Checked interpolation consistency on five intervals, separated exact equality from input uncertainty, and restored the archive from the phone.
 2.56 — 26.12.2026. Derived input error bounds for U,S and registered the derivative test between knots.
@@ -5108,7 +5109,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. C initial conditions (26.12.2026, before IC-Z1 results)
+### 4.11. C initial conditions (26.12.2026, IC-Z1 and the sign question)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -6369,6 +6370,34 @@ for neutrino moment normalization. The coupled expressions, matching
 choices and difference test are internal. These papers do not prescribe
 which matching to impose on these two backgrounds.
 
+**26.12.2026, 10:08 UTC. IC-Z1-20261226, after first readback.**
+[Results and technical stops](../Отчёты-расчётов/report_IC_Z1_20261226.md),
+SHA-256 `850608159d06501846735962d8dbf44e3f29935f3e83180961faf9b93d9d990e`.
+At k→0 and β=0.06, integrated the difference directly and independently
+checked it against full states at high precision. All 101,640 comparisons
+of refinements and methods over 847 points agreed within 10⁻²², worst
+<2.521·10⁻³³. Normalized B for A,B,C <1.186·10⁻¹³. Four technical stops
+were preserved. Repairs concerned a missing dependency, input construction,
+symbol substitution and rounding in a reversible change of units. Thresholds
+were unchanged.
+
+Anchoring the regular side once at a*=5·10⁻⁸ gave a spread of the Dc correction
+across A,B,C of 43.1765 b at a7, 4.89499 b at a6 and 0.065288 b at a5.
+The scale b=10⁻⁶|p|/2 comes from T3. The physical accuracy is unknown.
+The first two values exceed 4. No common target can place all three within
+the full 2b tolerance on those dates. The other seven rows pass the spread
+test only. No winner among A,B,C.
+
+At a5 for A the initial contribution is +7.98884·10⁻¹¹, the accumulated
+background response −2.12903·10⁻¹⁰ and the total −1.33015·10⁻¹⁰.
+The old pDc≈+7.02433·10⁻¹¹ and new w follow different prescriptions.
+[Sign protocol](../Отчёты-расчётов/prereg_IC_Z1_sign_20261226.md),
+SHA-256 `eefa9b18cb3bc6f28aae5b6c7435a2b72d3d39dadf1037bc521531bb52a7e981`.
+The sign is known. Before further computation test its persistence on
+a consistent background from the same initial φ,X,ρc and assess the metric
+contribution by two decompositions. Sources as in 2.58. No finite k,
+late stage or spectra.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -6652,6 +6681,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**26.12.2026 · 2.59.** At a7 and a6 even the full previous Dc tolerance about a common target cannot cover all three initial conventions. Convergence alone cannot select a physical prehistory.
 
 **26.12.2026 · 2.58.** Common Z does not determine U and S at one finite epoch. Test matching the metric, scaled variables and moment coefficients separately. The physical prehistory remains open.
 
