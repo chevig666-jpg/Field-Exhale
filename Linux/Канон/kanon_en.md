@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.52, 26.12.2026.
+Version 2.53, 26.12.2026.
 
-> **26.12.2026 · §4.11 · Outcome** All 162 T1 trajectories met accuracy requirements. Eighteen failed the step rule. T2 and T3 stopped at preliminary checks. All three are FAIL / STOP. Full transfer remains open. C0 FAIL / STOP.
+> **26.12.2026 · §4.11 · Outcome** At a6 identical initial states preclude the required T3 response. Only left-side transfer conditions checked. The proposed sensitivity grid cannot be selected. T1–T3 and C0 FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.53 — 26.12.2026. Derived a sufficient upper bound for T3. Verified the old eight cases, BDF switches, left derivative and output schedules. Set the rules for formula and rounding checks.
 2.52 — 26.12.2026. Recorded three separate failures, the archived left T-a check and the rules for reading the records. Production unchanged.
 2.51 — 26.12.2026. Reviewed all three protocols of 24 December and fixed the stopping order before reading results. Added a check of the k→0 initial condition.
 2.50 — 24.12.2026. Recorded three separate dated preregistrations: T1–T3 (clean background and `delta_X` at β = 0, spline without ringing at seams, finite-wavenumber correction at β = 0,06), exact state transfer at `a_tc`, and sensitivity to the switching time and grid. No new calculations and no change of verdicts (§4.11).
@@ -5102,7 +5103,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. Initial conditions for C (26.12.2026, T1–T3 results)
+### 4.11. Initial conditions for C (26.12.2026, limits of T3)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -6189,6 +6190,39 @@ at 324 saved endpoints against 10⁻¹⁰ S, separating exact and interpolated
 background derivatives. Check 2001-point selection on 36 schedules before
 integration. All sources internal.
 
+**26.12.2026, 03:35 UTC. Archived data only.** [Results and proof](../Отчёты-расчётов/report_T_readback_20261226.md),
+SHA-256 `72d5426d904da3bb68f5d5717fbec46629448fc9afda63c9b269a933be590440`.
+The CPU/thread check stopped the first attempt at counting steps. After
+checking CPU 6 and a single thread, the same files were read with no
+new solutions. All 986 reference hashes matched.
+
+- On the β=0.06 base table from 1/1000001 to 10⁻⁶ identical initial data
+  imply `|δχ| ≤ 3·512·d²/(1−512d) ≤ 1.568·10⁻⁹`. H3-a requires
+  ≥1.1824545·10⁻⁸. This precludes success even for an exact solution of
+  the stated limiting system. The proof does not cover other intervals
+  or the physical model as a whole.
+- All 16 records of the eight previous waves on two backgrounds agree
+  when counting by midpoint. T1 used the fixed right endpoint rule.
+  At a7 ×1000 all 9 high-k waves at β=0.06 also exceed 25 steps.
+  Six of eight BDF episodes began before the window, including both
+  largest ones. The cause of switching remains unknown.
+- The B derivative condition passed at all 324 IC-L5 left endpoints.
+  The maximum shares of the tolerance were ≤0.012058 with the actual
+  interpolants and ≤0.00003565 with consistent exact background
+  derivatives. Full transfer remains untested.
+- All 36 schedules contain only 2 of the 2001 requested points.
+  Changing nrec preserved early grids in all six groups. No dynamical
+  sensitivity test was run.
+
+**Before formula checks.** [Boundary protocol](../Отчёты-расчётов/prereg_T_boundary_20261226.md),
+SHA-256 `64795ea211cd00a3d18f0624763a731e662becc85519b0cd2e342e3906b5632e`.
+Verify the adiabatic mode symbolically. Use `Dc−3Φ−βχ` to bound ΔΦ.
+Check whether binary64 can represent the Dc difference at 10⁻⁶ and
+compare instantaneous differences at equal U,S. Count H1-b by midpoint
+as a diagnostic. Based on [IC1, §§2–3](../Отчёты-расчётов/derivation_C_initial_20261222.md),
+which attributes the adiabatic displacement to [Weinberg, 2003, §II](https://arxiv.org/pdf/astro-ph/0302326#page=6).
+No new external inputs or further borrowings. Production frozen.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -6472,6 +6506,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**26.12.2026 · 2.53.** For the β=0.06 base table at a6 the upper bound on the χ response is 7.54 times below the required minimum. Both largest BDF episodes began before the window. Necessary left checks passed. The right side remains open.
 
 **26.12.2026 · 2.52.** A more accurate β=0 background reduced the initial field error. The universal step forecast failed. The spline failed H2-a. T3 failed to recover the zero limit. Frozen inputs preserved.
 
