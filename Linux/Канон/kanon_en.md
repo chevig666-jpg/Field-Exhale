@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.55, 26.12.2026.
+Version 2.56, 26.12.2026.
 
-> **26.12.2026 · §4.11 · Before computing the bounds** How precisely must U and S be specified on a common background as k→0? Background differences are treated separately. T1–T3 and C0 remain FAIL / STOP.
+> **26.12.2026 · §4.11 · Initial precision** Conditional bounds on U,S errors at k→0. On the primary a6 interval the sufficient and necessary radii differ by only about 1.2·10⁻²². The spline test is separate. T1–T3 and C0 remain FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.56 — 26.12.2026. Derived input error bounds for U,S and registered the derivative test between knots.
 2.55 — 26.12.2026. Registered the test for the contribution of initial U,S errors to χ, π and Dc.
 2.54 — 26.12.2026. Recorded the T3 boundary requirements, representability, the π discrepancy, report index and recovery of T-20261224 from the phone.
 2.53 — 26.12.2026. Derived a sufficient upper bound for T3. Verified the old eight cases, BDF switches, left derivative and output schedules. Set the rules for formula and rounding checks.
@@ -5105,7 +5106,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. C initial conditions (26.12.2026, accuracy at the initial boundary)
+### 4.11. C initial conditions (26.12.2026, initial error bounds)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -6280,6 +6281,29 @@ inconsistency and the source from distinct backgrounds separately.
 No new trajectories or changes to T3 criteria. Based on IC1, T3 and the
 derivation in 2.54. No new external sources.
 
+**26.12.2026, 09:20 UTC. T-memory result and next test.**
+[Derivation and all bounds](../Отчёты-расчётов/report_T_memory_20261226.md),
+SHA-256 `b0b01a842d4185199a335a1bbee1b1ba2d9ea6cf31a7fa3aff7298b9241fbb73`.
+On one consistent background with fixed Z at k→0, the IC1 equations imply
+`d(L²/E²)/dN=−2(δU)²/E²`, hence
+`(E₁/E₀)(a₀/a₁)L₀≤L₁≤(E₁/E₀)L₀`.
+The dual norms of the χ, π and Dc rows give an input budget. Half of the
+absolute scale from the old targets was assigned to this contribution.
+On primary a6 the sufficient radius is 1.1824518974·10⁻¹⁶ and the
+necessary upper bound is 1.1824530799·10⁻¹⁶, rounded. The illustrative
+radius 2⁻⁵³ has a guarantee in 10/10 records, 2⁻⁵² in 8/10. The two
+levels share their inputs. The actual error radius is unknown. Different
+backgrounds contribute a separate source. Checked 42 symbolic residuals
+and 230 numerical comparisons, worst discrepancy below 6.62·10⁻¹⁰³.
+
+The expansion rates from the derivative of ℋ and from densities differ at
+the endpoints. [Before checking the intervals](../Отчёты-расчётов/prereg_T_consistency_20261226.md),
+SHA-256 `4af0c4683fa21d884d437d8abb29e517151b2ae56ecab628960cc58cd252b541`.
+Test the classifications with enclosures for every spline span. Separately
+test compatibility of the exact adiabatic state with the interpolated
+equations. Initial conditions, T archive and working solvers frozen.
+Sources are IC1, T3 and project code. No new external sources.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -6563,6 +6587,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**26.12.2026 · 2.56.** Dc is limiting in all ten records. The guarantee covers only the contribution of the initial error on one side at the registered budget fraction. The mode and the transfer remain unverified.
 
 **26.12.2026 · 2.55.** Compare two illustrative radii against sufficient and necessary bounds in all ten records. This does not certify the full solution.
 
