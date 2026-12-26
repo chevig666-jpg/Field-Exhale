@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.53, 26.12.2026.
+Version 2.54, 26.12.2026.
 
-> **26.12.2026 · §4.11 · Outcome** At a6 identical initial states preclude the required T3 response. Only left-side transfer conditions checked. The proposed sensitivity grid cannot be selected. T1–T3 and C0 FAIL / STOP.
+> **26.12.2026 · §4.11 · Outcome** T1 met the accuracy conditions, 18 of 162 runs exceeded the step limit. T2 failed all 16 smoothness checks. T3 has incompatible inputs at a6 and an unattainable subtraction tolerance at a5. Full transfer and sensitivity remain untested. C0 FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.54 — 26.12.2026. Recorded the T3 boundary requirements, representability, the π discrepancy, report index and recovery of T-20261224 from the phone.
 2.53 — 26.12.2026. Derived a sufficient upper bound for T3. Verified the old eight cases, BDF switches, left derivative and output schedules. Set the rules for formula and rounding checks.
 2.52 — 26.12.2026. Recorded three separate failures, the archived left T-a check and the rules for reading the records. Production unchanged.
 2.51 — 26.12.2026. Reviewed all three protocols of 24 December and fixed the stopping order before reading results. Added a check of the k→0 initial condition.
@@ -5103,7 +5104,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. Initial conditions for C (26.12.2026, limits of T3)
+### 4.11. Initial conditions for C (26.12.2026, T results and recovery)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -6223,6 +6224,48 @@ as a diagnostic. Based on [IC1, §§2–3](../Отчёты-расчётов/deri
 which attributes the adiabatic displacement to [Weinberg, 2003, §II](https://arxiv.org/pdf/astro-ph/0302326#page=6).
 No new external inputs or further borrowings. Production frozen.
 
+**26.12.2026, 03:48 UTC. Boundary results and recovery.**
+[T index](../Отчёты-расчётов/index_T_20261226.md), SHA-256
+`670919eaaca86c302f463bdca44bbee7f7b35421f6e875ed7231623dcb061d47`.
+[Formulas, limits and proposals](../Отчёты-расчётов/report_T_boundary_20261226.md),
+SHA-256 `141d98091b92af4d2826f3ce7f6101e1f72c8fb213fc8c543670a590fd89375e`.
+
+- Verified 17 exact symbolic identities for the k→0 analysis. With identical
+  initial data `ΔDc−βΔχ=3ΔΦ`. For the old code targets pc and pχ, simultaneous
+  relative tolerance t=10⁻⁶ requires
+  `3|ΔΦ| ≤ t(|pc|+|βpχ|)+|pc−βpχ|`. For β=0.06 at a7 and a5 it fails
+  even after adding measured invariant drift at both levels. At a6 it
+  holds, but the response is impossible by the 2.53 bound.
+- At a5 both final Dc values are in (−2,−1). The nearest binary64 difference
+  is a multiple of 2⁻⁵². The gap to pc is 0.481208 of that spacing while
+  the tolerance is 0.316348. Rational arithmetic and an independent search
+  of adjacent numbers agree. Direct subtraction of these stored states
+  cannot meet that condition. This does not apply to a difference carried
+  as a separate variable.
+- At equal U and S at one epoch the exact field derivative difference has
+  an extra `Xᵣ(U̇ₜ−U̇ᵣ)` term. The relative local π discrepancy at a5
+  is about 1.5031·10⁻⁶ with a 10⁻⁶ threshold. Exact sums and `fsum` give
+  the same classification. This local result neither explains all of
+  the T3 propagation failure nor determines the initial mode.
+- Recounting T1 by step midpoints left 144/162 passes and every individual
+  classification unchanged. The fixed right endpoint rule stands.
+  T2 exceeded all 16 limits. H2-b,c and H3-b,c were not run. Only the tested
+  left parts of T-a,c passed on IC-L5. The full stage, spectra and a fresh
+  C0 remain closed.
+
+The phone and working directory hold two files in `Linux/Replication/`.
+`Field-Exhale-T-20261224-verified-20261226.zip`, 181,255,092 bytes, SHA-256
+`86cee2d7dd50f2d378c143b8c535573312bf036fd28506a31be187a96b5e60ee`,
+and `Field-Exhale-T-20261226.pdf`, SHA-256
+`be5548b8a1df517aedd94ccbbca4de7e679af931eb964a9e369d51a5f20497a4`.
+Read both back. The first recount of the returned copy exited 143 after
+part one. The cause of the signal is unknown. After validating 1,793 entries
+a full repeat from the start exited 0, rebuilding and comparing 345 + 739
+files without new integration. The archive includes editions through 2.53.
+This entry records the external ZIP hash. Internal sources and formula
+provenance appear in 2.53 and the report. No new external inputs, changes
+to production or initial data, or threshold increases. Full runs remain closed.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -6506,6 +6549,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**26.12.2026 · 2.54.** T1, T2, T3 and C0 remain FAIL / STOP. The old approximation cannot serve as an independent test of a more precise response. Derive a matching condition for the two backgrounds, carry the difference directly and check its accuracy independently before a new experiment.
 
 **26.12.2026 · 2.53.** For the β=0.06 base table at a6 the upper bound on the χ response is 7.54 times below the required minimum. Both largest BDF episodes began before the window. Necessary left checks passed. The right side remains open.
 
