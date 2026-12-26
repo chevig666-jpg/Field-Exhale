@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.50, 24.12.2026.
+Version 2.51, 26.12.2026.
 
-> **24.12.2026 · §4.11 · Outcome** Three separate dated preregistrations were recorded: early-start treatment T1–T3, exact state transfer at `a_tc`, and sensitivity to the switching time and grid. No new calculations were run. Treatment has not begun. The candidate is not connected. Spectral C0 remains FAIL / STOP.
+> **26.12.2026 · §4.11 · Before testing** Local execution rules for T1–T3 are frozen. Transfer and sensitivity still have open issues. C0 FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.51 — 26.12.2026. Reviewed all three protocols of 24 December and fixed the stopping order before reading results. Added a check of the k→0 initial condition.
 2.50 — 24.12.2026. Recorded three separate dated preregistrations: T1–T3 (clean background and `delta_X` at β = 0, spline without ringing at seams, finite-wavenumber correction at β = 0,06), exact state transfer at `a_tc`, and sensitivity to the switching time and grid. No new calculations and no change of verdicts (§4.11).
 2.49 — 23.12.2026. Separated three early-start mechanisms on frozen data. At β = 0, identified noise in the background `x`, its transfer through `delta_X`, and quintic-spline ringing at `Radau` seams. Treatment requires a separate preregistration (§4.11).
 2.48 — 23.12.2026. Restored eight kits from the phone. Recorded an index, combined report, reproduction commands and scope (§4.11).
@@ -5100,7 +5101,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. Initial conditions for C (23.12.2026, results and recovery)
+### 4.11. Initial conditions for C (26.12.2026, early-start review)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -6122,6 +6123,34 @@ protocol, then the sensitivity protocol; repeating C0 and connecting
 `c_tc_candidate.py` are possible only under a new tag and after confirmed
 passage. C0 remains FAIL / STOP.
 
+**26.12.2026, 03:02 UTC. Before testing.** The [review and execution rules](../Отчёты-расчётов/audit_T_20261226.md),
+SHA-256 `14313aaa5fc823cb308613cd6e6351c49950ad9cd61af17080a38dac65e82584`,
+supplement 2.50. The 24 December inputs and thresholds stand. The 25 December
+code and existence of a local T2 report were known. Its numbers remained unread
+when these rules were fixed. Treat the repeat as a reproduction check. One
+process, CPU 6, one BLAS/OpenMP thread each, zero GitHub jobs. Verify hashes,
+6/6 and six IC-L5 repeats before tests.
+
+- T1 changes background accuracy at β=0. Start the search without a guess,
+  freeze recombination at the same nodes. Check non-regression and both errors
+  ≤10⁻²⁰ at all three starts before the 162 trajectories and H1-a,b.
+- T2 uses all four tables. All 16 window ratios must be ≤0.1. Separate
+  rounding from knot effects without changing the threshold. Stop before
+  wave runs on any violation.
+- T3 prescribes identical regular initial data. Their difference vanishes on
+  the left while the old correction may already be nonzero. Use a nonsingular
+  limit, early table for a7, base for a6,a5, both levels, componentwise
+  relative error ≤10⁻⁶. Stop before finite k on failure. Two additional early
+  table endpoints are diagnostic.
+- Check only the archived left T-a condition on 324 outputs against
+  `10⁻¹⁴ max(1,|start|)`. The right stage to N=0, full transfer and sensitivity
+  remain closed. The 2001-point grid cannot contain all mandatory nodes.
+  `nrec` controls output sampling while LSODA selects its steps separately.
+  Clarify the two protocols before execution.
+
+Based on §4.11, internal code, IC-L4/L5 and our derivation from `rhs_tc`.
+No new external sources. No spectra or production changes.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -6405,6 +6434,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**26.12.2026 · 2.51.** Verified both 2.50 editions and protocols on the phone and updated the auxiliary copies left at 2.48. Preserved the local 25 December precheck separately. All three original protocols are unchanged.
 
 **24.12.2026 · 2.50.** Three separate dated preregistrations were recorded: T1–T3 (clean background and `delta_X`, spline without ringing, finite-wavenumber correction), exact state transfer at `a_tc`, and sensitivity to the switching time and grid. No new numerical experiments were run; treatment has not begun. The candidate is not connected. C0 FAIL / STOP.
 
