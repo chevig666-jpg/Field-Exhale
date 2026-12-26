@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.54, 26.12.2026.
+Version 2.55, 26.12.2026.
 
-> **26.12.2026 · §4.11 · Outcome** T1 met the accuracy conditions, 18 of 162 runs exceeded the step limit. T2 failed all 16 smoothness checks. T3 has incompatible inputs at a6 and an unattainable subtraction tolerance at a5. Full transfer and sensitivity remain untested. C0 FAIL / STOP.
+> **26.12.2026 · §4.11 · Before computing the bounds** How precisely must U and S be specified on a common background as k→0? Background differences are treated separately. T1–T3 and C0 remain FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.55 — 26.12.2026. Registered the test for the contribution of initial U,S errors to χ, π and Dc.
 2.54 — 26.12.2026. Recorded the T3 boundary requirements, representability, the π discrepancy, report index and recovery of T-20261224 from the phone.
 2.53 — 26.12.2026. Derived a sufficient upper bound for T3. Verified the old eight cases, BDF switches, left derivative and output schedules. Set the rules for formula and rounding checks.
 2.52 — 26.12.2026. Recorded three separate failures, the archived left T-a check and the rules for reading the records. Production unchanged.
@@ -5104,7 +5105,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. Initial conditions for C (26.12.2026, T results and recovery)
+### 4.11. C initial conditions (26.12.2026, accuracy at the initial boundary)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -6266,6 +6267,19 @@ This entry records the external ZIP hash. Internal sources and formula
 provenance appear in 2.53 and the report. No new external inputs, changes
 to production or initial data, or threshold increases. Full runs remain closed.
 
+**26.12.2026, 03:54 UTC. Before computing new bounds.**
+[T-memory-20261226 protocol](../Отчёты-расчётов/prereg_T_memory_20261226.md),
+SHA-256 `51234a54babc7ab5a39fdd6710c3a80e71c015fece968d5be95ca317217da144`.
+The previous outcomes are known. With common Z and the same positive
+background in the adiabatic limit, test the evolution of the squared error
+norm `L²=(δU)²+45fJ(δS)²/8`. Allocate half the previous absolute scale
+of each component to the error at one initial boundary. Obtain a sufficient
+radius and a necessary bound for a guarantee in every direction. Use exact
+arithmetic and independent high precision verification. Treat derivative
+inconsistency and the source from distinct backgrounds separately.
+No new trajectories or changes to T3 criteria. Based on IC1, T3 and the
+derivation in 2.54. No new external sources.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -6549,6 +6563,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**26.12.2026 · 2.55.** Compare two illustrative radii against sufficient and necessary bounds in all ten records. This does not certify the full solution.
 
 **26.12.2026 · 2.54.** T1, T2, T3 and C0 remain FAIL / STOP. The old approximation cannot serve as an independent test of a more precise response. Derive a matching condition for the two backgrounds, carry the difference directly and check its accuracy independently before a new experiment.
 
