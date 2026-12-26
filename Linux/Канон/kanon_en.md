@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.57, 26.12.2026.
+Version 2.58, 26.12.2026.
 
-> **26.12.2026 · §4.11 · Result** The exact adiabatic substitution fails on a subinterval of each of the five tabulated spline intervals. All 20 U,S budget classifications stand. The actual initial error remains unknown. T1–T3 and C0 remain FAIL / STOP.
+> **26.12.2026 · §4.11 · IC-Z1 preregistration** One history through three dates as k→0. Compare three matching conventions and independently check direct evolution of the difference. T1–T3 and C0 remain FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.58 — 26.12.2026. Registered the IC-Z1 equations, two methods and boundary sensitivity rules before new values.
 2.57 — 26.12.2026. Checked interpolation consistency on five intervals, separated exact equality from input uncertainty, and restored the archive from the phone.
 2.56 — 26.12.2026. Derived input error bounds for U,S and registered the derivative test between knots.
 2.55 — 26.12.2026. Registered the test for the contribution of initial U,S errors to χ, π and Dc.
@@ -5107,7 +5108,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. C initial conditions (26.12.2026, input precision and background consistency)
+### 4.11. C initial conditions (26.12.2026, before IC-Z1 results)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -6344,6 +6345,30 @@ This record pins the archive externally. Sources are IC1, project code,
 T3 and our derivation. No new external sources, solver changes, integrations
 or GitHub jobs in 2.55–2.57.
 
+**26.12.2026, 09:49 UTC. Before IC-Z1-20261226.**
+[Protocol and derivation](../Отчёты-расчётов/prereg_IC_Z1_20261226.md),
+SHA-256 `a11d6ad6abfc9087e34cf56267e661f3e7ba188ceecbf101a61132b1ea0491d1`.
+With X=√6 x and A=(m²φ+βρc)/E² the field equations at the boundary
+give `π=X(Ψ−3U)−A U`. The ε terms cancel. No division by X is needed.
+B alone cannot determine π at X=0.
+
+For β=0.06 on a single early table from 5·10⁻⁸ to 10⁻⁵ in the k→0
+limit use A to match Φ,Ψ. Controls B and C match U,S or the velocity
+and quadrupole coefficients in common units. Common Z, φ and ρc at N*.
+Compare direct moving-coordinate differences, separating the initial
+and background-history contributions, with full high precision states
+in fixed units. Four calculations, all common endpoints, absolute
+discrepancy ≤10⁻²² and nine spread comparisons using 2.55 budgets.
+Separate sensitivity from numerical precision. Finite k, late evolution
+and spectra remain closed.
+
+Rechecked [S. Weinberg, 2003, §II, (15)–(18)](https://arxiv.org/pdf/astro-ph/0302326#page=6)
+for a common time shift of densities and fields, [Ma and Bertschinger, 1995, (23d)](https://arxiv.org/pdf/astro-ph/9506072#page=11)
+for the metric slip and [(47)](https://arxiv.org/pdf/astro-ph/9506072#page=17)
+for neutrino moment normalization. The coupled expressions, matching
+choices and difference test are internal. These papers do not prescribe
+which matching to impose on these two backgrounds.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -6627,6 +6652,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**26.12.2026 · 2.58.** Common Z does not determine U and S at one finite epoch. Test matching the metric, scaled variables and moment coefficients separately. The physical prehistory remains open.
 
 **26.12.2026 · 2.57.** Dark matter density limits the primary a6 case. At the illustrative radius 2⁻⁵³ the U,S input budget holds in every direction. At 2⁻⁵² there is an unsafe direction. The result covers one error contribution. Matching one mode on two backgrounds and independently checking the small difference are needed before proceeding. The full run stays closed.
 
