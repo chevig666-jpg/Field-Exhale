@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.67, 27.12.2026.
+Version 2.68, 27.12.2026.
 
-> **27.12.2026 · §4.11 · IC-Z1** In the specified domain the regular solution for shared φ⋆ and ρc⋆ is unique. The tabulated Xₑ⋆ lies outside its interval. T1–T3 and C0 remain FAIL / STOP.
+> **27.12.2026 · §4.11 · IC-Z1** For the coherent pair at k→0 no common start in the tested class reconciles the local Dc term at all three dates. Error bounds verified. Physical perturbation data remain open. T1–T3 and C0 remain FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.68 — 27.12.2026. Two distinct polynomials confirmed the bound on the regular branch. Verified the phone copy of IC-Z1. Traced the origin of the zero initial velocity.
 2.67 — 27.12.2026. Bounded the regular start. Two series rounded to a single polynomial. Registered a repeat with more digits.
 2.66 — 27.12.2026. Obtained upper error bounds from the first knot to a5. Registered a separate test of the regular solution.
 2.65 — 27.12.2026. Derived a three-epoch condition independent of the two initial numbers. Registered a separate between-knot error test.
@@ -5117,7 +5118,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. C initial conditions (27.12.2026, bounds on the regular solution)
+### 4.11. C initial conditions (27.12.2026, IC-Z1 findings and scope)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -6592,6 +6593,61 @@ After rounding coefficients to the 2⁻²⁵⁶ grid the two series gave a singl
 polynomial. Its bound stands. Check the proposals on a finer grid with
 a separate verification of all residual coefficients. No new external sources.
 
+**27.12.2026, 14:59 UTC. Closing IC-Z1.**
+[Summary, precision check and next question](../Отчёты-расчётов/report_IC_Z1_regular_digits_20261227.md),
+SHA-256 `71c17ff3b1bdfa4aed9644660ea7e0c87adfab48203a1bb4575d469b7a3fd0b5`.
+Keeping 112 decimal places gives 34 differing polynomial coefficients.
+An independent calculation checked all 10472 residual coefficients.
+For both proposals the error in Xᵣ⋆,Uᵣ⋆,Sᵣ⋆ relative to the centers
+of 2.65 is <4.81·10⁻⁸⁶ with a limit of 10⁻⁴⁵. Both bounds cover one
+solution. The tighter bound at order 64 does not yield a convergence
+order. Variables and working precision also differ. Earlier failed extra
+checks at 10⁻⁸⁰ and of exact zeros remain on record.
+
+This verifies the left boundary of the 2.66 estimate within the stated
+regular domain. For the coherent pair the minimum maximum relative
+deviation from βΔX Uᵣ is about 2.92185 against a requirement of 10⁻⁶.
+If the first two tolerances hold, ΔDc₅ is negative and the local term
+positive. The guarantee covers the common shift class at k→0 on the e,r
+pair. The attribution to cold matter is still a numerical decomposition.
+No test of observations, selection of A,B,C or acceptance of the original T3.
+
+**Clarification of the next question from internal sources.**
+In the [journal, §2б-3.2.4](../Первоисточники/hystory.md), lines 901–935,
+xᵢ=0 is the frozen field choice and the background grid standard for 2c.
+SHA-256 `f3acd14b37049ce3ee026fb7c27b6447f36e6c21b9cb5a82fbd741a382a7df0d`.
+This supports retaining the adopted background start when testing the
+original model. [solver.py](../Расчётные-машины/solver.py), lines 142–154,
+sets xᵢ=0. In [cmb11b_bg.py](../Расчётные-машины/Оптимизация/cmb11b_bg.py),
+lines 39–55, the early mode passes aᵢ=10⁻⁸ to that solver.
+[IC1, §4](../Отчёты-расчётов/derivation_C_initial_20261222.md) already
+derived the additional term decaying as 1/a in the radiation approximation.
+The current check quantitatively distinguishes the histories. The journal
+argument on the later background does not specify U and S at the early
+boundary to the precision of the present test.
+
+The next question is what perturbations accompany the finite start. At
+Xᵢ=0 in this class χᵢ=0, but the field equation gives
+πᵢ=−Jᵢ(αᵢφᵢ+3βCᵢ)Uᵢ. Xᵢ=0 alone does not justify setting πᵢ to zero.
+Before new calculations justify U,S or bounds on their physical uncertainty.
+Then independently check propagation of the full difference including
+the metric along one history at k→0. A changed background start needs
+its own formulation. The production solvers and old tables are preserved.
+
+**Preservation checks.** A full replay from the archive read back from the phone’s Linux folder reproduced all stages and tables. Harness 6/6. File inventory and hashes matched after replay.
+Local package `Linux/Replication/Field-Exhale-IC-Z1-20261226.zip`,
+84 704 647 bytes, SHA-256
+`2ede8d3b4bb4572f380a129a57b5586139d2d6973918a355182711f2a8deecde`.
+The internal manifest of 382 files has SHA-256
+`04fb8693629627687ab5a43f8c3445ff26d8e6c1b6b98bcdfc7161f61d165cbe`.
+The archive includes versions 2.57–2.67, data, protocols, reports,
+22 CSV tables, code, logs and stop snapshots. This entry follows packaging.
+Two three-epoch links used the date of the sign report in place of its
+protocol date. [Correction linking to the original](../Отчёты-расчётов/prereg_IC_Z1_sign_20261227.md),
+SHA-256 `90d86f545dc0903d591de4698ab58474b8ad47e6a558ce80484de834fc1c21cd`.
+Original files and thresholds are unchanged. No new external sources.
+Local execution, zero GitHub jobs.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -6875,6 +6931,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**27.12.2026 · 2.68.** Preserve the adopted background grid start. The perturbations need a physical basis for two initial values. Fitting them to the local correction is unwarranted. In the stated class three dates remain incompatible for any choice of both values.
 
 **27.12.2026 · 2.67.** A contraction factor at most 1/2 holds on the regular side. A residual bound covers the actual solution in the specified domain. No continuation of the table into the past is assumed.
 
