@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.62, 27.12.2026.
+Version 2.63, 27.12.2026.
 
-> **27.12.2026 · §4.11 · IC-Z1** Two background reconstructions passed 27/27 for fixed matching in each comparison. The spread across different initial conventions failed at two dates. T1–T3 and C0 remain FAIL / STOP.
+> **27.12.2026 · §4.11 · IC-Z1** With the rest of the background held fixed, the nearest binary64 value for H⋆ alone exceeds six budgets. A separate test of correlated differences is registered. T1–T3 and C0 remain FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.63 — 27.12.2026. Obtained bounds for one error in H⋆. Registered criteria for four ways to pass the initial difference and a check of neighboring numbers.
 2.62 — 27.12.2026. Identified the leading source of the 5.87 b residual and registered a separate precision test for initial H.
 2.61 — 27.12.2026. Separated the contributions of initialization and background history. Registered tests of two evolution laws.
 2.60 — 27.12.2026. Sign change on a consistent background, source decomposition and preregistration of the background tests.
@@ -5112,7 +5113,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. C initial conditions (27.12.2026, cold matter balance and H precision)
+### 4.11. C initial conditions (27.12.2026, precision of H at the boundary)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -6476,6 +6477,32 @@ Test the B1 law separately from the response to an isolated H* error
 in the initial vector. No new external sources. Physics inputs and
 production solvers remain unchanged.
 
+**27.12.2026, 06:08 UTC. Passing H⋆ on the fixed history e.**
+[Report and bounds](../Отчёты-расчётов/report_IC_Z1_precision_20261227.md),
+SHA-256 `3eed087bcc2ab3deac8a320882e64ec450d572c5772afb30c6f7a8481ec45bdf`.
+Let u be the relative input error in H⋆. For |u|≤2⁻⁴⁰ the decomposition
+of the full difference into four directions yields two bounds conditional
+on numerical transfer. Up to and including 2.526817254304·10⁻¹⁹ the effect
+is within half the old tolerance for all 27 rows. Above
+2.526817254309·10⁻¹⁹ at least one excess occurs. The first sufficient
+power is 2⁻⁶², with failure at 2⁻⁶¹. A/Dc at a5 is limiting. Nearest
+binary64 gives u≈+5.691·10⁻¹⁷, worst effect 225.21 b. Each neighboring
+point passes 21/27. The result is specific to passing H⋆ in isolation.
+
+B1 gives G≈1.99965, 19.93461, 193.35805 at the three epochs. The Dc
+derivatives with respect to u for A are about −1.335, −14.202 and
+−138.996 from the transferred equations. No multiplier from another
+interval was used. The numerical gate passed, including 178275 checks,
+fractions and the full initial states. Replay from the original boundary
+reproduced the saved numbers.
+
+[Before testing correlated differences](../Отчёты-расчётов/prereg_IC_Z1_offsets_20261227.md),
+SHA-256 `74b3c14f9256b5467079865d1237a726aa21dcad99180515a7935f6145ddabba`.
+With shared φ and C the Friedmann equation gives η²−1=(Xₑ−Xᵣ)(Xₑ+Xᵣ)/(6−Xₑ²).
+Compare four ways to pass five differences. For two of them also check
+128 combinations of rounding seven inputs. No change to the assumed
+past, production solvers or mode choice. No new external sources.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -6759,6 +6786,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**27.12.2026 · 2.63.** In this experiment a relative H⋆ error near 2.53·10⁻¹⁹ already matters for Dc. Rounding one number and computing correlated differences require separate tests.
 
 **27.12.2026 · 2.62.** Computing ρc from the particle mass law clears the remaining three discrepancies with e in this test. Both variants have a nonzero X equation residual. Agreement at three epochs does not authorize the next physical stage.
 
