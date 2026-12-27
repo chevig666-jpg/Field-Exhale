@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.66, 27.12.2026.
+Version 2.67, 27.12.2026.
 
-> **27.12.2026 · §4.11 · IC-Z1** For the specified initial intervals on the coherent pair the error has been bounded between all knots. The conditional sign is confirmed. T1–T3 and C0 remain FAIL / STOP.
+> **27.12.2026 · §4.11 · IC-Z1** In the specified domain the regular solution for shared φ⋆ and ρc⋆ is unique. The tabulated Xₑ⋆ lies outside its interval. T1–T3 and C0 remain FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.67 — 27.12.2026. Bounded the regular start. Two series rounded to a single polynomial. Registered a repeat with more digits.
 2.66 — 27.12.2026. Obtained upper error bounds from the first knot to a5. Registered a separate test of the regular solution.
 2.65 — 27.12.2026. Derived a three-epoch condition independent of the two initial numbers. Registered a separate between-knot error test.
 2.64 — 27.12.2026. Tested an exact identity for five small differences under rounding. Registered a test of the local expression for any initial state in the common shift class.
@@ -5116,7 +5117,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. C initial conditions (27.12.2026, between-knot bounds)
+### 4.11. C initial conditions (27.12.2026, bounds on the regular solution)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -6575,6 +6576,22 @@ Check the analytical equations on the regular side and enclose the true
 solution at N⋆ via the residuals of both initial polynomials. No extension
 of the table to the past. No new external sources.
 
+**27.12.2026, 14:42 UTC. Regular side.**
+[Domain, proof and bounds](../Отчёты-расчётов/report_IC_Z1_regular_bound_20261227.md),
+SHA-256 `d6cc365d24f468d017b5e8a1365380daa315def59ce5fcd7b1b6a74edbf9995c`.
+In the bounded domain of continuous φ,X/z,C/z,U,S with z=a/a⋆ from 0 to 1,
+the integral operator preserves the domain and reduces distances by a
+factor of at least two. The residual bounds the deviations of Xᵣ⋆,Uᵣ⋆,Sᵣ⋆
+from the centers of 2.65 by <7.807·10⁻⁷⁵ against 10⁻⁴⁵. The difference
+Xₑ⋆−Xᵣ⋆≈+5.24461064·10⁻⁷ excludes this regular past through e for the
+same φ⋆,ρc⋆. The conclusion is specific to these conditions.
+
+[Before retaining more digits](../Отчёты-расчётов/prereg_IC_Z1_regular_digits_20261227.md),
+SHA-256 `703095d2b5ee35ce37cedf63e7fe1a50523d10ea4dafae418dd19584e92ed44c`.
+After rounding coefficients to the 2⁻²⁵⁶ grid the two series gave a single
+polynomial. Its bound stands. Check the proposals on a finer grid with
+a separate verification of all residual coefficients. No new external sources.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -6858,6 +6875,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**27.12.2026 · 2.67.** A contraction factor at most 1/2 holds on the regular side. A residual bound covers the actual solution in the specified domain. No continuation of the table into the past is assumed.
 
 **27.12.2026 · 2.66.** The 10⁻²² guard for the three dates is verified throughout the finite interval using residuals through degree 130 with propagation and every join included.
 
