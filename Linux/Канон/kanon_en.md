@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.60, 27.12.2026.
+Version 2.61, 27.12.2026.
 
-> **27.12.2026 · §4.11 · IC-Z1** The Dc sign change at a5 persists without the subsequent table. Magnitudes differ beyond budget. Eight substitutions are registered before new values. T1–T3 and C0 remain FAIL / STOP.
+> **27.12.2026 · §4.11 · IC-Z1** Initial H gives the largest contribution to the difference between the two Dc estimates. Enforcing the Friedmann relation initially and along the history leaves 5.87 b at a5. T1–T3 and C0 remain FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.61 — 27.12.2026. Separated the contributions of initialization and background history. Registered tests of two evolution laws.
 2.60 — 27.12.2026. Sign change on a consistent background, source decomposition and preregistration of the background tests.
 2.59 — 26.12.2026. Direct IC-Z1 calculation, failed sensitivity check and protocol to examine the sign change.
 2.58 — 26.12.2026. Registered the IC-Z1 equations, two methods and boundary sensitivity rules before new values.
@@ -5110,7 +5111,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. C initial conditions (27.12.2026, IC-Z1 sign and background test)
+### 4.11. C initial conditions (27.12.2026, difference between background solutions)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -6426,6 +6427,29 @@ joint choice of φ,X,ρc. Test all six orders of replacement. Hybrid cases
 are diagnostic only. The physical initial condition is open. No new external
 sources or clearance for finite k or late evolution.
 
+**27.12.2026, 05:33 UTC. Results of eight I,H,M combinations.**
+[Separation of effects](../Отчёты-расчётов/report_IC_Z1_background_20261227.md),
+SHA-256 `fedbff634c97bc3f8b6311a693ed757c9c2b87cacc44a100ff86cef5f368ffe7`.
+The common units w=jW, σ=j²S, v=π/j with j=√R₀/(aH) eliminate the
+derivative of H. The independent computation with an explicit derivative
+and refinement agree to <2.296·10⁻³¹ on 847 points, limit 10⁻²².
+The first Taylor run exited 143 after the 360/846 progress mark, origin
+of the signal unknown. A complete repeat with the same code succeeded.
+
+At a6 and a5 the change in H* normalization including the induced initial
+matching conditions dominates the Dc discrepancy t−e. This holds for
+A,B,C and all six substitution orders in the specified common units.
+For A at a5 the discrepancy is 5293.26 b, then 1456.03 b after changing
+the initial state, then 5.867 b when H also follows the Friedmann
+equation along the path. Both preset sufficiency tests fail, 21/27
+and 24/27 within. Exact fractions reproduce all 189 decisions.
+
+[Residual test before new values](../Отчёты-расчётов/prereg_IC_Z1_balance_20261227.md),
+SHA-256 `7c3a40842e3ebe0649cf6683c640d9590d1dd2a06ad9646117b81c626b1ef744`.
+Test the contributions of the X history, violations of φ̇=X and cold matter
+balance. Check sensitivity to A,B,C and the field equation separately
+even if successful. Production code remains unchanged. No new external data.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -6709,6 +6733,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**27.12.2026 · 2.61.** The leading terms for t−e and the correction e−r differ. Computing H from the Friedmann equation with the tabulated φ,X,C is insufficient.
 
 **27.12.2026 · 2.60.** The metric contribution associated with the background cold matter density change determines the sign of the correction at a5 for the backgrounds tested. Sign agreement does not ensure the required precision.
 
