@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.61, 27.12.2026.
+Version 2.62, 27.12.2026.
 
-> **27.12.2026 · §4.11 · IC-Z1** Initial H gives the largest contribution to the difference between the two Dc estimates. Enforcing the Friedmann relation initially and along the history leaves 5.87 b at a5. T1–T3 and C0 remain FAIL / STOP.
+> **27.12.2026 · §4.11 · IC-Z1** Two background reconstructions passed 27/27 for fixed matching in each comparison. The spread across different initial conventions failed at two dates. T1–T3 and C0 remain FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.62 — 27.12.2026. Identified the leading source of the 5.87 b residual and registered a separate precision test for initial H.
 2.61 — 27.12.2026. Separated the contributions of initialization and background history. Registered tests of two evolution laws.
 2.60 — 27.12.2026. Sign change on a consistent background, source decomposition and preregistration of the background tests.
 2.59 — 26.12.2026. Direct IC-Z1 calculation, failed sensitivity check and protocol to examine the sign change.
@@ -5111,7 +5112,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. C initial conditions (27.12.2026, difference between background solutions)
+### 4.11. C initial conditions (27.12.2026, cold matter balance and H precision)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -6450,6 +6451,31 @@ Test the contributions of the X history, violations of φ̇=X and cold matter
 balance. Check sensitivity to A,B,C and the field equation separately
 even if successful. Production code remains unchanged. No new external data.
 
+**27.12.2026, 05:57 UTC. Results of eight X,P,D combinations.**
+[Matter balance](../Отчёты-расчётов/report_IC_Z1_balance_20261227.md),
+SHA-256 `3e292e035a3cf042d5b06c011192258c0ed0aa362d2a6fdc805d26b35e06dd6b`.
+With H constrained by Friedmann and the same e initial vector, the cause
+of the Dc excess at a5 is isolated under all six substitution orders.
+The violation of `ρc/ρc*=exp[−3(N−N*)+β(φ−φ*)]` in the original history
+dominates. In all four variants with this discrepancy 24/27 are within.
+Both designated variants without it pass 27/27. Worst deviation from e
+is about 0.04227 b for tabulated φ and X, and 0.08508 b for φ obtained
+by integrating X. No variant was selected based on its residual.
+
+The X equation residual reaches about 5.22847·10⁻¹² on the knots in both
+cases, threshold 10⁻²². The spread in Dc across A,B,C is about 43.21 b
+at a7 and 4.90 b at a6. The numerical gate passed, peak discrepancy
+<2.595·10⁻³¹. Independent XPD readback reproduced the decisions after
+fixing a function name. The auxiliary 2.59 replay exited 0 after an
+earlier 143. Logs preserved.
+
+[Before evaluating the bound for H* alone](../Отчёты-расчётов/prereg_IC_Z1_precision_20261227.md),
+SHA-256 `7ad333766aaf6b647d5ffccaba8b079840c15743ed62ddac3048758e4b9098d2`.
+Transfer four directions of the common system on the fixed e history.
+Test the B1 law separately from the response to an isolated H* error
+in the initial vector. No new external sources. Physics inputs and
+production solvers remain unchanged.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -6733,6 +6759,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**27.12.2026 · 2.62.** Computing ρc from the particle mass law clears the remaining three discrepancies with e in this test. Both variants have a nonzero X equation residual. Agreement at three epochs does not authorize the next physical stage.
 
 **27.12.2026 · 2.61.** The leading terms for t−e and the correction e−r differ. Computing H from the Friedmann equation with the tabulated φ,X,C is insufficient.
 
