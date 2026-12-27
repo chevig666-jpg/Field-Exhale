@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.63, 27.12.2026.
+Version 2.64, 27.12.2026.
 
-> **27.12.2026 · §4.11 · IC-Z1** With the rest of the background held fixed, the nearest binary64 value for H⋆ alone exceeds six budgets. A separate test of correlated differences is registered. T1–T3 and C0 remain FAIL / STOP.
+> **27.12.2026 · §4.11 · IC-Z1** Direct seed differences passed 27/27 and 3456/3456 with neighboring inputs. The physical initial condition remains open. T1–T3 and C0 remain FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.64 — 27.12.2026. Tested an exact identity for five small differences under rounding. Registered a test of the local expression for any initial state in the common shift class.
 2.63 — 27.12.2026. Obtained bounds for one error in H⋆. Registered criteria for four ways to pass the initial difference and a check of neighboring numbers.
 2.62 — 27.12.2026. Identified the leading source of the 5.87 b residual and registered a separate precision test for initial H.
 2.61 — 27.12.2026. Separated the contributions of initialization and background history. Registered tests of two evolution laws.
@@ -5113,7 +5114,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. C initial conditions (27.12.2026, precision of H at the boundary)
+### 4.11. C initial conditions (27.12.2026, correlated differences and three dates)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -6503,6 +6504,33 @@ Compare four ways to pass five differences. For two of them also check
 128 combinations of rounding seven inputs. No change to the assumed
 past, production solvers or mode choice. No new external sources.
 
+**27.12.2026, 06:18 UTC. Passing five differences with shared normalization.**
+[Comparison](../Отчёты-расчётов/report_IC_Z1_offsets_20261227.md),
+SHA-256 `e9ccc4e1f101f231615249d16785aba8550abbe9c0256dd25776e73fcb11faba`.
+For initially shared φ,C one can preserve the small η−1 via δ/(√(1+δ)+1)
+with δ=(Xₑ−Xᵣ)(Xₑ+Xᵣ)/(6−Xₑ²). This identity is exact. For U,w,σ,χ,v
+both storing the differences D and computing them directly S passed 27/27.
+Rounding full values separately F gives 23/27, assembly and subtraction N
+gives 21/27. In A at a5 the Δw error contributes about −506.18 b to Dc
+in N and +2.01·10⁻⁹ b in S. N has excesses for all 128 combinations
+of neighboring numbers. S passes all 3456 rows. Even the upper bound
+on the sum of magnitudes with the guard is <8.82·10⁻⁶ b. The r anchor
+and propagation retain high precision. This does not test the entire
+evolution in binary64.
+
+The absolute ρc check required increasing one series from 86 to 120 digits.
+An extra bitwise comparison of five analytical zeros against differences
+of two approximate records failed. All 7020 decisions agree with both
+versions of these zeros. Snapshots are retained. The complete numerical
+check was reproduced with the original thresholds.
+
+[Before eliminating two initial quantities](../Отчёты-расчётов/prereg_IC_Z1_three_dates_20261227.md),
+SHA-256 `d76c0fa51792acc9a37e40cd34e3ea06640d06481bf291e3037e95aaa1cadfee`.
+Test the local expression βΔX Uᵣ for the coherent pair e,r at k→0
+and three epochs, allowing any Uₑ⋆,Sₑ⋆ in the common shift class.
+Eliminate both quantities by combining rows without fitting. No new
+external sources.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -6786,6 +6814,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**27.12.2026 · 2.64.** A small difference can be passed in binary64 given the precise anchor. Check whether the class of initial conditions can reproduce a local Dc rule at three dates.
 
 **27.12.2026 · 2.63.** In this experiment a relative H⋆ error near 2.53·10⁻¹⁹ already matters for Dc. Rounding one number and computing correlated differences require separate tests.
 
