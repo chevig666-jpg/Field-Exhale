@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.64, 27.12.2026.
+Version 2.65, 27.12.2026.
 
-> **27.12.2026 · §4.11 · IC-Z1** Direct seed differences passed 27/27 and 3456/3456 with neighboring inputs. The physical initial condition remains open. T1–T3 and C0 remain FAIL / STOP.
+> **27.12.2026 · §4.11 · IC-Z1** For the coherent pair e,r the local Dc formula fails at three dates taken together for any Uₑ,Sₑ in the common shift class. T1–T3 and C0 remain FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.65 — 27.12.2026. Derived a three-epoch condition independent of the two initial numbers. Registered a separate between-knot error test.
 2.64 — 27.12.2026. Tested an exact identity for five small differences under rounding. Registered a test of the local expression for any initial state in the common shift class.
 2.63 — 27.12.2026. Obtained bounds for one error in H⋆. Registered criteria for four ways to pass the initial difference and a check of neighboring numbers.
 2.62 — 27.12.2026. Identified the leading source of the 5.87 b residual and registered a separate precision test for initial H.
@@ -5114,7 +5115,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. C initial conditions (27.12.2026, correlated differences and three dates)
+### 4.11. C initial conditions (27.12.2026, eliminating the two initial values)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -6531,6 +6532,30 @@ and three epochs, allowing any Uₑ⋆,Sₑ⋆ in the common shift class.
 Eliminate both quantities by combining rows without fitting. No new
 external sources.
 
+**27.12.2026, 06:27 UTC. Eliminating both free initial values.**
+[Derivation and results](../Отчёты-расчётов/report_IC_Z1_three_dates_20261227.md),
+SHA-256 `daa23c88f9478fb60ae014d7c4eafeab78c4379bd1821f9831728cfe736c0e36`.
+For a single coherent pair and k→0, Y=ΔDc−βΔX Uᵣ=(−3+βXₑ)ΔU exactly.
+At three dates the initial Uₑ⋆,Sₑ⋆ produce two columns. Weights W that
+annihilate both columns with W₅=1 are approximately (1.01587018·10⁻⁵,
+−8.12212507·10⁻⁴, 1). Whatever the start, W·Y≈−2.00933757·10⁻¹⁰.
+Cold matter dominates in both factorizations. Without fitting, the minimum
+maximum relative discrepancy from the local term is about 2.92185 against
+a required 10⁻⁶. If the first two tolerances hold, the third ΔDc is about
+−1.32812644·10⁻¹⁰ with a local term of +6.81211133·10⁻¹¹. This sign
+conclusion requires the first two conditions.
+
+226733 checks passed. Exact fractions and independent elimination confirmed
+the result. The conclusion is specific to the common shift class, the
+pair e,r and numerical inputs expanded by 10⁻²². The test addresses the
+form of the approximation. The original T3 with other anchors is unchanged.
+
+[Before evaluating the between-knot error](../Отчёты-расчётов/prereg_IC_Z1_enclosure_20261227.md),
+SHA-256 `7caefc69f3a4353a9bf343651a42d1a89b5a55f7ba270ab24f80bd9a491930a4`.
+Test the numerical guard via complete polynomial residuals on all 846
+spans for a specified initial r interval. Convergence of the series
+before N⋆ is outside this check. No new external sources.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -6814,6 +6839,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**27.12.2026 · 2.65.** For fixed e,r,Z the common shift class cannot reproduce the Dc correction at three dates through the local term βΔX Uᵣ alone. The metric change must be propagated.
 
 **27.12.2026 · 2.64.** A small difference can be passed in binary64 given the precise anchor. Check whether the class of initial conditions can reproduce a local Dc rule at three dates.
 
