@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.68, 27.12.2026.
+Version 2.69, 27.12.2026.
 
-> **27.12.2026 · §4.11 · IC-Z1** For the coherent pair at k→0 no common start in the tested class reconciles the local Dc term at all three dates. Error bounds verified. Physical perturbation data remain open. T1–T3 and C0 remain FAIL / STOP.
+> **27.12.2026 · §4.11 · IC-Z2** Before calculation. Test which past is compatible with Xᵢ=0 and what fixes the perturbations. T1–T3 and C0 remain FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.69 — 27.12.2026. Registered the finite boundary test and two hypotheses for the earlier field history.
 2.68 — 27.12.2026. Two distinct polynomials confirmed the bound on the regular branch. Verified the phone copy of IC-Z1. Traced the origin of the zero initial velocity.
 2.67 — 27.12.2026. Bounded the regular start. Two series rounded to a single polynomial. Registered a repeat with more digits.
 2.66 — 27.12.2026. Obtained upper error bounds from the first knot to a5. Registered a separate test of the regular solution.
@@ -5118,7 +5119,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. C initial conditions (27.12.2026, IC-Z1 findings and scope)
+### 4.11. C initial conditions (27.12.2026, boundary at rest)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -6648,6 +6649,28 @@ SHA-256 `90d86f545dc0903d591de4698ab58474b8ad47e6a558ce80484de834fc1c21cd`.
 Original files and thresholds are unchanged. No new external sources.
 Local execution, zero GitHub jobs.
 
+**27.12.2026, 15:11 UTC. IC-Z2 · OPEN before testing.**
+[Boundary criteria](../Отчёты-расчётов/prereg_IC_Z2_boundary_20261227.md),
+SHA-256 `0ac0c75734925c80c891f77c14adb43488ce4530ef8ed3a2eef6964a47e3b557`. Branch B, early IC-Z1 table, m/H₀=0.9,
+β=0.06, Z=3/2, k→0. Take aᵢ=10⁻⁸, Xᵢ=0 and φ⋆,ρc⋆ at the
+first stored node. Check uniqueness up to this node by a contraction
+with q≤1/2. No backward table extrapolation.
+Test two hypotheses before aᵢ. K keeps the equations of motion.
+F uses vacuum and dust before the boundary and requires a separate
+law for the onset of motion on a uniform radiation density surface.
+For each history check whether boundedness fixes U,S and show the
+role of initial π. Exact identities and whole interval bounds are
+required. Numerical evolution needs a further protocol.
+
+[Protocol §4](../Отчёты-расчётов/prereg_IC_Z2_boundary_20261227.md) records the sources and scope. Weinberg supplied the
+common shift, Ma and Bertschinger the moment conventions, Deruelle and
+Mukhanov the geometric conditions without a surface layer. The change
+of radiation regime discussed by Choi, Chiang and LoVerde was considered
+and is not assumed. The continuations and coupled field analysis are
+project work. Local kit `Linux/Replication/IC-Z2-20261227`, 45 inputs listed in
+`7c031909bfc145e07327feb7e0909b3f52a6c4bb7b7a01b63a68a9a6de376bd3`.
+Run `code/boundary.py`, one process on CPU 6, zero GitHub jobs.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -6931,6 +6954,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**27.12.2026 · 2.69.** Take Xᵢ=0 at the specified epoch. Compatibility with an earlier radiation solution needs a derivation. IC-Z1 criteria preserved.
 
 **27.12.2026 · 2.68.** Preserve the adopted background grid start. The perturbations need a physical basis for two initial values. Fitting them to the local correction is unwarranted. In the stated class three dates remain incompatible for any choice of both values.
 
