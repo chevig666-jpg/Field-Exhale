@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.59, 26.12.2026.
+Version 2.60, 27.12.2026.
 
-> **26.12.2026 · §4.11 · IC-Z1** Two numerical methods agree. The three initial conventions give incompatible Dc corrections at a7 and a6. The sign change at a5 is under separate study. T1–T3 and C0 remain FAIL / STOP.
+> **27.12.2026 · §4.11 · IC-Z1** The Dc sign change at a5 persists without the subsequent table. Magnitudes differ beyond budget. Eight substitutions are registered before new values. T1–T3 and C0 remain FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.60 — 27.12.2026. Sign change on a consistent background, source decomposition and preregistration of the background tests.
 2.59 — 26.12.2026. Direct IC-Z1 calculation, failed sensitivity check and protocol to examine the sign change.
 2.58 — 26.12.2026. Registered the IC-Z1 equations, two methods and boundary sensitivity rules before new values.
 2.57 — 26.12.2026. Checked interpolation consistency on five intervals, separated exact equality from input uncertainty, and restored the archive from the phone.
@@ -5109,7 +5110,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. C initial conditions (26.12.2026, IC-Z1 and the sign question)
+### 4.11. C initial conditions (27.12.2026, IC-Z1 sign and background test)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -6398,6 +6399,33 @@ a consistent background from the same initial φ,X,ρc and assess the metric
 contribution by two decompositions. Sources as in 2.58. No finite k,
 late stage or spectra.
 
+**27.12.2026, 05:20 UTC. Results of the 2.59 test run on 26.12.**
+[Sign analysis](../Отчёты-расчётов/report_IC_Z1_sign_20261227.md),
+SHA-256 `53bf7872ddb43641813a603c868f7393afbc40dda2ac238a46241f22b66f8d49`.
+For all A,B,C in the k→0 limit at β=0.06, the Dc contrast difference
+between the early table t and r changes from positive to negative between
+nodes 767 and 768 at a≈(5.8244–5.8648)·10⁻⁶. A second formulation e
+with the same initial φ,X,ρc and consistent equations without splines
+after N* also gives a positive difference at a6 and a negative one at a5.
+For A at a5 in e−r the direct term βΔχ≈+6.8111·10⁻¹¹ and the metric term
+−2.00940·10⁻¹⁰ give −1.32829·10⁻¹⁰. The part associated with C=ρc a⁴/(3R₀)
+dominates in all 24 checks. The field affects C through ln(Cₑ/Cᵣ)=β(φₑ−φᵣ).
+
+The same two boundary spread tests fail on e. Separately, e and t differ
+by more than b in 9 of 27 comparisons. For A the Dc shifts are about
+53.41 b at a6 and 5293.26 b at a5, and the π shift at a5 is about 1.09 b.
+All 137,214 numerical comparisons agree within 10⁻²². An additional
+10⁻⁸⁰ check across distinct approximations of r failed with a recorded
+difference of 8.291·10⁻⁷⁴. On the same stored values the discrepancy
+was below 4.88·10⁻⁹⁷.
+
+[Next test before substitutions](../Отчёты-расчётов/prereg_IC_Z1_background_20261227.md),
+SHA-256 `584295a92977c48895dd5e3a5b038d27ccb089c1c0784c68b0c32702f1ada152`.
+Separate initialization, the Friedmann residual along the history and the
+joint choice of φ,X,ρc. Test all six orders of replacement. Hybrid cases
+are diagnostic only. The physical initial condition is open. No new external
+sources or clearance for finite k or late evolution.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -6681,6 +6709,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**27.12.2026 · 2.60.** The metric contribution associated with the background cold matter density change determines the sign of the correction at a5 for the backgrounds tested. Sign agreement does not ensure the required precision.
 
 **26.12.2026 · 2.59.** At a7 and a6 even the full previous Dc tolerance about a common target cannot cover all three initial conventions. Convergence alone cannot select a physical prehistory.
 
