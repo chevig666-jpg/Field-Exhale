@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.69, 27.12.2026.
+Version 2.70, 27.12.2026.
 
-> **27.12.2026 · §4.11 · IC-Z2** Before calculation. Test which past is compatible with Xᵢ=0 and what fixes the perturbations. T1–T3 and C0 remain FAIL / STOP.
+> **27.12.2026 · §4.11 · IC-Z2** For Xᵢ=0 at aᵢ=10⁻⁸ continuing the same equations backwards gives a kinetic limit. Two independent Uᵢ,Sᵢ checks registered. T1–T3 and C0 remain FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.70 — 27.12.2026. Derived the kinetic limit for unchanged equations. Registered the two past histories for numerical tests.
 2.69 — 27.12.2026. Registered the finite boundary test and two hypotheses for the earlier field history.
 2.68 — 27.12.2026. Two distinct polynomials confirmed the bound on the regular branch. Verified the phone copy of IC-Z1. Traced the origin of the zero initial velocity.
 2.67 — 27.12.2026. Bounded the regular start. Two series rounded to a single polynomial. Registered a repeat with more digits.
@@ -5119,7 +5120,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. C initial conditions (27.12.2026, boundary at rest)
+### 4.11. C initial conditions (27.12.2026, past limit from the field equations)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -6671,6 +6672,33 @@ project work. Local kit `Linux/Replication/IC-Z2-20261227`, 45 inputs listed in
 `7c031909bfc145e07327feb7e0909b3f52a6c4bb7b7a01b63a68a9a6de376bd3`.
 Run `code/boundary.py`, one process on CPU 6, zero GitHub jobs.
 
+**27.12.2026, 15:20 UTC. Field at rest on the boundary.**
+[Derivation and checks](../Отчёты-расчётов/report_IC_Z2_boundary_20261227.md),
+SHA-256 `b123f6d351e67dd6cb3ab99d39ed4d493db6c86060ffc45e23305c8ec1e06aac`. Branch B, IC-Z1 inputs, m/H₀=0.9,
+β=0.06, Z=3/2, k→0. For Xᵢ=0, aᵢ=10⁻⁸ and the previous φ⋆,ρc⋆,
+q<0.001675 implies uniqueness in |X|≤0.01 on the finite interval.
+In continuation K, P=(a/aᵢ)X/√J has a strictly positive finite
+limit. X→+√6, ε→3. Exactly one X²/6=1/2 lies in
+10⁻¹⁰<a/aᵢ<10⁻³. F assumes vacuum and dust before the boundary,
+π⁻=0, π⁺=−JᵢGᵢUᵢ on a uniform radiation density surface. This
+requires an extra onset law. Physical applicability of either past
+extension is open.
+
+Each history admits a unique bounded pair U,S in the common shift
+class. The K limit is (Z/4,Z/30), the F limit is (u,4u/15) with
+u=Z/(3+4f/5). The effect of another pair in [0,1]² after length L
+in N is at most exp(−7L/5) on the exact early background. Harness 6/6,
+57 exact zeros, 5 deliberate errors detected. Code review found
+only the background mass in the compact JSON. The perturbation mass
+was checked directly in the frozen NPZ.
+
+[Before numerical results](../Отчёты-расчётов/prereg_IC_Z2_values_20261227.md),
+SHA-256 `af12f3f0dd54e8b277f3b0b5f8a5fe0c9d7cce36a41c95f93faa1a4228a04cad`. Two Taylor orders in N with backward matrix
+transport, two Gauss steps with forward U,S evolution. Cutoffs L=60
+and 80. For X⋆, Uᵢ,Sᵢ and P at s=36 require agreement to 10⁻²⁴.
+Compare X⋆ with its rounding bin. No production integration or
+selection against the old target. IC-Z2-20261227, `code/values.py`.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -6954,6 +6982,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**27.12.2026 · 2.70.** One finite Xᵢ=0 condition leaves Uᵢ,Sᵢ free. Continuing the same equations into the past gives X²/6→1. A conditional radiation past with a frozen field requires an extra onset law.
 
 **27.12.2026 · 2.69.** Take Xᵢ=0 at the specified epoch. Compatibility with an earlier radiation solution needs a derivation. IC-Z1 criteria preserved.
 
