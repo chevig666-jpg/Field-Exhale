@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.71, 28.12.2026.
+Version 2.72, 28.12.2026.
 
-> **28.12.2026 · §4.11 · IC-Z2** K and F give different bounded perturbations at Xᵢ=0. Final rounding alone cannot explain the discrepancy at X⋆. T1–T3 and C0 remain FAIL / STOP.
+> **28.12.2026 · §4.11 · IC-Z2** All 6513 φ,x,ρc values reproduced bitwise. Within-step cubic output dominates at the first entry. Registered the impact test. T1–T3 and C0 remain FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.72 — 28.12.2026. Confirmed local order four inside the first sampled Radau step. Registered a three-epoch test for K,F.
 2.71 — 28.12.2026. Evaluated K and F at the boundary. Registered the decomposition of the stored velocity discrepancy.
 2.70 — 27.12.2026. Derived the kinetic limit for unchanged equations. Registered the two past histories for numerical tests.
 2.69 — 27.12.2026. Registered the finite boundary test and two hypotheses for the earlier field history.
@@ -5121,7 +5122,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. C initial conditions (28.12.2026, two past histories and the first table entry)
+### 4.11. C initial conditions (28.12.2026, Radau dense output and transport test)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -6721,6 +6722,25 @@ manual and 1.18.1 sources listed in the protocol supply the polynomial
 type, coefficients and evaluation rule. The criteria and prediction
 are our own. Local work only.
 
+**28.12.2026, 15:38 UTC. Value inside the step.**
+[Dense output decomposition](../Отчёты-расчётов/report_IC_Z2_table_20261228.md), SHA-256
+`290477046e7ca0a22b3a7366fbc449320c2dc00a3a3f1eb071403df855811993`. Branch B, early table parameters, m/H₀=0.9, β=0.06.
+97 Radau calls reproduced φ,x,ρc at all 6513 rows bit for bit.
+N⋆ is at fraction θ≈0.53108005 of step 50. For table minus boundary,
+integrating the quadratic interpolant of exact slopes contributes
++3.795212·10⁻¹⁵ in X against the total +3.780078·10⁻¹⁵. Remaining
+contributions have different signs. The 90/10 rule and independent
+readback passed. Holding N⋆ and θ fixed, orders on refinements to
+1/8 and 1/16 were 4.00075 and 4.00037 for collocation, 3.99839 and
+3.99920 for exact slopes. This local result cannot predict total cost.
+
+[Transport before results](../Отчёты-расчётов/prereg_IC_Z2_transport_20261228.md), SHA-256
+`4c331bf2f06f551d19997dbf194d35dc8bf6f958fff6331665a71059e1300b72`. One history from aᵢ to a5 at k→0. Check K−F,
+comparison to r and the effects of two X⋆ substitutions separately.
+The second method evolves all ten variables and the differences
+directly. Bound allowable uncertainty in Uᵢ,Sᵢ via unit responses
+against the nine IC-Z1 scales. Background files and physical status preserved.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -7004,6 +7024,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**28.12.2026 · 2.72.** At fixed step fraction the observed dense output order is close to four. Test sensitivity to earlier physics separately from changes in X⋆.
 
 **28.12.2026 · 2.71.** Two conditional histories are numerically distinct. With the same subsequent background they start with different U,S. Separate the effects of initial data, accumulated error and within-step output.
 
