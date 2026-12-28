@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.70, 27.12.2026.
+Version 2.71, 28.12.2026.
 
-> **27.12.2026 · §4.11 · IC-Z2** For Xᵢ=0 at aᵢ=10⁻⁸ continuing the same equations backwards gives a kinetic limit. Two independent Uᵢ,Sᵢ checks registered. T1–T3 and C0 remain FAIL / STOP.
+> **28.12.2026 · §4.11 · IC-Z2** K and F give different bounded perturbations at Xᵢ=0. Final rounding alone cannot explain the discrepancy at X⋆. T1–T3 and C0 remain FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.71 — 28.12.2026. Evaluated K and F at the boundary. Registered the decomposition of the stored velocity discrepancy.
 2.70 — 27.12.2026. Derived the kinetic limit for unchanged equations. Registered the two past histories for numerical tests.
 2.69 — 27.12.2026. Registered the finite boundary test and two hypotheses for the earlier field history.
 2.68 — 27.12.2026. Two distinct polynomials confirmed the bound on the regular branch. Verified the phone copy of IC-Z1. Traced the origin of the zero initial velocity.
@@ -5120,7 +5121,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. C initial conditions (27.12.2026, past limit from the field equations)
+### 4.11. C initial conditions (28.12.2026, two past histories and the first table entry)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -6699,6 +6700,27 @@ and 80. For X⋆, Uᵢ,Sᵢ and P at s=36 require agreement to 10⁻²⁴.
 Compare X⋆ with its rounding bin. No production integration or
 selection against the old target. IC-Z2-20261227, `code/values.py`.
 
+**28.12.2026, 15:30 UTC. First IC-Z2 numbers.**
+[Results of 27 December under b0fa0f7](../Отчёты-расчётов/report_IC_Z2_values_20261227.md),
+SHA-256 `ec15be3ad4308badc322519b769623bd77919d8c547eb83838e5a96c94631b87`. Branch B, IC-Z1 inputs, m/H₀=0.9, β=0.06,
+Z=3/2, k→0. With Xᵢ=0 and aᵢ=10⁻⁸ the initial K−F differences
+are ΔU≈+5.67917·10⁻¹³, ΔS≈−5.57627·10⁻¹³, ΔDc≈−1.70375·10⁻¹².
+Both right-hand πᵢ≈−2.36753·10⁻⁶ at χᵢ=0. The conditional K
+continuation has kinetic fraction 1/2 at a≈1.07064323·10⁻¹⁴.
+This is a property of the assumed equations. All 61,850 comparisons
+passed, worst scaled difference <2.10·10⁻³². Readback after the
+pause reproduced the same file. A whole-interval bound is open.
+
+X_boundary⋆−Xₜ⋆≈−3.780078·10⁻¹⁵ falls outside the rounding bin.
+[Plan drafted 27 December and locked 28 December before replay](../Отчёты-расчётов/prereg_IC_Z2_table_20261227.md),
+SHA-256 `b1c72e15b4c15dcfc9d321be9adfbefa9e4d84894bc1165355b8556fae3c33cf`. Reverse the sign for the decomposition, table minus
+boundary. Require bitwise reproduction of all u,x,ρc. Separate six
+contributions. Dominance requires ≥90% with the sum of remaining
+magnitudes ≤10%. Test order four at a fixed step fraction. The SciPy
+manual and 1.18.1 sources listed in the protocol supply the polynomial
+type, coefficients and evaluation rule. The criteria and prediction
+are our own. Local work only.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -6982,6 +7004,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**28.12.2026 · 2.71.** Two conditional histories are numerically distinct. With the same subsequent background they start with different U,S. Separate the effects of initial data, accumulated error and within-step output.
 
 **27.12.2026 · 2.70.** One finite Xᵢ=0 condition leaves Uᵢ,Sᵢ free. Continuing the same equations into the past gives X²/6→1. A conditional radiation past with a frozen field requires an extra onset law.
 
