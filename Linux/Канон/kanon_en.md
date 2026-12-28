@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.74, 28.12.2026.
+Version 2.75, 28.12.2026.
 
-> **28.12.2026 · §4.11 · IC-Z2** All 2592 spans include accumulated errors and the unknown past tail. Both Uᵢ,Sᵢ pairs are certified within 10⁻⁴⁰ in their respective problems. The choice remains open. T1–T3 and C0 remain FAIL / STOP.
+> **28.12.2026 · §4.11 · IC-Z2** Path verification stopped after 578 of 879 nodes. Three-epoch results still have numerical status. Registered two checks before repeating. T1–T3 and C0 remain FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.75 — 28.12.2026. A wide input enclosure and a shared norm exceeded the 10⁻³⁰ ceiling. Archived the stop and registered the repeat.
 2.74 — 28.12.2026. Established path bounds for K,F up to aᵢ and on the finite interval to N⋆. Registered verification to a5.
 2.73 — 28.12.2026. Measured K−F, X⋆ substitutions and allowed Uᵢ,Sᵢ errors. Registered continuous bounds.
 2.72 — 28.12.2026. Confirmed local order four inside the first sampled Radau step. Registered a three-epoch test for K,F.
@@ -5124,7 +5125,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. C initial conditions (28.12.2026, bounds up to the initial data)
+### 4.11. C initial conditions (28.12.2026, transport bound stopped)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -6778,6 +6779,21 @@ rounding bin. Values are conditional on exact inputs and equations.
 including regular r, two numerical swaps of X⋆ and two response columns.
 Recheck all 2.73 decisions with the same criteria.
 
+**28.12.2026, 16:14 UTC. Stop after the second epoch.**
+[Stop record](../Отчёты-расчётов/report_IC_Z2_path_stop_20261228.md), SHA-256
+`527a7b54f4eb75197f57a1da5faa5b8056e8fd896d4da886ce2df5e87f8a6783`. At index 577 probe E had a bound
+<9.863·10⁻³¹. The next step triggered the 10⁻³⁰ check.
+The partial record is preserved. A wide upper bound alone cannot
+measure the true error.
+
+[Before repeating](../Отчёты-расчётов/prereg_IC_Z2_path_repeat_20261228.md), SHA-256
+`b647cb4f60ba1816a780cdd68471c630fdc0592a2e3840c3266735c233411291`. Test the contribution of α′=4α to the previous bound.
+A uses the already certified narrow 2.74 bounds in place of 10⁻⁴⁰
+with the same norm. B allows the original 10⁻⁴⁰ input uncertainty.
+For exact solutions at the same epochs with varied φᵢ,Cᵢ and Uᵢ,Sᵢ
+the B and α differences vanish identically. Check stability with this
+constraint. T40 trajectories and thresholds are unchanged.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -7061,6 +7077,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**28.12.2026 · 2.75.** The step to index 578 failed to establish the required accuracy. The repeat keeps that threshold.
 
 **28.12.2026 · 2.74.** Continuous bounds support both K,F starts under the specified equations. Accuracy cannot decide the physical history.
 
