@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.73, 28.12.2026.
+Version 2.74, 28.12.2026.
 
-> **28.12.2026 · §4.11 · IC-Z2** K−F exceeds half the legacy allowance in Dc at a7. Swapping X⋆ alone takes at most 2.73% of that half. The local term passes 0/3 for each comparison with r. T1–T3 and C0 remain FAIL / STOP.
+> **28.12.2026 · §4.11 · IC-Z2** All 2592 spans include accumulated errors and the unknown past tail. Both Uᵢ,Sᵢ pairs are certified within 10⁻⁴⁰ in their respective problems. The choice remains open. T1–T3 and C0 remain FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.74 — 28.12.2026. Established path bounds for K,F up to aᵢ and on the finite interval to N⋆. Registered verification to a5.
 2.73 — 28.12.2026. Measured K−F, X⋆ substitutions and allowed Uᵢ,Sᵢ errors. Registered continuous bounds.
 2.72 — 28.12.2026. Confirmed local order four inside the first sampled Radau step. Registered a three-epoch test for K,F.
 2.71 — 28.12.2026. Evaluated K and F at the boundary. Registered the decomposition of the stored velocity discrepancy.
@@ -5123,7 +5124,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. C initial conditions (28.12.2026, two pasts at three epochs)
+### 4.11. C initial conditions (28.12.2026, bounds up to the initial data)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -6762,6 +6763,21 @@ giving ΔDc≈−1.32829·10⁻¹⁰. The sign reversal persists.
 residuals, a contraction for the background and a matrix identity
 for the bounded past. Method agreement alone cannot guarantee this.
 
+**28.12.2026, 16:03 UTC. Limits of numerical uncertainty at the start.**
+[Continuous bounds](../Отчёты-расчётов/report_IC_Z2_enclose_20261228.md), SHA-256
+`a6ac1ae5502284c908a35703deaa63e064a7bf2fb056c64044530152f16c5bd0`. Includes right anchor mismatch, all joins,
+complete residuals through degree 300 and the unknown bounded pair
+at s=80. Across 2592 spans the background error is <5.805·10⁻⁸¹.
+For Uᵢ,Sᵢ it is <1.574·10⁻⁸⁷. Two implementations confirm 30,912
+estimates. A dimension check stop is archived and the repeat succeeded.
+Verified the K crossing at X²=3, P(0 in z) and X⋆ below the stored
+rounding bin. Values are conditional on exact inputs and equations.
+
+[Long wavelength transport protocol](../Отчёты-расчётов/prereg_IC_Z2_path_20261228.md), SHA-256
+`10ad8611cbd70bbb7906a7a6da9decddf499ac64b64c2579cce98923823c66be`. Registered 3448 spans plus one step for L,
+including regular r, two numerical swaps of X⋆ and two response columns.
+Recheck all 2.73 decisions with the same criteria.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -7045,6 +7061,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**28.12.2026 · 2.74.** Continuous bounds support both K,F starts under the specified equations. Accuracy cannot decide the physical history.
 
 **28.12.2026 · 2.73.** The Dc difference at a7 is 1.83436b. The choice of past is open. At a5 the local prediction has the wrong sign for K−r and F−r.
 
