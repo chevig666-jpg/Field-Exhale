@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.72, 28.12.2026.
+Version 2.73, 28.12.2026.
 
-> **28.12.2026 · §4.11 · IC-Z2** All 6513 φ,x,ρc values reproduced bitwise. Within-step cubic output dominates at the first entry. Registered the impact test. T1–T3 and C0 remain FAIL / STOP.
+> **28.12.2026 · §4.11 · IC-Z2** K−F exceeds half the legacy allowance in Dc at a7. Swapping X⋆ alone takes at most 2.73% of that half. The local term passes 0/3 for each comparison with r. T1–T3 and C0 remain FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.73 — 28.12.2026. Measured K−F, X⋆ substitutions and allowed Uᵢ,Sᵢ errors. Registered continuous bounds.
 2.72 — 28.12.2026. Confirmed local order four inside the first sampled Radau step. Registered a three-epoch test for K,F.
 2.71 — 28.12.2026. Evaluated K and F at the boundary. Registered the decomposition of the stored velocity discrepancy.
 2.70 — 27.12.2026. Derived the kinetic limit for unchanged equations. Registered the two past histories for numerical tests.
@@ -5122,7 +5123,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. C initial conditions (28.12.2026, Radau dense output and transport test)
+### 4.11. C initial conditions (28.12.2026, two pasts at three epochs)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -6741,6 +6742,26 @@ The second method evolves all ten variables and the differences
 directly. Bound allowable uncertainty in Uᵢ,Sᵢ via unit responses
 against the nine IC-Z1 scales. Background files and physical status preserved.
 
+**28.12.2026, 15:52 UTC. What reaches the three epochs.**
+[Transport](../Отчёты-расчётов/report_IC_Z2_transport_20261228.md), SHA-256
+`d865f31e9997b8aa58fbffe50054ba07df0855604cde76eb788763a44ab322f2`. At k→0 with a shared background from aᵢ and the
+common shift, four solutions at 879 nodes pass all 1,033,680 comparisons
+and 594 checks against b=|p|/(2·10⁶). An import stop was archived
+and controls repeated. For K−F, 8/9 fall within b and 9/9 within 2b.
+The independent Uᵢ,Sᵢ error radius is about 1.45180·10⁻¹³, set by
+Dc at a7. A separation of 1.83436b leaves overlap. The physical past
+is undetermined. E,L,E−L all pass 9/9 within b. Other background
+errors are outside this test.
+
+For K−r and F−r the term βΔX Uᵣ passes 0/3 each. At a5
+3ΔΦ≈−2.00940·10⁻¹⁰ dominates βΔχ≈+6.81109·10⁻¹¹,
+giving ΔDc≈−1.32829·10⁻¹⁰. The sign reversal persists.
+
+[Before computing start bounds](../Отчёты-расчётов/prereg_IC_Z2_enclose_20261228.md), SHA-256
+`e65757904c6a41ef2c8edc22e027df706b3c06501873474cb3e87c534bc47af9`. Test all 2592 T60 spans with full polynomial
+residuals, a contraction for the background and a matrix identity
+for the bounded past. Method agreement alone cannot guarantee this.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -7024,6 +7045,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**28.12.2026 · 2.73.** The Dc difference at a7 is 1.83436b. The choice of past is open. At a5 the local prediction has the wrong sign for K−r and F−r.
 
 **28.12.2026 · 2.72.** At fixed step fraction the observed dense output order is close to four. Test sensitivity to earlier physics separately from changes in X⋆.
 
