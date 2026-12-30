@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.80, 30.12.2026.
+Version 2.81, 30.12.2026.
 
-> **30.12.2026 · §4.11 · IC-Z2** Storing δCᵢ determines loss of b/100 reserve for Dc at a5 in every tested combination. All 2304 comparisons meet b.
+> **30.12.2026 · §4.11 · IC-Z2** For K,F with exact reference r, bounds cover five input errors. An isolated Cᵢ error up to 1.578·10⁻¹⁹ meets b for all nine rows. T1–T3 and C0 remain FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.81 — 30.12.2026. Error bounds from aᵢ to three epochs across 878 spans. 21,995 derivative entries checked.
 2.80 — 30.12.2026. Partial cancellation explained. Uniform bounds on input errors registered in advance.
 2.79 — 30.12.2026. Arithmetic, lattice bound and fourth-order forecasts checked. Input rounding test registered.
 2.78 — 30.12.2026. Six full-solution intervals lie within direct bounds. Registered binary64 transport.
@@ -5130,7 +5131,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. C initial conditions (30.12.2026, initial rounding)
+### 4.11. C initial conditions (30.12.2026, initial error budget)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -6891,6 +6892,24 @@ Jacobian for five simultaneous input errors. Give a sufficient
 condition for nine outputs and separate sufficient and exclusion
 bounds for C alone. The physical prehistory remains open.
 
+**30.12.2026, 18:43 UTC. Required accuracy of the initial state.**
+[Matrix and conditions](../Отчёты-расчётов/report_IC_Z2_budget_20261230.md), SHA-256
+`287dc6f146bdc0d75e0ed04bfbb1f8f82c228cdeeea85881249ab66708b3de2d`. Branch B, m/H₀=0.9, β=0.06, Z=+3/2, k→0, common
+shift K,F, aᵢ=10⁻⁸. With all other inputs exact, an absolute
+error up to 1.578·10⁻¹⁹ in Cᵢ=ρcᵢ aᵢ⁴/(3Ωᵣ) guarantees b in
+all nine rows. Above 1.580·10⁻¹⁹ and up to 10⁻¹⁸ the Dc row
+at a5 must fail. Divide both limits by 100 for b/100. Here b is
+half the previous absolute tolerance in each row. The transfer from
+Cᵢ to Dc at a5 lies in [−222.553, −222.403]. Bounds for finite
+errors use derivatives averaged over the line between solutions
+and enclosures over the entire path.
+
+The report gives 45 joint weights. Errors in φ,X,C,U,S up to
+(10⁻¹⁶,0,10⁻²¹,10⁻¹⁶,10⁻¹⁶) in magnitude contribute <0.006338b
+regardless of signs. Reference r, dates and parameters are exact.
+Integrator error and physical history require separate treatment.
+No new external material.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -7174,6 +7193,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**30.12.2026 · 2.81.** The relative gap between guarantee and exclusion for Cᵢ is <0.067%. Other inputs and arithmetic require separate accounting.
 
 **30.12.2026 · 2.80.** Verified for two representations of each of the five differences. T1–T3 and C0 remain FAIL / STOP.
 
