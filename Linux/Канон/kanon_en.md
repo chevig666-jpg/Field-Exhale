@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.79, 30.12.2026.
+Version 2.80, 30.12.2026.
 
-> **30.12.2026 · §4.11 · IC-Z2** Direct transfer passes all 18 comparisons with reserve on both required grids. At a5 subtraction of two full binary64 Dc values cannot attain even 2b.
+> **30.12.2026 · §4.11 · IC-Z2** Storing δCᵢ determines loss of b/100 reserve for Dc at a5 in every tested combination. All 2304 comparisons meet b.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.80 — 30.12.2026. Partial cancellation explained. Uniform bounds on input errors registered in advance.
 2.79 — 30.12.2026. Arithmetic, lattice bound and fourth-order forecasts checked. Input rounding test registered.
 2.78 — 30.12.2026. Six full-solution intervals lie within direct bounds. Registered binary64 transport.
 2.77 — 30.12.2026. Eliminated initial free parameters for B,r, isolated roots and bounded the effect of C after N⋆. Registered a direct test.
@@ -5129,7 +5130,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. C initial conditions (30.12.2026, storing a small response)
+### 4.11. C initial conditions (30.12.2026, initial rounding)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -6874,6 +6875,22 @@ for n≥2 but loses reserve in two rows. Test all 32 combinations
 of five differences on two grids in two arithmetics. The physical
 prehistory remains open.
 
+**30.12.2026, 18:38 UTC. How smaller steps can give a larger error.**
+[Initial rounding](../Отчёты-расчётов/report_IC_Z2_round_20261230.md), SHA-256
+`63f8b6822112e39438787519bae304f9fb9c4a92ec728953107d5aadeea2ba86`. Across 256 transfers the change to the initial C
+difference contributes about −0.01411238b to the Dc error at a5.
+The baseline error is about +0.002393b at n=8 and +0.0000094b
+at n=32. Refinement weakens the partial cancellation. All 128
+exceedances of b/100 in 2304 comparisons involve rounding the full
+C values before subtraction. This result is limited to the tested
+choices. Error budgets cannot assume such cancellation.
+
+[Before evaluating the continuous range](../Отчёты-расчётов/prereg_IC_Z2_budget_20261230.md), SHA-256
+`18749364e2129b87c70b41fe205bb1d542e4d320c70ef8abcfb55324942fc7e5`. Use the exact finite difference equation with a mean
+Jacobian for five simultaneous input errors. Give a sufficient
+condition for nine outputs and separate sufficient and exclusion
+bounds for C alone. The physical prehistory remains open.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -7157,6 +7174,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**30.12.2026 · 2.80.** Verified for two representations of each of the five differences. T1–T3 and C0 remain FAIL / STOP.
 
 **30.12.2026 · 2.79.** PASS for the specified inputs and direct propagation. T1–T3 and C0 remain FAIL / STOP.
 
