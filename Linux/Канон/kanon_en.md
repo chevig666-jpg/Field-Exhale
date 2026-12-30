@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.76, 30.12.2026.
+Version 2.77, 30.12.2026.
 
-> **30.12.2026 · §4.11 · IC-Z2** Verified all 879 nodes and spans. The old bound allowed growth through α even though α is independent of the start. Both checks passed unchanged thresholds. T1–T3 and C0 remain FAIL / STOP.
+> **30.12.2026 · §4.11 · IC-Z2** At Xᵢ=0 every common-shift initial pair yields at least one error ≥292.185% of the local term. The full difference changes sign exactly once for K and F. T1–T3 and C0 remain FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.77 — 30.12.2026. Eliminated initial free parameters for B,r, isolated roots and bounded the effect of C after N⋆. Registered a direct test.
 2.76 — 30.12.2026. Confirmed 2.73 decisions. Registered all initial pairs, roots and source attribution before computation.
 2.75 — 28.12.2026. A wide input enclosure and a shared norm exceeded the 10⁻³⁰ ceiling. Archived the stop and registered the repeat.
 2.74 — 28.12.2026. Established path bounds for K,F up to aᵢ and on the finite interval to N⋆. Registered verification to a5.
@@ -5126,7 +5127,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. C initial conditions (30.12.2026, continuous transport bounds)
+### 4.11. C initial conditions (30.12.2026, three epochs and the origin of the sign reversal)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -6815,6 +6816,29 @@ accumulated after N⋆ explains the sign in both product conventions
 and any continuous mixture. Drafted on 28 Dec and registered on 30 Dec
 before running these tests.
 
+**30.12.2026, 18:20 UTC. A conclusion independent of the two initial values.**
+[Elimination and roots](../Отчёты-расчётов/report_IC_Z2_three_20261230.md), SHA-256
+`92604d0524564b6907c96a91acae8f6f5cdc63e06ddfa6f3c98bef46fa5fbade`. With Xᵢ=0 for B and the same φ⋆,C⋆ as for r,
+the minimum worst relative error of the local term over all Uᵢ,Sᵢ
+is about 2.9218512733. Derived from the two response columns and
+linearity, checked in 48 combinations. If the first two epochs agree
+with p=βδX Uᵣ to 10⁻⁶, at the third ΔDc<0 with p>0.
+In K and F, p>0 and ΔDc decreases strictly across all 878 spans.
+One root each, F at a≈5.8517549166·10⁻⁶, K at
+a≈5.8517549241·10⁻⁶. These are differences of contrasts.
+
+[Decomposition](../Отчёты-расчётов/report_IC_Z2_source_20261230.md), SHA-256
+`e35efa39c9625f6453b29e8b5067795590cfdb2d631f05924dce67119d207705`. The measured 3δΦ bounds the negative contribution
+of changing C after N⋆. At a5 its magnitude exceeds all other terms
+together by more than 1.2278·10⁻¹⁰ for K,F, both product conventions
+and continuous mixtures. At a7 this estimate cannot resolve the sign
+of the C term.
+
+[Before the direct test](../Отчёты-расчётов/prereg_IC_Z2_direct_20261230.md), SHA-256
+`caaa4af34ede11fa713de1b69c2d6ac5735b5ac1d0350fc78e204a6821cf89c2`. Check the C contribution from its source and
+bound ΔDc without using the final perturbation differences as inputs.
+Claims are restricted to the common-shift class and the given background pair.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -7098,6 +7122,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**30.12.2026 · 2.77.** The change in the background density of cold matter after N⋆ provides the dominant term at a5 for each history. The claim is restricted to k→0.
 
 **30.12.2026 · 2.76.** For 10⁻⁴⁰ at input, separate bounds give <6.799·10⁻³⁶ on the path. Threshold stays 10⁻³⁰. The local term passes 0/3 for both histories.
 
