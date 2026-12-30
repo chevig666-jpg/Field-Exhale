@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.78, 30.12.2026.
+Version 2.79, 30.12.2026.
 
-> **30.12.2026 · §4.11 · IC-Z2** Bounded the signs +, +, − at the three epochs without feeding in the final perturbation differences. The C contribution is already negative at a7. T1–T3 and C0 remain FAIL / STOP.
+> **30.12.2026 · §4.11 · IC-Z2** Direct transfer passes all 18 comparisons with reserve on both required grids. At a5 subtraction of two full binary64 Dc values cannot attain even 2b.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.79 — 30.12.2026. Arithmetic, lattice bound and fourth-order forecasts checked. Input rounding test registered.
 2.78 — 30.12.2026. Six full-solution intervals lie within direct bounds. Registered binary64 transport.
 2.77 — 30.12.2026. Eliminated initial free parameters for B,r, isolated roots and bounded the effect of C after N⋆. Registered a direct test.
 2.76 — 30.12.2026. Confirmed 2.73 decisions. Registered all initial pairs, roots and source attribution before computation.
@@ -5128,7 +5129,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. C initial conditions (30.12.2026, signs directly from the sources)
+### 4.11. C initial conditions (30.12.2026, storing a small response)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -6856,6 +6857,23 @@ output subtraction and a separate 96-digit arithmetic check. Registered an
 order test and two error projections from a coarser step. The physical
 past remains a separate question.
 
+**30.12.2026, 18:33 UTC. Where to store the small correction.**
+[Binary64](../Отчёты-расчётов/report_IC_Z2_binary_20261230.md), SHA-256
+`63a729b864c54d8bbe58b987641dc05a607059952764b5d177ce1ba9aa4d4f40`. At a5 the closest possible difference of two full
+Dc values misses by more than 2.257b for K and 2.259b for F.
+D evolves the difference from aᵢ. All 18 comparisons meet b/100
+at n=16 and n=32. The discrepancy with H stays below 3.203·10⁻⁸b
+on all grids. Orders on 2→4 and 4→8 are 3.98444 and 3.99220.
+Measured to forecast ratios using fourth order from n=4 are
+1.00824 and 1.01282. These results apply to fixed RK4 on this
+interval at k→0. Other schemes require separate tests.
+
+[Before isolating initial rounding](../Отчёты-расчётов/prereg_IC_Z2_round_20261230.md), SHA-256
+`28f85aca8094a1224908115188ccdf1aacd7d2d82c7e537fcee998db18523822`. Rounding the two inputs separately still passes b
+for n≥2 but loses reserve in two rows. Test all 32 combinations
+of five differences on two grids in two arithmetics. The physical
+prehistory remains open.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -7139,6 +7157,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**30.12.2026 · 2.79.** PASS for the specified inputs and direct propagation. T1–T3 and C0 remain FAIL / STOP.
 
 **30.12.2026 · 2.78.** At a5 the direct upper bound for ΔDc is below −5.308·10⁻¹¹. Checked for K,F within the specified equations.
 

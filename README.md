@@ -5,7 +5,7 @@ conformal coupling to dark matter against DESI DR2 BAO, the Planck-normalised
 background, growth data and the CMB.
 
 <!-- СТАТУС:НАЧАЛО -->
-**Status:** work in progress · canon **2.78** · 2026-12-30
+**Status:** work in progress · canon **2.79** · 2026-12-30
 <!-- СТАТУС:КОНЕЦ -->
 
 **22 December 2026 · Independent CMB check on hold.** The
