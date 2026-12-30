@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.77, 30.12.2026.
+Version 2.78, 30.12.2026.
 
-> **30.12.2026 · §4.11 · IC-Z2** At Xᵢ=0 every common-shift initial pair yields at least one error ≥292.185% of the local term. The full difference changes sign exactly once for K and F. T1–T3 and C0 remain FAIL / STOP.
+> **30.12.2026 · §4.11 · IC-Z2** Bounded the signs +, +, − at the three epochs without feeding in the final perturbation differences. The C contribution is already negative at a7. T1–T3 and C0 remain FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.78 — 30.12.2026. Six full-solution intervals lie within direct bounds. Registered binary64 transport.
 2.77 — 30.12.2026. Eliminated initial free parameters for B,r, isolated roots and bounded the effect of C after N⋆. Registered a direct test.
 2.76 — 30.12.2026. Confirmed 2.73 decisions. Registered all initial pairs, roots and source attribution before computation.
 2.75 — 28.12.2026. A wide input enclosure and a shared norm exceeded the 10⁻³⁰ ceiling. Archived the stop and registered the repeat.
@@ -5127,7 +5128,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. C initial conditions (30.12.2026, three epochs and the origin of the sign reversal)
+### 4.11. C initial conditions (30.12.2026, signs directly from the sources)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -6839,6 +6840,22 @@ of the C term.
 bound ΔDc without using the final perturbation differences as inputs.
 Claims are restricted to the common-shift class and the given background pair.
 
+**30.12.2026, 18:26 UTC. How the sources fix the sign.**
+[Direct bounds](../Отчёты-расчётов/report_IC_Z2_direct_20261230.md), SHA-256
+`7e7e848b852eb76111f939b009bc3489145aa806581a9908b677b5d14ead57a4`. For c=δC after N⋆ and its response component u,
+proved u′+Au≥0.19c. Thus u>0 and the negative metric contribution
+−3u is present already at a7. With separate inputs excluding the
+final perturbation differences, obtained signs +, +, − and intervals
+containing both full solutions at each epoch. This is a second argument
+on previously known data. An audit reader stop was saved. The recorded
+prediction remained unchanged.
+
+[Before the binary64 test](../Отчёты-расчётов/prereg_IC_Z2_binary_20261230.md), SHA-256
+`1a092ee0d373be1ffd015224722b9286a920386857354573791a2546180aeaa9`. Test direct differences on six grids, input rounding,
+output subtraction and a separate 96-digit arithmetic check. Registered an
+order test and two error projections from a coarser step. The physical
+past remains a separate question.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -7122,6 +7139,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**30.12.2026 · 2.78.** At a5 the direct upper bound for ΔDc is below −5.308·10⁻¹¹. Checked for K,F within the specified equations.
 
 **30.12.2026 · 2.77.** The change in the background density of cold matter after N⋆ provides the dominant term at a5 for each history. The claim is restricted to k→0.
 
