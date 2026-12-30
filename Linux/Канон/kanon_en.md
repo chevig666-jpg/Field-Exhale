@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.81, 30.12.2026.
+Version 2.82, 30.12.2026.
 
-> **30.12.2026 · §4.11 · IC-Z2** For K,F with exact reference r, bounds cover five input errors. An isolated Cᵢ error up to 1.578·10⁻¹⁹ meets b for all nine rows. T1–T3 and C0 remain FAIL / STOP.
+> **30.12.2026 · §4.11 · IC-Z2** All 12 stages reproduced from the phone copy. Registered recovery of δCᵢ from two rounded fields before calculation. T1–T3 and C0 remain FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.82 — 30.12.2026. Logged the full IC-Z2 replay and registered a separate input check using binary64 words.
 2.81 — 30.12.2026. Error bounds from aᵢ to three epochs across 878 spans. 21,995 derivative entries checked.
 2.80 — 30.12.2026. Partial cancellation explained. Uniform bounds on input errors registered in advance.
 2.79 — 30.12.2026. Arithmetic, lattice bound and fourth-order forecasts checked. Input rounding test registered.
@@ -5131,7 +5132,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. C initial conditions (30.12.2026, initial error budget)
+### 4.11. C initial conditions (30.12.2026, input precision)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -6910,6 +6911,27 @@ regardless of signs. Reference r, dates and parameters are exact.
 Integrator error and physical history require separate treatment.
 No new external material.
 
+**30.12.2026, 23:45 UTC. Before reconstructing the small difference.**
+Parent kit `Linux/Replication/Field-Exhale-IC-Z2-20261227.zip`,
+43,707,772 bytes, SHA-256
+`065bb864d6a16e2957b07843597047fdfb1a79553c3988e30f23c823d9bfed97`.
+Manifest of 391 files `SHA256SUMS_IC_Z2_20261227`, SHA-256
+`0280b9a93bb274853ffc2818f489497ed266860d5dd37645ee74ce123bb8539d`.
+All 12 stages were replayed from the phone copy at 18:47–19:16 UTC.
+Results and 6,737 table rows matched. Both canon editions through 2.81 are included.
+
+[Input test](../Отчёты-расчётов/prereg_IC_Z2_input_20261230.md), SHA-256
+`b38528248b31c2bb709d5d95ba1fcf174cc6e7c1962165ec8deb842003f334fa`.
+For matched φ⋆ and C⋆ on B,r the density equation gives
+δCᵢ=Cᵣᵢ(exp(t)−1), t=β(φ_Bᵢ−φᵣᵢ). Test linear and quadratic
+approximations without supplying the difference or C_Bᵢ. The
+quadratic rule requires ≤10⁻²¹ for δCᵢ, ≤b/100 for the combined
+input contribution and for all 72 numerical outputs with correct
+signs. Expect the linear rule to exceed b for Dc at a5. Check
+1,089 pairs of field offsets separately. Common time shift K,F
+at k→0 only. Finite k, physical prehistory and spectra remain
+unresolved. No new external material.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -7193,6 +7215,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**30.12.2026 · 2.82.** Check the reference r and side B together. Legacy T3 values supply scales only. Both input methods await testing.
 
 **30.12.2026 · 2.81.** The relative gap between guarantee and exclusion for Cᵢ is <0.067%. Other inputs and arithmetic require separate accounting.
 
