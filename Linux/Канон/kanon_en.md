@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.82, 30.12.2026.
+Version 2.83, 30.12.2026.
 
-> **30.12.2026 · §4.11 · IC-Z2** All 12 stages reproduced from the phone copy. Registered recovery of δCᵢ from two rounded fields before calculation. T1–T3 and C0 remain FAIL / STOP.
+> **30.12.2026 · §4.11 · IC-Z2** C₂ passed 72/72 with shared anchors. Opposite one-ulp shifts can already breach the b/100 margin. T1–T3 and C0 remain FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.83 — 30.12.2026. Recorded the recovery of δCᵢ without a supplied difference, the C₁ failure for Dc at a5 and a precision limit for the two rounded fields.
 2.82 — 30.12.2026. Logged the full IC-Z2 replay and registered a separate input check using binary64 words.
 2.81 — 30.12.2026. Error bounds from aᵢ to three epochs across 878 spans. 21,995 derivative entries checked.
 2.80 — 30.12.2026. Partial cancellation explained. Uniform bounds on input errors registered in advance.
@@ -5132,7 +5133,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. C initial conditions (30.12.2026, input precision)
+### 4.11. C initial conditions (30.12.2026, field precision limit)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -6932,6 +6933,41 @@ signs. Expect the linear rule to exceed b for Dc at a5. Check
 at k→0 only. Finite k, physical prehistory and spectra remain
 unresolved. No new external material.
 
+**30.12.2026, 23:53 UTC. Inputs with φ⋆ and C⋆ fixed.**
+[Results under 2.82](../Отчёты-расчётов/report_IC_Z2_input_20261230.md), SHA-256
+`0f08246a1b0da4ddb2b0d6f6049e677489eb2d75440983664586aa191df32502`.
+At aᵢ=10⁻⁸, with t=β(φ_Bᵢ−φᵣᵢ) and rounding to nearest,
+the background difference C₂=Cᵣᵢ t(1+t/2) has error <7.765·10⁻²².
+The joint effect of the five inputs on both B and r is <0.004928 b
+over all 18 K,F rows under continuous transport. For n=8,32 all
+72 C₂ outputs have correct signs and error <0.002208 b. C₁ also
+retains every sign. Omitting the quadratic term underestimates δCᵢ
+and produces a positive error of 1.46219–1.46459 b in all eight
+measurements of the contrast Dc at a5. All 72 pairs give
+|D−H| <4.310·10⁻⁸ b. The scale b is a historical T3 unit.
+
+The separate 33×33 grid with spacing w=2⁻⁵¹ tests the effect of
+inputs alone for C₂ without further integration. All 19,602 comparisons
+fit b. For (+w,−w) the error on K, a5, Dc lies between −0.010028 b
+and −0.010015 b. Moving only B or only r preserves the b/100 margin
+for one step and can breach it at two. Equal shifts up to 16 steps
+preserve δφ and C₂ bitwise and retain b/100 including the term
+(L_B−Lᵣ)eᵣ. No inference beyond 16 steps.
+
+The first stop in the r check is preserved. One upper endpoint
+of ∂π/∂φ at a5 differed by 2⁻¹²⁸ due to product grouping in interval
+arithmetic. Both containment of the original interval and exact
+agreement with the same grouping were verified. Matrices, trajectories
+and thresholds are unchanged. Replay from the phone matched, including
+304 rows in tables 27–30. Supplement `Linux/Replication/Field-Exhale-IC-Z2-input-20261230.zip`,
+5,417,276 bytes, SHA-256
+`9cc6ebc614929ddd66bae0072299e1546ca171b7134f2da7a18a1f9780e8692a`.
+Manifest of 69 files `SHA256SUMS_IC_Z2_INPUT_20261230`, SHA-256
+`c235c8a67448300c9e49b9a4a5e4e1af063d37c03fa1a4fa14a95d2b1c441653`.
+These limits refer to the stated anchors and the common shift at k→0.
+Prehistory, finite k and prior dependent conclusions remain separate
+questions. No external sources were used.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -7215,6 +7251,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**30.12.2026 · 2.83.** Checked both sides together. All 1089 shifts fit b. Independent shifts by one last-place unit carry no general b/100 guarantee.
 
 **30.12.2026 · 2.82.** Check the reference r and side B together. Legacy T3 values supply scales only. Both input methods await testing.
 
