@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.83, 30.12.2026.
+Version 2.84, 30.12.2026.
 
-> **30.12.2026 · §4.11 · IC-Z2** C₂ passed 72/72 with shared anchors. Opposite one-ulp shifts can already breach the b/100 margin. T1–T3 and C0 remain FAIL / STOP.
+> **30.12.2026 · §4.11 · T-memory** Criteria for entries 2.56 and 2.57 recorded before calculation. The full input transfer at k→0 is open. T1–T3 and C0 remain FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.84 — 30.12.2026. Preregistered a ten-equation recheck of entries 43 and 44 in the 2.81 index.
 2.83 — 30.12.2026. Recorded the recovery of δCᵢ without a supplied difference, the C₁ failure for Dc at a5 and a precision limit for the two rounded fields.
 2.82 — 30.12.2026. Logged the full IC-Z2 replay and registered a separate input check using binary64 words.
 2.81 — 30.12.2026. Error bounds from aᵢ to three epochs across 878 spans. 21,995 derivative entries checked.
@@ -5133,7 +5134,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. C initial conditions (30.12.2026, field precision limit)
+### 4.11. C initial conditions (30.12.2026, T-memory recheck)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -6968,6 +6969,17 @@ These limits refer to the stated anchors and the common shift at k→0.
 Prehistory, finite k and prior dependent conclusions remain separate
 questions. No external sources were used.
 
+**30.12.2026, 23:57 UTC. Before the new T-memory calculation.**
+[Recheck protocol for 2.56 and 2.57](../Отчёты-расчётов/prereg_T_memory_full_20261230.md),
+SHA-256 `79d823f4f8df2e8b1f1c70d0ba5a2e0daf1360c83bd4d8a012e238fc4b908865`.
+Five intervals and two levels per case. Propagate two initial columns
+in the full tight-coupling system at k→0 on one side, with a second
+velocity normalization and two ways of reading the left boundary.
+Keep the old formula out of the solution. Check all error directions,
+a concrete violation, consumption of b on primary a6, rounded numbers
+and exact limits of each version separately. The prior index stays
+intact. No finite-k runs and no external sources.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -7251,6 +7263,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**30.12.2026 · 2.84.** Check the previous one-sided limits on the same splines without imposing common velocities along the path. Legacy T3 values supply error units only.
 
 **30.12.2026 · 2.83.** Checked both sides together. All 1089 shifts fit b. Independent shifts by one last-place unit carry no general b/100 guarantee.
 
