@@ -1,8 +1,8 @@
 # FIELD-EXHALE CANON — summary, statuses, machines
 
-Version 2.75, 28.12.2026.
+Version 2.76, 30.12.2026.
 
-> **28.12.2026 · §4.11 · IC-Z2** Path verification stopped after 578 of 879 nodes. Three-epoch results still have numerical status. Registered two checks before repeating. T1–T3 and C0 remain FAIL / STOP.
+> **30.12.2026 · §4.11 · IC-Z2** Verified all 879 nodes and spans. The old bound allowed growth through α even though α is independent of the start. Both checks passed unchanged thresholds. T1–T3 and C0 remain FAIL / STOP.
 
 Compiled from the eight files of the `Linux` folder after reading them in full
 and after actual runs of `machine.py` / `machine2.py`. Version 1.1 added step 1
@@ -1672,6 +1672,7 @@ either accept the failure, or redefine the gate in a separate dated
 record for the lensing chain with fixed inputs (`0.36%`), leaving the
 end-to-end `6.78%` as a measured limitation of the `EE` source.
 
+2.76 — 30.12.2026. Confirmed 2.73 decisions. Registered all initial pairs, roots and source attribution before computation.
 2.75 — 28.12.2026. A wide input enclosure and a shared norm exceeded the 10⁻³⁰ ceiling. Archived the stop and registered the repeat.
 2.74 — 28.12.2026. Established path bounds for K,F up to aᵢ and on the finite interval to N⋆. Registered verification to a5.
 2.73 — 28.12.2026. Measured K−F, X⋆ substitutions and allowed Uᵢ,Sᵢ errors. Registered continuous bounds.
@@ -5125,7 +5126,7 @@ The bundle `Replication/Field-Exhale-C0-50968750458-FAIL.zip` contains
 the original archives and replay scripts. Run `python3 replay.py` from
 the extracted directory. A successful replay confirms FAIL / STOP.
 
-### 4.11. C initial conditions (28.12.2026, transport bound stopped)
+### 4.11. C initial conditions (30.12.2026, continuous transport bounds)
 
 **Recorded before results at 08:33 UTC.** Can we initialize the same
 adiabatic growing mode at three different epochs? Run 50968750458
@@ -6794,6 +6795,26 @@ For exact solutions at the same epochs with varied φᵢ,Cᵢ and Uᵢ,Sᵢ
 the B and α differences vanish identically. Check stability with this
 constraint. T40 trajectories and thresholds are unchanged.
 
+**30.12.2026, 18:15 UTC. What limited the proof.**
+[Transport and stop test](../Отчёты-расчётов/report_IC_Z2_path_20261230.md), SHA-256
+`bb38917c524e494c09ac23a34d617fdb5026d3e05446b4b4b32e9bdb3c8bebd5`. At index 578 the old E,L bound gives
+1.0143·10⁻³⁰ even without any new error. Changes in the initial
+state leave Bmat and α unchanged. Accounting for this proves
+the requested accuracy for the original 10⁻⁴⁰ input band.
+For the exact anchors verified 3448 spans plus the L step,
+172,280 components, 99 additional checks and all 189 decisions
+on the scales of 2.73. The a5 sign reversal persists. The past
+remains undetermined.
+
+[Three epochs and roots](../Отчёты-расчётов/prereg_IC_Z2_three_20261230.md), SHA-256
+`920d8425d2dc585ec1c071bbbb9c1ce60035b18bbc931fce0031fbc12c418f7b`. Registered elimination of two arbitrary offsets
+on this background and interval sign checks.
+[Source attribution](../Отчёты-расчётов/prereg_IC_Z2_source_20261230.md), SHA-256
+`5c21ee51b1c71241440054c1d7c6639f292a358b034b19a3de1018f06513e6fb`. Independently test whether the C response
+accumulated after N⋆ explains the sign in both product conventions
+and any continuous mixture. Drafted on 28 Dec and registered on 30 Dec
+before running these tests.
+
 ## 5. What machines already exist
 
 ### 5.1. `machine.py` — 🔧 READY (after the patch of 02.12.2026)
@@ -7077,6 +7098,8 @@ active blocker is the product of the recovery run,
 ---
 
 ## 8. The current verdict
+
+**30.12.2026 · 2.76.** For 10⁻⁴⁰ at input, separate bounds give <6.799·10⁻³⁶ on the path. Threshold stays 10⁻³⁰. The local term passes 0/3 for both histories.
 
 **28.12.2026 · 2.75.** The step to index 578 failed to establish the required accuracy. The repeat keeps that threshold.
 
